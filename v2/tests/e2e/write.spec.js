@@ -37,8 +37,8 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
   await expect(page.getByRole('heading', { name: /爱护/ })).toHaveCount(0)
   // Learn is open first; Test is closed.
-  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Writing box for 护' })).toBeVisible()
   await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
@@ -48,14 +48,14 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   expect(backend.api.filter((c) => c.path === '/writing')).toHaveLength(0) // not until the word is done
 
   await write(page, '护')
-  await expect(page.locator('.word__status')).toContainText('Done')
+  await expect(page.locator('.word__status').first()).toContainText('Done')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ list_id: HSK1, characters: '爱护', character_set: 'simplified' })
   expect(call.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
 
   // The first word finished in Learn opens Test, and Learn closes.
-  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByText('Test unlocked: now try writing them from memory.')).toBeVisible()
 })
 
@@ -66,25 +66,25 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await page.goto('/write')
 
   // Once unlocked, Test is the default.
-  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'false')
   await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
 
   await write(page, '爱')
   await write(page, '护')
-  await expect(page.locator('.word__grade')).toContainText('Perfect')
-  await expect(page.locator('.word__grade')).toContainText('100% of strokes right first time · no hints')
+  await expect(page.locator('.word__grade').first()).toContainText('Perfect')
+  await expect(page.locator('.word__grade').first()).toContainText('100% of strokes right first time · no hints')
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
 
   // Try again with a hint on the first stroke of 爱: 9 of its 10 strokes and
   // all 7 of 护's count, 16 of 17.
   await page.getByRole('button', { name: 'Try again' }).click()
-  await expect(page.locator('.word__grade')).not.toContainText('Perfect')
+  await expect(page.locator('.word__grade')).toHaveCount(0)
   await page.getByRole('button', { name: 'Hint' }).first().click()
   await write(page, '爱')
   await write(page, '护')
-  await expect(page.locator('.word__grade')).toContainText('Great')
-  await expect(page.locator('.word__grade')).toContainText('94% of strokes right first time · 1 hint')
+  await expect(page.locator('.word__grade').first()).toContainText('Great')
+  await expect(page.locator('.word__grade').first()).toContainText('94% of strokes right first time · 1 hint')
 })
 
 test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {
@@ -92,10 +92,10 @@ test('opening Learn closes Test, so the outlines are never beside a test', async
   await signedIn(page)
   await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
-  await page.getByRole('button', { name: 'Learn' }).click()
-  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.locator('#write-test')).toHaveCount(0)
-  await expect(page.locator('#write-learn')).toBeVisible()
+  await page.getByRole('button', { name: 'Learn' }).first().click()
+  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('[id^="test-"]')).toHaveCount(0)
+  await expect(page.locator('[id^="learn-"]').first()).toBeVisible()
 })
 
 test('a word already practised shows as done', async ({ page }) => {
@@ -106,7 +106,7 @@ test('a word already practised shows as done', async ({ page }) => {
   activity[today].review_words[0].written = true
   await mockBackend(page, { userActivity: ua })
   await page.goto('/write')
-  await expect(page.locator('.word__status')).toContainText('Done')
+  await expect(page.locator('.word__status').first()).toContainText('Done')
 })
 
 test('stroke data that will not load says so', async ({ page }) => {
