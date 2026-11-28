@@ -34,6 +34,8 @@ export default {
   "quizWritingSetting": "Include writing questions",
   "quizWriteChars": "Write the characters",
   "quizShowAnswer": "Show answer",
+  "quizWriteScore": "{percent}% ({clean}/{strokes}) strokes correct",
+  "quizWritePractice": "Practice writing it (no points).",
   "profileWriting": "Stroke order",
   "profileWritingStart": "Practice",
   "profileWritingStartFor": "Practice the stroke order of {word}",
