@@ -1,6 +1,13 @@
 import { test, expect } from '@playwright/test'
 import { mockBackend, signedIn, watchForErrors, HSK1, HSK2, QUIZ_REVIEW } from './support/backend'
 
+// Writing questions are random (one in four); these journeys are about the
+// multiple-choice questions, so they turn them off. quiz-writing.spec.js
+// covers writing questions.
+test.beforeEach(async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('hhtt.quizWriting', 'off'))
+})
+
 // Taking a quiz: the screen the daily email's "take the quiz" link opens. Its
 // URL parameters (list_id, date_range, ques) are the old site's and must keep
 // working.

@@ -31,6 +31,15 @@ const SAME_LENGTH_ONLY = [
   { question: 'pinyin', answers: 'characters' }
 ]
 
+// Writing questions (Emily, 2026-11-28): the meaning and pinyin are shown and
+// the learner writes the characters in blank boxes, graded as on the stroke
+// order page's Test (lib/writing.js). About one question in four when the
+// learner hasn't turned them off in quiz settings; words of up to three
+// characters only.
+export const WRITING = { question: 'definition', answers: 'writing' }
+export const WRITING_SHARE = 0.25
+export const WRITING_MAX_CHARS = 3
+
 /** Fisher–Yates on a copy. `random` is injectable so tests are repeatable. */
 export function shuffle (items, random = Math.random) {
   const copy = [...items]
@@ -86,12 +95,21 @@ function pools (words) {
  * @param {object}   [opts]
  * @param {object}   [opts.previous]  the last question's answer, not repeated back to back
  * @param {string}   [opts.characterSet]
+ * @param {boolean}  [opts.writing]  may ask the learner to write the characters
  * @param {Function} [opts.random]
  * @returns {{ answer, options, type } | null}
  */
-export function makeQuestion (words, { previous = null, characterSet = 'simplified', random = Math.random } = {}) {
+export function makeQuestion (words, { previous = null, characterSet = 'simplified', writing = false, random = Math.random } = {}) {
   const available = pools(words)
   if (!available.length) return null
+
+  if (writing && random() < WRITING_SHARE) {
+    const writable = shuffle(words.filter((e) => {
+      const n = [...(e.word?.simplified ?? '')].length
+      return n >= 1 && n <= WRITING_MAX_CHARS && e !== previous
+    }), random)
+    if (writable.length) return { answer: writable[0], options: [], type: WRITING }
+  }
 
   // Pick a pool, then a question type that suits it, at random, as before.
   const pool = available[Math.floor(random() * available.length)]
@@ -145,6 +163,7 @@ export const percent = (correct, total) => `${total ? Math.round((correct / tota
  * models.Quiz). `test_set` stores the concrete character field.
  */
 export function resultsPayload ({ listId, characterSet, range, length, answers }) {
+  // A writing question's answers field is stored as 'writing'.
   const concrete = (field) => (field === 'characters' ? characterSet : field)
   return {
     list_id: listId,

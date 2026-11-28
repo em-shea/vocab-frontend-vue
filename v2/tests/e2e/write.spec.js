@@ -33,7 +33,12 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   await page.goto('/write')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('Stroke order')
-  await expect(page.getByRole('heading', { name: /爱护/ })).toBeVisible()
+  // The word is named by pinyin and meaning; its characters are only in the boxes.
+  await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: /爱护/ })).toHaveCount(0)
+  // Learn is open first; Test is closed.
+  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Writing box for 护' })).toBeVisible()
   await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
@@ -47,6 +52,50 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ list_id: HSK1, characters: '爱护', character_set: 'simplified' })
   expect(call.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+
+  // The first word finished in Learn opens Test, and Learn closes.
+  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByText('Test unlocked: now try writing them from memory.')).toBeVisible()
+})
+
+test('a test is graded: every stroke right with no hints is perfect, a hint costs', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('hhtt.writeTestUnlocked', '1'))
+  await signedIn(page)
+  const backend = await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+
+  // Once unlocked, Test is the default.
+  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Learn' })).toHaveAttribute('aria-expanded', 'false')
+  await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
+
+  await write(page, '爱')
+  await write(page, '护')
+  await expect(page.locator('.word__grade')).toContainText('Perfect')
+  await expect(page.locator('.word__grade')).toContainText('100% of strokes right first time · no hints')
+  expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
+
+  // Try again with a hint on the first stroke of 爱: 9 of its 10 strokes and
+  // all 7 of 护's count, 16 of 17.
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await expect(page.locator('.word__grade')).not.toContainText('Perfect')
+  await page.getByRole('button', { name: 'Hint' }).first().click()
+  await write(page, '爱')
+  await write(page, '护')
+  await expect(page.locator('.word__grade')).toContainText('Great')
+  await expect(page.locator('.word__grade')).toContainText('94% of strokes right first time · 1 hint')
+})
+
+test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.setItem('hhtt.writeTestUnlocked', '1'))
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  await page.getByRole('button', { name: 'Learn' }).click()
+  await expect(page.getByRole('button', { name: 'Test' })).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.locator('#write-test')).toHaveCount(0)
+  await expect(page.locator('#write-learn')).toBeVisible()
 })
 
 test('a word already practised shows as done', async ({ page }) => {

@@ -13,7 +13,7 @@ import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { usePreferencesStore } from '../stores/preferences'
 import { activityFrom, todaysWords } from '../lib/sentences'
-import { charactersOf, writingPayload } from '../lib/writing'
+import { charactersOf, writingPayload, combineResults, gradeOf, testUnlocked, unlockTest } from '../lib/writing'
 import { useListLabel } from '../lib/listLabel'
 import { isTraditionalFor, withSetMarks } from '../lib/listSets'
 import { useDefinition } from '../lib/cnDefinitions'
@@ -22,6 +22,12 @@ import { useDefinition } from '../lib/cnDefinitions'
 // words stroke by stroke. A word counts once all its characters are written;
 // that is saved (POST /writing) and ticks off the Writing task on the profile.
 // Signed-in only; behind WRITING_ENABLED (featureFlags.js, router).
+//
+// Learn and Test (Emily, 2026-11-28): two sections, one open at a time, so the
+// outlined Learn boxes never sit beside a Test. Learn is open until the
+// learner finishes their first word; then Test opens and stays the default on
+// this device. Test boxes are blank and graded (lib/writing.js). Finishing a
+// word in either counts as the day's practice.
 
 const { t } = useI18n()
 const route = useRoute()
@@ -34,6 +40,13 @@ const words = ref([])
 const subscriptions = ref([])
 const written = reactive({}) // key -> Set of characters written this visit
 const saved = reactive({}) // key -> idle | saving | saved | failed
+const tests = reactive({}) // key -> { char: result } for this visit's test
+const testRun = reactive({}) // key -> run number, to reset a word's test boxes
+
+const unlocked = ref(testUnlocked())
+const open = ref(unlocked.value ? 'test' : 'learn') // learn | test | ''
+const justUnlocked = ref(false)
+const toggle = (section) => { open.value = open.value === section ? '' : section }
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
 
@@ -82,8 +95,35 @@ async function save (entry) {
 function charDone (entry, char) {
   const key = keyOf(entry)
   written[key].add(char)
+  if (!charsOf(entry).every((c) => written[key].has(c))) return
   // Every character written: the word is done. Saved once per visit.
-  if (charsOf(entry).every((c) => written[key].has(c)) && saved[key] === 'idle') save(entry)
+  if (saved[key] === 'idle') save(entry)
+  // The first word ever finished in Learn opens Test, after a moment to see it.
+  if (!unlocked.value) {
+    unlocked.value = true
+    unlockTest()
+    setTimeout(() => { justUnlocked.value = true; open.value = 'test' }, 1200)
+  }
+}
+
+function testDone (entry, char, result) {
+  const key = keyOf(entry)
+  tests[key] = { ...(tests[key] ?? {}), [char]: result }
+  if (charsOf(entry).every((c) => tests[key][c]) && saved[key] === 'idle') save(entry)
+}
+
+/** The word's grade once every character is tested, else null. */
+function gradeFor (entry) {
+  const results = tests[keyOf(entry)]
+  if (!results || !charsOf(entry).every((c) => results[c])) return null
+  const total = combineResults(charsOf(entry).map((c) => results[c]))
+  return { ...gradeOf(total), hints: total.hints }
+}
+
+function retest (entry) {
+  const key = keyOf(entry)
+  tests[key] = {}
+  testRun[key] = (testRun[key] ?? 0) + 1
 }
 
 onMounted(() => { window.addEventListener('resize', onResize); load() })
@@ -108,35 +148,77 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
     <template v-else>
       <p v-if="!words.length" class="write__state">{{ t('sentencesNoWords') }}</p>
-      <section v-for="entry in words" :key="keyOf(entry)" class="word" :aria-labelledby="`write-${keyOf(entry)}`">
-        <header class="word__head">
-          <div>
-            <p class="label">{{ listName(entry.list_id) }}</p>
-            <h2 :id="`write-${keyOf(entry)}`" class="word__title">
-              <span class="hanzi" lang="zh">{{ charsOf(entry).join('') }}</span>
-              <span class="pinyin word__pinyin">{{ entry.word.pinyin }}</span>
-            </h2>
-            <p class="word__definition">{{ definitionOf(entry.word) }}</p>
+      <template v-else>
+        <section v-for="section in ['learn', 'test']" :key="section" class="mode" :class="{ 'is-open': open === section }">
+          <h2 class="mode__head">
+            <button
+              type="button"
+              class="mode__toggle"
+              :aria-expanded="open === section"
+              :aria-controls="`write-${section}`"
+              @click="toggle(section)"
+            >
+              {{ section === 'learn' ? t('writeLearn') : t('writeTest') }}
+              <svg class="mode__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
+            </button>
+          </h2>
+          <div v-if="open === section" :id="`write-${section}`" class="mode__body">
+            <p v-if="section === 'test'" class="mode__intro" :role="justUnlocked ? 'status' : null">
+              {{ justUnlocked ? t('writeTestUnlocked') : t('writeTestIntro') }}
+            </p>
+            <section v-for="entry in words" :key="keyOf(entry)" class="word" :aria-labelledby="`${section}-${keyOf(entry)}`">
+              <header class="word__head">
+                <div>
+                  <p class="label">{{ listName(entry.list_id) }}</p>
+                  <!-- No characters here: the boxes show them (Emily, 2026-11-28),
+                       and a Test must not. -->
+                  <h3 :id="`${section}-${keyOf(entry)}`" class="pinyin word__pinyin">{{ entry.word.pinyin }}</h3>
+                  <p class="word__definition">{{ definitionOf(entry.word) }}</p>
+                </div>
+                <p v-if="section === 'learn'" class="word__status" role="status">
+                  <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
+                  <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
+                  <template v-else-if="saved[keyOf(entry)] === 'failed'">
+                    {{ t('writeSaveFailed') }}
+                    <button type="button" class="word__retry" @click="save(entry)">{{ t('sentencesRetry') }}</button>
+                  </template>
+                </p>
+                <div v-else class="word__grade" role="status">
+                  <template v-if="gradeFor(entry)">
+                    <p class="grade" :class="`grade--${gradeFor(entry).grade}`">{{ t(`writeGrade_${gradeFor(entry).grade}`) }}</p>
+                    <p class="grade__detail">
+                      {{ t('writeScore', { percent: gradeFor(entry).percent }) }} ·
+                      {{ t('writeHints', { n: gradeFor(entry).hints }, gradeFor(entry).hints) }}
+                    </p>
+                    <button type="button" class="word__retry" @click="retest(entry)">{{ t('writeTestAgain') }}</button>
+                  </template>
+                </div>
+              </header>
+              <div class="word__chars">
+                <template v-if="section === 'learn'">
+                  <CharacterPractice
+                    v-for="char in charsOf(entry)"
+                    :key="char"
+                    :char="char"
+                    :size="boxSize"
+                    @done="charDone(entry, char)"
+                  />
+                </template>
+                <template v-else>
+                  <CharacterPractice
+                    v-for="char in charsOf(entry)"
+                    :key="`${char}-${testRun[keyOf(entry)] ?? 0}`"
+                    :char="char"
+                    :size="boxSize"
+                    mode="test"
+                    @done="(result) => testDone(entry, char, result)"
+                  />
+                </template>
+              </div>
+            </section>
           </div>
-          <p class="word__status" role="status">
-            <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
-            <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
-            <template v-else-if="saved[keyOf(entry)] === 'failed'">
-              {{ t('writeSaveFailed') }}
-              <button type="button" class="word__retry" @click="save(entry)">{{ t('sentencesRetry') }}</button>
-            </template>
-          </p>
-        </header>
-        <div class="word__chars">
-          <CharacterPractice
-            v-for="char in charsOf(entry)"
-            :key="char"
-            :char="char"
-            :size="boxSize"
-            @done="charDone(entry, char)"
-          />
-        </div>
-      </section>
+        </section>
+      </template>
     </template>
   </PageShell>
 </template>
@@ -145,10 +227,33 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .write__title { font-size: var(--t-2xl); line-height: var(--lh-tight); margin-bottom: var(--s-8); }
 .write__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 
-.word { padding: var(--s-8) 0; border-top: var(--bw-hair) solid var(--c-rule); }
+.mode { border-top: var(--bw-rule) solid var(--c-ink); }
+.mode:last-of-type { border-bottom: var(--bw-rule) solid var(--c-ink); }
+.mode__head { margin: 0; font-size: var(--t-xl); }
+.mode__toggle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: var(--s-4) 0;
+  font: inherit;
+  font-family: var(--f-display);
+  color: var(--c-ink);
+  background: none;
+  border: 0;
+  cursor: pointer;
+}
+.mode__chev { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 150ms; }
+.is-open .mode__chev { transform: rotate(180deg); }
+.mode__intro { margin: 0 0 var(--s-2); color: var(--c-body); }
+.word { padding: var(--s-6) 0; border-top: var(--bw-hair) solid var(--c-rule); }
+.word__grade { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); text-align: right; }
+.grade { margin: 0; font-family: var(--f-display); font-size: var(--t-lg); color: var(--c-ink); }
+.grade--perfect, .grade--great { color: var(--c-red); }
+.grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
+@media (prefers-reduced-motion: reduce) { .mode__chev { transition: none; } }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-6); }
-.word__title { display: flex; align-items: baseline; gap: var(--s-4); margin-top: var(--s-2); font-size: var(--t-2xl); }
-.word__pinyin { font-size: var(--t-body); font-weight: var(--w-regular, 400); }
+.word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }
 .word__definition { margin-top: var(--s-2); color: var(--c-body); }
 .word__status { display: flex; align-items: center; gap: var(--s-2); min-height: 1.5rem; color: var(--c-ink); }
 .word__retry { padding: 0; font: inherit; color: var(--c-red); background: none; border: 0; text-decoration: underline; cursor: pointer; }

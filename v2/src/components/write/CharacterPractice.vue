@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HanziWriter from 'hanzi-writer'
-import { strokeDataUrl } from '../../lib/writing'
+import { strokeDataUrl, AUTO_HINT_AFTER } from '../../lib/writing'
 import { useRoute } from 'vue-router'
 import { repointClips } from '../../lib/hanziClips'
 
@@ -10,12 +10,24 @@ import { repointClips } from '../../lib/hanziClips'
 // each stroke with a finger or mouse; a wrong stroke is not accepted, and after
 // two misses the next stroke flashes as a hint. "Show me" plays the stroke
 // order, then lets them write it again. Emits "done" once written.
+//
+// mode="test" (Emily, 2026-11-28): no outline and no "Show me"; the learner
+// writes from memory, and Hint flashes the next stroke. Three misses on a
+// stroke flash it too. "done" then carries { strokes, clean, hints, mistakes }
+// for grading (lib/writing.js): a clean stroke was right first time, unhinted.
 const props = defineProps({
   char: { type: String, required: true },
   size: { type: Number, default: 200 },
-  done: { type: Boolean, default: false }
+  done: { type: Boolean, default: false },
+  mode: { type: String, default: 'learn' } // learn | test
 })
 const emit = defineEmits(['done'])
+const testing = props.mode === 'test'
+let strokeCount = 0
+let current = 0
+let missed = new Set()
+let hinted = new Set()
+let mistakes = 0
 const { t } = useI18n()
 
 const target = ref(null)
@@ -36,14 +48,32 @@ function loadStrokes (char, onLoad, onError) {
     .catch(onError)
 }
 
+function hint () {
+  if (!writer || state.value !== 'writing') return
+  hinted.add(current)
+  writer.highlightStroke(current)
+}
+
 function startQuiz () {
   state.value = 'writing'
+  current = 0
+  missed = new Set()
+  hinted = new Set()
+  mistakes = 0
   writer.quiz({
-    showHintAfterMisses: 2,
+    // Tests flash hints themselves so they can be counted.
+    showHintAfterMisses: testing ? false : 2,
     highlightOnComplete: true,
+    onMistake: (data) => {
+      mistakes++
+      missed.add(data.strokeNum)
+      if (testing && data.mistakesOnStroke === AUTO_HINT_AFTER) hint()
+    },
+    onCorrectStroke: (data) => { current = data.strokeNum + 1 },
     onComplete: () => {
       state.value = 'done'
-      emit('done')
+      const notClean = new Set([...missed, ...hinted])
+      emit('done', { strokes: strokeCount, clean: Math.max(0, strokeCount - notClean.size), hints: hinted.size, mistakes })
     }
   })
 }
@@ -62,6 +92,8 @@ function again () {
   startQuiz()
 }
 
+defineExpose({ again })
+
 onMounted(() => {
   const ink = css('--c-ink', '#1B2140')
   writer = HanziWriter.create(target.value, props.char, {
@@ -69,7 +101,7 @@ onMounted(() => {
     height: props.size,
     padding: Math.round(props.size * 0.06),
     showCharacter: false,
-    showOutline: true,
+    showOutline: !testing,
     strokeColor: ink,
     radicalColor: ink,
     outlineColor: css('--c-rule', '#D8CDB8'),
@@ -80,7 +112,8 @@ onMounted(() => {
     delayBetweenStrokes: 250,
     charDataLoader: loadStrokes,
     onLoadCharDataError: () => { state.value = 'error' },
-    onLoadCharDataSuccess: () => {
+    onLoadCharDataSuccess: (data) => {
+      strokeCount = data?.strokes?.length ?? 0
       if (props.done) { writer.showCharacter(); state.value = 'done' } else startQuiz()
     }
   })
@@ -105,7 +138,12 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
         :aria-label="t('writeCharLabel', { char })" />
       <p v-if="state === 'error'" class="practice__error">{{ t('writeLoadError', { char }) }}</p>
     </div>
-    <div class="practice__actions">
+    <div v-if="testing" class="practice__actions">
+      <button type="button" class="practice__btn" :disabled="state !== 'writing'" @click="hint">
+        {{ t('writeHint') }}
+      </button>
+    </div>
+    <div v-else class="practice__actions">
       <button type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="showMe">
         {{ t('writeShowMe') }}
       </button>
