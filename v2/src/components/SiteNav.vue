@@ -19,7 +19,7 @@ const route = useRoute()
 <template>
   <header class="nav">
     <a class="nav__brand" href="/">
-      <span class="brush nav__mark">好</span>
+      <span class="brush nav__mark" lang="zh-Hans">好</span>
       <span class="nav__wordmark">
         <span class="nav__name">Haohaotiantian</span>
         <span class="label nav__tagline">{{ t('tagline') }}</span>
@@ -80,6 +80,12 @@ const route = useRoute()
   color: var(--c-on-red);
   border-radius: var(--r-sm);
   font-size: var(--t-lg);
+  /* The 好 is always set as Chinese (lang="zh-Hans" in the template), so it
+     sits in the same place in English and 中文 mode: under a Chinese page lang,
+     Chrome used Chinese line metrics and dropped it about 2px (Emily,
+     2026-11-28). The padding lifts it back to where it sat in English. */
+  line-height: 1;
+  padding-bottom: 4px;
 }
 
 .nav__wordmark { display: flex; flex-direction: column; }
