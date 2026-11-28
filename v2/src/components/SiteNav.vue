@@ -76,7 +76,7 @@ const route = useRoute()
   place-items: center;
   width: 38px;
   height: 38px;
-  background-color: var(--c-seal);
+  background-color: var(--c-red-solid);
   color: var(--c-on-red);
   border-radius: var(--r-sm);
   font-size: var(--t-lg);

@@ -119,13 +119,13 @@ const { t } = useI18n()
 /* Quiz options. A wrong guess first (red, a shake, a cross), then the right
  * answer (ink, a tick). The right answer's resting style is the chosen one, so
  * reduced motion shows only the right answer picked. */
-.opts { --opt-shadow: 4px 4px 0 rgba(27, 33, 64, 0.18); list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+.opts { --opt-shadow: 4px 4px 0 rgb(var(--c-shadow-rgb) / 0.18); list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
 .opt { position: relative; padding: var(--s-2) var(--s-3); padding-right: var(--s-8); border: var(--bw-rule) solid var(--c-ink); background-color: var(--c-panel); color: var(--c-ink); font-size: var(--t-base); line-height: var(--lh-snug); }
 .opt::after { position: absolute; right: var(--s-3); top: 50%; transform: translateY(-50%); font-weight: var(--w-bold); opacity: 0; }
 .opt--wrong { animation: miss 9s ease-in-out infinite; }
 .opt--wrong::after { content: '✗'; animation: miss-mark 9s ease-in-out infinite; }
 .opt--right {
-  background-color: var(--c-ink);
+  background-color: var(--c-fill);
   color: var(--c-on-button);
   /* Smaller than the panel shadow, so it doesn't touch the option below. */
   box-shadow: var(--opt-shadow);
@@ -148,7 +148,7 @@ const { t } = useI18n()
 }
 @keyframes pick {
   0%, 48% { background-color: var(--c-panel); color: var(--c-ink); box-shadow: none; }
-  53%, 92% { background-color: var(--c-ink); color: var(--c-on-button); box-shadow: var(--opt-shadow); }
+  53%, 92% { background-color: var(--c-fill); color: var(--c-on-button); box-shadow: var(--opt-shadow); }
   100% { background-color: var(--c-panel); color: var(--c-ink); box-shadow: none; }
 }
 @keyframes pick-mark {

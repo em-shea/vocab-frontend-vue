@@ -7,9 +7,13 @@
  * prints, square corners, and a Kai face for study text. The decision and the
  * style tiles it was chosen from are linked in the project status doc.
  *
- * Light mode only for now. A dark mode on the navy ground is planned but needs
- * --c-ink split into separate text and fill tokens first: today it is both the
- * text colour and the fill behind light text, so it cannot simply be inverted.
+ * Dark mode (2026-11-28): --c-ink is text and lines only. Solid dark controls
+ * (pressed buttons, ticked boxes, tooltips) use --c-fill / --c-on-fill, which
+ * invert in dark mode (cream fill, navy text). Large dark surfaces that stay
+ * dark in both modes (the profile name card, the home band, the full-art hero
+ * card) use --c-band / --c-on-band. The dark values are at the foot of this
+ * file under [data-theme='dark'], set on <html> by index.html and the
+ * preferences store.
  *
  * Components reference tokens, never raw hex.
  */
@@ -27,7 +31,7 @@
    * Ink. Four darks, not one: borders sit darker than fills, and the band
    * ground is darker still than body ink.
    * ------------------------------------------------------------------- */
-  --c-ink: #1B2140;  /* navy. Primary ink: text, borders, most dark fills */
+  --c-ink: #1B2140;  /* navy. Primary ink: text and borders. Not for fills */
   --c-ink-deep: #14182B;  /* dark band ground, and the ground a dark mode would use */
   --c-ink-deeper: #0F1222;    /* deepest fills and highest-contrast text */
   --c-ink-edge: #0B0E1A;      /* border on dark surfaces */
@@ -60,8 +64,18 @@
   --c-red-solid: #C93F1F;     /* solid red fill, takes --c-on-red text */
   --c-vermilion: #F04E23;     /* hottest accent, sparingly */
 
-  --c-button: #1B2140;  /* secondary action fill, takes --c-on-button text */
-  --c-on-button: #FAF5EA;     /* text on --c-button */
+  /* Solid dark fills behind light text. Invert in dark mode. */
+  --c-fill: #1B2140;
+  --c-on-fill: #FAF5EA;
+  /* Large surfaces that stay dark in both modes. */
+  --c-band: #1B2140;
+  --c-on-band: #F6EFDC;
+  --c-band-edge: transparent; /* a rule around bands, for dark mode where they meet a dark ground */
+  /* Hard-shadow colour, as rgb channels so shadows can set their own alpha. */
+  --c-shadow-rgb: 27 33 64;
+
+  --c-button: var(--c-fill);  /* secondary action fill, takes --c-on-button text */
+  --c-on-button: var(--c-on-fill);
   --c-pinyin: #2C4A6B;        /* pronunciation */
   --c-gold: #DEB373;  /* ochre sampled from the woodblock prints. Legible on dark only */
   --c-gold-light: #E6C28E;
@@ -158,10 +172,10 @@
    * described the hard one.
    * ------------------------------------------------------------------- */
   --shadow-hard: 3px 3px 0 var(--c-ink);
-  --shadow-hard-soft: 8px 8px 0 rgba(27, 33, 64, 0.18);
+  --shadow-hard-soft: 8px 8px 0 rgb(var(--c-shadow-rgb) / 0.18);
   --shadow-hard-on-dark: 3px 3px 0 rgba(239, 230, 210, 0.35);
-  --shadow-lift: 0 24px 60px -20px rgba(27, 33, 64, 0.30);
-  --shadow-lift-strong: 0 20px 50px -22px rgba(27, 33, 64, 0.36);
+  --shadow-lift: 0 24px 60px -20px rgb(var(--c-shadow-rgb) / 0.30);
+  --shadow-lift-strong: 0 20px 50px -22px rgb(var(--c-shadow-rgb) / 0.36);
   --shadow-hairline: 0 2px 0 rgba(26, 22, 20, 0.05);
 
   /* ---------------------------------------------------------------------
@@ -181,6 +195,12 @@
 
   --measure: 65ch;
   --page-max: 1120px;
+
+  /* Paper fibre speckle on the page ground (base.css). */
+  --paper-speckle: rgba(42, 35, 24, 0.035);
+  --paper-speckle-2: rgba(42, 35, 24, 0.028);
+
+  color-scheme: light;
 }
 
 *,
@@ -215,4 +235,55 @@
   --ls-label: 0.04em;
   --ls-wide: 0.04em;
   --ls-widest: 0.06em;
+}
+
+/* -------------------------------------------------------------------------
+ * Dark mode (2026-11-28). Navy ground #14182B, as planned on 2026-11-13.
+ * Ink becomes warm cream; the ochre stays the woodblock one, not a bright
+ * yellow (Emily). Reds lighten for text so they stay 4.5:1 on navy; the solid
+ * red fill keeps the light-mode vermilion with white text.
+ * Contrast on --c-panel (WCAG, computed): body 9.9:1, muted 6.2:1, red text
+ * 5.2:1, pinyin 7.5:1; white on the solid red 5.0:1.
+ * ----------------------------------------------------------------------- */
+:root[data-theme='dark'] {
+  color-scheme: dark;
+
+  --c-raised: #252C52;
+  --c-panel: #1E2546;
+  --c-ground: #14182B;
+  --c-sunk: #0F1222;
+
+  --c-ink: #F1E8D4;
+  --c-ink-deep: #0B0E1A;
+  --c-ink-deeper: #FFF8E8;
+  --c-ink-edge: #3A4370;
+
+  --c-body: #D9D2C2;
+  --c-muted: #A3A6BC;
+  --c-muted-warm: #A3A6BC;
+  --c-on-dark: #F6EFDC;
+  --c-on-dark-soft: #EFE6D2;
+
+  --c-rule: #3A4370;
+  --c-rule-light: #313963;
+  --c-rule-faint: #2B3359;
+
+  --c-seal: #EE6B48;
+  --c-red: #F07554;
+  --c-red-solid: #C93F1F;
+
+  --c-fill: #F1E8D4;
+  --c-on-fill: #14182B;
+  --c-band: #0E1121;
+  --c-on-band: #F6EFDC;
+  --c-band-edge: #3A4370;
+  --c-shadow-rgb: 0 0 0;
+
+  --c-pinyin: #9DBBDD;
+
+  --shadow-hard: 3px 3px 0 rgb(241 232 212 / 0.28);
+  --shadow-hairline: 0 2px 0 rgb(0 0 0 / 0.25);
+
+  --paper-speckle: rgba(241, 232, 212, 0.035);
+  --paper-speckle-2: rgba(241, 232, 212, 0.025);
 }

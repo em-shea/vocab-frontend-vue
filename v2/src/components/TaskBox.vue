@@ -22,6 +22,6 @@ const { t } = useI18n()
 .taskbox { display: inline-flex; flex: none; }
 .taskbox svg { display: block; }
 rect { fill: var(--c-panel); stroke: var(--c-ink); stroke-width: 1.5; }
-path { fill: none; stroke: var(--c-on-red); stroke-width: 2; stroke-linecap: square; }
-.taskbox--done rect { fill: var(--c-ink); }
+path { fill: none; stroke: var(--c-on-fill); stroke-width: 2; stroke-linecap: square; }
+.taskbox--done rect { fill: var(--c-fill); stroke: var(--c-fill); }
 </style>

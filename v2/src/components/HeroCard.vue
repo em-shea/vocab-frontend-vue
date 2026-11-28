@@ -591,7 +591,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(27, 33, 64, 0.12) 0.9px, transparent 1px);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-ink) 12%, transparent) 0.9px, transparent 1px);
   background-size: 4px 4px;
   mix-blend-mode: multiply;
 }
@@ -716,7 +716,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 
 /* B: full art ----------------------------------------------------------- */
 .card--full-art { max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
-.card--full-art .face { overflow: hidden; background-color: var(--c-ink); border-width: var(--bw-frame); }
+.card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
 .card--full-art .flow {

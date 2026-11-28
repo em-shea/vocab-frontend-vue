@@ -97,7 +97,7 @@ const cutoff = (rule) => {
 .meter__track { height: 0.625rem; background-color: var(--c-ground); border: var(--bw-hair) solid var(--c-ink); }
 .meter__fill { height: 100%; }
 .meter__fill--seen { background-color: var(--c-gold); }
-.meter__fill--proficient { background-color: var(--c-ink); }
+.meter__fill--proficient { background-color: var(--c-fill); }
 .meter__name { display: inline-flex; align-items: center; gap: var(--s-2); }
 .tip { display: inline-flex; }
 .tip__button {
@@ -126,8 +126,8 @@ const cutoff = (rule) => {
   padding: var(--s-3) var(--s-4);
   font-size: var(--t-sm);
   line-height: var(--lh-snug);
-  color: var(--c-ground);
-  background-color: var(--c-ink);
+  color: var(--c-on-fill);
+  background-color: var(--c-fill);
   box-shadow: var(--shadow-hard);
   visibility: hidden;
   opacity: 0;

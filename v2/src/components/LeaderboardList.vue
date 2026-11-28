@@ -144,7 +144,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   font-size: var(--t-sm);
   font-weight: var(--w-bold);
   color: var(--c-on-red);
-  background: var(--c-seal);
+  background: var(--c-red-solid);
 }
 .board__gap { padding: var(--s-1) 0; text-align: center; color: var(--c-muted); border-bottom: var(--bw-hair) solid var(--c-rule); }
 .board__join-row {

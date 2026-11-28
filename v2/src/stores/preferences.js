@@ -1,6 +1,7 @@
 import { defineStore } from 'pinia'
 import i18n, { normalise } from '../locales'
 import { api } from '../api/client'
+import { normaliseTheme, applyTheme, watchSystemTheme } from '../lib/theme'
 
 // Character set and UI language.
 //
@@ -40,6 +41,9 @@ export const usePreferencesStore = defineStore('preferences', {
     return {
       characterSet: saved.characterSet === 'traditional' ? 'traditional' : 'simplified',
       language: normalise(saved.language),
+      // 'system' | 'light' | 'dark'. Device-only: not synced to the account,
+      // since a phone and a laptop can sensibly differ.
+      theme: normaliseTheme(saved.theme),
       // Set once the user record loads; until then preference changes stay local.
       signedIn: false
     }
@@ -70,6 +74,12 @@ export const usePreferencesStore = defineStore('preferences', {
       if (sync) this.syncToAccount()
     },
 
+    setTheme (value) {
+      this.theme = normaliseTheme(value)
+      applyTheme(this.theme)
+      this.persist()
+    },
+
     toggleLanguage () {
       this.setLanguage(this.language === 'cn' ? 'en' : 'cn')
     },
@@ -78,6 +88,8 @@ export const usePreferencesStore = defineStore('preferences', {
     hydrate () {
       i18n.global.locale.value = this.language
       applyDocumentLang(this)
+      applyTheme(this.theme)
+      watchSystemTheme(() => this.theme)
     },
 
     /** Applies ?char= / ?lang= from a shared or emailed link. */
@@ -129,7 +141,7 @@ export const usePreferencesStore = defineStore('preferences', {
     persist () {
       window.localStorage.setItem(
         STORAGE_KEY,
-        JSON.stringify({ characterSet: this.characterSet, language: this.language })
+        JSON.stringify({ characterSet: this.characterSet, language: this.language, theme: this.theme })
       )
     }
   }

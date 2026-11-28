@@ -60,8 +60,9 @@ const meta = computed(() => [
   justify-content: space-between;
   gap: var(--s-6) var(--s-8);
   padding: var(--s-8);
-  color: var(--c-ground);
-  background-color: var(--c-ink);
+  color: var(--c-on-band);
+  background-color: var(--c-band);
+  outline: var(--bw-hair) solid var(--c-band-edge);
   position: relative;
   isolation: isolate;
   overflow: hidden;
@@ -92,10 +93,10 @@ const meta = computed(() => [
 .head__id { display: flex; align-items: center; gap: var(--s-6); min-width: 0; }
 .head__who { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); min-width: 0; }
 
-.head__title { font-size: var(--t-2xl); line-height: var(--lh-tight); color: var(--c-ground); }
-.head__title .hanzi { color: var(--c-ground); }
+.head__title { font-size: var(--t-2xl); line-height: var(--lh-tight); color: var(--c-on-band); }
+.head__title .hanzi { color: var(--c-on-band); }
 
 .head__meta { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--t-base); overflow-wrap: anywhere; opacity: 0.85; }
-.head__set-name, .head :deep(a), .head :deep(button) { color: var(--c-ground); }
-.head :deep(a:focus-visible), .head :deep(button:focus-visible) { outline-color: var(--c-ground); }
+.head__set-name, .head :deep(a), .head :deep(button) { color: var(--c-on-band); }
+.head :deep(a:focus-visible), .head :deep(button:focus-visible) { outline-color: var(--c-on-band); }
 </style>
