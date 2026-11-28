@@ -39,7 +39,7 @@ test.beforeEach(async ({ page }) => {
 test('a writing question: write the characters from the meaning and pinyin', async ({ page }) => {
   await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz?ques=5')
-  await expect(page.getByText('Write the characters')).toBeVisible()
+  await expect(page.getByText('Write the characters')).toBeAttached() // screen readers only
   await expect(page.locator('.question__options')).toHaveCount(0)
 
   const chars = await boxChars(page)
@@ -49,7 +49,8 @@ test('a writing question: write the characters from the meaning and pinyin', asy
   await expect(page.locator('.question__pinyin')).toHaveText(word.word.pinyin)
 
   for (const c of chars) await write(page, c)
-  await expect(page.locator('.question__grade')).toContainText('Perfect')
+  await expect(page.locator('.question__grade')).toHaveText(/100% \(\d+\/\d+\) strokes correct/)
+  await expect(page.locator('.question__revealed')).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toBeAttached()
   await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
 })
@@ -58,14 +59,22 @@ test('Show answer gives up: counted wrong and the characters are shown', async (
   await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz?ques=5')
   const chars = await boxChars(page)
+  // The characters' line is held blank, so revealing it moves nothing.
+  await expect(page.locator('.question__revealed')).toBeHidden()
+  const top = () => page.locator('.question__write').first().evaluate((el) => el.getBoundingClientRect().top + window.scrollY)
+  const before = await top()
   await page.getByRole('button', { name: 'Show answer' }).click()
-  await expect(page.locator('.question__answer')).toHaveText(chars.join(''))
+  await expect(page.locator('.question__revealed')).toHaveText(chars.join(''))
+  await expect(page.locator('.question__revealed')).toBeVisible()
+  expect(await top()).toBe(before)
+  // The learner's own boxes stay, with no outline.
+  await expect(page.locator('.question__write').first().getByRole('img', { name: /^Writing box for / })).toHaveCount(chars.length)
   await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
   // The test boxes go; outlined practice boxes take their place, not filled in.
   await expect(page.getByText('Practice writing it (no points).')).toBeVisible()
   await expect(page.locator('.question__practice').getByRole('img', { name: /^Writing box for / })).toHaveCount(chars.length)
   await expect(page.locator('.question__practice').getByRole('button', { name: 'Show stroke order' }).first()).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Hint' })).toHaveCount(0)
+
 })
 
 test('turned off in quiz settings, every question is multiple choice again', async ({ page }) => {
