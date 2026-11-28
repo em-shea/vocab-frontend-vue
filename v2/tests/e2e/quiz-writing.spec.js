@@ -61,6 +61,11 @@ test('Show answer gives up: counted wrong and the characters are shown', async (
   await page.getByRole('button', { name: 'Show answer' }).click()
   await expect(page.locator('.question__answer')).toHaveText(chars.join(''))
   await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
+  // The test boxes go; outlined practice boxes take their place, not filled in.
+  await expect(page.getByText('Practice writing it (no points).')).toBeVisible()
+  await expect(page.locator('.question__practice').getByRole('img', { name: /^Writing box for / })).toHaveCount(chars.length)
+  await expect(page.locator('.question__practice').getByRole('button', { name: 'Show stroke order' }).first()).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Hint' })).toHaveCount(0)
 })
 
 test('turned off in quiz settings, every question is multiple choice again', async ({ page }) => {

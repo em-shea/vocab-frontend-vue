@@ -43,7 +43,9 @@ const answered = computed(() => chosen.value !== null)
 
 // Writing questions (lib/quiz WRITING): blank boxes, one per character; right
 // when the strokes score 80% or more (lib/writing gradeOf). "Show answer"
-// gives up and counts as wrong.
+// gives up and counts as wrong. After a wrong answer the characters are shown
+// with outlined practice boxes, which the learner fills in themselves to fix
+// their mistakes, for no points (Emily, 2026-11-28).
 const writing = computed(() => props.question.type.answers === 'writing')
 const writeChars = computed(() => charactersOf(props.question.answer.word, prefs.isTraditional))
 const writeResults = ref({})
@@ -64,10 +66,12 @@ function charWritten (char, result) {
   finish(writeGrade.value.passed)
 }
 
+const gaveUp = ref(false)
+
 function giveUp () {
   if (answered.value) return
   writeGrade.value = null
-  run.value++ // fresh boxes, then show the characters in them
+  gaveUp.value = true
   finish(false)
 }
 
@@ -102,6 +106,7 @@ watch(() => props.question, () => {
   showWords.value = false
   writeResults.value = {}
   writeGrade.value = null
+  gaveUp.value = false
   writtenRight.value = false
   run.value++
   nextTick(() => prompt.value?.focus())
@@ -118,22 +123,33 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
     <template v-if="writing">
       <p class="pinyin question__pinyin">{{ question.answer.word.pinyin }}</p>
       <p class="question__instruction">{{ t('quizWriteChars') }}</p>
-      <div class="question__write">
+      <div v-if="!gaveUp" class="question__write">
         <CharacterPractice
           v-for="char in writeChars"
           :key="`${char}-${run}`"
           :char="char"
           :size="boxSize"
           mode="test"
-          :done="answered && !writeResults[char]"
           @done="(result) => charWritten(char, result)"
         />
       </div>
       <p v-if="answered && writeGrade" class="question__grade">
         {{ t(`writeGrade_${writeGrade.grade}`) }} · {{ t('writeScore', { percent: writeGrade.percent }) }}
       </p>
-      <p v-if="answered" class="hanzi question__answer" lang="zh">{{ writeChars.join('') }}</p>
       <button v-if="!answered" type="button" class="question__toggle question__giveup" @click="giveUp">{{ t('quizShowAnswer') }}</button>
+      <!-- Wrong or given up: the answer, then outlined boxes to practice it. -->
+      <div v-if="answered && !correct" class="question__practice">
+        <p class="hanzi question__answer" :lang="prefs.isTraditional ? 'zh-Hant' : 'zh-Hans'">{{ writeChars.join('') }}</p>
+        <p class="question__instruction">{{ t('quizWritePractice') }}</p>
+        <div class="question__write">
+          <CharacterPractice
+            v-for="char in writeChars"
+            :key="`practice-${char}-${run}`"
+            :char="char"
+            :size="boxSize"
+          />
+        </div>
+      </div>
     </template>
 
     <p v-if="!writing" class="sr-only">{{ instruction }}</p>
@@ -284,6 +300,7 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
 .question__instruction { margin: 0; color: var(--c-body); }
 .question__write { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-2); }
 .question__grade { margin: 0; font-weight: var(--w-semi); color: var(--c-ink); }
-.question__answer { margin: 0; font-size: var(--t-2xl); color: var(--c-ink); }
+.question__answer { margin: 0; font-size: var(--t-3xl); line-height: var(--lh-tight); color: var(--c-ink); }
+.question__practice { display: flex; flex-direction: column; gap: var(--s-3); padding-top: var(--s-4); border-top: var(--bw-hair) solid var(--c-rule); }
 .question__giveup { align-self: flex-start; }
 </style>

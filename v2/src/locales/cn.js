@@ -33,6 +33,7 @@ export default {
   "quizWritingSetting": "包括书写题",
   "quizWriteChars": "写出汉字",
   "quizShowAnswer": "看答案",
+  "quizWritePractice": "练习写一写（不计分）。",
   "profileWriting": "笔顺",
   "profileWritingStart": "去练习",
   "profileWritingStartFor": "练习 {word} 的笔顺",
