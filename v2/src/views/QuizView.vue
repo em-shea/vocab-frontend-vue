@@ -15,6 +15,7 @@ import { useVocabListsStore } from '../stores/vocabLists'
 import { usePreferencesStore } from '../stores/preferences'
 import { useAuthStore } from '../stores/auth'
 import { RANGES, LENGTHS, DEFAULTS, uniqueWords, canQuiz, makeQuestion, resultsPayload } from '../lib/quiz'
+import { quizWritingOn, setQuizWriting } from '../lib/writing'
 
 // A multiple-choice quiz on the words a list was sent recently.
 //
@@ -37,6 +38,8 @@ const HSK1 = '1ebcad3f-5dfd-6bfe-bda4-acde48001122'
 const listId = ref(HSK1)
 const range = ref(DEFAULTS.range)
 const length = ref(DEFAULTS.length)
+// Writing questions, on unless turned off in settings (saved on this device).
+const writing = ref(quizWritingOn())
 
 const words = ref([])
 const status = ref('loading') // loading | error | too-few | asking | done
@@ -73,7 +76,7 @@ function start () {
     status.value = 'too-few'
     return
   }
-  question.value = makeQuestion(words.value, { characterSet: prefs.characterSet })
+  question.value = makeQuestion(words.value, { characterSet: prefs.characterSet, writing: writing.value })
   status.value = 'asking'
 }
 
@@ -84,7 +87,7 @@ function record ({ chosen, correct }) {
 async function next () {
   if (number.value < length.value) {
     number.value++
-    question.value = makeQuestion(words.value, { previous: question.value.answer, characterSet: prefs.characterSet })
+    question.value = makeQuestion(words.value, { previous: question.value.answer, characterSet: prefs.characterSet, writing: writing.value })
     return
   }
   status.value = 'done'
@@ -125,6 +128,8 @@ function applySettings (choice) {
   listId.value = choice.listId
   range.value = choice.range
   length.value = choice.length
+  writing.value = choice.writing
+  setQuizWriting(choice.writing)
   syncUrl()
   if (sameWords && words.value.length) start()
   else load()
@@ -179,6 +184,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
         :list-id="listId"
         :range="range"
         :length="length"
+        :writing="writing"
         @start="applySettings"
         @cancel="settingsOpen = false"
       />

@@ -4,6 +4,8 @@ import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
 import WordCard from '../WordCard.vue'
 import { fieldText } from '../../lib/quiz'
+import CharacterPractice from '../write/CharacterPractice.vue'
+import { charactersOf, combineResults, gradeOf } from '../../lib/writing'
 import { useDefinition } from '../../lib/cnDefinitions'
 import { usePreferencesStore } from '../../stores/preferences'
 
@@ -38,7 +40,46 @@ const instruction = computed(() => t(CHOOSE[props.question.type.answers]))
 const styleFor = (field) => ({ characters: 'hanzi', pinyin: 'pinyin', definition: 'is-definition' })[field]
 
 const answered = computed(() => chosen.value !== null)
-const correct = computed(() => chosen.value === props.question.answer)
+
+// Writing questions (lib/quiz WRITING): blank boxes, one per character; right
+// when the strokes score 80% or more (lib/writing gradeOf). "Show answer"
+// gives up and counts as wrong.
+const writing = computed(() => props.question.type.answers === 'writing')
+const writeChars = computed(() => charactersOf(props.question.answer.word, prefs.isTraditional))
+const writeResults = ref({})
+const writeGrade = ref(null)
+const run = ref(0)
+const boxSize = computed(() => {
+  const w = typeof window === 'undefined' ? 1024 : window.innerWidth
+  const n = Math.max(1, writeChars.value.length)
+  return Math.min(160, Math.floor((Math.min(w, 640) - 48 - (n - 1) * 12) / n))
+})
+
+function charWritten (char, result) {
+  if (answered.value) return
+  writeResults.value = { ...writeResults.value, [char]: result }
+  if (!writeChars.value.every((c) => writeResults.value[c])) return
+  const total = combineResults(writeChars.value.map((c) => writeResults.value[c]))
+  writeGrade.value = { ...gradeOf(total), hints: total.hints }
+  finish(writeGrade.value.passed)
+}
+
+function giveUp () {
+  if (answered.value) return
+  writeGrade.value = null
+  run.value++ // fresh boxes, then show the characters in them
+  finish(false)
+}
+
+function finish (passed) {
+  chosen.value = props.question.answer
+  writtenRight.value = passed
+  emit('answer', { chosen: props.question.answer, correct: passed })
+  nextTick(() => nextButton.value?.$el?.focus())
+}
+
+const writtenRight = ref(false)
+const correct = computed(() => writing.value ? writtenRight.value : chosen.value === props.question.answer)
 
 function choose (entry) {
   if (answered.value) return
@@ -59,6 +100,10 @@ function state (entry) {
 watch(() => props.question, () => {
   chosen.value = null
   showWords.value = false
+  writeResults.value = {}
+  writeGrade.value = null
+  writtenRight.value = false
+  run.value++
   nextTick(() => prompt.value?.focus())
 })
 
@@ -70,9 +115,30 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
     <h2 ref="prompt" class="question__prompt" :class="styleFor(question.type.question)" tabindex="-1">
       {{ promptText }}
     </h2>
-    <p class="sr-only">{{ instruction }}</p>
+    <template v-if="writing">
+      <p class="pinyin question__pinyin">{{ question.answer.word.pinyin }}</p>
+      <p class="question__instruction">{{ t('quizWriteChars') }}</p>
+      <div class="question__write">
+        <CharacterPractice
+          v-for="char in writeChars"
+          :key="`${char}-${run}`"
+          :char="char"
+          :size="boxSize"
+          mode="test"
+          :done="answered && !writeResults[char]"
+          @done="(result) => charWritten(char, result)"
+        />
+      </div>
+      <p v-if="answered && writeGrade" class="question__grade">
+        {{ t(`writeGrade_${writeGrade.grade}`) }} · {{ t('writeScore', { percent: writeGrade.percent }) }}
+      </p>
+      <p v-if="answered" class="hanzi question__answer" lang="zh">{{ writeChars.join('') }}</p>
+      <button v-if="!answered" type="button" class="question__toggle question__giveup" @click="giveUp">{{ t('quizShowAnswer') }}</button>
+    </template>
 
-    <ul class="question__options">
+    <p v-if="!writing" class="sr-only">{{ instruction }}</p>
+
+    <ul v-if="!writing" class="question__options">
       <li v-for="entry in question.options" :key="entry.word.word_id ?? entry.word.simplified">
         <button
           type="button"
@@ -91,7 +157,7 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
 
     <p class="sr-only" role="status">
       <template v-if="answered">
-        {{ correct ? t('quizCorrect') : t('quizWrong', { answer: text(question.answer, question.type.answers) }) }}
+        {{ correct ? t('quizCorrect') : t('quizWrong', { answer: writing ? writeChars.join('') : text(question.answer, question.type.answers) }) }}
       </template>
     </p>
 
@@ -105,7 +171,7 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
     </div>
 
     <ul v-if="answered && showWords" class="question__words">
-      <li v-for="entry in question.options" :key="entry.word.word_id ?? entry.word.simplified">
+      <li v-for="entry in (writing ? [question.answer] : question.options)" :key="entry.word.word_id ?? entry.word.simplified">
         <WordCard :word="entry.word" compact />
       </li>
     </ul>
@@ -214,4 +280,10 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
 @media (min-width: 720px) {
   .question__options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+.question__pinyin { margin: 0; font-size: var(--t-xl); color: var(--c-ink); }
+.question__instruction { margin: 0; color: var(--c-body); }
+.question__write { display: flex; flex-wrap: wrap; gap: 12px; margin-top: var(--s-2); }
+.question__grade { margin: 0; font-weight: var(--w-semi); color: var(--c-ink); }
+.question__answer { margin: 0; font-size: var(--t-2xl); color: var(--c-ink); }
+.question__giveup { align-self: flex-start; }
 </style>

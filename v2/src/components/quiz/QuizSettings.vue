@@ -15,13 +15,14 @@ const props = defineProps({
   lists: { type: Array, required: true },
   listId: { type: String, required: true },
   range: { type: Number, required: true },
-  length: { type: Number, required: true }
+  length: { type: Number, required: true },
+  writing: { type: Boolean, default: true }
 })
 const emit = defineEmits(['start', 'cancel'])
 const { t } = useI18n()
 const listLabel = useListLabel()
 
-const draft = reactive({ listId: props.listId, range: props.range, length: props.length })
+const draft = reactive({ listId: props.listId, range: props.range, length: props.length, writing: props.writing })
 </script>
 
 <template>
@@ -52,6 +53,12 @@ const draft = reactive({ listId: props.listId, range: props.range, length: props
         </label>
       </div>
     </fieldset>
+
+    <!-- Off for people who don't learn to write characters (Emily, 2026-11-28). -->
+    <label class="settings__check">
+      <input v-model="draft.writing" type="checkbox">
+      <span>{{ t('quizWritingSetting') }}</span>
+    </label>
 
     <div class="settings__actions">
       <AppButton type="submit" variant="primary">{{ t('quizStart') }}</AppButton>
@@ -102,5 +109,7 @@ const draft = reactive({ listId: props.listId, range: props.range, length: props
 .segment input:checked + span { background-color: var(--c-button); color: var(--c-on-button); font-weight: var(--w-semi); }
 .segment input:focus-visible + span { outline: 2px solid var(--c-red); outline-offset: 2px; position: relative; }
 
+.settings__check { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body); color: var(--c-ink); cursor: pointer; }
+.settings__check input { width: 20px; height: 20px; margin: 0; accent-color: var(--c-button); }
 .settings__actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
 </style>
