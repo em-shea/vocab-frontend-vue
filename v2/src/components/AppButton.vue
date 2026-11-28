@@ -60,7 +60,7 @@ defineProps({
 
 .btn:hover:not(:disabled) {
   transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
 }
 
 /* Pressed sits fully on its shadow. */

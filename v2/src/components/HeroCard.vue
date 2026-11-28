@@ -481,7 +481,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--tier);
   color: var(--on-tier);
   border: var(--bw-hair) solid var(--c-ink-edge);
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   font-family: var(--f-display);
   font-size: var(--t-lead);
   font-weight: var(--w-black);
@@ -650,11 +650,11 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--c-panel);
   border: var(--bw-rule) solid var(--c-ink);
   border-radius: 0;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   cursor: pointer;
 }
 .expandbtn:hover { background-color: var(--c-ground); }
-.expandbtn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--c-ink); }
+.expandbtn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--c-shadow-hard); }
 
 /* Print viewer: the print whole, its credit beneath, a close button. */
 .viewer {
@@ -691,7 +691,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--c-button);
   border: var(--bw-heavy) solid var(--c-ink);
   border-radius: 0;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   cursor: pointer;
 }
 

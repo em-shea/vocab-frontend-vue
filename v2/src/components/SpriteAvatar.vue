@@ -50,4 +50,8 @@ const { t } = useI18n()
 /* The navy name card: a step lighter than the card, light figure (as before). */
 .sprite-avatar--dark { background-color: color-mix(in srgb, var(--c-ground) 14%, transparent); }
 .sprite-avatar--dark svg { fill: var(--c-ground); opacity: 0.55; }
+/* Dark mode: the card and the ground are both navy, so the light-mode
+   treatment vanishes. Use the leaderboard's look instead (Emily, 2026-11-28). */
+:root[data-theme='dark'] .sprite-avatar--dark { background-color: var(--c-sunk); }
+:root[data-theme='dark'] .sprite-avatar--dark svg { fill: var(--c-ink); opacity: 1; }
 </style>

@@ -171,7 +171,9 @@
    * Shadows. Both a printed hard offset and real soft lifts — the brief only
    * described the hard one.
    * ------------------------------------------------------------------- */
-  --shadow-hard: 3px 3px 0 var(--c-ink);
+  /* Colour of hard offset shadows: navy ink in light mode, a dim cream in dark. */
+  --c-shadow-hard: var(--c-ink);
+  --shadow-hard: 3px 3px 0 var(--c-shadow-hard);
   --shadow-hard-soft: 8px 8px 0 rgb(var(--c-shadow-rgb) / 0.18);
   --shadow-hard-on-dark: 3px 3px 0 rgba(239, 230, 210, 0.35);
   --shadow-lift: 0 24px 60px -20px rgb(var(--c-shadow-rgb) / 0.30);
@@ -281,7 +283,8 @@
 
   --c-pinyin: #9DBBDD;
 
-  --shadow-hard: 3px 3px 0 rgb(241 232 212 / 0.28);
+  --c-shadow-hard: rgb(241 232 212 / 0.28);
+  --shadow-hard: 3px 3px 0 var(--c-shadow-hard);
   --shadow-hairline: 0 2px 0 rgb(0 0 0 / 0.25);
 
   --paper-speckle: rgba(241, 232, 212, 0.035);

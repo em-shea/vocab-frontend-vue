@@ -56,6 +56,6 @@ const uid = Math.random().toString(36).slice(2, 8)
   height: 1.5rem;
   font-size: 0.95rem;
   border-width: 1.5px;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
 }
 </style>
