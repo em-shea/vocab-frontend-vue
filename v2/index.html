@@ -5,6 +5,16 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Haohaotiantian</title>
     <meta name="theme-color" content="#FAF5EA" />
+    <!-- Dark mode before first paint; same rules as src/lib/theme.js. -->
+    <script>
+      (function () {
+        var c = 'system'
+        try { c = JSON.parse(localStorage.getItem('hhtt.preferences') || '{}').theme || 'system' } catch (e) {}
+        var dark = c === 'dark' || (c !== 'light' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches)
+        document.documentElement.dataset.theme = dark ? 'dark' : 'light'
+        if (dark) document.querySelector('meta[name="theme-color"]').setAttribute('content', '#14182B')
+      })()
+    </script>
     <link rel="icon" type="image/png" sizes="32x32" href="/icons/favicon-32.png" />
     <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
     <meta

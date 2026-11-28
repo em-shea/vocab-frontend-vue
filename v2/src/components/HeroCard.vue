@@ -481,7 +481,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--tier);
   color: var(--on-tier);
   border: var(--bw-hair) solid var(--c-ink-edge);
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   font-family: var(--f-display);
   font-size: var(--t-lead);
   font-weight: var(--w-black);
@@ -591,7 +591,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   position: absolute;
   inset: 0;
   pointer-events: none;
-  background-image: radial-gradient(circle, rgba(27, 33, 64, 0.12) 0.9px, transparent 1px);
+  background-image: radial-gradient(circle, color-mix(in srgb, var(--c-ink) 12%, transparent) 0.9px, transparent 1px);
   background-size: 4px 4px;
   mix-blend-mode: multiply;
 }
@@ -650,11 +650,11 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--c-panel);
   border: var(--bw-rule) solid var(--c-ink);
   border-radius: 0;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   cursor: pointer;
 }
 .expandbtn:hover { background-color: var(--c-ground); }
-.expandbtn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--c-ink); }
+.expandbtn:active { transform: translate(1px, 1px); box-shadow: 1px 1px 0 var(--c-shadow-hard); }
 
 /* Print viewer: the print whole, its credit beneath, a close button. */
 .viewer {
@@ -691,7 +691,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   background-color: var(--c-button);
   border: var(--bw-heavy) solid var(--c-ink);
   border-radius: 0;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
   cursor: pointer;
 }
 
@@ -716,7 +716,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 
 /* B: full art ----------------------------------------------------------- */
 .card--full-art { max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
-.card--full-art .face { overflow: hidden; background-color: var(--c-ink); border-width: var(--bw-frame); }
+.card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
 .card--full-art .flow {

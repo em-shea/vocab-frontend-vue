@@ -17,8 +17,8 @@ body {
   /* Paper fibre: two offset radial speckles over the ground, which read as
    * fibre at normal viewing distance without an image request. */
   background-image:
-    radial-gradient(circle at 17% 32%, rgba(42, 35, 24, 0.035) 0.6px, transparent 0.7px),
-    radial-gradient(circle at 63% 71%, rgba(42, 35, 24, 0.028) 0.5px, transparent 0.6px);
+    radial-gradient(circle at 17% 32%, var(--paper-speckle) 0.6px, transparent 0.7px),
+    radial-gradient(circle at 63% 71%, var(--paper-speckle-2) 0.5px, transparent 0.6px);
   background-size: 37px 41px, 53px 47px;
 }
 

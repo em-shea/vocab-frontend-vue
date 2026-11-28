@@ -169,8 +169,8 @@ const onClick = (e, id) => {
   letter-spacing: 0;
   white-space: nowrap;
   color: var(--c-on-button);
-  background-color: var(--c-ink);
-  box-shadow: 2px 2px 0 rgba(27, 33, 64, 0.3);
+  background-color: var(--c-fill);
+  box-shadow: 2px 2px 0 rgb(var(--c-shadow-rgb) / 0.3);
   pointer-events: none;
   visibility: hidden;
 }

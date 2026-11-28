@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePreferencesStore } from '../stores/preferences'
+import { THEMES } from '../lib/theme'
 
 // One globe button covering both reading settings.
 //
@@ -13,6 +14,8 @@ import { usePreferencesStore } from '../stores/preferences'
 
 const { t } = useI18n()
 const prefs = usePreferencesStore()
+
+const themeLabel = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
 
 const open = ref(false)
 const root = ref(null)
@@ -114,6 +117,21 @@ onBeforeUnmount(() => {
           >{{ t('traditional') }}</button>
         </div>
       </fieldset>
+
+      <fieldset class="menu__group">
+        <legend class="label">Appearance</legend>
+        <div class="menu__options">
+          <button
+            v-for="mode in THEMES"
+            :key="mode"
+            type="button"
+            class="opt"
+            :class="{ 'opt--on': prefs.theme === mode }"
+            :aria-pressed="prefs.theme === mode"
+            @click="prefs.setTheme(mode)"
+          >{{ t(themeLabel[mode]) }}</button>
+        </div>
+      </fieldset>
     </div>
   </div>
 </template>
@@ -186,9 +204,9 @@ onBeforeUnmount(() => {
 }
 
 .opt--on {
-  background-color: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-on-dark);
+  background-color: var(--c-fill);
+  border-color: var(--c-fill);
+  color: var(--c-on-fill);
 }
 
 .opt__note {

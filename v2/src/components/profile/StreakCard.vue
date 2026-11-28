@@ -97,7 +97,7 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
   background-color: var(--c-panel);
 }
 .streak__mark svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
-.streak__mark--done { background-color: var(--c-seal); color: var(--c-on-red); }
+.streak__mark--done { background-color: var(--c-red-solid); color: var(--c-on-red); }
 .streak__mark--missed { background-color: transparent; border-style: dotted; opacity: 0.55; }
 .streak__mark--open { background-color: transparent; border-style: dashed; }
 .streak__weekday { font-size: var(--t-sm); }
@@ -109,7 +109,7 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 .streak__label { font-family: var(--f-label); font-size: var(--t-sm); font-weight: var(--w-semi); letter-spacing: var(--ls-wide, 0.08em); text-transform: uppercase; }
 .streak__pips { display: flex; gap: var(--s-2); margin: 0; }
 .streak__pip { width: 1.25rem; height: 1.25rem; border: var(--bw-rule) solid var(--c-ink); background-color: transparent; }
-.streak__pip--full { background-color: var(--c-ink); }
+.streak__pip--full { background-color: var(--c-fill); }
 .streak__best { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--t-sm); }
 .tip { display: inline-flex; }
 
@@ -122,7 +122,7 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 .tip__text {
   position: absolute; z-index: 5; left: var(--s-4); right: var(--s-4); top: calc(100% - var(--s-4));
   padding: var(--s-3) var(--s-4); font-size: var(--t-sm); line-height: var(--lh-snug);
-  color: var(--c-ground); background-color: var(--c-ink); box-shadow: var(--shadow-hard);
+  color: var(--c-on-fill); background-color: var(--c-fill); box-shadow: var(--shadow-hard);
   visibility: hidden; opacity: 0; transition: opacity 120ms;
 }
 .tip:hover .tip__text, .tip__button:focus-visible + .tip__text, .tip__text--open { visibility: visible; opacity: 1; }

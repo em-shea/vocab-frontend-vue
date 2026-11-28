@@ -62,7 +62,7 @@ const name = computed(() => listLabel(props.list.list_name) || t('listsUnnamed')
   font-size: var(--t-md);
   line-height: 1;
   color: var(--c-on-red);
-  background-color: var(--c-seal);
+  background-color: var(--c-red-solid);
 }
 
 .row__name { display: flex; flex-direction: column; flex: 1; min-width: 0; }

@@ -24,7 +24,7 @@ defineProps({
 .rod__bar {
   flex: 1 1 auto;
   height: 10px;
-  background-color: var(--c-ink);
+  background-color: var(--c-band);
   /* A lighter core suggests a turned wooden rod rather than a flat bar. */
   background-image: linear-gradient(
     to bottom,

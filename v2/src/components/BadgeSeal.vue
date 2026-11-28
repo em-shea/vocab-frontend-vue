@@ -46,7 +46,7 @@ const uid = Math.random().toString(36).slice(2, 8)
   position: absolute; z-index: 6; bottom: calc(100% + 6px); left: 50%; transform: translateX(-50%);
   width: max-content; max-width: 14rem; padding: var(--s-2) var(--s-3);
   font-size: var(--t-sm); line-height: var(--lh-snug); text-align: left; white-space: normal;
-  color: var(--c-ground); background-color: var(--c-ink); box-shadow: var(--shadow-hard);
+  color: var(--c-on-fill); background-color: var(--c-fill); box-shadow: var(--shadow-hard);
   visibility: hidden; opacity: 0; transition: opacity 120ms; pointer-events: none;
 }
 .badge:hover .badge__why, .badge:focus-visible .badge__why { visibility: visible; opacity: 1; }
@@ -56,6 +56,6 @@ const uid = Math.random().toString(36).slice(2, 8)
   height: 1.5rem;
   font-size: 0.95rem;
   border-width: 1.5px;
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
 }
 </style>

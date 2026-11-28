@@ -26,7 +26,7 @@ const open = ref(false)
 .tip__text {
   position: absolute; z-index: 5; left: 0; right: 0; bottom: calc(100% + var(--s-2));
   padding: var(--s-3) var(--s-4); font-size: var(--t-sm); line-height: var(--lh-snug);
-  color: var(--c-ground); background-color: var(--c-ink); box-shadow: var(--shadow-hard);
+  color: var(--c-on-fill); background-color: var(--c-fill); box-shadow: var(--shadow-hard);
   visibility: hidden; opacity: 0; transition: opacity 120ms;
 }
 .tip:hover .tip__text, .tip__button:focus-visible + .tip__text, .tip__text--open { visibility: visible; opacity: 1; }

@@ -263,7 +263,7 @@ async function saveName () {
   background: var(--c-raised);
   transition: transform 0.15s;
 }
-.settings__switch input:checked { background: var(--c-seal); }
+.settings__switch input:checked { background: var(--c-red-solid); }
 .settings__switch input:checked::after { transform: translateX(1.25rem); }
 .settings__switch input:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
 .settings__switch input:disabled { opacity: 0.6; }

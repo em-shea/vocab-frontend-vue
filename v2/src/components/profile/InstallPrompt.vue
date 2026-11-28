@@ -44,7 +44,7 @@ async function install () {
   gap: var(--s-4) var(--s-6);
   padding: var(--s-6);
   /* The one red box on the profile (Emily, 2026-11-24); its buttons are light. */
-  background-color: var(--c-seal);
+  background-color: var(--c-red-solid);
   color: var(--c-on-red);
   border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);

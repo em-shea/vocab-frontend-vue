@@ -54,13 +54,13 @@ defineProps({
 .btn--sm { border-radius: var(--r-sm); }
 
 .btn--primary { background-color: var(--c-button); color: var(--c-on-button); }
-.btn--seal { background-color: var(--c-seal); color: var(--c-on-red); }
+.btn--seal { background-color: var(--c-red-solid); color: var(--c-on-red); }
 .btn--solid { background-color: var(--c-red-solid); color: var(--c-on-red); }
 .btn--quiet { background-color: transparent; }
 
 .btn:hover:not(:disabled) {
   transform: translate(1px, 1px);
-  box-shadow: 2px 2px 0 var(--c-ink);
+  box-shadow: 2px 2px 0 var(--c-shadow-hard);
 }
 
 /* Pressed sits fully on its shadow. */
