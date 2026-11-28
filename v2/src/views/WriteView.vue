@@ -63,7 +63,8 @@ const listName = (id) => withSetMarks(subscriptions.value, id, listLabel(subscri
 // Box size: fits two side by side on a phone.
 const width = ref(typeof window === 'undefined' ? 1024 : window.innerWidth)
 const onResize = () => { width.value = window.innerWidth }
-const boxSize = computed(() => (width.value < 480 ? Math.floor((width.value - 48) / 2) : 200))
+// Narrower on phones now each word is a padded card (Emily, 2026-11-28).
+const boxSize = computed(() => (width.value < 480 ? Math.floor((width.value - 88) / 2) : 200))
 
 async function load () {
   status.value = 'loading'
@@ -248,8 +249,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .mode__body { padding-bottom: var(--s-6); }
 .mode__intro { margin: 0 0 var(--s-4); color: var(--c-body); }
 .mode__again { margin-top: var(--s-4); }
-.word { padding: var(--s-6) 0 var(--s-2); border-top: var(--bw-rule) solid var(--c-ink); }
-.word:last-of-type { border-bottom: var(--bw-rule) solid var(--c-ink); }
+/* Each word is a card, so it's clear where one word's Test ends and the next
+   word begins (Emily, 2026-11-28). */
+.word {
+  padding: var(--s-6) var(--s-6) var(--s-2);
+  background-color: var(--c-panel);
+  border: var(--bw-heavy) solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+}
+.word + .word { margin-top: var(--s-8); }
+@media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
 .word__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
 .word__grade { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); text-align: right; }
 .grade { margin: 0; font-family: var(--f-display); font-size: var(--t-lg); color: var(--c-ink); }
