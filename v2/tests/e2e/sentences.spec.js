@@ -53,6 +53,7 @@ test.describe('switched on', () => {
     await examples.click()
     await expect(examples).toHaveAttribute('aria-expanded', 'true')
     await expect(today.locator('.examples__item').first()).toBeVisible()
+    await expect(today.locator('.examples__en').first()).toBeVisible()
     // The label is for screen readers only; the word above the field says it on screen.
     const label = await today.locator('label', { hasText: 'A sentence with 朋友' }).boundingBox()
     expect(label.width * label.height).toBeLessThanOrEqual(1)
@@ -260,5 +261,9 @@ test.describe('switched on', () => {
     await expect(page.getByRole('heading', { level: 1 })).toHaveText('练习造句')
     await expect(page.getByLabel('用“朋友”造句')).toBeVisible()
     await expect(page.getByRole('region', { name: '我的句子' }).getByRole('listitem').first()).toContainText('2026年11月20日')
+    // Immersion: example sentences without their English (Emily, 2026-11-28).
+    await page.getByRole('button', { name: '查看例句' }).first().click()
+    await expect(page.locator('.examples__item').first()).toBeVisible()
+    await expect(page.locator('.examples__en')).toHaveCount(0)
   })
 })

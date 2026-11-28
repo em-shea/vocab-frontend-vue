@@ -15,6 +15,8 @@ const props = defineProps({
 const { t } = useI18n()
 const prefs = usePreferencesStore()
 const traditional = computed(() => props.characterSet ? props.characterSet === 'traditional' : prefs.isTraditional)
+// 中文 (immersion) mode shows the Chinese and pinyin only (Emily, 2026-11-28).
+const immersion = computed(() => prefs.language === 'cn')
 
 const open = ref(false)
 const rows = ref([])
@@ -41,7 +43,7 @@ watch([() => props.word, traditional], async ([word, trad]) => {
       <li v-for="row in rows" :key="row.zh" class="examples__item">
         <p class="hanzi examples__zh" :lang="traditional ? 'zh-Hant' : 'zh-Hans'">{{ row.zh }}</p>
         <p class="pinyin examples__py">{{ row.pinyin }}</p>
-        <p class="examples__en" lang="en">{{ row.en }}</p>
+        <p v-if="!immersion" class="examples__en" lang="en">{{ row.en }}</p>
       </li>
     </ol>
   </div>
