@@ -150,8 +150,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 <template>
   <PageShell>
-    <ListPicker v-if="status === 'ready'" class="write__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
     <h1 class="write__title">{{ t('writeTitle') }}</h1>
+    <ListPicker v-if="status === 'ready'" class="write__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
 
@@ -242,7 +242,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 </template>
 
 <style scoped>
-.write__picker { margin-bottom: var(--s-6); }
+.write__picker { margin: calc(-1 * var(--s-4)) 0 var(--s-8); }
 .write__title { font-size: var(--t-2xl); line-height: var(--lh-tight); margin-bottom: var(--s-8); }
 .write__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 

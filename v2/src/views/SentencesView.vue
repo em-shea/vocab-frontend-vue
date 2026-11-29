@@ -155,8 +155,8 @@ const dayLabel = (date) => {
 
 <template>
   <PageShell>
-    <ListPicker v-if="status === 'ready'" class="sentences__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
     <h1 ref="heading" class="sentences__title" tabindex="-1">{{ t('sentencesTitle') }}</h1>
+    <ListPicker v-if="status === 'ready'" class="sentences__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
 
@@ -204,7 +204,7 @@ const dayLabel = (date) => {
 </template>
 
 <style scoped>
-.sentences__picker { margin-bottom: var(--s-6); }
+.sentences__picker { margin: var(--s-4) 0 var(--s-6); }
 .sentences__title { font-size: var(--t-xl); outline: none; }
 
 .sentences__state {
