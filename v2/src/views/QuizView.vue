@@ -13,6 +13,7 @@ import QuizResults from '../components/quiz/QuizResults.vue'
 import ListPicker from '../components/ListPicker.vue'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
+import { signInRoute } from '../lib/signInReturn'
 import { subscribedLists, chooseList, storedList, storeList } from '../lib/activeList'
 import { withSetMarks } from '../lib/listSets'
 import { useVocabListsStore } from '../stores/vocabLists'
@@ -213,6 +214,8 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
         <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
         <!-- The current settings under the heading (Emily, 2026-11-28). -->
         <p class="quiz__summary">{{ t('quizSummary', { days: range, n: length }) }}</p>
+        <!-- Signed out: say up front that results need an account (Emily, 2026-11-29). -->
+        <RouterLink v-if="subscriptions === null && status !== 'loading'" class="quiz__signin" :to="signInRoute(route.fullPath)">{{ t('quizSignIn') }}</RouterLink>
         <AppButton
           v-if="!settingsOpen"
           class="quiz__change"
@@ -292,6 +295,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 .quiz__title { font-size: var(--t-xl); }
 .quiz__summary { margin: 0; color: var(--c-muted); font-size: var(--t-base); }
 .quiz__change { margin-top: var(--s-2); }
+.quiz__signin { color: var(--c-red); font-size: var(--t-base); }
 
 .quiz__state {
   display: flex;
