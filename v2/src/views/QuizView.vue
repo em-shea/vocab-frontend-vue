@@ -208,14 +208,18 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 <template>
   <PageShell width="wide">
     <div class="quiz">
+      <!-- Signed out: a red banner says up front that results need an account (Emily, 2026-11-29). -->
+      <div v-if="subscriptions === null && status !== 'loading'" class="quiz__signin" role="note">
+        <p>{{ t('quizSignIn') }}</p>
+        <AppButton as="RouterLink" :to="signInRoute(route.fullPath)" class="quiz__signin-go" variant="quiet" shape="sm">{{ t('navSignIn') }}</AppButton>
+      </div>
+
       <ListPicker :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
       <div v-if="status !== 'no-lists'" class="quiz__intro">
         <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
         <!-- The current settings under the heading (Emily, 2026-11-28). -->
         <p class="quiz__summary">{{ t('quizSummary', { days: range, n: length }) }}</p>
-        <!-- Signed out: say up front that results need an account (Emily, 2026-11-29). -->
-        <RouterLink v-if="subscriptions === null && status !== 'loading'" class="quiz__signin" :to="signInRoute(route.fullPath)">{{ t('quizSignIn') }}</RouterLink>
         <AppButton
           v-if="!settingsOpen"
           class="quiz__change"
@@ -295,7 +299,21 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 .quiz__title { font-size: var(--t-xl); }
 .quiz__summary { margin: 0; color: var(--c-muted); font-size: var(--t-base); }
 .quiz__change { margin-top: var(--s-2); }
-.quiz__signin { color: var(--c-red); font-size: var(--t-base); }
+.quiz__signin {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-4);
+  /* Same red box as the profile's install prompt. */
+  background-color: var(--c-red-solid);
+  color: var(--c-on-red);
+  border: var(--bw-heavy) solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+}
+.quiz__signin p { flex: 1 1 10rem; margin: 0; color: inherit; font-weight: 600; }
+.quiz__signin-go { background-color: var(--c-panel); }
 
 .quiz__state {
   display: flex;

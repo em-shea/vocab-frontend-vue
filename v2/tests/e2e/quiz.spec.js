@@ -54,8 +54,11 @@ test('a whole quiz, signed out: four options a question, a score at the end', as
 
   await expect(page.getByRole('heading', { name: 'Quiz complete' })).toBeVisible()
   await expect(page.getByText('You got 5 of 5 right (100%).')).toBeVisible()
-  // Offered at the top as well as on the results (Emily, 2026-11-29).
-  await expect(page.getByRole('link', { name: 'Sign in to keep your quiz results.' })).toHaveCount(2)
+  await expect(page.getByRole('link', { name: 'Sign in to keep your quiz results.' })).toBeVisible()
+  // And in a red banner at the top (Emily, 2026-11-29).
+  const banner = page.locator('.quiz__signin')
+  await expect(banner).toContainText('Sign in to keep your quiz results.')
+  await expect(banner.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', /\/signin\?next=/)
   await expect(page.getByRole('link', { name: 'Review these words' })).toHaveAttribute('href', new RegExp(`/review\\?list_id=${HSK1}`))
 
   expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
@@ -215,7 +218,7 @@ test('signed in with one list, there is no picker and other lists are not quizze
   await page.goto(`/quiz?list_id=${HSK2}`)
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
   await expect(page.getByLabel('Vocab list')).toHaveCount(0)
-  await expect(page.getByRole('link', { name: 'Sign in to keep your quiz results.' })).toHaveCount(0)
+  await expect(page.locator('.quiz__signin')).toHaveCount(0)
   expect(backend.api.find((c) => c.path === '/review').query.list_id).toBe(HSK1)
 })
 
