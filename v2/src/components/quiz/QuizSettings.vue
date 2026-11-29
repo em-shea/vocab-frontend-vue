@@ -1,18 +1,19 @@
 <script setup>
-import { useListLabel } from '../../lib/listLabel'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
 import { RANGES, LENGTHS } from '../../lib/quiz'
 
-// List, period and length for the next quiz. Nothing changes until Start, so
+// List, period and length for the next quiz. Signed in, the list choice is
+// only the learner's subscribed lists and is hidden when there is just one
+// (Emily, 2026-11-29); signed out, every list. Nothing changes until Start, so
 // opening the panel by mistake mid-quiz loses nothing.
 //
 // Character set is not here: the globe menu in the nav already sets it for
 // the whole site, and the quiz follows it live.
 
 const props = defineProps({
-  lists: { type: Array, required: true },
+  lists: { type: Array, required: true }, // [{ list_id, name }], already labelled
   listId: { type: String, required: true },
   range: { type: Number, required: true },
   length: { type: Number, required: true },
@@ -20,17 +21,16 @@ const props = defineProps({
 })
 const emit = defineEmits(['start', 'cancel'])
 const { t } = useI18n()
-const listLabel = useListLabel()
 
 const draft = reactive({ listId: props.listId, range: props.range, length: props.length, writing: props.writing })
 </script>
 
 <template>
   <form class="settings" @submit.prevent="emit('start', { ...draft })">
-    <div class="settings__field">
-      <label class="label" for="quiz-list">{{ t('quizList') }}</label>
+    <div v-if="lists.length > 1" class="settings__field">
+      <label class="label" for="quiz-list">{{ t('practiceList') }}</label>
       <select id="quiz-list" v-model="draft.listId" class="settings__select">
-        <option v-for="list in lists" :key="list.list_id" :value="list.list_id">{{ listLabel(list.list_name) }}</option>
+        <option v-for="list in lists" :key="list.list_id" :value="list.list_id">{{ list.name }}</option>
       </select>
     </div>
 

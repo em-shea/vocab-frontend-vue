@@ -185,14 +185,13 @@ function rawListName (id) {
         <div class="profile__side">
           <ProfileQuizzes
             :count="quizCount"
-            :history="quizzes"
             :status="quizStatus"
             :progress="progress"
             :list-name="listName"
             @retry="loadQuizzes"
           />
           <ProfileSentences v-if="sentencesOn" :progress="progress" :count="sentenceCount" :activity="user?.activity" :subscriptions="subscriptions" />
-          <ProfileStrokes v-if="strokesOn" :progress="progress" :count="strokeCount" :activity="user?.activity" :subscriptions="subscriptions" />
+          <ProfileStrokes v-if="strokesOn" :progress="progress" :count="strokeCount" :subscriptions="subscriptions" />
         </div>
         <!-- Your lists at the foot of the page, after the activities (Emily, 2026-11-23). -->
         <ProfileLists class="profile__lists" :rows="progressList" :rule="rule" :status="progressStatus" :list-name="listName" @retry="loadProgress" />

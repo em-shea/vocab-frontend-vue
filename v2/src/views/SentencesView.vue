@@ -2,13 +2,15 @@
 import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 
 import PageShell from '../components/PageShell.vue'
 import AppButton from '../components/AppButton.vue'
 import SentenceWrite from '../components/sentences/SentenceWrite.vue'
 import SentenceList from '../components/sentences/SentenceList.vue'
+import ListPicker from '../components/ListPicker.vue'
+import { subscribedLists, chooseList, storedList, storeList } from '../lib/activeList'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { usePreferencesStore } from '../stores/preferences'
@@ -29,6 +31,7 @@ import {
 
 const { t, locale } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const prefs = usePreferencesStore()
 
 const status = ref('loading') // loading | signed-out | error | ready
@@ -56,6 +59,19 @@ const listNameFor = (entry) => withSetMarks(subscriptions.value, entry.list_id,
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
 const heading = ref(null)
 
+// One subscribed list at a time, picked at the top (lib/activeList.js).
+const myLists = computed(() => subscribedLists(subscriptions.value))
+const listId = ref(null)
+const pickerLists = computed(() => myLists.value.map((l) => ({ list_id: l.list_id, name: listNameFor(l) })))
+function pickList (id) {
+  listId.value = id
+  storeList(id)
+  if (route.query.list_id !== id) router.replace({ query: { ...route.query, list_id: id } })
+}
+const shownDays = computed(() => days.value
+  .map((day) => ({ ...day, words: day.words.filter((e) => e.list_id === listId.value) }))
+  .filter((day) => day.words.length))
+
 async function load () {
   status.value = 'loading'
   // App.vue restores the session after this screen has mounted, so ask
@@ -69,6 +85,8 @@ async function load () {
     const activity = activityFrom(activityRes.data)
     const body = activityRes.data?.activity ? activityRes.data : (activityRes.data?.data ?? {})
     subscriptions.value = body.subscriptions ?? []
+    listId.value = chooseList(subscribedLists(subscriptions.value), { wanted: route.query.list_id, stored: storedList() })
+    if (listId.value) storeList(listId.value)
     today.value = todayKey(activity)
     days.value = recentDays(activity)
     sentenceWords.value = wordsBySentenceId(activity)
@@ -124,7 +142,7 @@ async function save (entry, text) {
 
 onMounted(load)
 
-const hasWords = computed(() => days.value.length > 0)
+const hasWords = computed(() => shownDays.value.length > 0)
 
 // "Today", then each earlier day by its date, in the reader's language.
 const dayLabel = (date) => {
@@ -138,6 +156,7 @@ const dayLabel = (date) => {
 <template>
   <PageShell>
     <h1 ref="heading" class="sentences__title" tabindex="-1">{{ t('sentencesTitle') }}</h1>
+    <ListPicker v-if="status === 'ready'" class="sentences__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
 
@@ -155,7 +174,7 @@ const dayLabel = (date) => {
       <p v-if="!hasWords" class="sentences__empty">{{ t('sentencesNoWords') }}</p>
 
       <section
-        v-for="day in days"
+        v-for="day in shownDays"
         :key="day.date"
         class="sentences__section"
         :aria-labelledby="`sentences-${day.date}`"
@@ -185,6 +204,7 @@ const dayLabel = (date) => {
 </template>
 
 <style scoped>
+.sentences__picker { margin: var(--s-4) 0 var(--s-6); }
 .sentences__title { font-size: var(--t-xl); outline: none; }
 
 .sentences__state {
