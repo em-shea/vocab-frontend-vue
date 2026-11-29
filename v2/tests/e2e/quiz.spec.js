@@ -167,9 +167,12 @@ test('changing the quiz settings keeps the link shareable', async ({ page }) => 
   await page.goto('/quiz')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
 
+  // Signed out, every list can be picked at the top (Emily, 2026-11-29).
+  await expect(page.getByLabel('Vocab list').locator('option')).toHaveText(['HSK Level 1', 'HSK Level 2'])
+
   await page.getByRole('button', { name: 'Change quiz' }).click()
   // The list is no longer a quiz setting (Emily, 2026-11-29).
-  await expect(page.getByLabel('Vocab list')).toHaveCount(0)
+  await expect(page.locator('form').getByLabel('Vocab list')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Past 14 days' }).check()
   await page.getByRole('radio', { name: '20', exact: true }).check()
   await page.getByRole('button', { name: 'Start quiz' }).click()
@@ -177,6 +180,11 @@ test('changing the quiz settings keeps the link shareable', async ({ page }) => 
   await expect(page).toHaveURL(/date_range=14.*ques=20/)
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
     .toEqual({ list_id: HSK1, date_range: '14' })
+
+  await page.getByLabel('Vocab list').selectOption({ label: 'HSK Level 2' })
+  await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
+  await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
+    .toEqual({ list_id: HSK2, date_range: '14' })
 })
 
 const TWO_LISTS = [

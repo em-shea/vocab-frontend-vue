@@ -31,7 +31,8 @@ import { quizWritingOn, setQuizWriting } from '../lib/writing'
 //
 // Signed in, only subscribed lists can be quizzed, picked at the top of the
 // page when there are several (lib/activeList.js, Emily 2026-11-29). Signed
-// out, the quiz runs on the list in the link (or HSK 1), as before.
+// out, every list can be picked, and the results panel offers sign-in to keep
+// the score.
 
 const { t } = useI18n()
 const listLabel = useListLabel()
@@ -51,7 +52,7 @@ const writing = ref(quizWritingOn())
 
 // Signed in: the learner's subscriptions (null when signed out).
 const subscriptions = ref(null)
-const myLists = computed(() => subscribedLists(subscriptions.value ?? []))
+const myLists = computed(() => subscriptions.value ? subscribedLists(subscriptions.value) : lists.all)
 
 const words = ref([])
 const status = ref('loading') // loading | error | no-lists | too-few | asking | done
@@ -175,8 +176,10 @@ onMounted(async () => {
     }
     listId.value = chosen
     storeList(chosen)
-  } else if (wantedList && lists.byId(wantedList)) listId.value = wantedList
-  else if (!lists.byId(listId.value) && lists.all.length) listId.value = lists.all[0].list_id
+  } else {
+    const chosen = chooseList(lists.all, { wanted: wantedList, stored: storedList() })
+    if (chosen) listId.value = chosen
+  }
 
   syncUrl()
   await load()
