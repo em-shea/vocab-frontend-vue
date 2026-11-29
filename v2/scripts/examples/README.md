@@ -13,7 +13,7 @@ Three example sentences for each of the 5,003 HSK words, shown under "Example se
 4. English converted to American spelling where mechanical (color, favorite, mom, on vacation…).
 5. **Full review (2026-11-29):** Claude Sonnet read the other 4,883 words (14,649 sentences) in 21 batches against an editor's brief: flag only what a native editor would change. It flagged 671 (4.6%): mostly unnatural collocations, then wrong senses (often the headword only inside a longer word), pinyin (word joining, wrong readings such as 只 zhī), mistranslations and a few content issues. Every fix passed the same checks as `check.py`; all were applied (`review-full-findings.jsonl`). Political and military words (党, 主权, 镇压, 侵略…) keep neutral, textbook sentences.
 
-Dictionary entries the review found wrong (sentences left on the common sense; the definitions need fixing): 尽量 given as jìn liàng (sentences use jǐnliàng), 扛 given as gāng (sentences use káng), 馋 glossed "slander" (that is 谗; sentences use "greedy"), 兴隆 given as the place name (sentences use "prosperous").
+The review also found four wrong dictionary entries: 尽量 (HSK 5) as jìn liàng "to the full", 扛 as gāng, 馋 glossed "slander" (that is 谗), 兴隆 as the county. Corrected 2026-11-29 in `scripts/word-fixes.json`, applied to `examples.jsonl` and `cn-definitions/definitions.jsonl`; both builds also list these words under their old pinyin, so words already sent with the old entry still find their sentences and Chinese definition. The word records themselves are fixed by `scripts/fix_word_entries.py` in the backend repo.
 
 Fix any sentence by editing `examples.jsonl` and running:
 

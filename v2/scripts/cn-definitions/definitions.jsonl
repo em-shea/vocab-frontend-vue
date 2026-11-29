@@ -401,7 +401,7 @@
 {"word": "拆", "pinyin": "chāi", "level": 5, "english": "to tear open; to tear down; to tear apart; to open", "cn": "把连接的东西分开，拆掉"}
 {"word": "柴油", "pinyin": "chái yóu", "level": 6, "english": "diesel fuel", "cn": "石油提炼出的燃料，多用于货车和机器"}
 {"word": "搀", "pinyin": "chān", "level": 6, "english": "to assist by the arm; to mix; to support; to sustain", "cn": "搀扶，扶着走；掺和"}
-{"word": "馋", "pinyin": "chán", "level": 6, "english": "slander; defame; misrepresent; to speak maliciously", "cn": "贪吃，爱吃好的东西"}
+{"word": "馋", "pinyin": "chán", "level": 6, "english": "gluttonous; greedy (for food); to crave", "cn": "贪吃，爱吃好的东西"}
 {"word": "缠绕", "pinyin": "chán rào", "level": 6, "english": "twisting; to twine; to wind; to pester; to bother", "cn": "绕着，纠缠"}
 {"word": "产品", "pinyin": "chǎn pǐn", "level": 5, "english": "goods; merchandise; product; CL:個|个[ge4]", "cn": "生产出来的物品"}
 {"word": "产生", "pinyin": "chǎn shēng", "level": 5, "english": "to arise; to come into being; to come about; to give rise to; to bring into being; to bring about; to produce; to engender; to generate; to appear; appearance; emergence; generation; production; yield", "cn": "出现，形成"}
@@ -1214,7 +1214,7 @@
 {"word": "干", "pinyin": "gàn", "level": 5, "english": "to work; to do; to manage", "cn": "做，从事；担任"}
 {"word": "干活儿", "pinyin": "gàn huó r5", "level": 5, "english": "to work; manual labor", "cn": "从事体力劳动或工作"}
 {"word": "干劲", "pinyin": "gàn jìn", "level": 6, "english": "enthusiasm for doing sth", "cn": "做事的热情和积极性"}
-{"word": "扛", "pinyin": "gāng", "level": 6, "english": "to raise aloft with both hands", "cn": "用肩膀承担重物；举起"}
+{"word": "扛", "pinyin": "káng", "level": 6, "english": "to carry on one's shoulder; to shoulder (a responsibility)", "cn": "用肩膀承担重物"}
 {"word": "刚才", "pinyin": "gāng cái", "level": 3, "english": "just now; a moment ago", "cn": "不久以前，表示时间很近"}
 {"word": "刚刚", "pinyin": "gāng gāng", "level": 6, "english": "just recently; just a moment ago", "cn": "恰好，正好；不久之前"}
 {"word": "纲领", "pinyin": "gāng lǐng", "level": 6, "english": "program; guiding principle", "cn": "政党或团体的基本原则和目标"}
@@ -1967,7 +1967,7 @@
 {"word": "进口", "pinyin": "jìn kǒu", "level": 5, "english": "to import; imported", "cn": "从外国买进货物"}
 {"word": "近来", "pinyin": "jìn lái", "level": 6, "english": "recently; lately", "cn": "最近一段时间"}
 {"word": "尽力", "pinyin": "jìn lì", "level": 5, "english": "to strive one's hardest; to spare no effort", "cn": "用全部力气去做，竭尽所能"}
-{"word": "尽量", "pinyin": "jìn liàng", "level": 5, "english": "to the full", "cn": "达到最大限度，充分地"}
+{"word": "尽量", "pinyin": "jǐn liàng", "level": 5, "english": "as much as possible; to the greatest extent", "cn": "在可能范围内尽可能地"}
 {"word": "浸泡", "pinyin": "jìn pào", "level": 6, "english": "to steep; to soak; to immerse", "cn": "把东西放在液体里长时间泡着"}
 {"word": "晋升", "pinyin": "jìn shēng", "level": 6, "english": "to promote to a higher position", "cn": "提升到更高的职位或等级"}
 {"word": "近视", "pinyin": "jìn shì", "level": 6, "english": "shortsighted; nearsighted; myopia", "cn": "看近处清楚、看远处模糊的眼病"}
@@ -4055,7 +4055,7 @@
 {"word": "腥", "pinyin": "xīng", "level": 6, "english": "fishy (smell)", "cn": "鱼、血等的腥味"}
 {"word": "兴奋", "pinyin": "xīng fèn", "level": 4, "english": "excited; excitement", "cn": "情绪激动，精神振奋"}
 {"word": "兴高采烈", "pinyin": "xīng gāo cǎi liè", "level": 6, "english": "happy and excited (idiom); in high spirits; in great delight", "cn": "形容非常高兴"}
-{"word": "兴隆", "pinyin": "Xīng lóng", "level": 6, "english": "Xinglong county in Chengde 承德[Cheng2 de2], Hebei", "cn": "河北省承德市下辖的一个县"}
+{"word": "兴隆", "pinyin": "xīng lóng", "level": 6, "english": "prosperous; thriving; flourishing", "cn": "生意或事业兴旺发达"}
 {"word": "星期", "pinyin": "xīng qī", "level": 1, "english": "week; CL:個|个[ge4]", "cn": "一周的时间单位，共七天"}
 {"word": "兴旺", "pinyin": "xīng wàng", "level": 6, "english": "prosperous; thriving; to prosper; to flourish", "cn": "蓬勃发展，繁荣昌盛"}
 {"word": "行", "pinyin": "xíng", "level": 4, "english": "to walk; to go; to travel; a visit; temporary; makeshift; current; in circulation; to do; to perform; capable; competent; effective; all right; OK!; will do", "cn": "行走；进行；可以，好"}

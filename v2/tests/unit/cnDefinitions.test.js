@@ -32,7 +32,17 @@ describe('cnDefinitionFrom', () => {
 
 describe('the definition files', () => {
   it('cover every HSK word, in both character sets, with the same keys', () => {
-    expect(Object.keys(simplified).length).toBe(5003)
+    // 5,003 HSK entries, less 尽量 listed twice with the same reading, plus six
+    // keys for corrected entries' old pinyin/English (scripts/word-fixes.json).
+    expect(Object.keys(simplified).length).toBe(5008)
     expect(Object.keys(traditional)).toEqual(Object.keys(simplified))
+  })
+
+  it('give corrected words the right sense under both old and new records', () => {
+    const kang = '用肩膀承担重物'
+    expect(cnDefinitionFrom(simplified, { simplified: '扛', pinyin: 'káng', definition: 'to carry on one\'s shoulder; to shoulder (a responsibility)' })).toBe(kang)
+    expect(cnDefinitionFrom(simplified, { simplified: '扛', pinyin: 'gāng', definition: 'to raise aloft with both hands' })).toBe(kang)
+    expect(cnDefinitionFrom(simplified, { simplified: '尽量', pinyin: 'jìn liàng', definition: 'to the full' }))
+      .toBe(cnDefinitionFrom(simplified, { simplified: '尽量', pinyin: 'jǐn liàng', definition: 'as much as possible; to the greatest extent' }))
   })
 })
