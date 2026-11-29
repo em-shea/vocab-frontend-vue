@@ -2,7 +2,7 @@
 import { ref, onMounted, onBeforeUnmount, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HanziWriter from 'hanzi-writer'
-import { strokeDataUrl, AUTO_HINT_AFTER } from '../../lib/writing'
+import { strokeDataUrl, AUTO_HINT_AFTER, LENIENCY } from '../../lib/writing'
 import { useRoute } from 'vue-router'
 import { repointClips } from '../../lib/hanziClips'
 
@@ -61,6 +61,10 @@ function startQuiz () {
   hinted = new Set()
   mistakes = 0
   writer.quiz({
+    // A little more forgiving of a right-shaped stroke in slightly the wrong
+    // place (Emily, 2026-11-28): Hanzi Writer's position and length limits are
+    // multiplied by this (default 1).
+    leniency: LENIENCY,
     // Tests flash hints themselves so they can be counted.
     showHintAfterMisses: testing ? false : 2,
     highlightOnComplete: true,

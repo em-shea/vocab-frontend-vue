@@ -12,13 +12,15 @@ const strokesOf = (char) => JSON.parse(readFileSync(
 
 // Draw a character by tracing each stroke's centre line. Hanzi Writer's data
 // is in a 1024 box with y pointing up from a baseline of 900.
-async function write (page, char) {
+// `shift` moves one stroke ([index, dx, dy] in the data's 1024 units).
+async function write (page, char, { shift = null } = {}) {
   const box = await page.getByRole('img', { name: `Writing box for ${char}` }).boundingBox()
   const padding = Math.round(box.width * 0.06)
   const scale = (box.width - 2 * padding) / 1024
-  const at = ([x, y]) => [box.x + padding + x * scale, box.y + padding + (900 - y) * scale]
-  for (const median of strokesOf(char).medians) {
-    const [first, ...rest] = median.map(at)
+  const at = (dx, dy) => ([x, y]) => [box.x + padding + (x + dx) * scale, box.y + padding + (900 - y - dy) * scale]
+  for (const [i, median] of strokesOf(char).medians.entries()) {
+    const [dx, dy] = shift && shift[0] === i ? [shift[1], shift[2]] : [0, 0]
+    const [first, ...rest] = median.map(at(dx, dy))
     await page.mouse.move(...first)
     await page.mouse.down()
     for (const point of rest) await page.mouse.move(...point, { steps: 4 })
@@ -120,4 +122,23 @@ test('signed out, it asks to sign in', async ({ page }) => {
   await mockBackend(page)
   await page.goto('/write')
   await expect(page.getByText("Sign in to practice the stroke order of today's words.")).toBeVisible()
+})
+
+test('a right-shaped stroke a little out of place still counts', async ({ page }) => {
+  // Two strokes of 护 drawn about a fifth of the box away from where they
+  // belong: both rejected at Hanzi Writer's default leniency, accepted at ours
+  // (lib/writing LENIENCY).
+  await page.addInitScript(() => window.localStorage.setItem('hhtt.writeTestUnlocked', '1'))
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  await expect(page.getByRole('img', { name: 'Writing box for 护' })).toBeVisible()
+  await page.waitForTimeout(500)
+  await write(page, '爱')
+  await write(page, '护', { shift: [4, 0, 220] })
+  await expect(page.locator('.word__grade').first()).toContainText('Perfect')
+  await page.getByRole('button', { name: 'Try again' }).click()
+  await write(page, '爱')
+  await write(page, '护', { shift: [6, -240, 0] })
+  await expect(page.locator('.word__grade').first()).toContainText('Perfect')
 })
