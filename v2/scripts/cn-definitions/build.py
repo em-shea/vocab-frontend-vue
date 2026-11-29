@@ -45,7 +45,9 @@ def check(rows):
             # The quiz shows the definition and asks for the word.
             problems.append(f'{where}: contains the word itself: {cn}')
     # Two words with the same definition would be two right answers in a quiz.
-    same = Counter(r['cn'] for r in rows if r.get('cn'))
+    # (A word listed twice with the same reading and sense, like 尽量 in HSK 5
+    # and 6, counts once.)
+    same = Counter(cn for _, _, cn in {(r['word'], norm_pinyin(r['pinyin']), r.get('cn')) for r in rows} if cn)
     for r in rows:
         if r.get('cn') and same[r['cn']] > 1:
             problems.append(f"{r['word']} {r['pinyin']}: same definition as another word: {r['cn']}")
@@ -70,6 +72,15 @@ def main():
             key += f"|{r['english']}"
         tables['simplified'][key] = r['cn']
         tables['traditional'][key] = s2t.convert(r['cn'])
+    # Corrected entries (scripts/word-fixes.json) are also listed under the old
+    # pinyin and English, for words sent before the fix.
+    for f in json.loads((HERE.parent / 'word-fixes.json').read_text()):
+        r = next(r for r in rows if r['word'] == f['word'] and r['level'] == f['level'])
+        old = f"{f['word']}|{norm_pinyin(f['old']['pinyin'])}"
+        for key in (old, f"{old}|{f['old']['english']}"):
+            if key not in tables['simplified']:
+                tables['simplified'][key] = r['cn']
+                tables['traditional'][key] = s2t.convert(r['cn'])
     DATA.mkdir(parents=True, exist_ok=True)
     for name, table in tables.items():
         OUT[name].write_text(json.dumps(table, ensure_ascii=False, separators=(',', ':')))
