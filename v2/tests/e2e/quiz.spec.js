@@ -55,7 +55,7 @@ test('a whole quiz, signed out: four options a question, a score at the end', as
   await expect(page.getByRole('heading', { name: 'Quiz complete' })).toBeVisible()
   await expect(page.getByText('You got 5 of 5 right (100%).')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Sign in to keep your quiz results.' })).toBeVisible()
-  // And in a red banner at the top (Emily, 2026-11-29).
+  // And in a note under the summary (Emily, 2026-11-29).
   const banner = page.locator('.quiz__signin')
   await expect(banner).toContainText('Sign in to keep your quiz results.')
   await expect(banner.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', /\/signin\?next=/)
@@ -166,27 +166,20 @@ test('a link with nonsense in it falls back to the defaults', async ({ page }) =
   await expect(page).toHaveURL(/ques=10/)
 })
 
-test('changing the quiz settings keeps the link shareable', async ({ page }) => {
+test('changing the quiz keeps the link shareable', async ({ page }) => {
   const backend = await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
 
-  // Signed out, every list can be picked at the top (Emily, 2026-11-29).
-  await expect(page.getByLabel('Vocab list').locator('option')).toHaveText(['HSK Level 1', 'HSK Level 2'])
-
   await page.getByRole('button', { name: 'Change quiz' }).click()
-  // The list is no longer a quiz setting (Emily, 2026-11-29).
-  await expect(page.locator('form').getByLabel('Vocab list')).toHaveCount(0)
+  // Signed out, every list is offered (Emily, 2026-11-29).
+  await expect(page.getByLabel('Vocab list').locator('option')).toHaveText(['HSK Level 1', 'HSK Level 2'])
+  await page.getByLabel('Vocab list').selectOption({ label: 'HSK Level 2' })
   await page.getByRole('radio', { name: 'Past 14 days' }).check()
   await page.getByRole('radio', { name: '20', exact: true }).check()
   await page.getByRole('button', { name: 'Start quiz' }).click()
 
-  await expect(page).toHaveURL(/date_range=14.*ques=20/)
-  await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK1, date_range: '14' })
-
-  await page.getByLabel('Vocab list').selectOption({ label: 'HSK Level 2' })
-  await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
+  await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}.*date_range=14.*ques=20`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
     .toEqual({ list_id: HSK2, date_range: '14' })
 })
@@ -196,15 +189,17 @@ const TWO_LISTS = [
   { list_id: HSK2, list_name: 'HSK Level 2', character_set: 'simplified', status: 'subscribed' }
 ]
 
-test('signed in with several lists, the list is picked at the top from the subscribed ones', async ({ page }) => {
+test('signed in with several lists, the settings offer only the subscribed ones', async ({ page }) => {
   await signedIn(page)
   const backend = await mockBackend(page, { review: QUIZ_REVIEW, user: { ...USER, subscriptions: TWO_LISTS } })
   await page.goto('/quiz')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await page.getByRole('button', { name: 'Change quiz' }).click()
   const picker = page.getByLabel('Vocab list')
   await expect(picker.locator('option')).toHaveText(['HSK Level 1', 'HSK Level 2'])
 
   await picker.selectOption({ label: 'HSK Level 2' })
+  await page.getByRole('button', { name: 'Start quiz' }).click()
   await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
     .toEqual({ list_id: HSK2, date_range: '30' })
@@ -217,6 +212,7 @@ test('signed in with one list, there is no picker and other lists are not quizze
   const backend = await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto(`/quiz?list_id=${HSK2}`)
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await page.getByRole('button', { name: 'Change quiz' }).click()
   await expect(page.getByLabel('Vocab list')).toHaveCount(0)
   await expect(page.locator('.quiz__signin')).toHaveCount(0)
   expect(backend.api.find((c) => c.path === '/review').query.list_id).toBe(HSK1)

@@ -269,6 +269,8 @@ export default {
   "quizSaveFailed": "We could not save your results.",
   "quizSaveRetry": "Try saving again",
   "quizSignIn": "Sign in to keep your quiz results.",
+  "quizSignInNote": "{link} to keep your quiz results.",
+  "quizSignInNoteLink": "Sign in",
   "profileTitle": "Your profile",
   "profileLoading": "Loading your profile…",
   "profileError": "We could not load your profile. Check your connection and try again.",

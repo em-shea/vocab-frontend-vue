@@ -268,6 +268,8 @@ export default {
   "quizSaveFailed": "无法保存成绩。",
   "quizSaveRetry": "重新保存",
   "quizSignIn": "登录后可保存测验成绩。",
+  "quizSignInNote": "{link}后可保存测验成绩。",
+  "quizSignInNoteLink": "登录",
   "profileTitle": "个人主页",
   "profileLoading": "正在加载你的个人主页…",
   "profileError": "无法加载你的个人主页。请检查网络后重试。",

@@ -10,7 +10,6 @@ import AppButton from '../components/AppButton.vue'
 import QuizSettings from '../components/quiz/QuizSettings.vue'
 import QuizQuestion from '../components/quiz/QuizQuestion.vue'
 import QuizResults from '../components/quiz/QuizResults.vue'
-import ListPicker from '../components/ListPicker.vue'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
@@ -138,7 +137,9 @@ function syncUrl () {
 
 function applySettings (choice) {
   settingsOpen.value = false
-  const sameWords = choice.range === range.value
+  const sameWords = choice.listId === listId.value && choice.range === range.value
+  if (choice.listId !== listId.value) storeList(choice.listId)
+  listId.value = choice.listId
   range.value = choice.range
   length.value = choice.length
   writing.value = choice.writing
@@ -186,14 +187,6 @@ onMounted(async () => {
   await load()
 })
 
-function pickList (id) {
-  listId.value = id
-  storeList(id)
-  settingsOpen.value = false
-  syncUrl()
-  load()
-}
-
 const nameOf = (id) => withSetMarks(subscriptions.value, id, listLabel(
   lists.byId(id)?.list_name ?? myLists.value.find((l) => l.list_id === id)?.list_name ?? ''))
 const pickerLists = computed(() => myLists.value.map((l) => ({ list_id: l.list_id, name: nameOf(l.list_id) })))
@@ -202,24 +195,23 @@ const listName = computed(() => listLabel(lists.byId(listId.value)?.list_name ??
 const correctCount = computed(() => answers.value.filter((a) => a.correct).length)
 // Fills as questions are answered, so the last answer completes the bar.
 const progress = computed(() => Math.round((answers.value.length / length.value) * 100))
+const signedOutShown = computed(() => subscriptions.value === null && status.value !== 'loading')
 const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.value } }))
 </script>
 
 <template>
   <PageShell width="wide">
     <div class="quiz">
-      <!-- Signed out: a red banner says up front that results need an account (Emily, 2026-11-29). -->
-      <div v-if="subscriptions === null && status !== 'loading'" class="quiz__signin" role="note">
-        <p>{{ t('quizSignIn') }}</p>
-        <AppButton as="RouterLink" :to="signInRoute(route.fullPath)" class="quiz__signin-go" variant="quiet" shape="sm">{{ t('navSignIn') }}</AppButton>
-      </div>
-
-      <ListPicker :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
-
       <div v-if="status !== 'no-lists'" class="quiz__intro">
         <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
         <!-- The current settings under the heading (Emily, 2026-11-28). -->
         <p class="quiz__summary">{{ t('quizSummary', { days: range, n: length }) }}</p>
+        <!-- Signed out: results need an account (Emily, 2026-11-29). -->
+        <p v-if="signedOutShown" class="quiz__signin">
+          <i18n-t keypath="quizSignInNote" tag="span" scope="global">
+            <template #link><RouterLink :to="signInRoute(route.fullPath)">{{ t('quizSignInNoteLink') }}</RouterLink></template>
+          </i18n-t>
+        </p>
         <AppButton
           v-if="!settingsOpen"
           class="quiz__change"
@@ -234,6 +226,8 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 
       <QuizSettings
         v-if="settingsOpen"
+        :lists="pickerLists"
+        :list-id="listId"
         :range="range"
         :length="length"
         :writing="writing"
@@ -299,21 +293,9 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 .quiz__title { font-size: var(--t-xl); }
 .quiz__summary { margin: 0; color: var(--c-muted); font-size: var(--t-base); }
 .quiz__change { margin-top: var(--s-2); }
-.quiz__signin {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-3) var(--s-4);
-  padding: var(--s-4);
-  /* Same red box as the profile's install prompt. */
-  background-color: var(--c-red-solid);
-  color: var(--c-on-red);
-  border: var(--bw-heavy) solid var(--c-ink);
-  box-shadow: var(--shadow-hard);
-}
-.quiz__signin p { flex: 1 1 10rem; margin: 0; color: inherit; font-weight: 600; }
-.quiz__signin-go { background-color: var(--c-panel); }
+.quiz__signin { margin: var(--s-2) 0 0; padding: var(--s-2) var(--s-4); font-size: var(--t-base); background-color: var(--c-panel); border-left: 4px solid var(--c-red-solid); }
+.quiz__signin a { color: var(--c-red); font-weight: 600; }
+.quiz__signin { align-self: flex-start; }
 
 .quiz__state {
   display: flex;
