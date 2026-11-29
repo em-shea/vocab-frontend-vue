@@ -11,8 +11,11 @@ Three example sentences for each of the 5,003 HSK words, shown under "Example se
 2. **Automatic checks** (`check.py`): exactly three per word; headword present; length; ends in 。！？; no Latin letters in the Chinese; characters outside the word's HSK level (and below) limited per sentence; pinyin matches the characters (pypinyin, tones ignored); no repeats within a word. Every batch passed with 0 problems.
 3. **Sample review:** Claude Sonnet read 120 random words (360 sentences, `review-sample.jsonl`) as an editor. It flagged 14 (3.9%): mostly unnatural collocations on abstract HSK 5–6 words, three wrong senses, one mistranslation; no pinyin errors. All 14 were replaced with its fixes (`review-findings.jsonl`).
 4. English converted to American spelling where mechanical (color, favorite, mom, on vacation…).
+5. **Full review (2026-11-29):** Claude Sonnet read the other 4,883 words (14,649 sentences) in 21 batches against an editor's brief: flag only what a native editor would change. It flagged 671 (4.6%): mostly unnatural collocations, then wrong senses (often the headword only inside a longer word), pinyin (word joining, wrong readings such as 只 zhī), mistranslations and a few content issues. Every fix passed the same checks as `check.py`; all were applied (`review-full-findings.jsonl`). Political and military words (党, 主权, 镇压, 侵略…) keep neutral, textbook sentences.
 
-Expect roughly 4% of sentences elsewhere to read a little off, mostly at HSK 5–6. Fix any by editing `examples.jsonl` and running:
+Dictionary entries the review found wrong (sentences left on the common sense; the definitions need fixing): 尽量 given as jìn liàng (sentences use jǐnliàng), 扛 given as gāng (sentences use káng), 馋 glossed "slander" (that is 谗; sentences use "greedy"), 兴隆 given as the place name (sentences use "prosperous").
+
+Fix any sentence by editing `examples.jsonl` and running:
 
 ```
 pip install opencc-python-reimplemented pypinyin
