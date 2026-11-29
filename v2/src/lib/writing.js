@@ -42,6 +42,13 @@ export const strokeDataUrl = (char) =>
 // In a quiz, a writing question is right at 80% or more ("Great" or better).
 
 export const AUTO_HINT_AFTER = 3
+// Hanzi Writer's stroke matching: 1 is its default. 1.5 scales its distance
+// and length limits by half again, so a right-shaped stroke can start or end
+// up to about 37% of the box from where it should (default about 25%). In
+// crowded characters a stroke far enough off to look like a later one is
+// still refused, and slightly more often than at 1 (Hanzi Writer then tightens
+// the check), so this is a trade-off, tested in write.spec.js.
+export const LENIENCY = 1.5
 export const PASS_PERCENT = 80
 
 /** Adds up per-character results { strokes, clean, hints, mistakes }. */
