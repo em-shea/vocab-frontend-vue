@@ -43,7 +43,7 @@ test.describe('profile', () => {
     // Not done yet: each task is a button (Emily, 2026-11-22).
     await expect(cards.nth(0).getByRole('link', { name: /^Take the HSK Level 1( 简)? quiz$/ }))
       .toHaveAttribute('href', `/quiz?list_id=${HSK1}&date_range=14&ques=10`)
-    await expect(cards.nth(0).getByRole('link', { name: 'Write a sentence' })).toHaveAttribute('href', '/sentences')
+    await expect(cards.nth(0).getByRole('link', { name: 'Write a sentence' })).toHaveAttribute('href', `/sentences?list_id=${HSK1}`)
     await expect(cards.nth(0).locator('.taskbox')).toHaveCount(0)
     await expect(cards.nth(0).getByRole('link', { name: 'Review' })).toHaveCount(0)
     // Yesterday's quiz doesn't count for today's word.
@@ -55,12 +55,8 @@ test.describe('profile', () => {
     await expect(page.locator('.slot').getByRole('link', { name: /^Take the HSK Level 1( 简)? quiz$/ }))
       .toHaveAttribute('href', `/quiz?list_id=${HSK1}&date_range=14&ques=10`)
     await expect(page.locator('.slot').getByRole('link', { name: /^Take the HSK Level 2( 繁)? quiz$/ })).toBeVisible()
-    const rows = page.getByRole('table').locator('tbody tr')
-    await expect(rows).toHaveCount(2)
-    await expect(rows.nth(0)).toContainText('HSK Level 1')
-    await expect(rows.nth(0)).toContainText('9 of 10 (90%)')
-    await expect(rows.nth(1)).toContainText('HSK Level 2')
-    await expect(rows.nth(1)).toContainText('6 of 10 (60%)')
+    // No list of past quizzes (Emily, 2026-11-29).
+    await expect(page.getByText('Past week')).toHaveCount(0)
 
     for (const path of ['/user_activity', '/quizzes']) {
       const call = backend.api.find((c) => c.path === path)
@@ -193,7 +189,7 @@ test.describe('profile', () => {
     await expect(page.getByRole('alert')).toContainText('We could not load your past quizzes.')
     backend.quizzesFails = false
     await page.getByRole('button', { name: 'Try again' }).click()
-    await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(1)
+    await expect(page.getByRole('alert')).toHaveCount(0)
   })
 
   test('signed out, it sends the visitor to sign in without asking the API', async ({ page }) => {
@@ -231,8 +227,7 @@ test.describe('profile', () => {
     await mockBackend(page, { quizzes: [profileQuiz('q1', daysAgo(1), 7, 10)] })
     await page.goto('/my-quizzes?char=traditional')
     await expect(page).toHaveURL((url) => url.pathname === '/profile' && url.searchParams.get('char') === 'traditional')
-    await expect(page.getByRole('heading', { name: 'Quizzes' })).toBeVisible()
-    await expect(page.getByRole('table').locator('tbody tr')).toHaveCount(1)
+    await expect(page.getByRole('heading', { name: /Quizzes/ })).toBeVisible()
   })
 })
 
@@ -343,7 +338,7 @@ test.describe('daily sentences on the profile', () => {
     await expect(box).toContainText('1/1')
     await expect(page.getByRole('article').first().getByText('done', { exact: true })).toHaveCount(1)
     await expect(box.getByRole('link', { name: /^Write a sentence/ })).toHaveCount(0)
-    await expect(box.getByRole('link', { name: 'Edit your sentence for 爱护' })).toHaveAttribute('href', '/sentences')
+    await expect(box.getByRole('link', { name: 'Edit your sentence for 爱护' })).toHaveAttribute('href', `/sentences?list_id=${HSK1}`)
   })
 
   test('switched on, a word without a sentence invites one', async ({ page }) => {
@@ -354,7 +349,7 @@ test.describe('daily sentences on the profile', () => {
     await page.goto('/profile')
     const box = page.locator('section', { has: page.getByRole('heading', { name: /Sentences/ }) })
     await expect(box).toContainText('0/1')
-    await expect(box.getByRole('link', { name: 'Write a sentence for 朋友' })).toHaveAttribute('href', '/sentences')
+    await expect(box.getByRole('link', { name: 'Write a sentence for 朋友' })).toHaveAttribute('href', /\/sentences\?list_id=/)
     await expect(box.getByRole('link', { name: 'Your sentences' })).toHaveAttribute('href', '/sentences')
   })
 })

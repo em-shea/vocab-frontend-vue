@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend, signedIn, watchForErrors, HSK1, HSK2, QUIZ_REVIEW } from './support/backend'
+import { mockBackend, signedIn, watchForErrors, HSK1, HSK2, QUIZ_REVIEW, USER } from './support/backend'
 
 // Writing questions are random (one in four); these journeys are about the
 // multiple-choice questions, so they turn them off. quiz-writing.spec.js
@@ -162,22 +162,59 @@ test('a link with nonsense in it falls back to the defaults', async ({ page }) =
   await expect(page).toHaveURL(/ques=10/)
 })
 
-test('changing the quiz fetches the new list and keeps the link shareable', async ({ page }) => {
+test('changing the quiz settings keeps the link shareable', async ({ page }) => {
   const backend = await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
 
   await page.getByRole('button', { name: 'Change quiz' }).click()
-  await page.getByLabel('Vocab list').selectOption({ label: 'HSK Level 2' })
+  // The list is no longer a quiz setting (Emily, 2026-11-29).
+  await expect(page.getByLabel('Vocab list')).toHaveCount(0)
   await page.getByRole('radio', { name: 'Past 14 days' }).check()
   await page.getByRole('radio', { name: '20', exact: true }).check()
   await page.getByRole('button', { name: 'Start quiz' }).click()
 
-  await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}.*date_range=14.*ques=20|ques=20.*list_id=${HSK2}`))
+  await expect(page).toHaveURL(/date_range=14.*ques=20/)
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '14' })
+    .toEqual({ list_id: HSK1, date_range: '14' })
+})
+
+const TWO_LISTS = [
+  { list_id: HSK1, list_name: 'HSK Level 1', character_set: 'simplified', status: 'subscribed' },
+  { list_id: HSK2, list_name: 'HSK Level 2', character_set: 'simplified', status: 'subscribed' }
+]
+
+test('signed in with several lists, the list is picked at the top from the subscribed ones', async ({ page }) => {
+  await signedIn(page)
+  const backend = await mockBackend(page, { review: QUIZ_REVIEW, user: { ...USER, subscriptions: TWO_LISTS } })
+  await page.goto('/quiz')
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  const picker = page.getByLabel('Vocab list')
+  await expect(picker.locator('option')).toHaveText(['HSK Level 1', 'HSK Level 2'])
+
+  await picker.selectOption({ label: 'HSK Level 2' })
+  await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
+  await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
+    .toEqual({ list_id: HSK2, date_range: '30' })
   // HSK 2 has one word in the stand-in data: too few to quiz on.
   await expect(page.getByText('There are not enough words in that time for a quiz.')).toBeVisible()
+})
+
+test('signed in with one list, there is no picker and other lists are not quizzed', async ({ page }) => {
+  await signedIn(page)
+  const backend = await mockBackend(page, { review: QUIZ_REVIEW })
+  await page.goto(`/quiz?list_id=${HSK2}`)
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  await expect(page.getByLabel('Vocab list')).toHaveCount(0)
+  expect(backend.api.find((c) => c.path === '/review').query.list_id).toBe(HSK1)
+})
+
+test('signed in with no lists, it points to Manage lists', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { review: QUIZ_REVIEW, user: { ...USER, subscriptions: [] } })
+  await page.goto('/quiz')
+  await expect(page.getByText('You are not subscribed to any lists.')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/manage-lists')
 })
 
 test('cancelling the settings leaves the quiz in progress alone', async ({ page }) => {

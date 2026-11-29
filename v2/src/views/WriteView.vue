@@ -2,13 +2,15 @@
 import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
-import { useRoute } from 'vue-router'
+import { useRoute, useRouter } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 
 import PageShell from '../components/PageShell.vue'
 import AppButton from '../components/AppButton.vue'
 import TaskBox from '../components/TaskBox.vue'
 import CharacterPractice from '../components/write/CharacterPractice.vue'
+import ListPicker from '../components/ListPicker.vue'
+import { subscribedLists, chooseList, storedList, storeList } from '../lib/activeList'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { usePreferencesStore } from '../stores/preferences'
@@ -32,6 +34,7 @@ import { useDefinition } from '../lib/cnDefinitions'
 
 const { t } = useI18n()
 const route = useRoute()
+const router = useRouter()
 const prefs = usePreferencesStore()
 const listLabel = useListLabel()
 const definitionOf = useDefinition()
@@ -49,6 +52,16 @@ const open = reactive({}) // key -> learn | test | ''
 const justUnlocked = ref(false)
 const openFor = (entry) => open[keyOf(entry)] ?? (unlocked.value ? 'test' : 'learn')
 const toggle = (entry, section) => { open[keyOf(entry)] = openFor(entry) === section ? '' : section }
+
+// One subscribed list at a time, picked at the top (lib/activeList.js).
+const listId = ref(null)
+const pickerLists = computed(() => subscribedLists(subscriptions.value).map((l) => ({ list_id: l.list_id, name: listName(l.list_id) })))
+function pickList (id) {
+  listId.value = id
+  storeList(id)
+  if (route.query.list_id !== id) router.replace({ query: { ...route.query, list_id: id } })
+}
+const shownWords = computed(() => words.value.filter((e) => e.list_id === listId.value))
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
 
@@ -74,6 +87,8 @@ async function load () {
     const body = res.data?.activity ? res.data : (res.data?.data ?? {})
     subscriptions.value = body.subscriptions ?? []
     words.value = todaysWords(activityFrom(res.data))
+    listId.value = chooseList(subscribedLists(subscriptions.value), { wanted: route.query.list_id, stored: storedList() })
+    if (listId.value) storeList(listId.value)
     for (const entry of words.value) {
       written[keyOf(entry)] = new Set()
       saved[keyOf(entry)] = entry.written ? 'saved' : 'idle'
@@ -135,6 +150,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 <template>
   <PageShell>
+    <ListPicker v-if="status === 'ready'" class="write__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
     <h1 class="write__title">{{ t('writeTitle') }}</h1>
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
@@ -150,8 +166,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
     </div>
 
     <template v-else>
-      <p v-if="!words.length" class="write__state">{{ t('sentencesNoWords') }}</p>
-      <section v-for="entry in words" :key="keyOf(entry)" class="word" :aria-labelledby="`word-${keyOf(entry)}`">
+      <p v-if="!shownWords.length" class="write__state">{{ t('sentencesNoWords') }}</p>
+      <section v-for="entry in shownWords" :key="keyOf(entry)" class="word" :aria-labelledby="`word-${keyOf(entry)}`">
         <header class="word__head">
           <div>
             <p class="label">{{ listName(entry.list_id) }}</p>
@@ -226,6 +242,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 </template>
 
 <style scoped>
+.write__picker { margin-bottom: var(--s-6); }
 .write__title { font-size: var(--t-2xl); line-height: var(--lh-tight); margin-bottom: var(--s-8); }
 .write__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 

@@ -10,7 +10,11 @@ import AppButton from '../components/AppButton.vue'
 import QuizSettings from '../components/quiz/QuizSettings.vue'
 import QuizQuestion from '../components/quiz/QuizQuestion.vue'
 import QuizResults from '../components/quiz/QuizResults.vue'
+import ListPicker from '../components/ListPicker.vue'
 import { api } from '../api/client'
+import { getSession } from '../api/session'
+import { subscribedLists, chooseList, storedList, storeList } from '../lib/activeList'
+import { withSetMarks } from '../lib/listSets'
 import { useVocabListsStore } from '../stores/vocabLists'
 import { usePreferencesStore } from '../stores/preferences'
 import { useAuthStore } from '../stores/auth'
@@ -24,6 +28,10 @@ import { quizWritingOn, setQuizWriting } from '../lib/writing'
 // people bookmark a favourite quiz. ?char= is handled site-wide in App.vue.
 //
 // The question rules are in lib/quiz.js; this file only runs the session.
+//
+// Signed in, only subscribed lists can be quizzed, picked at the top of the
+// page when there are several (lib/activeList.js, Emily 2026-11-29). Signed
+// out, the quiz runs on the list in the link (or HSK 1), as before.
 
 const { t } = useI18n()
 const listLabel = useListLabel()
@@ -41,8 +49,12 @@ const length = ref(DEFAULTS.length)
 // Writing questions, on unless turned off in settings (saved on this device).
 const writing = ref(quizWritingOn())
 
+// Signed in: the learner's subscriptions (null when signed out).
+const subscriptions = ref(null)
+const myLists = computed(() => subscribedLists(subscriptions.value ?? []))
+
 const words = ref([])
-const status = ref('loading') // loading | error | too-few | asking | done
+const status = ref('loading') // loading | error | no-lists | too-few | asking | done
 const settingsOpen = ref(false)
 
 const question = ref(null)
@@ -124,8 +136,7 @@ function syncUrl () {
 
 function applySettings (choice) {
   settingsOpen.value = false
-  const sameWords = choice.listId === listId.value && choice.range === range.value
-  listId.value = choice.listId
+  const sameWords = choice.range === range.value
   range.value = choice.range
   length.value = choice.length
   writing.value = choice.writing
@@ -143,16 +154,47 @@ onMounted(async () => {
   const wantedLength = Number(route.query.ques)
   if (LENGTHS.includes(wantedLength)) length.value = wantedLength
 
-  await lists.load()
   const wantedList = typeof route.query.list_id === 'string' ? route.query.list_id : null
-  if (wantedList && lists.byId(wantedList)) listId.value = wantedList
+  const [, session] = await Promise.all([lists.load(), getSession()])
+  if (session) {
+    try {
+      // App.vue may still be loading the user, so don't wait on the store.
+      const user = auth.user ?? (await api.user()).data
+      subscriptions.value = (user?.data ?? user)?.subscriptions ?? []
+    } catch {
+      status.value = 'error'
+      return
+    }
+  }
+
+  if (subscriptions.value) {
+    const chosen = chooseList(myLists.value, { wanted: wantedList, stored: storedList() })
+    if (!chosen) {
+      status.value = 'no-lists'
+      return
+    }
+    listId.value = chosen
+    storeList(chosen)
+  } else if (wantedList && lists.byId(wantedList)) listId.value = wantedList
   else if (!lists.byId(listId.value) && lists.all.length) listId.value = lists.all[0].list_id
 
   syncUrl()
   await load()
 })
 
-const listName = computed(() => listLabel(lists.byId(listId.value)?.list_name ?? ''))
+function pickList (id) {
+  listId.value = id
+  storeList(id)
+  settingsOpen.value = false
+  syncUrl()
+  load()
+}
+
+const nameOf = (id) => withSetMarks(subscriptions.value, id, listLabel(
+  lists.byId(id)?.list_name ?? myLists.value.find((l) => l.list_id === id)?.list_name ?? ''))
+const pickerLists = computed(() => myLists.value.map((l) => ({ list_id: l.list_id, name: nameOf(l.list_id) })))
+const listName = computed(() => listLabel(lists.byId(listId.value)?.list_name ??
+  myLists.value.find((l) => l.list_id === listId.value)?.list_name ?? ''))
 const correctCount = computed(() => answers.value.filter((a) => a.correct).length)
 // Fills as questions are answered, so the last answer completes the bar.
 const progress = computed(() => Math.round((answers.value.length / length.value) * 100))
@@ -162,7 +204,9 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 <template>
   <PageShell width="wide">
     <div class="quiz">
-      <div class="quiz__intro">
+      <ListPicker :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
+
+      <div v-if="status !== 'no-lists'" class="quiz__intro">
         <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
         <!-- The current settings under the heading (Emily, 2026-11-28). -->
         <p class="quiz__summary">{{ t('quizSummary', { days: range, n: length }) }}</p>
@@ -180,8 +224,6 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 
       <QuizSettings
         v-if="settingsOpen"
-        :lists="lists.all"
-        :list-id="listId"
         :range="range"
         :length="length"
         :writing="writing"
@@ -194,6 +236,12 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
       <div v-else-if="status === 'error'" class="quiz__state" role="alert">
         <p>{{ t('quizError') }}</p>
         <AppButton variant="seal" @click="load">{{ t('quizRetry') }}</AppButton>
+      </div>
+
+      <div v-else-if="status === 'no-lists'" class="quiz__state">
+        <h1 class="quiz__title">{{ t('navQuiz') }}</h1>
+        <p>{{ t('profileNoLists') }}</p>
+        <AppButton as="RouterLink" :to="{ name: 'manage-lists' }" variant="seal">{{ t('profileManageLists') }}</AppButton>
       </div>
 
       <p v-else-if="status === 'too-few'" class="quiz__state" role="status">{{ t('quizTooFew') }}</p>

@@ -57,12 +57,12 @@ const characters = (entry) => wordCharacters(entry.word, traditional(entry))
           <!-- The visitor's own sentence sits in a filled-in field, so it reads
                as something they wrote, not page text. -->
           <span v-if="sentence" class="hanzi sentences__text" lang="zh">{{ sentence.sentence }}</span>
-          <RouterLink v-if="sentence" class="sentences__edit" :to="{ name: 'sentences' }"
+          <RouterLink v-if="sentence" class="sentences__edit" :to="{ name: 'sentences', query: { list_id: entry.list_id } }"
             :aria-label="t('profileSentenceEdit', { word: characters(entry) })">
             <PencilIcon />
           </RouterLink>
           <AppButton v-else as="RouterLink" variant="primary" shape="sm" class="sentences__write"
-            :to="{ name: 'sentences' }"
+            :to="{ name: 'sentences', query: { list_id: entry.list_id } }"
             :aria-label="t('profileSentenceWriteFor', { word: characters(entry) })">
             {{ t('profileSentencesWrite') }}
           </AppButton>

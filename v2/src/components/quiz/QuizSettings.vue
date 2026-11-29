@@ -1,39 +1,29 @@
 <script setup>
-import { useListLabel } from '../../lib/listLabel'
 import { reactive } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
 import { RANGES, LENGTHS } from '../../lib/quiz'
 
-// List, period and length for the next quiz. Nothing changes until Start, so
+// Period and length for the next quiz. The list is picked at the top of the
+// page (ListPicker, Emily 2026-11-29). Nothing changes until Start, so
 // opening the panel by mistake mid-quiz loses nothing.
 //
 // Character set is not here: the globe menu in the nav already sets it for
 // the whole site, and the quiz follows it live.
 
 const props = defineProps({
-  lists: { type: Array, required: true },
-  listId: { type: String, required: true },
   range: { type: Number, required: true },
   length: { type: Number, required: true },
   writing: { type: Boolean, default: true }
 })
 const emit = defineEmits(['start', 'cancel'])
 const { t } = useI18n()
-const listLabel = useListLabel()
 
-const draft = reactive({ listId: props.listId, range: props.range, length: props.length, writing: props.writing })
+const draft = reactive({ range: props.range, length: props.length, writing: props.writing })
 </script>
 
 <template>
   <form class="settings" @submit.prevent="emit('start', { ...draft })">
-    <div class="settings__field">
-      <label class="label" for="quiz-list">{{ t('quizList') }}</label>
-      <select id="quiz-list" v-model="draft.listId" class="settings__select">
-        <option v-for="list in lists" :key="list.list_id" :value="list.list_id">{{ listLabel(list.list_name) }}</option>
-      </select>
-    </div>
-
     <fieldset class="settings__field">
       <legend class="label">{{ t('quizRange') }}</legend>
       <div class="segments">
@@ -80,16 +70,6 @@ const draft = reactive({ listId: props.listId, range: props.range, length: props
 
 .settings__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; margin: 0; padding: 0; border: 0; }
 .settings__field legend { padding: 0; margin-bottom: var(--s-2); }
-
-.settings__select {
-  padding: var(--s-3);
-  font-family: var(--f-ui);
-  font-size: var(--t-body);
-  color: var(--c-ink);
-  background-color: var(--c-raised);
-  border: var(--bw-rule) solid var(--c-ink);
-  border-radius: var(--r-sm);
-}
 
 /* Radio buttons drawn as one joined row of squares. The input stays in the
    page (visually hidden), so arrow keys and screen readers work as normal. */

@@ -1,5 +1,4 @@
 <script setup>
-import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
 import { scorePercent } from '../../lib/profile'
@@ -7,35 +6,23 @@ import DoneCount from './DoneCount.vue'
 import TaskBox from '../TaskBox.vue'
 
 // One slot per subscribed list for today's word: a button to take that list's
-// quiz, or a tick and the score once done. Then every quiz saved in the past
-// week (GET /quizzes). Replaces the old /my-quizzes page, never finished.
+// quiz, or a tick and the score once done. The past week's quizzes list was
+// removed (Emily, 2026-11-29); GET /quizzes still decides the ticks.
 
 const props = defineProps({
   count: { type: Object, required: true },      // { done, total } over today's words
-  history: { type: Array, default: () => [] },  // lib/profile quizHistory
   status: { type: String, default: 'loading' }, // loading | ready | error
   progress: { type: Array, default: () => [] }, // lib/profile wordProgress, one per list
   listName: { type: Function, required: true }
 })
 const emit = defineEmits(['retry'])
-const { t, locale } = useI18n()
-
-const dateFormat = computed(() =>
-  new Intl.DateTimeFormat(locale.value === 'cn' ? 'zh-CN' : 'en-GB', { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })
-)
-function shortDate (iso) {
-  const date = new Date(`${iso}T00:00:00Z`)
-  return Number.isNaN(date.getTime()) ? iso : dateFormat.value.format(date)
-}
+const { t } = useI18n()
 
 const score = (quiz) => t('profileHistoryScoreValue', {
   correct: quiz.correct_answers,
   total: quiz.question_quantity,
   percent: scorePercent(quiz)
 })
-
-// A quiz can be saved for a list no longer in the store's names.
-const nameOf = (quiz) => props.listName(quiz.list_id)
 </script>
 
 <template>
@@ -59,34 +46,12 @@ const nameOf = (quiz) => props.listName(quiz.list_id)
         </li>
       </ul>
 
-      <h3 class="label quizzes__week">{{ t('profilePastWeek') }}</h3>
-
       <p v-if="status === 'loading'" class="quizzes__state" role="status">{{ t('profileLoading') }}</p>
 
       <div v-else-if="status === 'error'" class="quizzes__state" role="alert">
         <p>{{ t('profileHistoryError') }}</p>
         <AppButton variant="quiet" shape="sm" @click="emit('retry')">{{ t('profileRetry') }}</AppButton>
       </div>
-
-      <p v-else-if="!history.length" class="quizzes__state">{{ t('profileHistoryEmpty') }}</p>
-
-      <table v-else class="history">
-        <caption class="sr-only">{{ t('profileHistoryCaption') }}</caption>
-        <thead class="sr-only">
-          <tr>
-            <th scope="col">{{ t('profileHistoryDate') }}</th>
-            <th scope="col">{{ t('profileHistoryList') }}</th>
-            <th scope="col">{{ t('profileHistoryScore') }}</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr v-for="quiz in history" :key="quiz.quiz_id || `${quiz.date_created}-${quiz.list_id}`">
-            <td class="mono history__date">{{ shortDate(quiz.date_created) }}</td>
-            <td>{{ nameOf(quiz) }}</td>
-            <td class="history__score">{{ score(quiz) }}</td>
-          </tr>
-        </tbody>
-      </table>
     </div>
   </section>
 </template>
@@ -124,21 +89,6 @@ const nameOf = (quiz) => props.listName(quiz.list_id)
   background-color: var(--c-panel);
   border: var(--bw-rule) solid var(--c-ink);
 }
-.quizzes__week { margin: 0; padding-top: var(--s-4); border-top: var(--bw-hair) solid var(--c-rule); }
-
-.history { width: 100%; border-collapse: collapse; }
-.history td { padding: var(--s-2) 0; text-align: left; vertical-align: baseline; color: var(--c-ink); }
-.history td + td { padding-left: var(--s-4); }
-.history tbody tr + tr td { border-top: var(--bw-hair) solid var(--c-rule); }
-.history__date { white-space: nowrap; font-size: var(--t-base); }
-.history .history__score { text-align: right; }
 
 
-.sr-only {
-  position: absolute;
-  width: 1px; height: 1px;
-  overflow: hidden;
-  clip-path: inset(50%);
-  white-space: nowrap;
-}
 </style>

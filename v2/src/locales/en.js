@@ -240,7 +240,7 @@ export default {
   "quizChange": "Change quiz",
   "quizSummary": "Words from the past {days} days · {n} questions",
   "quizProfile": "Your profile",
-  "quizList": "Vocab list",
+  "practiceList": "Vocab list",
   "quizRange": "Words sent in",
   "quizRangeDays": "Past {days} days",
   "quizLength": "Questions",
