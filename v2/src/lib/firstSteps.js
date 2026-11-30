@@ -16,7 +16,8 @@ function recent (activity, test) {
 }
 
 /**
- * The steps, in order: [{ id, done, to }]. Sentences and stroke order only
+ * The steps, in order: [{ id, done, to, badge? }]. A practice step names the
+ * badge it earns, shown beside it once done. Sentences and stroke order only
  * while those features are switched on.
  */
 export function firstSteps ({ user, badges, quizzes = [], sentencesOn = true, writingOn = true } = {}) {
@@ -28,14 +29,15 @@ export function firstSteps ({ user, badges, quizzes = [], sentencesOn = true, wr
     {
       id: 'quiz',
       done: has('first_quiz', quizzes.length > 0 || Object.values(activity ?? {}).some((d) => d?.quiz)),
-      to: { name: 'quiz' }
+      to: { name: 'quiz' },
+      badge: 'first_quiz'
     }
   ]
   if (sentencesOn) {
-    steps.push({ id: 'sentence', done: has('first_sentence', recent(activity, (w) => w?.sentence?.sentence)), to: { name: 'sentences' } })
+    steps.push({ id: 'sentence', done: has('first_sentence', recent(activity, (w) => w?.sentence?.sentence)), to: { name: 'sentences' }, badge: 'first_sentence' })
   }
   if (writingOn) {
-    steps.push({ id: 'write', done: has('first_stroke_order', recent(activity, (w) => w?.written === true)), to: { name: 'write' } })
+    steps.push({ id: 'write', done: has('first_stroke_order', recent(activity, (w) => w?.written === true)), to: { name: 'write' }, badge: 'first_stroke_order' })
   }
   return steps
 }

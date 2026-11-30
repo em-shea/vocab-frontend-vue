@@ -28,6 +28,9 @@ test('badges tick steps off, and Hide keeps it away on this device', async ({ pa
   const steps = page.getByRole('region', { name: /Getting started/ })
   await expect(steps.getByText('1/4')).toBeVisible()
   await expect(steps.getByRole('link', { name: 'Take a quiz' })).toHaveCount(0)
+  // The quiz step shows the badge it earned.
+  await expect(steps.getByRole('listitem').nth(1).locator('.badge')).toHaveCount(1)
+  await expect(steps.locator('.badge')).toHaveCount(1)
   await steps.getByRole('button', { name: 'Hide' }).click()
   await expect(steps).toHaveCount(0)
   await page.reload()
@@ -56,8 +59,10 @@ test('finishing every step brings a well-done message linking to their place on 
     progress: progress(['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order'])
   })
   await page.goto('/profile')
-  const card = page.getByRole('region', { name: "You're all set" })
-  await expect(card).toContainText("See where you stand on this week's leaderboard")
+  const card = page.getByRole('region', { name: '成功！' })
+  await expect(card).toContainText('Check out your badges, and keep practicing each day to climb the leaderboard')
+  // All earned badges in a line.
+  await expect(card.locator('.badge')).toHaveCount(4)
   await expect(card.getByRole('link', { name: 'See your place on the leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
   await card.getByRole('button', { name: 'Hide' }).click()
   await expect(card).toHaveCount(0)

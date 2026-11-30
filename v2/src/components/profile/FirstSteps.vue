@@ -3,13 +3,21 @@ import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TaskBox from '../TaskBox.vue'
+import BadgeSeal from '../BadgeSeal.vue'
+import { knownBadges } from '../../lib/badges'
 import DoneCount from './DoneCount.vue'
 import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/firstSteps'
 
 // The getting-started checklist under the name card (rules in lib/firstSteps.js).
 // Steps still to do have an arrow button to their page; done ones are ticked. Hidden for good
 // once all are done, or on this device with "Hide".
-const props = defineProps({ steps: { type: Array, required: true } })
+const props = defineProps({
+  steps: { type: Array, required: true },
+  badges: { type: Array, default: () => [] } // earned, from GET /progress
+})
+// Each done step shows its badge; the well-done message shows them all in a line.
+const earned = computed(() => knownBadges(props.badges))
+const hasBadge = (step) => step.done && step.badge && earned.value.includes(step.badge)
 const { t } = useI18n()
 
 const hidden = ref(hiddenHere())
@@ -39,6 +47,9 @@ function hide () {
       <h2 id="steps-title" class="steps__title">{{ t('firstStepsDoneTitle') }}</h2>
       <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>
     </div>
+    <div v-if="earned.length" class="steps__badges">
+      <BadgeSeal v-for="id in earned" :id="id" :key="id" />
+    </div>
     <div class="steps__item">
       <span class="steps__text">{{ t('firstStepsDoneBody') }}</span>
       <RouterLink class="steps__go" :to="{ name: 'leaderboard', hash: '#you' }" :aria-label="t('firstStepsDoneLink')">
@@ -55,6 +66,7 @@ function hide () {
       <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
         <TaskBox :done="step.done" />
         <span class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
+        <BadgeSeal v-if="hasBadge(step)" :id="step.badge" small />
         <!-- An arrow button for each step still to do (Emily, 2026-11-30). -->
         <RouterLink v-if="!step.done" class="steps__go" :to="step.to" :aria-label="t(`firstSteps_${step.id}`)">
           <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
@@ -102,5 +114,8 @@ function hide () {
   box-shadow: var(--shadow-hard);
 }
 .steps__go:active { transform: translate(2px, 2px); box-shadow: none; }
+/* One line of badges, even on a phone. */
+.steps__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
+.steps__badges :deep(.badge) { width: 4.25rem; }
 .steps__item--done .steps__text { color: var(--c-muted); text-decoration: line-through; }
 </style>
