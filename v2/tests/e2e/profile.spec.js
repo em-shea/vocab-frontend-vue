@@ -48,15 +48,10 @@ test.describe('profile', () => {
     await expect(cards.nth(0).getByRole('link', { name: 'Review' })).toHaveCount(0)
     // Yesterday's quiz doesn't count for today's word.
     await expect(cards.nth(0).getByText('done', { exact: true })).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: /Quizzes/ })).toContainText('0/2')
-
-    // Not yet done today, so the way to today's quiz; then the week, newest first.
-    // One quiz slot per list, each a button until that list's quiz is done.
-    await expect(page.locator('.slot').getByRole('link', { name: /^Take the HSK Level 1( 简)? quiz$/ }))
-      .toHaveAttribute('href', `/quiz?list_id=${HSK1}&date_range=14&ques=10`)
-    await expect(page.locator('.slot').getByRole('link', { name: /^Take the HSK Level 2( 繁)? quiz$/ })).toBeVisible()
-    // No list of past quizzes (Emily, 2026-11-29).
-    await expect(page.getByText('Past week')).toHaveCount(0)
+    // No Quizzes, Sentences or Stroke order boxes (Emily, 2026-11-30).
+    for (const name of ['Quizzes', 'Sentences', 'Stroke order']) {
+      await expect(page.getByRole('heading', { name, exact: true })).toHaveCount(0)
+    }
 
     for (const path of ['/user_activity', '/quizzes']) {
       const call = backend.api.find((c) => c.path === path)
@@ -83,19 +78,14 @@ test.describe('profile', () => {
     expect(top).toBeLessThan(150)
   })
 
-  test('a quiz taken today ticks off its word and counts towards the total', async ({ page }) => {
+  test('a quiz taken today ticks off its word', async ({ page }) => {
     await signedIn(page)
     await mockBackend(page, { userActivity: userActivity(), quizzes: [profileQuiz('q-today', daysAgo(0), 8, 10)] })
     await page.goto('/profile')
     const card = page.getByRole('article').first()
     await expect(card.getByText('done', { exact: true })).toHaveCount(1)
     await expect(card.locator('.taskbox--done')).toHaveCount(1)
-    await expect(page.getByRole('heading', { name: /Quizzes/ })).toContainText('1/1')
-    // The slot swaps its button for the score and a tick.
-    const slot = page.locator('.slot').first()
-    await expect(slot).toContainText('8 of 10')
-    await expect(slot.locator('.taskbox--done')).toHaveCount(1)
-    await expect(page.getByRole('link', { name: /^Take the .* quiz$/ })).toHaveCount(0)
+    await expect(card.getByRole('link', { name: /^Take the .* quiz$/ })).toHaveCount(0)
   })
 
   test('each word card follows its list\'s character set, and names say which', async ({ page }) => {
@@ -110,7 +100,7 @@ test.describe('profile', () => {
     await expect(cards.nth(0).locator('.hanzi').first()).toHaveText('爱护')
   })
 
-  test('the stroke order box counts today\'s words practised and lists earlier ones', async ({ page }) => {
+  test('stroke order practised today ticks off its word', async ({ page }) => {
     await signedIn(page)
     const ua = userActivity()
     const days = Object.keys(ua.activity).sort()
@@ -118,10 +108,8 @@ test.describe('profile', () => {
     if (days.length > 1) ua.activity[days.at(-2)].review_words.forEach((e) => { e.written = true })
     await mockBackend(page, { userActivity: ua })
     await page.goto('/profile')
-    const box = page.locator('section', { has: page.getByRole('heading', { name: /^Stroke order/ }) })
-    await expect(box).toContainText('1/1')
-    await expect(box.locator('.strokes__list .taskbox--done')).toHaveCount(1)
-    await expect(box.getByRole('link', { name: /^Practice the stroke order/ })).toHaveCount(0)
+    const card = page.getByRole('article').first()
+    await expect(card.locator('.taskbox--done')).toHaveCount(1)
   })
 
   test('your lists shows the share of each list seen and proficient', async ({ page }) => {
@@ -183,12 +171,9 @@ test.describe('profile', () => {
 
   test('if only the quiz history fails, the rest still shows', async ({ page }) => {
     await signedIn(page)
-    const backend = await mockBackend(page, { quizzesFails: true, quizzes: [profileQuiz('q1', daysAgo(2), 5, 5)] })
+    await mockBackend(page, { quizzesFails: true, quizzes: [profileQuiz('q1', daysAgo(2), 5, 5)] })
     await page.goto('/profile')
     await expect(page.getByRole('article')).toHaveCount(1)
-    await expect(page.getByRole('alert')).toContainText('We could not load your past quizzes.')
-    backend.quizzesFails = false
-    await page.getByRole('button', { name: 'Try again' }).click()
     await expect(page.getByRole('alert')).toHaveCount(0)
   })
 
@@ -222,12 +207,12 @@ test.describe('profile', () => {
     expect(await page.evaluate(() => Object.keys(localStorage).some((k) => k.endsWith('.idToken')))).toBe(false)
   })
 
-  test('the old /my-quizzes link opens the profile\'s quizzes, keeping its parameters', async ({ page }) => {
+  test('the old /my-quizzes link opens the profile, keeping its parameters', async ({ page }) => {
     await signedIn(page)
     await mockBackend(page, { quizzes: [profileQuiz('q1', daysAgo(1), 7, 10)] })
     await page.goto('/my-quizzes?char=traditional')
     await expect(page).toHaveURL((url) => url.pathname === '/profile' && url.searchParams.get('char') === 'traditional')
-    await expect(page.getByRole('heading', { name: /Quizzes/ })).toBeVisible()
+    await expect(page.getByRole('heading', { name: /^Today's words?$/ })).toBeVisible()
   })
 })
 
@@ -315,41 +300,13 @@ test.describe('profile settings', () => {
 })
 
 test.describe('daily sentences on the profile', () => {
-  test('hidden while practice sentences is switched off', async ({ page }) => {
-    const { signedIn: signIn, mockBackend: mock, sentencesSwitchedOff } = await import('./support/backend')
-    await signIn(page)
-    await sentencesSwitchedOff(page)
-    await mock(page)
-    await page.goto('/profile')
-    await expect(page.getByRole('heading', { name: 'Quizzes' })).toBeVisible()
-    await expect(page.getByRole('heading', { name: 'Sentences' })).toHaveCount(0)
-  })
-
-  test('switched on, lists today\'s words with their sentences', async ({ page }) => {
+  test('a sentence written for today\'s word ticks it off', async ({ page }) => {
     const { signedIn: signIn, mockBackend: mock, sentencesSwitchedOn, ACTIVITY } = await import('./support/backend')
     await signIn(page)
     await sentencesSwitchedOn(page)
-    // A list sends one word a day; keep only the word that has a sentence.
     const day = ACTIVITY['2026-11-20']
     await mock(page, { activity: { ...ACTIVITY, '2026-11-20': { ...day, review_words: day.review_words.filter((e) => e.sentence) } } })
     await page.goto('/profile')
-    const box = page.locator('section', { has: page.getByRole('heading', { name: /Sentences/ }) })
-    await expect(box).toContainText('请爱护你的书。')
-    await expect(box).toContainText('1/1')
     await expect(page.getByRole('article').first().getByText('done', { exact: true })).toHaveCount(1)
-    await expect(box.getByRole('link', { name: /^Write a sentence/ })).toHaveCount(0)
-    await expect(box.getByRole('link', { name: 'Edit your sentence for 爱护' })).toHaveAttribute('href', `/sentences?list_id=${HSK1}`)
-  })
-
-  test('switched on, a word without a sentence invites one', async ({ page }) => {
-    const { signedIn: signIn, mockBackend: mock, sentencesSwitchedOn, ACTIVITY } = await import('./support/backend')
-    await signIn(page)
-    await sentencesSwitchedOn(page)
-    await mock(page, { activity: ACTIVITY })
-    await page.goto('/profile')
-    const box = page.locator('section', { has: page.getByRole('heading', { name: /Sentences/ }) })
-    await expect(box).toContainText('0/1')
-    await expect(box.getByRole('link', { name: 'Write a sentence for 朋友' })).toHaveAttribute('href', /\/sentences\?list_id=/)
-    await expect(box.getByRole('link', { name: 'Your sentences' })).toHaveAttribute('href', '/sentences')
   })
 })

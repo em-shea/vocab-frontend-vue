@@ -69,7 +69,7 @@ test('profile links to the leaderboard under the streak', async ({ page }) => {
   await signedIn(page)
   await mockBackend(page)
   await page.goto('/profile')
-  await page.getByRole('link', { name: 'Leaderboard' }).click()
+  await page.getByRole('link', { name: 'Leaderboard', exact: true }).click()
   await expect(page).toHaveURL(/\/leaderboard$/)
 })
 

@@ -6,8 +6,8 @@ import TaskBox from '../TaskBox.vue'
 import DoneCount from './DoneCount.vue'
 import { allDone, hiddenHere, hideHere } from '../../lib/firstSteps'
 
-// The first-steps checklist under the name card (rules in lib/firstSteps.js).
-// Steps still to do link to their page; done ones are ticked. Hidden for good
+// The getting-started checklist under the name card (rules in lib/firstSteps.js).
+// Steps still to do have an arrow button to their page; done ones are ticked. Hidden for good
 // once all are done, or on this device with "Hide".
 const props = defineProps({ steps: { type: Array, required: true } })
 const { t } = useI18n()
@@ -31,8 +31,11 @@ function hide () {
     <ol class="steps__list">
       <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
         <TaskBox :done="step.done" />
-        <span v-if="step.done" class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
-        <RouterLink v-else class="steps__text" :to="step.to">{{ t(`firstSteps_${step.id}`) }}</RouterLink>
+        <span class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
+        <!-- An arrow button for each step still to do (Emily, 2026-11-30). -->
+        <RouterLink v-if="!step.done" class="steps__go" :to="step.to" :aria-label="t(`firstSteps_${step.id}`)">
+          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
+        </RouterLink>
       </li>
     </ol>
   </section>
@@ -62,5 +65,19 @@ function hide () {
 }
 .steps__list { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
 .steps__item { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body-lg); }
+.steps__text { flex: 1; min-width: 0; }
+.steps__go {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  width: 2.5rem;
+  height: 2.5rem;
+  color: var(--c-on-button);
+  background-color: var(--c-button);
+  border: var(--bw-rule) solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+}
+.steps__go:active { transform: translate(2px, 2px); box-shadow: none; }
 .steps__item--done .steps__text { color: var(--c-muted); text-decoration: line-through; }
 </style>

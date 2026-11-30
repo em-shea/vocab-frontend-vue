@@ -12,9 +12,6 @@ import AppButton from '../components/AppButton.vue'
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
 import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
-import ProfileQuizzes from '../components/profile/ProfileQuizzes.vue'
-import ProfileSentences from '../components/profile/ProfileSentences.vue'
-import ProfileStrokes from '../components/profile/ProfileStrokes.vue'
 import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
@@ -28,7 +25,7 @@ import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
 import { usePreferencesStore } from '../stores/preferences'
 import { useVocabListsStore } from '../stores/vocabLists'
-import { latestWords, quizHistory, wordProgress, progressCount } from '../lib/profile'
+import { latestWords, quizHistory, wordProgress } from '../lib/profile'
 
 // The signed-in learner's page: who they are, today's word from each list
 // they take, and their quizzes. Where sign-in lands.
@@ -124,17 +121,11 @@ function signOut () {
 }
 
 const subscriptions = computed(() => user.value?.subscriptions ?? [])
-// Daily sentences show on the profile only while the feature is switched on.
-const sentencesOn = SENTENCES_ENABLED
-
 const words = computed(() => latestWords(user.value?.activity, subscriptions.value))
-// Each word invites a quiz and a sentence; the cards tick them off and the
-// side boxes count them.
+// Each word invites a quiz, a sentence and stroke order; the cards tick them
+// off. The Quizzes, Sentences and Stroke order boxes beside them were dropped
+// (Emily, 2026-11-30): the word cards and Getting started cover them.
 const progress = computed(() => wordProgress(words.value, quizzes.value, user.value?.activity))
-const quizCount = computed(() => progressCount(progress.value, 'quiz'))
-const sentenceCount = computed(() => progressCount(progress.value, 'sentence'))
-const strokeCount = computed(() => progressCount(progress.value, 'written'))
-const strokesOn = WRITING_ENABLED
 
 // First steps for a new learner (Emily, 2026-11-30): name and public profile,
 // then each kind of practice. Ticks come from the badges on GET /progress.
@@ -195,17 +186,6 @@ function rawListName (id) {
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
         </div>
-        <div class="profile__side">
-          <ProfileQuizzes
-            :count="quizCount"
-            :status="quizStatus"
-            :progress="progress"
-            :list-name="listName"
-            @retry="loadQuizzes"
-          />
-          <ProfileSentences v-if="sentencesOn" :progress="progress" :count="sentenceCount" :activity="user?.activity" :subscriptions="subscriptions" />
-          <ProfileStrokes v-if="strokesOn" :progress="progress" :count="strokeCount" :subscriptions="subscriptions" />
-        </div>
         <!-- Your lists at the foot of the page, after the activities (Emily, 2026-11-23). -->
         <ProfileLists class="profile__lists" :rows="progressList" :rule="rule" :status="progressStatus" :list-name="listName" @retry="loadProgress" />
       </template>
@@ -215,11 +195,11 @@ function rawListName (id) {
 
 <style scoped>
 /* The name card (with the account links) on top; then, on a phone, words and
-   the side boxes in turn, and on a wide screen side by side. */
+   your lists in turn, and on a wide screen side by side. */
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'head' 'words' 'side' 'lists';
+  grid-template-areas: 'head' 'words' 'lists';
   gap: var(--s-12);
   width: 100%;
   max-width: 64rem;
@@ -233,15 +213,12 @@ function rawListName (id) {
 /* Profile cards: a dark thin border and no shadow; only the streak card keeps
    the heavy border and shadow, so it stands out (Emily, 2026-11-24). */
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
-.profile__side { grid-area: side; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 
 @media (min-width: 860px) {
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    /* Your lists sits under today's words, beside the taller side column, so
-       there's no gap under the words (Emily, 2026-11-24). */
-    grid-template-areas: 'head head' 'words side' 'lists side';
-    grid-template-rows: auto auto 1fr;
+    /* Your lists beside today's words, now the side boxes are gone (2026-11-30). */
+    grid-template-areas: 'head head' 'words lists';
     column-gap: var(--s-8);
     row-gap: var(--s-8);
   }
