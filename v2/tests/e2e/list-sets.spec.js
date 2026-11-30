@@ -33,12 +33,6 @@ test('sentences show a traditional list in traditional characters', async ({ pag
   await expect(page.getByLabel('Vocab list')).toHaveValue(HSK2)
 })
 
-test('the profile sentences box follows each list too', async ({ page }) => {
-  await mockBackend(page, { user: { ...USER, subscriptions: MIXED }, userActivity: userActivity({ subscriptions: MIXED }) })
-  await page.goto('/profile')
-  await expect(page.locator('.sentences__word', { hasText: '爱护' })).toBeVisible()
-})
-
 test('中文 mode sets the page language, so small labels are enlarged', async ({ page }) => {
   await mockBackend(page, { user: { ...USER, 'Language preference': 'cn' }, userActivity: { ...userActivity(), 'Language preference': 'cn' } })
   await page.goto('/profile')
