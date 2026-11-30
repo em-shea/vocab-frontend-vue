@@ -180,8 +180,12 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
-          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" :handle="user?.public_handle || null" />
           <InstallPrompt :ready="finishedSomething" />
+        </div>
+        <!-- Getting started: under the streak on a phone, beside today's word on
+             a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
+        <div class="profile__steps">
+          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" :handle="user?.public_handle || null" />
         </div>
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
@@ -199,7 +203,7 @@ function rawListName (id) {
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'head' 'words' 'lists';
+  grid-template-areas: 'head' 'steps' 'words' 'lists';
   gap: var(--s-12);
   width: 100%;
   max-width: 64rem;
@@ -210,6 +214,10 @@ function rawListName (id) {
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__lists { grid-area: lists; min-width: 0; align-self: start; }
+.profile__steps { grid-area: steps; min-width: 0; align-self: start; }
+/* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */
+.profile__steps:empty { display: none; }
+.profile:has(> .profile__steps:empty) { grid-template-areas: 'head' 'words' 'lists'; }
 /* Profile cards: a dark thin border and no shadow; only the streak card keeps
    the heavy border and shadow, so it stands out (Emily, 2026-11-24). */
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
@@ -217,12 +225,20 @@ function rawListName (id) {
 @media (min-width: 860px) {
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    /* Your lists beside today's words, now the side boxes are gone (2026-11-30). */
-    grid-template-areas: 'head head' 'words lists';
+    /* Your lists beside today's words; Getting started tops that narrow column
+       (Emily, 2026-11-30). */
+    grid-template-areas: 'head head' 'words steps' 'words lists';
+    grid-template-rows: auto auto 1fr;
     column-gap: var(--s-8);
     row-gap: var(--s-8);
   }
+  /* No Getting started card: no empty row, so Your lists lines up with today's word. */
+  .profile:has(> .profile__steps:empty) {
+    grid-template-areas: 'head head' 'words lists';
+    grid-template-rows: auto 1fr;
+  }
 }
+
 
 .profile__state {
   display: flex;

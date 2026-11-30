@@ -86,3 +86,26 @@ test('on a phone, the badges never make the page scroll sideways', async ({ page
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   }
 })
+
+test('on a wide screen it sits in the narrow column, above Your lists', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
+  await page.goto('/profile')
+  const card = await page.getByRole('region', { name: /Getting started/ }).boundingBox()
+  const word = await page.getByRole('heading', { name: /^Today's words?$/ }).boundingBox()
+  const lists = await page.getByRole('heading', { name: 'Your lists' }).boundingBox()
+  expect(card.x).toBeGreaterThan(word.x + word.width)
+  expect(card.width).toBeLessThan(1280 / 2)
+  expect(card.y).toBeLessThan(lists.y)
+})
+
+test('hidden on a wide screen, Your lists lines up with today\'s word', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 })
+  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsHidden', '1'))
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
+  await page.goto('/profile')
+  const lists = page.getByRole('heading', { name: 'Your lists' })
+  await expect(lists).toBeVisible()
+  const word = await page.getByRole('heading', { name: /^Today's words?$/ }).boundingBox()
+  expect(Math.abs((await lists.boundingBox()).y - word.y)).toBeLessThan(2)
+})
