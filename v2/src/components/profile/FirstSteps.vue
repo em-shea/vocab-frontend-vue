@@ -120,5 +120,10 @@ function hide () {
 .steps__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; font-size: var(--t-base); }
 .steps__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .steps__badges :deep(.badge) { width: 4.25rem; }
+/* Keep the hover explanations of badges at the card's edges on screen: the
+   first opens rightward, the last and the checklist's (right-hand) badges leftward. */
+.steps__badges :deep(.badge:first-child .badge__why) { left: 0; transform: none; }
+.steps__badges :deep(.badge:last-child .badge__why),
+.steps__item :deep(.badge__why) { left: auto; right: 0; transform: none; }
 .steps__item--done .steps__text { color: var(--c-muted); text-decoration: line-through; }
 </style>

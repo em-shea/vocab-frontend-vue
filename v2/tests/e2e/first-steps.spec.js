@@ -75,3 +75,14 @@ test('seeing the unfinished list marks it seen on this device', async ({ page })
   await expect(page.getByRole('region', { name: /Getting started/ })).toBeVisible()
   expect(await page.evaluate(() => localStorage.getItem('hhtt.firstStepsSeen'))).toBe('1')
 })
+
+test('on a phone, the badges never make the page scroll sideways', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', '1'))
+  for (const badges of [['new_user', 'first_quiz', 'first_sentence'], ['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order']]) {
+    await mockBackend(page, { userActivity: { ...userActivity(), public_profile: badges.length === 4, public_handle: 'k7mq2xpa' }, quizzes: [], progress: progress(badges) })
+    await page.goto('/profile')
+    await expect(page.locator('section.steps')).toBeVisible()
+    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
+  }
+})
