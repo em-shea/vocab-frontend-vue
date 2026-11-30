@@ -320,7 +320,7 @@ export default {
   "firstSteps_sentence": "用学过的词造个句子",
   "firstSteps_write": "练习笔顺",
   "firstStepsDoneTitle": "成功！",
-  "firstStepsDoneBody": "看看你获得的徽章，每天坚持练习，提升你在排行榜上的排名",
+  "firstStepsDoneBody": "看看你获得的徽章，每天坚持练习，提升你在排行榜上的排名。",
   "firstStepsDoneProfile": "我的个人资料",
   "firstStepsDoneLink": "排行榜",
   "installTitle": "安装应用",

@@ -4,6 +4,7 @@ import { useI18n } from 'vue-i18n'
 
 import TaskBox from '../TaskBox.vue'
 import BadgeSeal from '../BadgeSeal.vue'
+import AppButton from '../AppButton.vue'
 import { knownBadges } from '../../lib/badges'
 import DoneCount from './DoneCount.vue'
 import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/firstSteps'
@@ -53,10 +54,10 @@ function hide () {
     </div>
     <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
     <!-- Links to their public profile and their row on the leaderboard (Emily, 2026-11-30). -->
-    <p class="steps__links">
-      <RouterLink v-if="handle" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</RouterLink>
-      <RouterLink :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</RouterLink>
-    </p>
+    <div class="steps__links">
+      <AppButton v-if="handle" as="RouterLink" variant="primary" shape="sm" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</AppButton>
+      <AppButton as="RouterLink" variant="primary" shape="sm" :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</AppButton>
+    </div>
   </section>
   <section v-else-if="mode === 'list'" class="steps" aria-labelledby="steps-title">
     <div class="steps__top">
@@ -117,7 +118,9 @@ function hide () {
 .steps__go:active { transform: translate(2px, 2px); box-shadow: none; }
 /* One line of badges, even on a phone. */
 .steps--done .steps__text { margin: 0; font-size: var(--t-body-lg); }
-.steps__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; font-size: var(--t-base); }
+/* Two equal buttons side by side, phone included. */
+.steps__links { display: grid; grid-template-columns: repeat(2, minmax(0, max-content)); gap: var(--s-4); }
+.steps__links > * { justify-content: center; }
 .steps__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .steps__badges :deep(.badge) { width: 4.25rem; }
 /* Keep the hover explanations of badges at the card's edges on screen: the

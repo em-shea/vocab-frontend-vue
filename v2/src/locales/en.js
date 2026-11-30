@@ -321,7 +321,7 @@ export default {
   "firstSteps_sentence": "Write a sentence with one of your words",
   "firstSteps_write": "Practice stroke order",
   "firstStepsDoneTitle": "成功！",
-  "firstStepsDoneBody": "Check out your badges, and keep practicing each day to climb the leaderboard",
+  "firstStepsDoneBody": "Check out your badges, and keep practicing each day to climb the leaderboard.",
   "firstStepsDoneProfile": "Your profile",
   "firstStepsDoneLink": "Leaderboard",
   "installTitle": "Install the app",

@@ -60,7 +60,7 @@ test('finishing every step brings a well-done message linking to their place on 
   })
   await page.goto('/profile')
   const card = page.getByRole('region', { name: '成功！' })
-  await expect(card).toContainText('Check out your badges, and keep practicing each day to climb the leaderboard')
+  await expect(card).toContainText('Check out your badges, and keep practicing each day to climb the leaderboard.')
   // All earned badges in a line.
   await expect(card.locator('.badge')).toHaveCount(4)
   await expect(card.getByRole('link', { name: 'Leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
