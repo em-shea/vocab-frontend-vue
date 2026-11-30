@@ -18,6 +18,8 @@ import ProfileStrokes from '../components/profile/ProfileStrokes.vue'
 import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
+import FirstSteps from '../components/profile/FirstSteps.vue'
+import { firstSteps } from '../lib/firstSteps'
 import { hasFinishedTask } from '../lib/install'
 import { progressRows, proficientRule } from '../lib/progress'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
@@ -134,6 +136,16 @@ const sentenceCount = computed(() => progressCount(progress.value, 'sentence'))
 const strokeCount = computed(() => progressCount(progress.value, 'written'))
 const strokesOn = WRITING_ENABLED
 
+// First steps for a new learner (Emily, 2026-11-30): name and public profile,
+// then each kind of practice. Ticks come from the badges on GET /progress.
+const steps = computed(() => firstSteps({
+  user: user.value,
+  badges: progressBody.value?.badges,
+  quizzes: quizzes.value,
+  sentencesOn: SENTENCES_ENABLED,
+  writingOn: WRITING_ENABLED
+}))
+
 // Ask to install only once something has been finished (Emily, 2026-11-24).
 const finishedSomething = computed(() => hasFinishedTask(quizzes.value, user.value?.activity))
 
@@ -177,6 +189,7 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
+          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" />
           <InstallPrompt :ready="finishedSomething" />
         </div>
         <div class="profile__words">

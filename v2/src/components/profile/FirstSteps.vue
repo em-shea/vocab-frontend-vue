@@ -1,0 +1,66 @@
+<script setup>
+import { computed, ref } from 'vue'
+import { useI18n } from 'vue-i18n'
+
+import TaskBox from '../TaskBox.vue'
+import DoneCount from './DoneCount.vue'
+import { allDone, hiddenHere, hideHere } from '../../lib/firstSteps'
+
+// The first-steps checklist under the name card (rules in lib/firstSteps.js).
+// Steps still to do link to their page; done ones are ticked. Hidden for good
+// once all are done, or on this device with "Hide".
+const props = defineProps({ steps: { type: Array, required: true } })
+const { t } = useI18n()
+
+const hidden = ref(hiddenHere())
+const shown = computed(() => !hidden.value && props.steps.length > 0 && !allDone(props.steps))
+const count = computed(() => ({ done: props.steps.filter((s) => s.done).length, total: props.steps.length }))
+
+function hide () {
+  hideHere()
+  hidden.value = true
+}
+</script>
+
+<template>
+  <section v-if="shown" class="steps" aria-labelledby="steps-title">
+    <div class="steps__top">
+      <h2 id="steps-title" class="steps__title">{{ t('firstStepsTitle') }}<DoneCount :count="count" /></h2>
+      <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>
+    </div>
+    <ol class="steps__list">
+      <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
+        <TaskBox :done="step.done" />
+        <span v-if="step.done" class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
+        <RouterLink v-else class="steps__text" :to="step.to">{{ t(`firstSteps_${step.id}`) }}</RouterLink>
+      </li>
+    </ol>
+  </section>
+</template>
+
+<style scoped>
+.steps {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  padding: var(--s-6);
+  background-color: var(--c-panel);
+  border: var(--bw-rule) solid var(--c-ink);
+}
+.steps__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.steps__title { margin: 0; font-size: var(--t-lg); }
+.steps__hide {
+  padding: var(--s-2);
+  font: inherit;
+  font-size: var(--t-base);
+  color: var(--c-muted);
+  background: none;
+  border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
+.steps__list { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
+.steps__item { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body-lg); }
+.steps__item--done .steps__text { color: var(--c-muted); text-decoration: line-through; }
+</style>

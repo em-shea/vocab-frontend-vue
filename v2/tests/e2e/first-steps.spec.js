@@ -1,0 +1,48 @@
+import { test, expect } from '@playwright/test'
+import { mockBackend, signedIn, userActivity, streakFixture, HSK1 } from './support/backend'
+
+// The first-steps checklist on the profile (Emily, 2026-11-30).
+const progress = (badges) => ({
+  lists: [{ list_id: HSK1, total: 150, seen: 48, proficient: 6 }],
+  proficient_rule: { min_quiz_answers: 2, min_quiz_accuracy: 0.8, sentence: true, stroke_order: true, quizzes_only_before: '2026-11-23' },
+  streak: streakFixture(),
+  badges
+})
+
+test.beforeEach(async ({ page }) => { await signedIn(page) })
+
+test('a new learner sees four steps, each linking to its page', async ({ page }) => {
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
+  await page.goto('/profile')
+  const steps = page.getByRole('region', { name: /First steps/ })
+  await expect(steps).toBeVisible()
+  await expect(steps.getByRole('listitem')).toHaveCount(4)
+  await expect(steps.getByText('0/4')).toBeVisible()
+  await steps.getByRole('link', { name: 'Take a quiz' }).click()
+  await expect(page).toHaveURL(/\/quiz/)
+})
+
+test('badges tick steps off, and Hide keeps it away on this device', async ({ page }) => {
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user', 'first_quiz']) })
+  await page.goto('/profile')
+  const steps = page.getByRole('region', { name: /First steps/ })
+  await expect(steps.getByText('1/4')).toBeVisible()
+  await expect(steps.getByRole('link', { name: 'Take a quiz' })).toHaveCount(0)
+  await steps.getByRole('button', { name: 'Hide' }).click()
+  await expect(steps).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByRole('heading', { name: /Today's words?/ })).toBeVisible()
+  await expect(page.getByRole('region', { name: /First steps/ })).toHaveCount(0)
+})
+
+test('gone once every step is done', async ({ page }) => {
+  const activity = { ...userActivity(), public_profile: true }
+  await mockBackend(page, {
+    userActivity: activity,
+    quizzes: [],
+    progress: progress(['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order'])
+  })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: /Today's words?/ })).toBeVisible()
+  await expect(page.getByRole('region', { name: /First steps/ })).toHaveCount(0)
+})
