@@ -54,7 +54,7 @@ test('finishing every step brings a well-done message linking to their place on 
   // Seen unfinished on this device earlier, now all done.
   await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', '1'))
   await mockBackend(page, {
-    userActivity: { ...userActivity(), public_profile: true },
+    userActivity: { ...userActivity(), public_profile: true, public_handle: 'k7mq2xpa' },
     quizzes: [],
     progress: progress(['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order'])
   })
@@ -63,7 +63,8 @@ test('finishing every step brings a well-done message linking to their place on 
   await expect(card).toContainText('Check out your badges, and keep practicing each day to climb the leaderboard')
   // All earned badges in a line.
   await expect(card.locator('.badge')).toHaveCount(4)
-  await expect(card.getByRole('link', { name: 'See your place on the leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
+  await expect(card.getByRole('link', { name: 'Leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
+  await expect(card.getByRole('link', { name: 'Your profile' })).toHaveAttribute('href', '/u/k7mq2xpa')
   await card.getByRole('button', { name: 'Hide' }).click()
   await expect(card).toHaveCount(0)
 })

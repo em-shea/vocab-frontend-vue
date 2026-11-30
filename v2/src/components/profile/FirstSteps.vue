@@ -13,7 +13,8 @@ import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/fir
 // once all are done, or on this device with "Hide".
 const props = defineProps({
   steps: { type: Array, required: true },
-  badges: { type: Array, default: () => [] } // earned, from GET /progress
+  badges: { type: Array, default: () => [] }, // earned, from GET /progress
+  handle: { type: String, default: null } // public profile handle, for the link
 })
 // Each done step shows its badge; the well-done message shows them all in a line.
 const earned = computed(() => knownBadges(props.badges))
@@ -50,12 +51,12 @@ function hide () {
     <div v-if="earned.length" class="steps__badges">
       <BadgeSeal v-for="id in earned" :id="id" :key="id" />
     </div>
-    <div class="steps__item">
-      <span class="steps__text">{{ t('firstStepsDoneBody') }}</span>
-      <RouterLink class="steps__go" :to="{ name: 'leaderboard', hash: '#you' }" :aria-label="t('firstStepsDoneLink')">
-        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
-      </RouterLink>
-    </div>
+    <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
+    <!-- Links to their public profile and their row on the leaderboard (Emily, 2026-11-30). -->
+    <p class="steps__links">
+      <RouterLink v-if="handle" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</RouterLink>
+      <RouterLink :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</RouterLink>
+    </p>
   </section>
   <section v-else-if="mode === 'list'" class="steps" aria-labelledby="steps-title">
     <div class="steps__top">
@@ -115,6 +116,8 @@ function hide () {
 }
 .steps__go:active { transform: translate(2px, 2px); box-shadow: none; }
 /* One line of badges, even on a phone. */
+.steps--done .steps__text { margin: 0; font-size: var(--t-body-lg); }
+.steps__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-6); margin: 0; font-size: var(--t-base); }
 .steps__badges { display: flex; flex-wrap: wrap; gap: var(--s-2); }
 .steps__badges :deep(.badge) { width: 4.25rem; }
 .steps__item--done .steps__text { color: var(--c-muted); text-decoration: line-through; }

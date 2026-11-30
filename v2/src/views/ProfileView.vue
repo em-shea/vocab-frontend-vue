@@ -180,7 +180,7 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
-          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
+          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" :handle="user?.public_handle || null" />
           <InstallPrompt :ready="finishedSomething" />
         </div>
         <div class="profile__words">
