@@ -1,10 +1,10 @@
 <script setup>
-import { computed, ref } from 'vue'
+import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TaskBox from '../TaskBox.vue'
 import DoneCount from './DoneCount.vue'
-import { allDone, hiddenHere, hideHere } from '../../lib/firstSteps'
+import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/firstSteps'
 
 // The getting-started checklist under the name card (rules in lib/firstSteps.js).
 // Steps still to do have an arrow button to their page; done ones are ticked. Hidden for good
@@ -13,7 +13,18 @@ const props = defineProps({ steps: { type: Array, required: true } })
 const { t } = useI18n()
 
 const hidden = ref(hiddenHere())
-const shown = computed(() => !hidden.value && props.steps.length > 0 && !allDone(props.steps))
+const seen = ref(seenHere())
+const done = computed(() => props.steps.length > 0 && allDone(props.steps))
+// The list while there is something to do; once all is done, the well-done
+// message, but only for someone who saw the list unfinished on this device.
+const mode = computed(() => {
+  if (hidden.value || !props.steps.length) return 'none'
+  if (!done.value) return 'list'
+  return seen.value ? 'done' : 'none'
+})
+watchEffect(() => {
+  if (mode.value === 'list' && !seen.value) { markSeen(); seen.value = true }
+})
 const count = computed(() => ({ done: props.steps.filter((s) => s.done).length, total: props.steps.length }))
 
 function hide () {
@@ -23,7 +34,19 @@ function hide () {
 </script>
 
 <template>
-  <section v-if="shown" class="steps" aria-labelledby="steps-title">
+  <section v-if="mode === 'done'" class="steps steps--done" aria-labelledby="steps-title">
+    <div class="steps__top">
+      <h2 id="steps-title" class="steps__title">{{ t('firstStepsDoneTitle') }}</h2>
+      <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>
+    </div>
+    <div class="steps__item">
+      <span class="steps__text">{{ t('firstStepsDoneBody') }}</span>
+      <RouterLink class="steps__go" :to="{ name: 'leaderboard', hash: '#you' }" :aria-label="t('firstStepsDoneLink')">
+        <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
+      </RouterLink>
+    </div>
+  </section>
+  <section v-else-if="mode === 'list'" class="steps" aria-labelledby="steps-title">
     <div class="steps__top">
       <h2 id="steps-title" class="steps__title">{{ t('firstStepsTitle') }}<DoneCount :count="count" /></h2>
       <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>

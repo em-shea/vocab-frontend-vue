@@ -3,9 +3,13 @@
 // practice. Each practice step ticks off with its badge (GET /progress
 // `badges`, the same rules as public profiles), so it counts all-time activity.
 // Until the backend returns badges, the last ten days of activity stand in.
-// Gone once every step is done, or when hidden on this device.
+// Once every step is done, a well-done message with a link to the learner's
+// place on the leaderboard, until hidden (Emily, 2026-11-30).
 
 const HIDDEN_KEY = 'hhtt.firstStepsHidden'
+// Set once the unfinished checklist has been shown here, so finishing it brings
+// a well-done message, but someone who had already done everything never sees it.
+const SEEN_KEY = 'hhtt.firstStepsSeen'
 
 function recent (activity, test) {
   return Object.values(activity ?? {}).some((day) => (day?.review_words ?? []).some(test))
@@ -40,6 +44,14 @@ export const allDone = (steps) => steps.every((s) => s.done)
 
 export function hiddenHere () {
   try { return localStorage.getItem(HIDDEN_KEY) === '1' } catch { return false }
+}
+
+export function seenHere () {
+  try { return localStorage.getItem(SEEN_KEY) === '1' } catch { return false }
+}
+
+export function markSeen () {
+  try { localStorage.setItem(SEEN_KEY, '1') } catch { /* private mode */ }
 }
 
 export function hideHere () {

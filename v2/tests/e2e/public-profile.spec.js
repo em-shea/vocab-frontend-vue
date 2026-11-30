@@ -94,3 +94,13 @@ test.skip("Mondays show last week's top 3", async ({ page }) => {
   await expect(page.getByRole('heading', { name: "Last week's top 3" })).toBeVisible()
   await expect(page.getByText('No one is on the leaderboard yet this week.')).toBeVisible()
 })
+
+test('/leaderboard#you marks and scrolls to the learner\'s own row', async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 500 })
+  await signedIn(page)
+  await mockBackend(page, { user: { ...USER, public_profile: true, public_handle: 'k7mq2xpa' } })
+  await page.goto('/leaderboard#you')
+  const me = page.locator('#you')
+  await expect(me).toContainText('林冲')
+  await expect(me).toBeInViewport()
+})

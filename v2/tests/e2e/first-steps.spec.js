@@ -35,7 +35,7 @@ test('badges tick steps off, and Hide keeps it away on this device', async ({ pa
   await expect(page.getByRole('region', { name: /Getting started/ })).toHaveCount(0)
 })
 
-test('gone once every step is done', async ({ page }) => {
+test('an existing learner who has done everything never sees it', async ({ page }) => {
   const activity = { ...userActivity(), public_profile: true }
   await mockBackend(page, {
     userActivity: activity,
@@ -45,4 +45,27 @@ test('gone once every step is done', async ({ page }) => {
   await page.goto('/profile')
   await expect(page.getByRole('heading', { name: /Today's words?/ })).toBeVisible()
   await expect(page.getByRole('region', { name: /Getting started/ })).toHaveCount(0)
+})
+
+test('finishing every step brings a well-done message linking to their place on the leaderboard', async ({ page }) => {
+  // Seen unfinished on this device earlier, now all done.
+  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', '1'))
+  await mockBackend(page, {
+    userActivity: { ...userActivity(), public_profile: true },
+    quizzes: [],
+    progress: progress(['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order'])
+  })
+  await page.goto('/profile')
+  const card = page.getByRole('region', { name: "You're all set" })
+  await expect(card).toContainText("See where you stand on this week's leaderboard")
+  await expect(card.getByRole('link', { name: 'See your place on the leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
+  await card.getByRole('button', { name: 'Hide' }).click()
+  await expect(card).toHaveCount(0)
+})
+
+test('seeing the unfinished list marks it seen on this device', async ({ page }) => {
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
+  await page.goto('/profile')
+  await expect(page.getByRole('region', { name: /Getting started/ })).toBeVisible()
+  expect(await page.evaluate(() => localStorage.getItem('hhtt.firstStepsSeen'))).toBe('1')
 })
