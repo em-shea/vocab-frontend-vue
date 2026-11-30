@@ -321,7 +321,7 @@ export default {
   "firstSteps_write": "练习笔顺",
   "firstStepsDoneTitle": "新手任务完成！",
   "firstStepsDoneBody": "看看你在本周排行榜上排第几",
-  "firstStepsDoneLink": "查看我的排名",
+  "firstStepsDoneLink": "查看我在排行榜上的排名",
   "installTitle": "安装应用",
   "installBody": "从主屏幕打开好好天天，还能通过通知收到今日词语。",
   "installIos": "点“分享”，再点“添加到主屏幕”。从主屏幕打开后，还能通过通知收到今日词语。",
