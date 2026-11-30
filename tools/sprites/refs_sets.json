@@ -1,0 +1,2 @@
+{"_doc": "Body-type reference sets: poster figure numbers from output/refs/index.png. generate.py style --set <name> places each output/refs/ref-<n>.png on the style canvas (48 px by default). Chosen 18 Nov; women swapped to calm standing figures the same day.",
+ "standard": [19, 11, 4], "bulky": [10, 11], "lean": [17, 3, 13], "women": [1, 2, 5]}

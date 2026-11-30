@@ -1,0 +1,192 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>Suikoden picker</title>
+<style>
+  :root { --bg:#f4f0e6; --panel:#fffdf8; --ink:#1f1d1a; --muted:#7a7266; --line:#e2dccf; --accent:#a5482a; --ok:#3f7a4a; }
+  * { box-sizing: border-box; }
+  body { margin:0; font:14px/1.4 system-ui, sans-serif; color:var(--ink); background:var(--bg); display:grid; grid-template-columns: 260px 1fr; height:100vh; }
+  aside { border-right:1px solid var(--line); background:var(--panel); display:flex; flex-direction:column; min-height:0; }
+  aside header { padding:14px 14px 10px; border-bottom:1px solid var(--line); }
+  aside h1 { font-size:15px; margin:0 0 6px; }
+  .progress { height:6px; background:var(--line); border-radius:3px; overflow:hidden; margin:6px 0 10px; }
+  .progress div { height:100%; background:var(--ok); transition:width .2s; }
+  .filters { display:flex; gap:4px; flex-wrap:wrap; }
+  .filters button { font:inherit; font-size:12px; border:1px solid var(--line); background:#fff; border-radius:12px; padding:2px 9px; cursor:pointer; }
+  .filters button.on { background:var(--ink); color:#fff; border-color:var(--ink); }
+  ul { list-style:none; margin:0; padding:6px 0; overflow:auto; flex:1; }
+  li { padding:5px 14px; cursor:pointer; display:flex; gap:8px; align-items:center; }
+  li:hover { background:#f3eee2; }
+  li.cur { background:#ebe4d3; font-weight:600; }
+  li .dot { width:9px; height:9px; border-radius:50%; border:1.5px solid var(--muted); flex:none; }
+  li.done .dot { background:var(--ok); border-color:var(--ok); }
+  li .n { margin-left:auto; color:var(--muted); font-size:12px; font-weight:400; }
+  main { overflow:auto; padding:22px 28px 40px; }
+  .top { display:flex; align-items:baseline; gap:14px; flex-wrap:wrap; }
+  .top h2 { margin:0; font-size:24px; }
+  .top .jp { color:var(--muted); }
+  .nav { margin-left:auto; display:flex; gap:6px; }
+  .nav button, .clear { font:inherit; border:1px solid var(--line); background:#fff; border-radius:6px; padding:4px 10px; cursor:pointer; }
+  .hint { color:var(--muted); font-size:12px; margin:6px 0 18px; }
+  .opts { display:flex; gap:18px; flex-wrap:wrap; align-items:flex-start; }
+  .opt { background:var(--panel); border:2px solid var(--line); border-radius:8px; padding:10px; cursor:pointer; position:relative; max-width:100%; }
+  .opt:hover { border-color:#c9bfa9; }
+  .opt.sel { border-color:var(--ok); box-shadow:0 0 0 3px #3f7a4a33; }
+  .opt img { height:min(62vh, 640px); max-width:100%; object-fit:contain; display:block; image-rendering:auto; }
+  .opt .key { position:absolute; top:14px; left:14px; background:#000a; color:#fff; border-radius:4px; padding:0 6px; font-size:12px; }
+  .opt.sel .key { background:var(--ok); }
+  .meta { font-size:12px; color:var(--muted); margin-top:8px; max-width:520px; }
+  .tag { display:inline-block; font-size:11px; border-radius:3px; padding:0 5px; margin:0 4px 3px 0; background:#2b2925; color:#fff; }
+  .tag.alt { background:var(--accent); }
+  .tag.warn { background:#b8860b; }
+  .tag.small { background:#777; }
+  .meta a { color:var(--muted); }
+  .note { margin-top:18px; display:flex; gap:8px; align-items:center; max-width:640px; }
+  .note input { flex:1; font:inherit; padding:5px 8px; border:1px solid var(--line); border-radius:6px; }
+  .saved { color:var(--ok); font-size:12px; opacity:0; transition:opacity .3s; }
+  .saved.show { opacity:1; }
+  @media (max-width: 700px) { body { grid-template-columns:1fr; grid-template-rows:40vh 1fr; } aside { border-right:0; border-bottom:1px solid var(--line); } }
+</style>
+
+<aside>
+  <header>
+    <h1>Suikoden heroes</h1>
+    <div id="count"></div>
+    <div class="progress"><div id="bar"></div></div>
+    <div class="filters" id="filters">
+      <button data-f="all" class="on">All</button>
+      <button data-f="todo">Undecided</button>
+      <button data-f="multi">Has choices</button>
+    </div>
+  </header>
+  <ul id="list"></ul>
+</aside>
+<main id="main"></main>
+
+<script>
+let D, keys = [], cur = 0, filter = 'all';
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s ?? '').replace(/[&<>"']/g, (c) => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const byFile = {};
+
+async function init() {
+  D = await (await fetch('/api/data')).json();
+  D.manifest.forEach((o) => (byFile[o.file] = o));
+  keys = Object.keys(D.heroes).sort((a, b) => D.heroes[a].chinese.localeCompare(D.heroes[b].chinese));
+  const firstTodo = keys.findIndex((k) => !D.choices[k]);
+  cur = firstTodo < 0 ? 0 : firstTodo;
+  render();
+}
+
+function visible() {
+  return keys.filter((k) =>
+    filter === 'all' ? true :
+    filter === 'todo' ? !D.choices[k] :
+    D.heroes[k].files.length > 1);
+}
+
+function renderList() {
+  const done = keys.filter((k) => D.choices[k]).length;
+  $('#count').textContent = `${done} of ${keys.length} chosen`;
+  $('#bar').style.width = (100 * done / keys.length) + '%';
+  $('#list').innerHTML = visible().map((k) => {
+    const h = D.heroes[k];
+    return `<li data-k="${k}" class="${D.choices[k] ? 'done' : ''} ${keys[cur] === k ? 'cur' : ''}">
+      <span class="dot"></span>${esc(h.chinese)}<span class="n">${h.files.length}</span></li>`;
+  }).join('');
+  const c = $('#list .cur'); if (c) c.scrollIntoView({ block: 'nearest' });
+}
+
+function tags(o, heroName) {
+  const t = [];
+  if (o.sheets > 1) t.push(`<span class="tag">${esc(o.layout)}</span>`);
+  const others = o.heroes.map((h) => h.chinese).filter((n) => n !== heroName);
+  if (others.length) t.push(`<span class="tag">with ${esc(others.join(', '))}</span>`);
+  if (o.kind === 'alternate') t.push('<span class="tag alt">alternate</span>');
+  const d = (o.alt_description || '').toLowerCase();
+  if (d.includes('reproduction')) t.push('<span class="tag warn">modern reproduction</span>');
+  if (d.includes('shita-e')) t.push('<span class="tag warn">preliminary drawing</span>');
+  if (d.includes('keyblock')) t.push('<span class="tag warn">keyblock only</span>');
+  return t.join('');
+}
+
+function renderMain() {
+  const k = keys[cur], h = D.heroes[k], choice = D.choices[k];
+  $('#main').innerHTML = `
+    <div class="top">
+      <h2>${esc(h.chinese)}</h2><span class="jp">${esc(h.japanese)}</span>
+      <div class="nav"><button id="prev">← Prev</button><button id="next">Next →</button></div>
+    </div>
+    <div class="hint">Click a print (or press 1–${h.files.length}) to choose it · ←/→ move between heroes · Backspace clears · saves automatically</div>
+    <div class="opts">${h.files.map((f, i) => {
+      const o = byFile[f];
+      return `<div class="opt ${choice?.file === f ? 'sel' : ''}" data-f="${esc(f)}">
+        <span class="key">${i + 1}</span>
+        <img src="/${encodeURIComponent(f)}" alt="">
+        <div class="meta">${tags(o, h.chinese)}<span class="tag small" data-dim="${esc(f)}"></span><br>
+          <code>${esc(f)}</code>${o.alt_description ? '<br>' + esc(o.alt_description) : ''}
+          <br><a href="/${encodeURIComponent(f)}" target="_blank" onclick="event.stopPropagation()">open full size</a></div>
+      </div>`;
+    }).join('')}</div>
+    <div class="note">
+      <input id="note" placeholder="Optional note (e.g. crop to left sheet)" value="${esc(choice?.note || '')}" ${choice ? '' : 'disabled'}>
+      <button class="clear" id="clear" ${choice ? '' : 'disabled'}>Clear choice</button>
+      <span class="saved" id="saved">Saved</span>
+    </div>`;
+  document.querySelectorAll('.opt img').forEach((img) => img.addEventListener('load', () => {
+    const tag = img.parentElement.querySelector('[data-dim]');
+    tag.textContent = `${img.naturalWidth}×${img.naturalHeight}`;
+  }));
+  document.querySelectorAll('.opt').forEach((el) => el.addEventListener('click', () => choose(el.dataset.f)));
+  $('#prev').onclick = () => move(-1);
+  $('#next').onclick = () => move(1);
+  $('#clear').onclick = () => choose(null);
+  $('#note').addEventListener('change', (e) => save(k, D.choices[k]?.file, e.target.value));
+}
+
+function render() { renderList(); renderMain(); $('#main').scrollTop = 0; }
+
+async function save(k, file, note) {
+  if (file) D.choices[k] = { file, ...(note ? { note } : {}) };
+  else delete D.choices[k];
+  await fetch('/api/choice', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ hero: k, file, note }) });
+  const s = $('#saved'); if (s) { s.classList.add('show'); setTimeout(() => s.classList.remove('show'), 900); }
+}
+
+async function choose(file) {
+  const k = keys[cur];
+  const toggleOff = file && D.choices[k]?.file === file;
+  await save(k, toggleOff ? null : file, toggleOff ? '' : D.choices[k]?.note);
+  renderList();
+  if (file && !toggleOff) setTimeout(() => move(1), 250); else renderMain();
+}
+
+function move(d) {
+  const vis = visible();
+  let i = vis.indexOf(keys[cur]);
+  i = i < 0 ? 0 : Math.min(Math.max(i + d, 0), vis.length - 1);
+  if (vis[i]) cur = keys.indexOf(vis[i]);
+  render();
+}
+
+$('#list').addEventListener('click', (e) => {
+  const li = e.target.closest('li'); if (!li) return;
+  cur = keys.indexOf(li.dataset.k); render();
+});
+$('#filters').addEventListener('click', (e) => {
+  const b = e.target.closest('button'); if (!b) return;
+  filter = b.dataset.f;
+  document.querySelectorAll('#filters button').forEach((x) => x.classList.toggle('on', x === b));
+  const vis = visible();
+  if (vis.length && !vis.includes(keys[cur])) cur = keys.indexOf(vis[0]);
+  render();
+});
+document.addEventListener('keydown', (e) => {
+  if (e.target.tagName === 'INPUT') return;
+  const files = D.heroes[keys[cur]].files;
+  if (e.key === 'ArrowRight') move(1);
+  else if (e.key === 'ArrowLeft') move(-1);
+  else if (e.key === 'Backspace') { e.preventDefault(); choose(null); }
+  else if (/^[1-9]$/.test(e.key) && files[+e.key - 1]) choose(files[+e.key - 1]);
+});
+init();
+</script>

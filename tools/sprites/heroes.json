@@ -1,0 +1,114 @@
+{
+ "hu-sanniang": {
+  "name": "Hu Sanniang",
+  "set": "women",
+  "palette": "print_palette.py input/hu-sanniang.png --shared --hues 280 36 73 119",
+  "description": "young woman warrior general, slender build, black hair in a high topknot with large orange flower ornaments, a pair of curved sabres held point-down at her sides, a red rope lasso at her hip, costume in dark navy, coral red, green and gold; costume details vary between versions: armour patterns, sleeves, collar, skirt shape and layering, shoulder pieces, sashes and ornaments, blank face, no black outline",
+  "sprite": "output/hu-sanniang-3/hu-sanniang-03-paperface.png",
+  "parts": {
+   "cut_rows": [
+    16,
+    38,
+    38
+   ],
+   "rigid": [
+    "output/idle/mask-hu-03-sabres.png"
+   ],
+   "idle": "output/idle/procedural-hu-03"
+  },
+  "battle": {
+   "subject": "a young woman warrior general in dark navy armour holding a curved sabre in each hand",
+   "pose": "standing facing the viewer, a sabre held point-down at each side",
+   "motion": "she steps forward into a low lunge and cuts both sabres together in one wide horizontal sweep across in front of her, her torso and hips twisting with the cut and her robe swinging, then steps back, straightens up and lowers the sabres to her sides into her standing pose",
+   "pick": "output/battle/hu-sanniang-pixminimax-2"
+  }
+ },
+ "lu-zhishen": {
+  "name": "Lu Zhishen",
+  "set": "bulky",
+  "palette": "print_palette.py input/lu-zhishen.png --shared",
+  "description": "huge burly Buddhist monk, broad heavy build and round belly, shaved head, thick black beard and whiskers, bare muscular chest and arms covered in slate-blue flower tattoos, large prayer-bead necklace, a long iron monk's spade staff, costume in charcoal grey, slate blue, rust red and tan; costume details vary between versions: robe drape and colour blocking, sash, sleeves, trousers, leg wraps and sandals, blank face, no black outline",
+  "pose": "full body, facing the viewer, standing still with feet planted wide, one hand holding the monk's spade staff upright beside him, the other arm relaxed at his side, not fighting",
+  "sprite": "output/lu-zhishen-1/lu-zhishen-13-dark-beard.png",
+  "parts": {
+   "cut_rows": [
+    14,
+    39,
+    39
+   ],
+   "rigid": [
+    "output/idle/mask-lu-13-staff.png"
+   ],
+   "idle": "output/idle/procedural-lu-13-neck14",
+   "_note": "the whole robe moves with the body; --seam-legs f1dccb keeps the top blue row of the leg wraps when the hem dips",
+   "seam_legs": [
+    "f1dccb"
+   ]
+  },
+  "battle": {
+   "subject": "a huge bearded monk in a red robe holding a long iron monk's spade staff",
+   "pose": "standing facing the viewer, the staff planted upright beside him",
+   "motion": "he bends his knees and twists his whole torso to heave the heavy iron staff up, swings it in a full overhead circle with his shoulders and hips turning to follow it and his robe swinging, steps forward and drops into a deep crouch as he slams its end into the ground with an impact that jolts his whole body, then rises, steps back and plants it upright beside him",
+   "pick": "output/battle/lu-zhishen-pixminimax-1"
+  }
+ },
+ "wu-song": {
+  "name": "Wu Song",
+  "set": "standard",
+  "palette": "print_palette.py input/wu-song.png --shared --hues 264 38 56 80",
+  "description": "tall powerfully built man with a wild bushy mane of black hair and a full thick black beard, reddish-brown skin, bare muscular chest, shoulders and arms, a long wooden cudgel; a robe pulled down and tied at the waist, vermilion red with blue and teal panels and small gold round patterns, a blue sash knotted at the waist with a hanging tassel, dark trousers, leg wraps with a dark criss-cross net pattern, straw sandals tied at the ankles; a tiger pelt, orange with bold black stripes, slung over one shoulder or tied round the hips as a trophy; costume details vary between versions; blank face in the same reddish-brown skin colour, no black outline",
+  "pose": "full body, facing the viewer, holding the long cudgel: upright beside him with its end on the ground, or gripped in both hands across his body; some versions standing at rest, others in a grounded ready stance; always facing the viewer with both feet on the ground, never turned away, jumping or in mid-air",
+  "sprite": "output/wu-song-4/wu-song-v2-24.png",
+  "parts": {
+   "cut_rows": [
+    17,
+    39,
+    39
+   ],
+   "rigid": [
+    "output/idle/mask-wu-v4-24-club.png"
+   ],
+   "idle": "output/idle/procedural-wu-v4-24"
+  },
+  "battle": {
+   "subject": "a powerfully built bare-chested man with a wild bushy mane of black hair and a full black beard, a tiger pelt tied round his hips, holding a heavy wooden club",
+   "pose": "standing facing the viewer, holding the club low at his side in one hand",
+   "motion": "he grips the heavy club in both hands and heaves it high above his head, his whole body stretching up and his wild hair flying, then brings it crashing down in front of him as he drops into a deep crouch, the impact jolting through his shoulders, then pushes back up to standing with the club held low at his side",
+   "pick_v1": "output/battle/wu-song-pixminimax-1",
+   "pick_v2": "output/battle/wu-song-pixminimax-2",
+   "motion_kicks": "he grips the club, shifts his weight onto one leg and leans back as he snaps a high kick straight up, his wild hair flying and his free arm swinging out for balance, then twists his hips and shoulders into a spinning kick with the other leg, lands in a low crouch on both feet and straightens up holding the club low at his side again",
+   "pick": "output/battle/wu-song-pixminimax-4"
+  },
+  "palette_file": "wu-song-v2",
+  "_v1": "look v1 saved in output/saved/wu-song-v1 (29 Nov): dreadlock-like hair, no tiger print",
+  "_v2": "look v2 saved in output/saved/wu-song-v2 (30 Nov): candidate 19 of wu-song-2, pale headband, tiger wrap",
+  "_v3": "wu-song-3 (30 Nov): no headband, blue/red draped sash, tiger wrap; not picked",
+  "_v4": "look v4 (30 Nov): candidate 24 of wu-song-4, tiger slayer from the print, overhead club smash"
+ },
+ "li-kui": {
+  "name": "Li Kui",
+  "set": "bulky",
+  "palette": "print_palette.py input/li-kui.png --shared",
+  "description": "stocky ferocious warrior, heavy muscular build, dark mauve-brown skin, wild bristling black hair and beard, a broad-bladed axe in each hand, costume in charcoal, olive green, ochre gold and brown; costume details vary between versions: armour vest or jacket, sash, sleeves, trousers, boots and leg wraps, blank face in the same dark mauve-brown skin colour, no black outline",
+  "pose": "full body, facing the viewer, feet planted wide, an axe in each hand: held low at his sides, or raised ready at shoulder height; some versions standing at rest, others in a grounded ready stance; always facing the viewer with both feet on the ground, never turned away, jumping or in mid-air",
+  "sprite": "output/li-kui-1/li-kui-01-final.png",
+  "parts": {
+   "cut_rows": [
+    16,
+    39,
+    39
+   ],
+   "rigid": [
+    "output/idle/mask-li-01-axes.png"
+   ],
+   "idle": "output/idle/procedural-li-01"
+  },
+  "battle": {
+   "subject": "a stocky ferocious dark-skinned warrior with wild black hair, holding a broad axe in each hand",
+   "pose": "standing facing the viewer, feet wide, an axe held low in each hand",
+   "motion": "he drops into a low wide crouch, then lifts both axes high above his head with his whole body stretching up and his wild hair flying, and brings them crashing down together in front of him as he bends deep at the knees and waist, then pushes back up into his wide stance with the axes low",
+   "pick": "output/battle/li-kui-pixminimax-2"
+  }
+ },
+ "_skin": "Skin follows each hero's print, face included; faces stay blank (no eyes or mouth). Decided 24 Nov."
+}

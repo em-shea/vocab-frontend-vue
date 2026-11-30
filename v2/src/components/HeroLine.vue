@@ -1,5 +1,5 @@
 <script setup>
-import { computed, inject, ref, useId } from 'vue'
+import { computed, inject, nextTick, ref, useId } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 // One line of card text in Chinese, with an English line beside or beneath it.
@@ -22,6 +22,11 @@ import { useI18n } from 'vue-i18n'
 // would leave the card face it is nudged left. A dotted underline marks a word
 // with pinyin behind it; it turns solid vermilion while the pop-up is shown.
 //
+// `tip` makes the whole line ONE word with that pop-up, written as given
+// ("Lǔ Zhìshēn"), with no syllable matching: the card's nickname and name.
+// `tipBelow` puts the pop-up under the word instead (the name line, which sits
+// at the top edge of the card, where a pop-up above would be cut off).
+//
 // HeroCard provides `heroPinyin` ({ openId }) so that only one pop-up is pinned
 // per card; without it (used alone) the line keeps its own state.
 //
@@ -29,12 +34,15 @@ import { useI18n } from 'vue-i18n'
 // is named "Pinyin for <word>" and points at its pop-up with aria-describedby
 // while it is shown. The English stays visible and readable. CSS variables:
 // --hl-dir (column, or row to put the English beside the Chinese and wrap
-// beneath it only when it must), --hl-en-size, --hl-en-color.
+// beneath it only when it must), --hl-en-size, --hl-en-color, --hl-zh-font
+// (the Chinese typeface, --f-hanzi by default), --hl-zh-lh.
 const props = defineProps({
   cn: { type: String, required: true },
   pinyin: { type: String, default: '' },
   en: { type: String, default: '' },
-  ruby: { type: Boolean, default: false }
+  ruby: { type: Boolean, default: false },
+  tip: { type: String, default: '' },
+  tipBelow: { type: Boolean, default: false }
 })
 
 const { t } = useI18n()
@@ -52,6 +60,7 @@ const SKIP = /[\p{P}\p{S}\s]/u
 // The line as segments: plain text (punctuation) and words { text, tip }. Null
 // when the pinyin does not match the Chinese, one syllable per character.
 const segments = computed(() => {
+  if (props.ruby && props.tip) return [{ text: props.cn, tip: props.tip, id: `${uid}-0` }]
   if (!props.ruby || !props.pinyin) return null
   const raw = props.pinyin.trim()
   const words = raw.includes('/')
@@ -98,14 +107,17 @@ const place = (e) => {
   const dx = over > 0 ? -over : under > 0 ? under : 0
   if (dx) tip.style.setProperty('--tip-x', `${dx}px`)
 }
+// A hidden pop-up takes no space (display: none), so it can only be measured
+// once shown: open it, then place it.
 const onClick = (e, id) => {
-  place({ currentTarget: e.currentTarget.parentElement })
+  const word = e.currentTarget.parentElement
   toggle(id)
+  nextTick(() => place({ currentTarget: word }))
 }
 </script>
 
 <template>
-  <span class="hl">
+  <span class="hl" :class="{ 'hl--below': tipBelow }">
     <template v-if="segments">
       <span class="sr-only" lang="zh-Hans">{{ cn }}</span>
       <span class="hl__zh" lang="zh-Hans"><template v-for="(s, i) in segments" :key="i"><span v-if="s.tip" class="hl__w" :class="{ 'hl__w--open': openId === s.id }" @pointerenter="place" @focusin="place"><button
@@ -124,7 +136,7 @@ const onClick = (e, id) => {
 
 <style scoped>
 .hl { display: flex; flex-direction: var(--hl-dir, column); flex-wrap: wrap; align-items: baseline; gap: 0 var(--hl-gap, var(--s-2)); min-width: 0; }
-.hl__zh { font-family: var(--f-hanzi); line-height: var(--hl-zh-lh, 1.4); }
+.hl__zh { font-family: var(--hl-zh-font, var(--f-hanzi)); line-height: var(--hl-zh-lh, 1.4); }
 /* One word: inline, no margin, so the characters keep their natural spacing. */
 .hl__w { position: relative; display: inline-block; white-space: nowrap; }
 /* The word as a button that looks like text. */
@@ -172,6 +184,9 @@ const onClick = (e, id) => {
   background-color: var(--c-ink);
   box-shadow: 2px 2px 0 rgba(27, 33, 64, 0.3);
   pointer-events: none;
+  /* Hidden pop-ups take no space, or a long one would make a no-wrap name
+   * line overflow even while unseen. */
+  display: none;
   visibility: hidden;
 }
 .hl__tip::after {
@@ -183,9 +198,11 @@ const onClick = (e, id) => {
   border-top-color: var(--c-ink);
   border-bottom-width: 0;
 }
-.hl__w--open .hl__tip { visibility: visible; }
+.hl--below .hl__tip { top: 100%; bottom: auto; margin: 4px 0 0; }
+.hl--below .hl__tip::after { top: auto; bottom: 100%; border-top-color: transparent; border-bottom-color: var(--c-ink); border-top-width: 0; border-bottom-width: 4px; }
+.hl__w--open .hl__tip { display: block; visibility: visible; }
 @media (hover: hover) {
-  .hl__w:hover .hl__tip { visibility: visible; }
+  .hl__w:hover .hl__tip { display: block; visibility: visible; }
   .hl__w:hover .hl__wz { text-decoration-style: solid; text-decoration-color: var(--c-seal); }
 }
 .hl__en { font-family: var(--f-ui); font-size: var(--hl-en-size, var(--t-sm)); line-height: var(--lh-snug); color: var(--hl-en-color, var(--c-body)); min-width: 0; }

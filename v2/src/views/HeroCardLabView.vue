@@ -18,6 +18,7 @@ const guan = {
   pinyin: 'Guān Shèng',
   nameEn: 'Guan Sheng',
   nickname: '大刀',
+  nicknamePinyin: 'dàdāo',
   nicknameEn: 'Great Blade',
   star: { cn: '天勇星', pinyin: 'tiān yǒng / xīng', en: 'the Brave Star' },
   weapon: { cn: '青龙偃月刀', pinyin: 'qīng lóng / yǎn yuè dāo', en: 'Green Dragon Crescent Blade' },
@@ -60,6 +61,7 @@ const stress = {
   pinyin: 'Gōngsūn Shèng',
   nameEn: 'Gongsun Sheng',
   nickname: '神行太保',
+  nicknamePinyin: 'shénxíng tàibǎo',
   nicknameEn: 'Divine Traveler',
   story: undefined,
   printCredit: undefined
@@ -74,6 +76,7 @@ const hu = {
   pinyin: 'Hù Sānniáng',
   nameEn: 'Hu Sanniang',
   nickname: '一丈青',
+  nicknamePinyin: 'yīzhàngqīng',
   nicknameEn: 'Ten Feet of Blue',
   star: { cn: '地慧星', pinyin: 'dì huì / xīng', en: 'the Wise Star' },
   weapon: { cn: '日月双刀', pinyin: 'rì yuè / shuāng dāo', en: 'twin sabres' },

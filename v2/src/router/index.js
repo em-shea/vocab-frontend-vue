@@ -65,6 +65,12 @@ export const routes = [
     name: 'hero-card',
     component: () => import('../views/HeroCardLabView.vue')
   },
+  {
+    // Internal preview of the new-hero reveal on the full-art card.
+    path: '/hero-reveal',
+    name: 'hero-reveal',
+    component: () => import('../views/HeroRevealLabView.vue')
+  },
   // --- lists, unsubscribe, subscribed ---
   {
     // Signed in: which lists and character sets the daily email carries.

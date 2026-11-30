@@ -27,7 +27,7 @@ const CREDITS = [
   },
   {
     key: 'Fonts',
-    links: [['SIL Open Font License', 'https://openfontlicense.org']]
+    links: [['SIL Open Font License', 'https://openfontlicense.org'], ['Fusion Pixel Font', 'https://github.com/TakWolf/fusion-pixel-font']]
   }
 ]
 </script>
