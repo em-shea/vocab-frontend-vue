@@ -1,5 +1,5 @@
 <script setup>
-// Every section opens with this: a thin rule and the heading under it. The
+// Every section opens with this heading (no rule above it: Emily, 2026-11-30). The
 // optional Chinese title sits beside the heading in the serif face. `label` is
 // still accepted so older callers do not break, but it is no longer rendered.
 defineProps({
@@ -13,7 +13,6 @@ defineProps({
 
 <template>
   <header class="section-head">
-    <span class="section-head__rule" aria-hidden="true"></span>
     <component :is="as" v-if="title || hanzi || $slots.default" class="section-head__title">
       <span v-if="hanzi" class="hanzi section-head__hanzi">{{ hanzi }}</span>
       <!-- The default slot replaces `title`, for a title that holds a link. -->
@@ -27,12 +26,6 @@ defineProps({
   display: flex;
   flex-direction: column;
   gap: var(--s-3);
-}
-
-.section-head__rule {
-  display: block;
-  height: 1px;
-  background-color: var(--c-rule);
 }
 
 .section-head__title {
