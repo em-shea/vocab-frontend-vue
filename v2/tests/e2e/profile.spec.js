@@ -353,3 +353,28 @@ test.describe('daily sentences on the profile', () => {
     await expect(box.getByRole('link', { name: 'Your sentences' })).toHaveAttribute('href', '/sentences')
   })
 })
+
+test('settings switch turns feature announcement emails off and on', async ({ page }) => {
+  await signedIn(page)
+  const backend = await mockBackend(page) // no feature_updates on record: on
+  await page.goto('/profile-settings#emails')
+  const toggle = page.getByRole('switch', { name: 'Emails about new features' })
+  await expect(toggle).toBeChecked()
+  await toggle.click()
+  await expect(toggle).not.toBeChecked()
+  const calls = () => backend.api.filter((c) => c.method === 'POST' && c.path === '/update_user').map((c) => c.body)
+  expect(calls()).toEqual([{ feature_updates: false }])
+  await toggle.click()
+  await expect(toggle).toBeChecked()
+  expect(calls()).toEqual([{ feature_updates: false }, { feature_updates: true }])
+})
+
+test('feature emails switch goes back when the save fails', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { updateUserFails: true })
+  await page.goto('/profile-settings')
+  const toggle = page.getByRole('switch', { name: 'Emails about new features' })
+  await toggle.click()
+  await expect(toggle).toBeChecked()
+  await expect(page.getByRole('alert')).toHaveText("Couldn't save. Try again.")
+})

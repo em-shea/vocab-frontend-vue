@@ -104,6 +104,26 @@ async function togglePublic (event) {
   }
 }
 
+// Standalone feature announcement emails (vocab POST /update_user,
+// 'feature_updates'); not the daily email. On unless turned off.
+const updatesBusy = ref(false)
+const updatesError = ref(false)
+
+async function toggleUpdates (event) {
+  const want = event.target.checked
+  updatesBusy.value = true
+  updatesError.value = false
+  try {
+    await api.updateUser({ feature_updates: want })
+    user.value = { ...user.value, feature_updates: want }
+  } catch {
+    updatesError.value = true
+  } finally {
+    event.target.checked = user.value?.feature_updates !== false
+    updatesBusy.value = false
+  }
+}
+
 // Only the latest save may report: choosing twice quickly must not let the
 // first answer claim the second was saved.
 let latest = 0
@@ -197,6 +217,18 @@ async function saveName () {
           <RouterLink :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
         </p>
         <p v-if="publicError" class="settings__save settings__save--bad" role="alert">{{ t('publicFailed') }}</p>
+      </div>
+
+      <div v-if="status === 'ready'" id="emails" class="settings__field settings__push">
+        <h2 class="label">{{ t('emailsHeading') }}</h2>
+        <label class="settings__switch">
+          <input type="checkbox" role="switch" :checked="user.feature_updates !== false" :disabled="updatesBusy" @change="toggleUpdates">
+          <span>{{ t('emailsUpdatesToggle') }}</span>
+        </label>
+        <p class="settings__links">
+          <RouterLink :to="{ name: 'manage-lists' }">{{ t('emailsManageLists') }}</RouterLink>
+        </p>
+        <p v-if="updatesError" class="settings__save settings__save--bad" role="alert">{{ t('publicFailed') }}</p>
       </div>
     </AppPanel>
   </PageShell>
