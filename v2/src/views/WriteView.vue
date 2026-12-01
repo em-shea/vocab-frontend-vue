@@ -135,7 +135,7 @@ function gradeFor (entry) {
   const results = tests[keyOf(entry)]
   if (!results || !charsOf(entry).every((c) => results[c])) return null
   const total = combineResults(charsOf(entry).map((c) => results[c]))
-  return { ...gradeOf(total), hints: total.hints }
+  return { ...gradeOf(total), ...total }
 }
 
 function retest (entry) {
@@ -228,8 +228,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                 </template>
               </p>
               <p v-if="section === 'test' && gradeFor(entry)" class="grade__detail" role="status">
-                {{ t('writeScore', { percent: gradeFor(entry).percent }) }} ·
-                {{ t('writeHints', { n: gradeFor(entry).hints }, gradeFor(entry).hints) }}
+                <!-- Same words as the quiz's stroke questions (Emily, 2026-11-30). -->
+                {{ t('quizWriteScore', { percent: gradeFor(entry).percent, clean: gradeFor(entry).clean, strokes: gradeFor(entry).strokes }) }}
               </p>
             </div>
             <button v-if="section === 'test' && gradeFor(entry)" type="button" class="word__retry mode__again" @click="retest(entry)">{{ t('writeTestAgain') }}</button>

@@ -109,8 +109,8 @@ test('hidden on a wide screen, Your lists lines up with today\'s word', async ({
   expect(Math.abs((await lists.boundingBox()).y - word.y)).toBeLessThan(2)
 })
 
-test('it hides itself three days after it first appeared', async ({ page }) => {
-  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', String(Date.now() - 3 * 24 * 60 * 60 * 1000 - 1000)))
+test('unfinished, it hides itself two weeks after it first appeared', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', String(Date.now() - 14 * 24 * 60 * 60 * 1000 - 1000)))
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
   await expect(page.getByRole('heading', { name: 'Your lists' })).toBeVisible()

@@ -1,5 +1,5 @@
 import { describe, it, expect, beforeEach } from 'vitest'
-import { firstSteps, allDone, modeHere, SHOW_DAYS } from '../../src/lib/firstSteps'
+import { firstSteps, allDone, modeHere, LIST_DAYS, DONE_DAYS } from '../../src/lib/firstSteps'
 
 const named = { user_alias: '小安', public_profile: true, activity: {} }
 const ids = (steps) => steps.filter((s) => s.done).map((s) => s.id)
@@ -37,14 +37,15 @@ describe('modeHere: hides itself a few days after first shown', () => {
   const done = [{ id: 'quiz', done: true }]
   beforeEach(() => localStorage.clear())
 
-  it('shows the list until SHOW_DAYS after it first appeared, then nothing', () => {
-    expect(SHOW_DAYS).toBe(3)
+  it('keeps the unfinished list for two weeks after it first appeared, then nothing', () => {
+    expect(LIST_DAYS).toBe(14)
     expect(modeHere({ steps: todo, now: T0 })).toBe('list')
-    expect(modeHere({ steps: todo, now: T0 + 3 * DAY - 1 })).toBe('list')
-    expect(modeHere({ steps: todo, now: T0 + 3 * DAY })).toBe('none')
+    expect(modeHere({ steps: todo, now: T0 + 14 * DAY - 1 })).toBe('list')
+    expect(modeHere({ steps: todo, now: T0 + 14 * DAY })).toBe('none')
   })
 
-  it('gives the well-done message its own few days', () => {
+  it('gives the well-done message its own three days', () => {
+    expect(DONE_DAYS).toBe(3)
     modeHere({ steps: todo, now: T0 })
     expect(modeHere({ steps: done, now: T0 + 2 * DAY })).toBe('done')
     expect(modeHere({ steps: done, now: T0 + 4 * DAY })).toBe('done')

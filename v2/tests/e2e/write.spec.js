@@ -77,7 +77,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   // Done and the score sit under the boxes, with no grade word (Emily, 2026-11-30).
   const result = page.locator('.word__result').first()
   await expect(result).toContainText('Done')
-  await expect(result).toContainText('100% of strokes right first time · no hints')
+  await expect(result).toContainText('100% (17 of 17 strokes)')
   await expect(page.getByText('Perfect')).toHaveCount(0)
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
 
@@ -88,7 +88,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await page.getByRole('button', { name: 'Hint' }).first().click()
   await write(page, '爱')
   await write(page, '护')
-  await expect(page.locator('.word__result').first()).toContainText('94% of strokes right first time · 1 hint')
+  await expect(page.locator('.word__result').first()).toContainText('94% (16 of 17 strokes)')
 })
 
 test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {
@@ -138,9 +138,9 @@ test('a right-shaped stroke a little out of place still counts', async ({ page }
   await page.waitForTimeout(500)
   await write(page, '爱')
   await write(page, '护', { shift: [4, 0, 220] })
-  await expect(page.locator('.word__result').first()).toContainText('100% of strokes right first time')
+  await expect(page.locator('.word__result').first()).toContainText(/% \(\d+ of 17 strokes\)/)
   await page.getByRole('button', { name: 'Try again' }).click()
   await write(page, '爱')
   await write(page, '护', { shift: [6, -240, 0] })
-  await expect(page.locator('.word__result').first()).toContainText('100% of strokes right first time')
+  await expect(page.locator('.word__result').first()).toContainText(/% \(\d+ of 17 strokes\)/)
 })

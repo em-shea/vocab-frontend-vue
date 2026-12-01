@@ -5,8 +5,8 @@
 // Until the backend returns badges, the last ten days of activity stand in.
 // Once every step is done, a well-done message with a link to the learner's
 // place on the leaderboard, until hidden (Emily, 2026-11-30).
-// Either one hides itself SHOW_DAYS after it first appeared on this device
-// (Emily, 2026-11-30), so it never lingers.
+// The unfinished list stays LIST_DAYS (two weeks) after it first appeared on
+// this device; the well-done message DONE_DAYS (Emily, 2026-11-30).
 
 const HIDDEN_KEY = 'hhtt.firstStepsHidden'
 // Set once the unfinished checklist has been shown here, so finishing it brings
@@ -14,7 +14,8 @@ const HIDDEN_KEY = 'hhtt.firstStepsHidden'
 // Both hold the time (ms) each was first shown; an older '1' counts from now.
 const SEEN_KEY = 'hhtt.firstStepsSeen'
 const DONE_SEEN_KEY = 'hhtt.firstStepsDoneSeen'
-export const SHOW_DAYS = 3
+export const LIST_DAYS = 14
+export const DONE_DAYS = 3
 const DAY_MS = 24 * 60 * 60 * 1000
 
 function recent (activity, test) {
@@ -71,7 +72,7 @@ function writeTime (key, now) {
   try { localStorage.setItem(key, String(now)) } catch { /* private mode: shows again next time */ }
 }
 
-const expired = (since, now) => since != null && now - since >= SHOW_DAYS * DAY_MS
+const expired = (since, now, days) => since != null && now - since >= days * DAY_MS
 
 /**
  * What to show on this device: 'list', 'done' or 'none'. Records when the
@@ -81,14 +82,14 @@ export function modeHere ({ steps, now = Date.now() }) {
   if (hiddenHere() || !steps.length) return 'none'
   const seenAt = readTime(SEEN_KEY)
   if (!allDone(steps)) {
-    if (expired(seenAt, now)) return 'none'
+    if (expired(seenAt, now, LIST_DAYS)) return 'none'
     if (seenAt == null) writeTime(SEEN_KEY, now)
     return 'list'
   }
   // Done: only for someone who saw the list unfinished here.
   if (seenAt == null) return 'none'
   const doneAt = readTime(DONE_SEEN_KEY)
-  if (expired(doneAt, now)) return 'none'
+  if (expired(doneAt, now, DONE_DAYS)) return 'none'
   if (doneAt == null) writeTime(DONE_SEEN_KEY, now)
   return 'done'
 }

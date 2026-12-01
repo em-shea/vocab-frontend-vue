@@ -49,7 +49,7 @@ test('a writing question: write the characters from the meaning and pinyin', asy
   await expect(page.locator('.question__pinyin')).toHaveText(word.word.pinyin)
 
   for (const c of chars) await write(page, c)
-  await expect(page.locator('.question__grade')).toHaveText(/100% \(\d+\/\d+\) strokes correct/)
+  await expect(page.locator('.question__grade')).toHaveText(/100% \(\d+ of \d+ strokes\)/)
   await expect(page.locator('.question__revealed')).toBeVisible()
   await expect(page.getByRole('status').filter({ hasText: 'Correct' })).toBeAttached()
   await expect(page.getByRole('button', { name: 'Next question' })).toBeVisible()
