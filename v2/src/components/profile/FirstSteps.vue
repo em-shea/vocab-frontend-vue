@@ -59,6 +59,8 @@ function hide () {
     </div>
     <div v-else class="steps">
       <img class="steps__print" :src="stepsPrint" alt="" aria-hidden="true">
+      <!-- Tells people the steps earn badges (Emily, 2026-12-01). -->
+      <p class="steps__intro">{{ t('firstStepsIntro') }}</p>
       <ol class="steps__list">
         <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
           <TaskBox :done="step.done" />
@@ -120,6 +122,7 @@ function hide () {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
+.steps__intro { margin: 0; font-size: var(--t-body-lg); }
 .steps__list { display: flex; flex-direction: column; gap: var(--s-3); margin: 0; padding: 0; list-style: none; }
 .steps__item { display: flex; align-items: center; gap: var(--s-3); font-size: var(--t-body-lg); }
 .steps__text { flex: 1; min-width: 0; }
