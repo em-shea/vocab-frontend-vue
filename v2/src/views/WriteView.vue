@@ -176,23 +176,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
             <h2 :id="`word-${keyOf(entry)}`" class="pinyin word__pinyin">{{ entry.word.pinyin }}</h2>
             <p class="word__definition">{{ definitionOf(entry.word) }}</p>
           </div>
-          <div class="word__side">
-            <p class="word__status" role="status">
-              <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
-              <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
-              <template v-else-if="saved[keyOf(entry)] === 'failed'">
-                {{ t('writeSaveFailed') }}
-                <button type="button" class="word__retry" @click="save(entry)">{{ t('sentencesRetry') }}</button>
-              </template>
-            </p>
-            <div v-if="gradeFor(entry)" class="word__grade" role="status">
-              <p class="grade" :class="`grade--${gradeFor(entry).grade}`">{{ t(`writeGrade_${gradeFor(entry).grade}`) }}</p>
-              <p class="grade__detail">
-                {{ t('writeScore', { percent: gradeFor(entry).percent }) }} ·
-                {{ t('writeHints', { n: gradeFor(entry).hints }, gradeFor(entry).hints) }}
-              </p>
-            </div>
-          </div>
         </header>
 
         <div v-for="section in ['learn', 'test']" :key="section" class="mode" :class="{ 'is-open': openFor(entry) === section }">
@@ -232,6 +215,22 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                   @done="(result) => testDone(entry, char, result)"
                 />
               </template>
+            </div>
+            <!-- Done and the Test score sit under the boxes, not beside the
+                 word (Emily, 2026-11-30); no grade word. -->
+            <div class="word__result">
+              <p class="word__status" role="status">
+                <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
+                <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
+                <template v-else-if="saved[keyOf(entry)] === 'failed'">
+                  {{ t('writeSaveFailed') }}
+                  <button type="button" class="word__retry" @click="save(entry)">{{ t('sentencesRetry') }}</button>
+                </template>
+              </p>
+              <p v-if="section === 'test' && gradeFor(entry)" class="grade__detail" role="status">
+                {{ t('writeScore', { percent: gradeFor(entry).percent }) }} ·
+                {{ t('writeHints', { n: gradeFor(entry).hints }, gradeFor(entry).hints) }}
+              </p>
             </div>
             <button v-if="section === 'test' && gradeFor(entry)" type="button" class="word__retry mode__again" @click="retest(entry)">{{ t('writeTestAgain') }}</button>
           </div>
@@ -276,16 +275,14 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 }
 .word + .word { margin-top: var(--s-8); }
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
-.word__side { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-2); }
-.word__grade { display: flex; flex-direction: column; align-items: flex-end; gap: var(--s-1); text-align: right; }
-.grade { margin: 0; font-family: var(--f-display); font-size: var(--t-lg); color: var(--c-ink); }
-.grade--perfect, .grade--great { color: var(--c-red); }
+.word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
+.word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }
 .grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
 @media (prefers-reduced-motion: reduce) { .mode__chev { transition: none; } }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
 .word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }
 .word__definition { margin-top: var(--s-2); color: var(--c-body); }
-.word__status { display: flex; align-items: center; gap: var(--s-2); min-height: 1.5rem; color: var(--c-ink); }
+.word__status { display: flex; align-items: center; gap: var(--s-2); margin: 0; color: var(--c-ink); }
 .word__retry { padding: 0; font: inherit; color: var(--c-red); background: none; border: 0; text-decoration: underline; cursor: pointer; }
 .word__chars { display: flex; flex-wrap: wrap; gap: var(--s-8); }
 @media (max-width: 479px) { .word__chars { gap: var(--s-4); justify-content: space-between; } }

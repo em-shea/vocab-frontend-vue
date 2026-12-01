@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TaskBox from '../TaskBox.vue'
@@ -8,7 +8,7 @@ import BadgeSeal from '../BadgeSeal.vue'
 import AppButton from '../AppButton.vue'
 import { knownBadges } from '../../lib/badges'
 import stepsPrint from '../../assets/prints/hero-story.jpg'
-import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/firstSteps'
+import { hideHere, modeHere } from '../../lib/firstSteps'
 
 // The getting-started checklist under the name card (rules in lib/firstSteps.js).
 // Steps still to do have an arrow button to their page; done ones are ticked. Hidden for good
@@ -23,19 +23,11 @@ const earned = computed(() => knownBadges(props.badges))
 const hasBadge = (step) => step.done && step.badge && earned.value.includes(step.badge)
 const { t } = useI18n()
 
-const hidden = ref(hiddenHere())
-const seen = ref(seenHere())
-const done = computed(() => props.steps.length > 0 && allDone(props.steps))
+const hidden = ref(false)
 // The list while there is something to do; once all is done, the well-done
-// message, but only for someone who saw the list unfinished on this device.
-const mode = computed(() => {
-  if (hidden.value || !props.steps.length) return 'none'
-  if (!done.value) return 'list'
-  return seen.value ? 'done' : 'none'
-})
-watchEffect(() => {
-  if (mode.value === 'list' && !seen.value) { markSeen(); seen.value = true }
-})
+// message (only for someone who saw the list unfinished here). Each hides
+// itself a few days after it first appeared (rules in lib/firstSteps.js).
+const mode = computed(() => (hidden.value ? 'none' : modeHere({ steps: props.steps })))
 
 function hide () {
   hideHere()

@@ -71,7 +71,8 @@ test('seeing the unfinished list marks it seen on this device', async ({ page })
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
   await expect(page.getByRole('region', { name: /Getting started/ })).toBeVisible()
-  expect(await page.evaluate(() => localStorage.getItem('hhtt.firstStepsSeen'))).toBe('1')
+  // Records when it was first shown, for hiding it a few days later.
+  expect(Number(await page.evaluate(() => localStorage.getItem('hhtt.firstStepsSeen')))).toBeGreaterThan(1)
 })
 
 test('on a phone, the badges never make the page scroll sideways', async ({ page }) => {
@@ -106,4 +107,12 @@ test('hidden on a wide screen, Your lists lines up with today\'s word', async ({
   await expect(lists).toBeVisible()
   const word = await page.getByRole('heading', { name: /^Today's words?$/ }).boundingBox()
   expect(Math.abs((await lists.boundingBox()).y - word.y)).toBeLessThan(2)
+})
+
+test('it hides itself three days after it first appeared', async ({ page }) => {
+  await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', String(Date.now() - 3 * 24 * 60 * 60 * 1000 - 1000)))
+  await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: 'Your lists' })).toBeVisible()
+  await expect(page.getByRole('region', { name: /Getting started/ })).toHaveCount(0)
 })
