@@ -1,6 +1,7 @@
 <script setup>
 import LoadingState from '../components/LoadingState.vue'
-import { ref, onMounted } from 'vue'
+import { ref, onMounted, nextTick } from 'vue'
+import { useRoute } from 'vue-router'
 import { useI18n } from 'vue-i18n'
 
 import PageShell from '../components/PageShell.vue'
@@ -15,6 +16,7 @@ import { getSession } from '../api/session'
 // This week's leaderboard (vocab GET /leaderboard): public profiles only,
 // ranked by days practiced since Monday (UTC), then activities, then streak.
 const { t, locale } = useI18n()
+const route = useRoute()
 
 const board = ref(null)
 const showThisWeek = (b) => atLeast(b, MIN_ON_PAGE)
@@ -35,6 +37,11 @@ async function load () {
 onMounted(async () => {
   signedIn.value = Boolean(await getSession())
   await load()
+  // /leaderboard#you (from Getting started) scrolls to the learner's own row.
+  if (route.hash === '#you') {
+    await nextTick()
+    document.getElementById('you')?.scrollIntoView({ block: 'center' })
+  }
 })
 
 const weekOf = (iso) => new Intl.DateTimeFormat(locale.value === 'cn' ? 'zh-CN' : 'en-US', { month: 'long', day: 'numeric', timeZone: 'UTC' })

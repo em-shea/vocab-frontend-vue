@@ -73,7 +73,8 @@ for (const version of VERSIONS) {
     await mockBackend(page)
     await page.goto(version.path)
 
-    expect(await page.locator('img.print__img').count()).toBeGreaterThanOrEqual(2)
+    // The print strip before the practice sections became a paper band (2026-11-30).
+    expect(await page.locator('img.print__img').count()).toBeGreaterThanOrEqual(1)
     await expect(page.locator('figure:has(img) figcaption')).toHaveCount(0)
 
     const footer = page.locator('footer.site-footer')

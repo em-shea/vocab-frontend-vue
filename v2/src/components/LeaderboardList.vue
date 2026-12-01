@@ -52,7 +52,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
     </li>
     <template v-for="entry in (pinned ? [...shown, null, pinned] : shown)" :key="entry?.handle ?? 'gap'">
       <li v-if="!entry" class="board__gap" aria-hidden="true">⋯</li>
-      <li v-else class="board__row" :class="[medal(entry.rank) && `board__row--${medal(entry.rank)}`, { 'board__row--me': entry.handle === myHandle }]">
+      <li v-else :id="entry.handle === myHandle && !last ? 'you' : undefined" class="board__row" :class="[medal(entry.rank) && `board__row--${medal(entry.rank)}`, { 'board__row--me': entry.handle === myHandle }]">
         <span class="board__rank">{{ entry.rank }}</span>
         <SpriteAvatar size="sm" decorative :src="entry.avatar ?? null" class="board__avatar" />
         <span class="board__name">
