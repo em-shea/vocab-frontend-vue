@@ -39,9 +39,13 @@ const heroes = computed(() => {
 
       <HomeHero :heroes="heroes" />
       <HomeLeaderboard />
-      <ChooseStudy :heroes="heroes" />
-      <DailyEmail />
-      <ReadYourWay />
+      <!-- Pick your level, the daily word and simplified/traditional on a band
+           of darker paper, in place of the print strip (Emily, 2026-11-30). -->
+      <div class="band">
+        <ChooseStudy :heroes="heroes" />
+        <DailyEmail />
+        <ReadYourWay />
+      </div>
       <StudyWays :heroes="heroes" />
       <CollectHeroes v-if="heroes" />
       <ClosingBand :heroes="heroes" />
@@ -66,7 +70,20 @@ const heroes = computed(() => {
   padding: 0 var(--s-4);
 }
 
+/* Full-width background without leaving the page column; sections inside are
+   spaced further apart so each reads as its own (Emily, 2026-11-30). */
+.band {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-16);
+  padding-block: var(--s-12);
+  background-color: var(--c-sunk);
+  box-shadow: 0 0 0 100vmax var(--c-sunk);
+  clip-path: inset(0 -100vmax);
+}
+
 @media (min-width: 720px) {
+  .band { gap: var(--s-24); padding-block: var(--s-16); }
   .page__inner { padding: 0 var(--s-14); gap: var(--s-16); }
   .page__inner > :deep(.quest) { margin-top: calc(var(--s-12) - var(--s-16)); }
 }

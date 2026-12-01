@@ -17,7 +17,6 @@ test('a new learner sees four steps, each linking to its page', async ({ page })
   const steps = page.getByRole('region', { name: /Getting started/ })
   await expect(steps).toBeVisible()
   await expect(steps.getByRole('listitem')).toHaveCount(4)
-  await expect(steps.getByText('0/4')).toBeVisible()
   await steps.getByRole('link', { name: 'Take a quiz' }).click()
   await expect(page).toHaveURL(/\/quiz/)
 })
@@ -26,7 +25,6 @@ test('badges tick steps off, and Hide keeps it away on this device', async ({ pa
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user', 'first_quiz']) })
   await page.goto('/profile')
   const steps = page.getByRole('region', { name: /Getting started/ })
-  await expect(steps.getByText('1/4')).toBeVisible()
   await expect(steps.getByRole('link', { name: 'Take a quiz' })).toHaveCount(0)
   // The quiz step shows the badge it earned.
   await expect(steps.getByRole('listitem').nth(1).locator('.badge')).toHaveCount(1)
@@ -82,7 +80,7 @@ test('on a phone, the badges never make the page scroll sideways', async ({ page
   for (const badges of [['new_user', 'first_quiz', 'first_sentence'], ['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order']]) {
     await mockBackend(page, { userActivity: { ...userActivity(), public_profile: badges.length === 4, public_handle: 'k7mq2xpa' }, quizzes: [], progress: progress(badges) })
     await page.goto('/profile')
-    await expect(page.locator('section.steps')).toBeVisible()
+    await expect(page.locator('.steps')).toBeVisible()
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   }
 })

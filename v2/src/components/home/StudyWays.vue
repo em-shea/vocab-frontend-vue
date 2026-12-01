@@ -1,9 +1,7 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import SectionHead from '../SectionHead.vue'
-import PrintFrame from '../PrintFrame.vue'
 import StrokeMock from './StrokeMock.vue'
-import printStory from '../../assets/prints/hero-story.jpg'
 
 // Ways to practise: a heading, then one section per kind of practice, each with
 // a small illustration of the screen beside its text, like the daily email. The
@@ -19,8 +17,6 @@ const { t } = useI18n()
 
 <template>
   <div class="ways">
-    <!-- A thin strip of a print as a break before the practice sections. -->
-    <PrintFrame class="strip" ratio="8 / 1" :src="printStory" alt="" />
     <SectionHead :title="t('studyHeadline')" />
     <section class="split">
       <div class="split__text">
@@ -86,8 +82,10 @@ const { t } = useI18n()
 
 <style scoped>
 /* Less space above each practice heading (Emily, 2026-11-24; was 64/96px). */
-.ways { display: flex; flex-direction: column; gap: var(--s-12); }
-@media (min-width: 720px) { .ways { gap: var(--s-16); } }
+.ways { display: flex; flex-direction: column; gap: var(--s-16); }
+/* More space between the practice sections so each reads as its own
+   (Emily, 2026-11-30). */
+@media (min-width: 720px) { .ways { gap: var(--s-24); } }
 
 .split { display: grid; gap: var(--s-8); align-items: start; }
 .split__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
@@ -229,14 +227,5 @@ const { t } = useI18n()
   /* Every other section swaps sides: the mock moves left, the text right. */
   .split--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
   .split--flip .split__text { order: 2; }
-}
-
-/* Thin horizontal strip cropped from the tiger print, on the tiger's eyes and the
- * patterned robe. Deeper on a phone, where
- * 8:1 would be a sliver. */
-.strip :deep(.print__frame) { aspect-ratio: 8 / 1; }
-.strip :deep(.print__img) { object-position: center 60%; }
-@media (max-width: 719px) {
-  .strip :deep(.print__frame) { aspect-ratio: 4 / 1 !important; }
 }
 </style>

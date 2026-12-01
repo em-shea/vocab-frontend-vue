@@ -3,10 +3,11 @@ import { computed, ref, watchEffect } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import TaskBox from '../TaskBox.vue'
+import SectionHead from '../SectionHead.vue'
 import BadgeSeal from '../BadgeSeal.vue'
 import AppButton from '../AppButton.vue'
 import { knownBadges } from '../../lib/badges'
-import DoneCount from './DoneCount.vue'
+import stepsPrint from '../../assets/prints/hero-story.jpg'
 import { allDone, hiddenHere, hideHere, seenHere, markSeen } from '../../lib/firstSteps'
 
 // The getting-started checklist under the name card (rules in lib/firstSteps.js).
@@ -35,7 +36,6 @@ const mode = computed(() => {
 watchEffect(() => {
   if (mode.value === 'list' && !seen.value) { markSeen(); seen.value = true }
 })
-const count = computed(() => ({ done: props.steps.filter((s) => s.done).length, total: props.steps.length }))
 
 function hide () {
   hideHere()
@@ -44,52 +44,80 @@ function hide () {
 </script>
 
 <template>
-  <section v-if="mode === 'done'" class="steps steps--done" aria-labelledby="steps-title">
-    <div class="steps__top">
-      <h2 id="steps-title" class="steps__title">{{ t('firstStepsDoneTitle') }}</h2>
-      <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>
+  <!-- Heading and Hide sit above the red box, like Today's word beside it
+       (Emily, 2026-11-30). -->
+  <section v-if="mode !== 'none'" class="getting" aria-labelledby="steps-title">
+    <div class="getting__top">
+      <SectionHead class="getting__head">
+        <span id="steps-title">{{ mode === 'done' ? t('firstStepsDoneTitle') : t('firstStepsTitle') }}</span>
+      </SectionHead>
+      <button type="button" class="getting__hide" @click="hide">{{ t('firstStepsHide') }}</button>
     </div>
-    <div v-if="earned.length" class="steps__badges">
-      <BadgeSeal v-for="id in earned" :id="id" :key="id" />
+    <div v-if="mode === 'done'" class="steps steps--done">
+      <img class="steps__print" :src="stepsPrint" alt="" aria-hidden="true">
+      <div v-if="earned.length" class="steps__badges">
+        <BadgeSeal v-for="id in earned" :id="id" :key="id" />
+      </div>
+      <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
+      <!-- Links to their public profile and their row on the leaderboard (Emily, 2026-11-30). -->
+      <div class="steps__links">
+        <AppButton v-if="handle" as="RouterLink" variant="primary" shape="sm" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</AppButton>
+        <AppButton as="RouterLink" variant="primary" shape="sm" :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</AppButton>
+      </div>
     </div>
-    <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
-    <!-- Links to their public profile and their row on the leaderboard (Emily, 2026-11-30). -->
-    <div class="steps__links">
-      <AppButton v-if="handle" as="RouterLink" variant="primary" shape="sm" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</AppButton>
-      <AppButton as="RouterLink" variant="primary" shape="sm" :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</AppButton>
+    <div v-else class="steps">
+      <img class="steps__print" :src="stepsPrint" alt="" aria-hidden="true">
+      <ol class="steps__list">
+        <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
+          <TaskBox :done="step.done" />
+          <span class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
+          <BadgeSeal v-if="hasBadge(step)" :id="step.badge" small />
+          <!-- An arrow button for each step still to do (Emily, 2026-11-30). -->
+          <RouterLink v-if="!step.done" class="steps__go" :to="step.to" :aria-label="t(`firstSteps_${step.id}`)">
+            <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
+          </RouterLink>
+        </li>
+      </ol>
     </div>
-  </section>
-  <section v-else-if="mode === 'list'" class="steps" aria-labelledby="steps-title">
-    <div class="steps__top">
-      <h2 id="steps-title" class="steps__title">{{ t('firstStepsTitle') }}<DoneCount :count="count" /></h2>
-      <button type="button" class="steps__hide" @click="hide">{{ t('firstStepsHide') }}</button>
-    </div>
-    <ol class="steps__list">
-      <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
-        <TaskBox :done="step.done" />
-        <span class="steps__text">{{ t(`firstSteps_${step.id}`) }}</span>
-        <BadgeSeal v-if="hasBadge(step)" :id="step.badge" small />
-        <!-- An arrow button for each step still to do (Emily, 2026-11-30). -->
-        <RouterLink v-if="!step.done" class="steps__go" :to="step.to" :aria-label="t(`firstSteps_${step.id}`)">
-          <svg viewBox="0 0 16 16" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false"><path d="M3 8h9M8.5 4l4 4-4 4" /></svg>
-        </RouterLink>
-      </li>
-    </ol>
   </section>
 </template>
 
 <style scoped>
+/* Seal red with a faint woodblock print behind, to stand out (Emily, 2026-11-30).
+   Colours inside are remapped so text, boxes and badges read on the red. */
 .steps {
+  --c-ink: #FFFFFF;
+  --c-body: #FFFFFF;
+  --c-muted: rgb(255 255 255 / 0.82);
+  --c-panel: transparent;
+  --c-fill: #FFFFFF;
+  --c-on-fill: #C93F1F;
+  position: relative;
+  isolation: isolate;
   display: flex;
   flex-direction: column;
   gap: var(--s-4);
   padding: var(--s-6);
-  background-color: var(--c-panel);
-  border: var(--bw-rule) solid var(--c-ink);
+  color: #FFFFFF;
+  background-color: #C93F1F;
+  border: var(--bw-rule) solid #1B2140;
+  box-shadow: 6px 6px 0 #1B2140;
 }
-.steps__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
-.steps__title { margin: 0; font-size: var(--t-lg); }
-.steps__hide {
+.steps__print {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.22;
+}
+.getting { display: flex; flex-direction: column; gap: var(--s-4); }
+.getting__top { display: flex; align-items: baseline; justify-content: space-between; gap: var(--s-4); }
+.getting__head { flex: 1; min-width: 0; }
+.getting__hide {
   padding: var(--s-2);
   font: inherit;
   font-size: var(--t-base);
