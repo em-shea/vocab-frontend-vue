@@ -344,7 +344,7 @@ test('immersive footers and locked-card text are Chinese (the flip button is not
   for (const id of ['A-front-imm', 'C-front-imm']) {
     const c = card(page, id)
     await expect(c).toContainText('5 / 108')
-    await expect(c).toContainText('三十六天罡')
+    await expect(c).toContainText('天罡星')
     expect(await visibleText(c)).not.toContain('Heavenly Spirit')
   }
 })
@@ -697,7 +697,7 @@ test('the flip button turns the card, by keyboard too, and hides the unseen face
 test('the flip button reads in Chinese', async ({ page }) => {
   await open(page, 'cn')
   const c = card(page, 'B-flip')
-  await c.getByRole('button', { name: '翻转卡片' }).click()
+  await c.getByRole('button', { name: '翻面' }).click()
   await expect(c.getByText(STORY_CN, { exact: false })).toBeVisible()
 })
 
