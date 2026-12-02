@@ -15,6 +15,10 @@ describe('firstSteps', () => {
     expect(ids(firstSteps({ user: named, badges: [] }))).toEqual(['profile'])
   })
 
+  it('gives every step a badge, joining the leaderboard included', () => {
+    expect(firstSteps({ user: {}, badges: [] }).map((s) => s.badge)).toEqual(['joined_leaderboard', 'first_quiz', 'first_sentence', 'first_stroke_order'])
+  })
+
   it('ticks practice steps from badges', () => {
     const steps = firstSteps({ user: named, badges: ['new_user', 'first_quiz', 'first_sentence', 'first_stroke_order'] })
     expect(allDone(steps)).toBe(true)
