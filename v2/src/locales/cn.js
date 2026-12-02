@@ -314,7 +314,7 @@ export default {
   "pushBlocked": "此网站的通知已被屏蔽。请在浏览器设置中允许通知，然后回到这里。",
   "pushFailed": "无法更改通知设置，请重试。",
   "firstStepsTitle": "新手任务",
-  "firstStepsIntro": "每完成一步都能获得一枚徽章。你已经获得了第一枚：新学员。",
+  "firstStepsIntro": "每完成一步都能获得一枚徽章。",
   "firstStepsHide": "隐藏",
   "firstSteps_profile": "设置个人资料，加入排行榜",
   "firstSteps_quiz": "做一次测验",

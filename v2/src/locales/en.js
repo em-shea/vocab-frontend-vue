@@ -315,7 +315,7 @@ export default {
   "pushBlocked": "Notifications are blocked for this site. Allow them in your browser settings, then come back here.",
   "pushFailed": "Couldn't change notifications. Please try again.",
   "firstStepsTitle": "Getting started",
-  "firstStepsIntro": "Earn a badge for each step. You already have your first: New learner.",
+  "firstStepsIntro": "Earn a badge for each step.",
   "firstStepsHide": "Hide",
   "firstSteps_profile": "Set up your profile and join the leaderboard",
   "firstSteps_quiz": "Take a quiz",
