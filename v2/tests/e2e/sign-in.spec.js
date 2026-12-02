@@ -135,10 +135,76 @@ test('a link opened in a different browser explains why it cannot work', async (
   const backend = await mockBackend(page)
   await page.goto('/verification?code=good-code')
 
-  await expect(page.getByRole('heading', { name: 'Open the link where you asked for it' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Type the code instead' })).toBeVisible()
+  await expect(page.getByText('type the 6-digit code from the email')).toBeVisible()
   expect(backend.cognito).toEqual([])
   await page.getByRole('link', { name: 'Start again' }).click()
   await expect(page).toHaveURL(/\/signin/)
+})
+
+// The app installed on an iPhone's Home Screen never sees the emailed link:
+// links open in Safari or the mail app, which keep separate storage. So the
+// email carries a 6-digit code, typed where the sign-in was asked for.
+test('a subscriber signs in by typing the emailed code', async ({ page }) => {
+  const backend = await mockBackend(page, { validCode: '482913' })
+  const problems = watchForErrors(page)
+  await page.goto('/signin')
+  await page.getByLabel('Email address').fill(EMAIL)
+  await page.getByRole('button', { name: 'Send sign-in link' }).click()
+  await expect(page).toHaveURL(/\/verification/)
+
+  // Pasted from an email, it may come with spaces.
+  await page.getByLabel('6-digit code').fill(' 482 913 ')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+
+  await expect(page).toHaveURL((url) => url.pathname === '/profile')
+  expect(backend.cognito).toEqual(['InitiateAuth', 'RespondToAuthChallenge'])
+  expect(problems).toEqual([])
+})
+
+test('a mistyped code can be tried again, until the tries run out', async ({ page }) => {
+  await mockBackend(page, { validCode: '482913' })
+  await page.goto('/signin')
+  await page.getByLabel('Email address').fill(EMAIL)
+  await page.getByRole('button', { name: 'Send sign-in link' }).click()
+  await expect(page).toHaveURL(/\/verification/)
+
+  const box = page.getByLabel('6-digit code')
+  const signIn = page.getByRole('button', { name: 'Sign in', exact: true })
+
+  // Too short is caught here, without spending a try.
+  await box.fill('4829')
+  await signIn.click()
+  await expect(page.getByText('That code is not right.')).toBeVisible()
+
+  await box.fill('111111')
+  await signIn.click()
+  await expect(page.getByText('That code is not right.')).toBeVisible()
+  await expect(box).toHaveValue('')
+
+  await box.fill('222222')
+  await signIn.click()
+  await expect(page.getByText('That code is not right.')).toBeVisible()
+
+  await box.fill('333333')
+  await signIn.click()
+  await expect(page.getByText('That code has expired or had too many tries.')).toBeVisible()
+  await expect(page).toHaveURL(/\/verification/)
+})
+
+test('a mistyped code does not stop the right one working', async ({ page }) => {
+  await mockBackend(page, { validCode: '482913' })
+  await page.goto('/signin')
+  await page.getByLabel('Email address').fill(EMAIL)
+  await page.getByRole('button', { name: 'Send sign-in link' }).click()
+
+  await page.getByLabel('6-digit code').fill('111111')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page.getByText('That code is not right.')).toBeVisible()
+
+  await page.getByLabel('6-digit code').fill('482913')
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page).toHaveURL((url) => url.pathname === '/profile')
 })
 
 test('the check-your-email page sends a visitor with nothing pending to sign in', async ({ page }) => {

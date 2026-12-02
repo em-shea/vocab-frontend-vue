@@ -249,7 +249,15 @@ export async function mockBackend (page, options = {}) {
     }
     if (action === 'RespondToAuthChallenge') {
       if (body.ChallengeResponses?.ANSWER !== state.validCode) {
-        return fail('NotAuthorizedException', 'Invalid session for the user.')
+        // As Cognito does: a wrong answer re-issues the challenge, and the third
+        // wrong answer ends the sign-in.
+        state.wrongAnswers = (state.wrongAnswers ?? 0) + 1
+        if (state.wrongAnswers >= 3) return fail('NotAuthorizedException', 'Incorrect username or password.')
+        return json({
+          ChallengeName: 'CUSTOM_CHALLENGE',
+          Session: `session-${state.cognito.length}`,
+          ChallengeParameters: { USERNAME: body.ChallengeResponses?.USERNAME }
+        })
       }
       return json({
         AuthenticationResult: {
