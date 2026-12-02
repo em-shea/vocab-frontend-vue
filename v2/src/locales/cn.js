@@ -437,6 +437,8 @@ export default {
   "leaderboardYou": "我",
   "leaderboardDaysWeek": "本周 {n} 天",
   "leaderboardNotOn": "你还没有加入排行榜。",
+  "leaderboardColUser": "用户",
+  "leaderboardColBadges": "徽章",
   "leaderboardColDays": "本周天数",
   "leaderboardColActs": "本周任务",
   "leaderboardColStreak": "连续天数",

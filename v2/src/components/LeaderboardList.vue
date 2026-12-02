@@ -45,6 +45,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
 <template>
   <ol class="board__list">
     <li class="board__row board__row--head">
+      <span class="board__h-user" aria-hidden="true">{{ t('leaderboardColUser') }}</span>
+      <span class="board__h-badges" aria-hidden="true">{{ t('leaderboardColBadges') }}</span>
       <span class="board__h-week" aria-hidden="true">{{ t(col('leaderboardColWeek')) }}</span>
       <span class="board__h-days" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColDays')) }}</span><span class="board__short">{{ t('leaderboardColDaysShort') }}</span></span>
       <span class="board__h-acts" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColActs')) }}</span><span class="board__short">{{ t('leaderboardColActsShort') }}</span></span>
@@ -103,6 +105,9 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
 .board__h-days { grid-area: days; } .board__h-acts { grid-area: acts; } .board__h-streak { grid-area: streak; }
 .board__h-days, .board__h-acts, .board__h-streak { text-align: right; align-self: end; }
 .board__h-week { display: none; }
+/* "User" over the avatar and name, "Badges" over the badges (Emily, 2026-12-01). */
+.board__h-user { grid-column: avatar-start / name-end; align-self: end; }
+.board__h-badges { grid-area: badges; align-self: end; }
 .board__h-streak { opacity: 0.7; }
 .board__rank { grid-area: rank; font-family: var(--f-display); font-weight: var(--w-heavy); font-size: var(--t-md); text-align: center; }
 .board__avatar { grid-area: avatar; }
@@ -188,7 +193,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   .board__h-streak .board__long { display: inline; }
   /* 中文: 连续天数 on one line rather than breaking after 天. */
   :lang(zh) .board__h-streak { white-space: nowrap; }
-  .board__badges { display: none; }
+  .board__badges, .board__h-badges { display: none; }
+  .board__h-user { grid-row: 2; }
   .board__long { display: none; }
   .board__short { display: inline; }
   .board__rank { font-size: var(--t-base); }

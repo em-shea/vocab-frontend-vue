@@ -438,6 +438,8 @@ export default {
   "leaderboardYou": "You",
   "leaderboardDaysWeek": "{n} days this week | {n} day this week | {n} days this week",
   "leaderboardNotOn": "You're not on the leaderboard.",
+  "leaderboardColUser": "User",
+  "leaderboardColBadges": "Badges",
   "leaderboardColDays": "Days this week",
   "leaderboardColActs": "Tasks this week",
   "leaderboardColStreak": "Days in streak",
