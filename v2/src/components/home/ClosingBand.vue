@@ -4,7 +4,7 @@ import AppPanel from '../AppPanel.vue'
 import SubscribeForm from '../SubscribeForm.vue'
 import SectionHead from '../SectionHead.vue'
 import SoonNote from './SoonNote.vue'
-import printSingle from '../../assets/prints/hero-collect.jpg'
+import printSingle from '../../assets/prints/heroes-band.jpg'
 
 // The dark band at the foot of the page, with the second subscribe form below
 // it on the paper ground. In the
