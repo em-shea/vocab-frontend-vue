@@ -2,7 +2,7 @@
 
     python3 tools/suikoden/pick.py            # opens http://localhost:8765
 
-Choices are saved as you click to v2/design/samples/suikoden/choices.json.
+Choices are saved as you click to tools/suikoden/choices.json (tracked in git).
 """
 import json
 import os
@@ -12,7 +12,7 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 ROOT = os.path.abspath(os.path.join(HERE, '../../v2/design/samples/suikoden'))
-CHOICES = os.path.join(ROOT, 'choices.json')
+CHOICES = os.path.join(HERE, 'choices.json')
 PORT = int(sys.argv[1]) if len(sys.argv) > 1 else 8765
 
 
