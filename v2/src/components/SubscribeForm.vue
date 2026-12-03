@@ -167,5 +167,5 @@ async function submit () {
   .sub:not(.sub--stacked) .sub__button { margin-top: 0; }
 }
 .sub--stacked { justify-items: start; }
-.sub--stacked .sub__field { align-self: stretch; }
+.sub--stacked .sub__field { justify-self: stretch; }
 </style>

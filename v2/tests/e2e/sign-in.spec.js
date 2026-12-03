@@ -57,6 +57,8 @@ test('signed-out visitors sent to sign in from a signed-in page come back to it'
   await expect(page).toHaveURL((url) => url.pathname === "/signin" && url.searchParams.get("next") === "/profile-settings")
   await page.getByLabel('Email address').fill(EMAIL)
   await page.getByRole('button', { name: 'Send sign-in link' }).click()
+  // Wait for the link to be asked for before opening it.
+  await expect(page).toHaveURL(/\/verification/)
   await page.goto('/verification?code=good-code')
   await expect(page).toHaveURL((url) => url.pathname === '/profile-settings')
 })
@@ -66,6 +68,8 @@ test('a return address that leads off the site is ignored', async ({ page }) => 
   await page.goto('/signin?next=' + encodeURIComponent('//evil.example/steal'))
   await page.getByLabel('Email address').fill(EMAIL)
   await page.getByRole('button', { name: 'Send sign-in link' }).click()
+  // Wait for the link to be asked for before opening it.
+  await expect(page).toHaveURL(/\/verification/)
   await page.goto('/verification?code=good-code')
   await expect(page).toHaveURL((url) => url.pathname === '/profile' && url.host.startsWith('localhost'))
 })
@@ -107,6 +111,43 @@ test('an address with no account is offered a new one, with the address filled i
   expect(backend.cognito).toContain('SignUp')
   // The sign-in link the new account is sent still returns to where they started.
   expect(await page.evaluate(() => localStorage.getItem('hhtt.afterSignIn'))).toBe('/quiz')
+})
+
+test('a new visitor creates an account from the sign-in page', async ({ page }) => {
+  const backend = await mockBackend(page)
+  const problems = watchForErrors(page)
+  await page.goto('/signin?next=%2Fquiz')
+  // What they typed so far comes along.
+  await page.getByLabel('Email address').fill('new@example.com')
+  await page.getByRole('button', { name: 'Create account' }).click()
+
+  await expect(page.getByRole('heading', { name: 'Create an account' })).toBeVisible()
+  await expect(page).toHaveURL(/\/signin/)
+  await expect(page.getByLabel('Email address')).toHaveValue('new@example.com')
+  await expect(page.getByLabel('Choose an HSK Level')).toBeVisible()
+
+  await page.getByRole('button', { name: 'Subscribe' }).click()
+  await expect(page).toHaveURL(/\/subscribed/)
+  expect(backend.cognito).toContain('SignUp')
+  // The sign-in link the new account is sent still returns to where they started.
+  expect(await page.evaluate(() => localStorage.getItem('hhtt.afterSignIn'))).toBe('/quiz')
+  expect(problems).toEqual([])
+})
+
+test('the create-account form can switch back to signing in', async ({ page }) => {
+  await mockBackend(page)
+  await page.goto('/signin')
+  await page.getByRole('button', { name: 'Create account' }).click()
+  await page.getByRole('button', { name: 'Sign in', exact: true }).click()
+  await expect(page.getByRole('heading', { name: 'Sign in' })).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Send sign-in link' })).toBeVisible()
+})
+
+test('creating an account works in Chinese', async ({ page }) => {
+  await mockBackend(page)
+  await page.goto('/signin?lang=cn')
+  await page.getByRole('button', { name: '创建账号' }).click()
+  await expect(page.getByRole('heading', { name: '创建账号' })).toBeVisible()
 })
 
 test('links from emails arrive with the address filled in', async ({ page }) => {

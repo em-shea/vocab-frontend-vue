@@ -20,6 +20,14 @@ const auth = useAuthStore()
 
 const email = ref('')
 const status = ref('idle') // idle | sending | invalid | unknown | error
+// Showing the create-account form instead of the sign-in one.
+const creating = ref(false)
+
+function startCreating () {
+  // Subscribing emails a sign-in link too; keep where to return to for it.
+  rememberNext(route.query.next)
+  creating.value = true
+}
 
 onMounted(() => {
   // Emails and the subscribe form link here with the address filled in.
@@ -58,7 +66,19 @@ async function submit () {
 
 <template>
   <PageShell>
-    <AppPanel>
+    <!-- Create an account here rather than sending the visitor to the home
+         page to subscribe: subscribing is how an account is made. -->
+    <AppPanel v-if="creating">
+      <h1 class="signin__title">{{ t('createTitle') }}</h1>
+      <p>{{ t('createBody') }}</p>
+      <SubscribeForm id-prefix="create" :initial-email="email.trim()" stacked />
+      <p class="signin__aside signin__switch">
+        {{ t('createHaveAccount') }}
+        <AppButton variant="quiet" @click="creating = false">{{ t('createSignInInstead') }}</AppButton>
+      </p>
+    </AppPanel>
+
+    <AppPanel v-else>
       <h1 class="signin__title">{{ t('signInTitle') }}</h1>
       <p>{{ t('signInBody') }}</p>
 
@@ -90,9 +110,9 @@ async function submit () {
       <!-- No account for that address: offer to make one here, with the
            address filled in, rather than sending the visitor to the home page. -->
       <SubscribeForm v-if="status === 'unknown'" :key="email" id-prefix="signin" :initial-email="email.trim()" stacked hide-email />
-      <p v-else class="signin__aside">
+      <p v-else class="signin__aside signin__switch">
         {{ t('signInNoAccount') }}
-        <RouterLink :to="{ name: 'home' }">{{ t('signInNoAccountLink') }}</RouterLink>
+        <AppButton variant="quiet" @click="startCreating">{{ t('signInCreate') }}</AppButton>
       </p>
     </AppPanel>
   </PageShell>
@@ -116,4 +136,13 @@ async function submit () {
 
 .signin__msg { color: var(--c-red); font-size: var(--t-base); min-height: 1.4em; }
 .signin__aside { font-size: var(--t-base); color: var(--c-muted); }
+.signin__switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-3);
+  margin-top: var(--s-6);
+  padding-top: var(--s-4);
+  border-top: var(--bw-hair) solid var(--c-rule);
+}
 </style>
