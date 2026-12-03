@@ -15,6 +15,7 @@ Idle frames are 48px; they are staged on the 64px canvas exactly as battle.py
 stages the sprite, so the battle's first and last frames line up with the idle.
 """
 import json
+import math
 import sys
 from pathlib import Path
 
@@ -51,6 +52,18 @@ def export(slug, h):
         c = Image.new("RGBA", (CANVAS, CANVAS))
         c.alpha_composite(f, (ox, oy))
         idle += [c] * (ms // TICK)
+    ov = h["parts"].get("idle_overlay")
+    if ov:
+        # A generated loop supplies the columns left of `cols` (Song Jiang's banner
+        # fluttering), each frame held `ticks`; repeat both loops until they line up.
+        flut = [Image.open(p).convert("RGBA") for p in sorted((HERE / ov["run"]).glob("frame-*.png"))[:-1]]
+        n = math.lcm(len(idle), len(flut) * ov["ticks"])
+        out = []
+        for k in range(n):
+            f = idle[k % len(idle)].copy()
+            f.paste(flut[(k // ov["ticks"]) % len(flut)].crop((0, 0, ov["cols"], CANVAS)), (0, 0))
+            out.append(f)
+        idle = out
     battle = [Image.open(p).convert("RGBA") for p in sorted((HERE / h["battle"]["pick"]).glob("frame-*.png"))]
     (V2 / "sprites").mkdir(exist_ok=True)
     strip(idle).save(V2 / "sprites" / f"{slug}-idle-card.png")
@@ -60,10 +73,11 @@ def export(slug, h):
     (V2 / "prints" / "heroes").mkdir(exist_ok=True)
     pr.save(V2 / "prints" / "heroes" / f"{slug}.jpg", quality=85)
 
-    # Placement: centre on the body without the weapons (the rigid masks).
+    # Placement: centre on the body without the weapons (the rigid masks) or
+    # anything held still, like Song Jiang's banner.
     a = np.asarray(sprite)[..., 3] > 127
     body = a.copy()
-    for m in h["parts"].get("rigid", []):
+    for m in h["parts"].get("rigid", []) + [h["parts"]["still"]] * ("still" in h["parts"]):
         body &= ~(np.asarray(Image.open(HERE / m).convert("RGBA"))[..., 3] > 0)
     cols = np.nonzero(body.any(0))[0]
     rows = np.nonzero(a.any(1))[0]

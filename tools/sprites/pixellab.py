@@ -18,7 +18,6 @@ from PIL import Image
 HERE = Path(__file__).resolve().parent
 BASE = "https://api.pixellab.ai/v2"
 SPEND_LOG = HERE / "output" / "spend.jsonl"
-BUDGET = 200  # generations; stop and ask before going past this (user raised it from 100, 27 Nov)
 
 
 def _key():
@@ -74,11 +73,17 @@ def log_spend(endpoint, usage, note=""):
 
 
 def guard(estimate):
-    """Refuse a call that would take the session past BUDGET."""
-    so_far = spent_so_far()
-    if so_far + estimate > BUDGET:
-        sys.exit(f"Would spend {so_far} + {estimate} > {BUDGET} generations. Ask first.")
-    return so_far
+    """Check the account can cover a call; return generations used so far.
+
+    No session cap (dropped 1 Dec at the user's request): the running total
+    callers print is the account's, used out of the plan's monthly allowance.
+    Each paid call is still quoted to the user and approved before it runs.
+    """
+    sub = balance()["subscription"]
+    left, total = sub["generations"], sub["total"]
+    if estimate > left:
+        sys.exit(f"Only {left} of {total} generations left; this needs about {estimate}.")
+    return total - left
 
 
 JOB_LOG = SPEND_LOG.parent / "jobs.jsonl"

@@ -21,6 +21,9 @@ down with head held 80 ms, all down 400 ms, then everything rises together.
 torso wherever they sit, e.g. a weapon blade that hangs below the waist: held
 in the hands, it should move with them, not get cut at a seam.
 
+--still MASK.png marks pixels that never move, drawn behind the figure: a
+banner planted on the ground beside him, gripped in one hand.
+
 --seam-legs HEX... (e.g. f1dccb): on the knee cut row, wherever a dipped band
 above has brought one of these colours down over the legs, show the legs' own
 pixel instead. Lu Zhishen: when his robe dips, the bare shin at each end of
@@ -55,10 +58,12 @@ def down(part, s):
     return part
 
 
-def frame(a, segs, shifts, rigid=None, seam_legs=()):
+def frame(a, segs, shifts, rigid=None, seam_legs=(), still=None):
     body = a.copy()
     if rigid is not None:
         body[rigid] = 0
+    if still is not None:
+        body[still] = 0
     out = np.zeros_like(a)
     s_all = list(shifts) + [0]
     for i in reversed(range(len(segs))):
@@ -91,6 +96,9 @@ def frame(a, segs, shifts, rigid=None, seam_legs=()):
                       np.array([tuple(c) for c in seam_legs], dtype=row.dtype).view([("", row.dtype)] * 3).ravel())
         hit &= (row[:, 3] > 0) & (legs[:, 3] > 0)
         row[hit] = legs[hit]
+    if still is not None:
+        m = still & (out[..., 3] == 0)
+        out[m] = a[m]
     return out
 
 
@@ -104,6 +112,7 @@ def main():
     ap.add_argument("--cut-rows", type=int, nargs=3, metavar=("NECK", "WAIST", "KNEE"),
                     help="exact cut rows instead of --lines (e.g. first beard row, row below the hem)")
     ap.add_argument("--rigid", nargs="+", help="mask PNG(s): opaque pixels move with the torso")
+    ap.add_argument("--still", help="mask PNG: opaque pixels never move, drawn behind the figure")
     ap.add_argument("--ms", type=int, nargs="+", default=[320, 80, 400],
                     help="per-frame durations (one value applies to all)")
     ap.add_argument("--name", help="output folder suffix (default: image name)")
@@ -127,8 +136,11 @@ def main():
     for path in a.rigid or []:
         m = np.asarray(Image.open(path).convert("RGBA"))[..., 3] > 0
         rigid = m if rigid is None else rigid | m
+    still = None
+    if a.still:
+        still = np.asarray(Image.open(a.still).convert("RGBA"))[..., 3] > 0
     seam = [tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) for h in a.seam_legs]
-    frames = [Image.fromarray(frame(img, segs, p, rigid, seam)) for p in pats]
+    frames = [Image.fromarray(frame(img, segs, p, rigid, seam, still)) for p in pats]
     for i, f in enumerate(frames):
         f.save(d / f"frame-{i}.png")
     strip = Image.new("RGBA", (img.shape[1] * len(frames), img.shape[0]))

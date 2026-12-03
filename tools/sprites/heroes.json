@@ -110,5 +110,133 @@
    "pick": "output/battle/li-kui-pixminimax-2"
   }
  },
- "_skin": "Skin follows each hero's print, face included; faces stay blank (no eyes or mouth). Decided 24 Nov."
+ "_skin": "Skin follows each hero's print, face included; faces stay blank (no eyes or mouth). Decided 24 Nov.",
+ "lin-chong": {
+  "name": "Lin Chong",
+  "set": "standard",
+  "palette": "print_palette.py input/lin-chong.png --shared --hues 270 25 50 90 (print: middle panel of du-qian+lin-chong+ruan-xiaowu S2-46+23+70)",
+  "description": "tall powerfully built general with fierce round eyes, a thick black moustache and short beard, a dark blue cloth cap tied at the back, a layered armoured robe in slate blue, black and vermilion orange with rich patterned borders, a long black panel hanging down the front of his skirt, boots, a long spear with a wavy snake-shaped blade; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, holding the long spear upright beside him with its butt on the ground, feet planted in a steady stance, never turned away or in mid-air",
+  "sprite": "output/lin-chong-1/lin-chong-05.png",
+  "parts": {
+   "cut_rows": [
+    16,
+    39,
+    39
+   ],
+   "rigid": [
+    "output/idle/mask-lin-05-spear.png"
+   ],
+   "idle": "output/idle/procedural-lin-05"
+  },
+  "battle": {
+   "subject": "a powerfully built general with a thick black moustache and beard, a dark blue cloth cap, a layered armoured robe in slate blue, brown and orange, holding a long spear with a wavy snake-shaped blade",
+   "pose": "standing facing the viewer, the long spear upright beside him with its butt on the ground",
+   "motion": "he lifts the spear and thrusts it high above his head in one hand, the blade pointing to the sky, his chest out and his free arm sweeping wide in a rallying gesture to his army, his robe swinging, holds the pose proudly for a moment, then brings the spear back down and plants it upright beside him again",
+   "_note": "pixminimax-2: no-face prompt, picked. pixminimax-1 (shouting) and pixminimax-1-blank (mouth filled, beard merged) kept for hand edits.",
+   "pick": "output/battle/lin-chong-pixminimax-2"
+  }
+ },
+ "song-jiang": {
+  "name": "Song Jiang",
+  "set": "bulky",
+  "palette": "Yan Qing's palette + vermilion cloak reds (from the user's painting) + his skin tones (user, 2 Dec)",
+  "description": "short stocky leader with dark brown skin, a neat black beard and moustache, a black cap with a small gold ornament at the side, a long flowing vermilion red cloak over a soft slate-blue inner robe with lighter blue folds, a sword at his hip, black boots, holding a tall banner pole planted upright beside him: a long narrow parchment-coloured banner with a faint apricot-yellow tint, a red zigzag border, a few dark ink brush strokes down its middle and red tassels at the top, hanging at rest; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing tall and calm, one hand gripping the upright banner pole planted on the ground beside him, the other hand resting at his sword hilt, both feet on the ground, the banner fully inside the frame, never turned away or in mid-air",
+  "_v1": "song-jiang-1 (1 Dec): print colours (green), sword; not picked",
+  "palette_file": "song-jiang-v4",
+  "sprite": "output/song-jiang-4/song-jiang-v4-12.png",
+  "parts": {
+   "cut_rows": [
+    16,
+    40,
+    40
+   ],
+   "still": "output/song-jiang-4/mask-sj-12-banner.png",
+   "idle": "output/idle/procedural-song-v4-12",
+   "idle_overlay": {
+    "run": "output/battle/song-jiang-idle-move-pixminimax-1",
+    "cols": 23,
+    "ticks": 2
+   }
+  },
+  "battle": {
+   "subject": "a short stocky leader, dark brown skin, black beard, black cap, slate-blue robe, long vermilion cloak, sword at hip, tall banner pole with a parchment banner",
+   "pose": "standing facing the viewer, one hand gripping the upright banner pole planted on the ground beside him, the other at his sword hilt",
+   "motion": "he grips the banner pole in both hands and slowly, majestically lifts it a little off the ground to chest height, the banner unfurling, then brings it down and plants it into the ground with a heavy thump that shakes the earth, a small burst of dust at the base; he stands firm and tall gazing far into the distance, the banner and his cloak rippling, then settles to rest",
+   "_v1": "pixminimax-1: one hand raised then swept forward; read as spell-casting, not picked",
+   "_v2": "pixminimax-2: both arms up, lightning crashes down; read as magic, not picked",
+   "_v3": "pixminimax-3: banner on a pole, picked then dropped (the banner appears from nowhere)",
+   "_v4": "pixminimax-4: raindrop lands in his palm; too subtle, not picked",
+   "_v5": "pixminimax-5: cupped-fist salute and bow, then sweeps his arm forward to send the army in",
+   "_v6": "pixminimax-6: fist to chest in a pledge, then both arms flung wide presenting his army",
+   "_v6b": "pixminimax-6/-7 were chest-and-charge and step-forward-halt on the old v2 sprite",
+   "pick": "output/battle/song-jiang-pixminimax-9",
+   "_v8": "pixminimax-8: raises the banner, plants it, cloth and cloak flutter in the wind (pose idea 1)",
+   "_v8b": "pixminimax-8: raised the banner far too high (user); motion rewritten as a majestic lift and ground-shaking plant",
+   "_v9": "pixminimax-9: lift about a head high, plant with a dust burst, cloak sweeps (majestic version)",
+   "_edit": "pixminimax-9 frames 12-16: banner area (cols <23, rows <57) replaced by idle flutter frames 3-7 so it keeps fluttering after the plant and runs into the idle; originals in pre-edit/"
+  },
+  "_v2": "song-jiang-2 (1 Dec): slate-blue robe, Lin Chong's palette; v2 #9 used for the pilot, look dropped 2 Dec",
+  "_v3": "song-jiang-3 (2 Dec): 25 with the banner; user liked #2 but not the grey-green robe; #2 recoloured with edit-image-pixen into song-jiang-v3-02-blue-1..4 (robe mapped to Yan Qing's blues)",
+  "_v4": "song-jiang-4 (2 Dec): 25 in blue robe + vermilion cloak + parchment banner; user picked #12",
+  "idle_move": {
+   "subject": "a short stocky leader, dark brown skin, black beard, black cap, slate-blue robe, long vermilion cloak, sword at hip, tall banner pole with a parchment banner",
+   "pose": "standing still facing the viewer, one hand on the planted banner pole beside him, the other at his sword hilt",
+   "motion": "he stands perfectly still and calm, breathing gently; only the long parchment banner cloth flutters softly in a light breeze, rippling a little at its edges and tassels, then settles back"
+  }
+ },
+ "wu-yong": {
+  "name": "Wu Yong",
+  "set": "lean",
+  "palette": "print_palette.py input/wu-yong.png --shared --hues 255 30 80 116",
+  "description": "tall slender scholar with a long black beard and moustache, a tall dark blue scholar's hat, a long navy blue robe with gold dragon patterns over a vermilion under-robe, long ochre and gold sash ends hanging down the front, holding a white feather fan; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing calm and upright, the feather fan held in front of his chest, both feet on the ground, never turned away or in mid-air",
+  "sprite": "output/wu-yong-1/wu-yong-03.png",
+  "parts": {
+   "cut_rows": [
+    16,
+    41,
+    41
+   ],
+   "rigid": [
+    "output/idle/mask-wu-03-fan.png"
+   ],
+   "idle": "output/idle/procedural-wu-03",
+   "sway": "sway.py output/idle/procedural-wu-03 --mask output/idle/mask-wu-03-fan.png --dx 0 -1 1"
+  },
+  "battle": {
+   "subject": "a tall slender bearded scholar, tall dark blue hat, long navy robe, both arms in matching long wide draping sleeves with gold cuffs, holding a round white feather fan",
+   "pose": "standing calmly facing the viewer, the fan held up in front of his chest",
+   "motion": "He flicks the fan out and sweeps it in a broad, graceful arc in front of him as if conjuring a gust of wind, his other arm spreading out to balance; when the arms spread, both long wide navy sleeves with gold-trimmed cuffs hang and drape down the same way, his robe billowing with the motion, then he draws the fan back to his chest, lowers the other arm smoothly to his side and stands calm again",
+   "pick": "output/battle/wu-yong-pixminimax-2",
+   "_edit": "pixminimax-2 picked (2 Dec); a faint skin-shadow pixel under and right of each bare hand so it reads on the light tile (user: no hard outline). Originals in pre-edit/. -1 keeps its inpainted sleeve",
+   "_v2": "pixminimax-2/-3 (2 Dec): regenerated with matching long gold-cuffed sleeves; -1 kept with its inpainted sleeve"
+  }
+ },
+ "yan-qing": {
+  "name": "Yan Qing",
+  "set": "lean",
+  "palette": "print_palette.py input/yan-qing.png --shared",
+  "description": "lean athletic young man with a wild mane of black hair, a bare chest, shoulders and arms covered in bold blue floral tattoos, a vermilion sash knotted at the waist, loose dark trousers, yellow leather boots, holding a small crossbow; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, holding a small loaded crossbow across his body in both hands, three short bolts tucked in his sash, feet planted, never turned away or in mid-air",
+  "sprite": "output/yan-qing-1/yan-qing-07.png",
+  "parts": {
+   "cut_rows": [
+    15,
+    30,
+    38
+   ],
+   "idle": "output/idle/procedural-yan-07"
+  },
+  "battle": {
+   "subject": "a lean young fighter with a wild mane of black hair, a bare chest and arms covered in blue tattoos, a vermilion sash and dark trousers",
+   "pose": "a wrestler's ready stance facing the viewer, knees bent and both fists raised",
+   "motion": "he bounces on his toes, then throws a fast left jab, a hard right cross and a rising uppercut, his whole body twisting into each punch and his hair flying, then drops back into his ready stance with fists raised",
+   "pick": "output/battle/yan-qing-pixminimax-1"
+  },
+  "_v1": "yan-qing-1 #7 (1 Dec): bare-fisted boxer, made before the hero text; replaced by the crossbow redo",
+  "_v2": "yan-qing-2 (1 Dec): white turban and robe from the novel's looks, crossbow; too pale, not picked",
+  "_v3": "yan-qing-3 (2 Dec): 25 with wild hair, blue tattoos and a crossbow; user kept the original boxer #7 with the punch move (3 Dec). description/pose above are the v3 crossbow recipe, not the kept sprite"
+ }
 }

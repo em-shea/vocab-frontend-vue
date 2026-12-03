@@ -210,18 +210,18 @@ const scale = computed(() => (props.variant === 'compact' ? 2 : props.variant ==
 // The reveal, hero first: 'ready' (the whole front is hidden behind the sealed
 // doors of the Hall of Subduing Demons, from chapter 1, where the 108 stars
 // were let out; tapping them is the reveal; behind them the plates show "??"
-// and the rank), 'unseal' (the lock rattles, then the doors burst apart and
+// and no rank yet), 'unseal' (the lock rattles, then the doors burst apart and
 // the lock drops, with a ray of light in the tier's colour), 'shimmer' (the hero's outline glows white and a
 // gleam sweeps across it, then colour floods in), 'pose' (a still moment to
 // look at the hero), 'battle' (the move, once), then 'idle' while the details
-// fill in: each value fades in over its placeholder, the nickname, name and
-// pinyin, then each fact, at one even pace. When the last has settled the
+// fill in: the rank fades in, then each value over its placeholder, the
+// nickname, name and pinyin, then each fact, at one even pace. When the last has settled the
 // reveal is done: the flip button appears and the card behaves as a normal
 // one. Each value's start time, from when the details begin, goes to the CSS
 // as --at.
 const REVEAL_FIRST = 300
-const REVEAL_STEP = 700
-const REVEAL_FADE = 900 // matches the CSS
+const REVEAL_STEP = 400
+const REVEAL_FADE = 550 // matches the CSS
 const UNSEAL_MS = 1800 // the lock rattles, then the doors burst apart as the board lifts; matches the CSS
 const SHIMMER_MS = 1600 // matches the CSS
 const POSE_MS = 500
@@ -238,7 +238,7 @@ const finishReveal = () => { phase.value = 'idle'; telling.value = false; reveal
 const tellDetails = () => {
   phase.value = 'idle'
   telling.value = true
-  const last = 3 + facts.value.length - 1 // nickname, name, pinyin, then the facts
+  const last = 4 + facts.value.length - 1 // rank, nickname, name, pinyin, then the facts
   revealTimer = setTimeout(finishReveal, revealAt(last) + REVEAL_FADE)
 }
 onMounted(() => {
@@ -318,13 +318,13 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               <header class="plate plate--name">
                 <div class="plate__text">
                   <div class="namerow">
-                    <span v-if="!locked" class="nick__zh brush rv" :style="step(0)"><span class="rv__in"><HeroLine :cn="hero.nickname" :tip="hero.nicknamePinyin" :ruby="!immersive" tip-below /></span></span>
-                    <h3 class="name brush rv" :style="step(1)"><span class="rv__in"><template v-if="locked">{{ msg('heroCardLockedName') }}</template><HeroLine v-else :cn="hero.name" :tip="hero.pinyin" :ruby="!immersive" tip-below /></span></h3>
+                    <span v-if="!locked" class="nick__zh brush rv" :style="step(1)"><span class="rv__in"><HeroLine :cn="hero.nickname" :tip="hero.nicknamePinyin" :ruby="!immersive" tip-below /></span></span>
+                    <h3 class="name brush rv" :style="step(2)"><span class="rv__in"><template v-if="locked">{{ msg('heroCardLockedName') }}</template><HeroLine v-else :cn="hero.name" :tip="hero.pinyin" :ruby="!immersive" tip-below /></span></h3>
                   </div>
-                  <p v-if="showSub" class="pinyin rv" :style="step(2)"><span class="rv__in">{{ subline }}</span></p>
+                  <p v-if="showSub" class="pinyin rv" :style="step(3)"><span class="rv__in">{{ subline }}</span></p>
                 </div>
                 <span class="sr-only">{{ rankTierText }}</span>
-                <span class="rank" aria-hidden="true">{{ hero.rank }}</span>
+                <span class="rank rv rv--bare" :style="step(0)" aria-hidden="true"><span class="rv__in">{{ hero.rank }}</span></span>
               </header>
 
               <div class="figure" :class="`figure--${phase}`">
@@ -351,12 +351,12 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
                   :aria-label="t('heroCardFlip')"
                   :aria-pressed="backUp ? 'true' : 'false'"
                   @click.stop="flipFromIcon"
-                ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 9a7.5 7.5 0 0 0-13.2-1.8" /><path d="M5 15a7.5 7.5 0 0 0 13.2 1.8" /><path d="M4.5 3.5v4.5H9" /><path d="M19.5 20.5V16H15" /></svg></button>
+                ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 18H9.5a5 5 0 0 1 0-10H19" /><path d="M15.5 4.5L19 8l-3.5 3.5" /></svg></button>
                 <template v-if="!locked">
                   <dl class="facts">
                     <div v-for="(f, i) in facts" :key="f.key" :data-fact="f.key">
                       <dt>{{ f.label }}</dt>
-                      <dd class="rv" :style="step(3 + i)"><div class="rv__in"><HeroLine :cn="f.cn" :pinyin="f.pinyin" :en="f.en" :ruby="!immersive" /></div></dd>
+                      <dd class="rv" :style="step(4 + i)"><div class="rv__in"><HeroLine :cn="f.cn" :pinyin="f.pinyin" :en="f.en" :ruby="!immersive" /></div></dd>
                     </div>
                   </dl>
                 </template>
@@ -489,7 +489,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               :aria-label="t('heroCardFlip')"
               :aria-pressed="backUp ? 'true' : 'false'"
               @click.stop="flipFromIcon"
-            ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M19 9a7.5 7.5 0 0 0-13.2-1.8" /><path d="M5 15a7.5 7.5 0 0 0 13.2 1.8" /><path d="M4.5 3.5v4.5H9" /><path d="M19.5 20.5V16H15" /></svg></button>
+            ><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M18 18H9.5a5 5 0 0 1 0-10H19" /><path d="M15.5 4.5L19 8l-3.5 3.5" /></svg></button>
             <div class="plate__text">
               <div class="namerow">
                 <span v-if="!locked" class="nick__zh brush"><HeroLine :cn="hero.nickname" :tip="hero.nicknamePinyin" :ruby="!immersive" tip-below /></span>
@@ -592,10 +592,10 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   cursor: pointer;
 }
 .flipbtn[aria-pressed='true'] { color: var(--c-ink); background-color: var(--c-panel); }
-/* Full art: a navy turn icon (two arrows chasing round), no button chrome,
+/* Full art: a navy U-turn arrow ("see the other side"), no button chrome,
  * in the description box's bottom right corner on the front and the story
- * box's top right corner on the back. After a reveal it arrives once the
- * battle move ends, rising in, then nudging twice to be noticed. */
+ * box's top right corner on the back. After a reveal it fades in once the
+ * name and facts have filled in. */
 .card--full-art .plate--info, .card--full-art .plate--back { position: relative; }
 .flipicon {
   position: absolute;
@@ -614,21 +614,18 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   -webkit-tap-highlight-color: transparent;
 }
 .flipicon--front { bottom: var(--s-1); }
-/* The facts keep clear of it: the description box holds back a strip the
- * icon's width down its right side, so no line of text reaches the icon. */
-.card--full-art .plate--info:has(> .flipicon) { padding-right: calc(var(--s-1) + 2rem); }
+/* The facts keep clear of it: on any card that can flip, the description
+ * box always holds back a strip the icon's width down its right side, so no
+ * line reaches the icon and nothing reflows when it arrives after a reveal. */
+.card--full-art.card--flippable .plate--info { padding-right: calc(var(--s-1) + 2rem); }
 /* On the back, centred under the expand button (both 2rem wide, both
  * var(--s-2) in from the right edge), just inside the story box. */
 .flipicon--back { top: var(--s-1); right: var(--s-2); }
 /* Stays navy when hovered or tapped (a phone keeps hover after a tap). */
 .flipicon:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -2px; }
 .flipbtn:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
-.flipbtn--new { animation: rv-in 500ms ease-out both, flip-nudge 900ms ease-in-out 700ms 2; }
-@keyframes flip-nudge {
-  0%, 100% { transform: none; }
-  30% { transform: translateY(-3px); }
-  60% { transform: translateY(1px); }
-}
+.flipbtn--new { animation: icon-in 450ms ease-out both; }
+@keyframes icon-in { from { opacity: 0; } }
 
 /* Shared pieces ------------------------------------------------------- */
 .name { margin: 0; font-size: var(--name-size); line-height: var(--lh-tight); font-weight: var(--w-body); color: var(--c-ink); }
@@ -769,8 +766,11 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   opacity: 0.6;
 }
 .card--reveal .rv > .rv__in { display: inline-block; opacity: 0; }
-.card--telling .rv::before { animation: rv-out 600ms ease-in-out var(--at) both; }
-.card--telling .rv > .rv__in { animation: rv-in 900ms ease-in-out var(--at) both; }
+/* The rank fades in first, with no "??" before it, and stays in its corner. */
+.card--reveal .rank.rv { position: absolute; }
+.card--reveal .rv--bare::before { content: none; }
+.card--telling .rv::before { animation: rv-out 350ms ease-in-out var(--at) both; }
+.card--telling .rv > .rv__in { animation: rv-in 550ms ease-out var(--at) both; }
 .card--reveal dd.rv > .rv__in { display: block; }
 .card--reveal .figure--ready .sprite,
 .card--reveal .figure--ready .shade,

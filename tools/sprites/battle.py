@@ -6,7 +6,8 @@
 The sprite (48 px) is placed feet-down on a 64 px canvas so the move has room
 above and to the sides, and is sent as both first and last frame, so the move
 returns to the rest pose and the idle can carry on from it. The subject, pose
-and motion come from the hero's "battle" entry in heroes.json.
+and motion come from the hero's "battle" entry in heroes.json; FACE is added
+to the subject and motion of every move.
 
 Engines (API spec and MCP docs, 26 Nov):
   pixminimax  /animate-pixminimax: 64 px at 8 / 16 frames = 1 / 2 generations.
@@ -33,6 +34,9 @@ from generate import strip_base64
 HERE = Path(__file__).resolve().parent
 OUT = HERE / "output" / "battle"
 CANVAS = 64
+# Every move: PixMiniMax otherwise opens mouths and draws eyes (Lin Chong
+# shouted, his mouth a patch of skin wobbling inside his beard).
+FACE = "the face stays blank with no eyes, no mouth and no facial features, never speaking or shouting"
 
 
 def cost(engine, frames):
@@ -64,21 +68,22 @@ def main():
     ap.add_argument("--frames", type=int, default=16)
     ap.add_argument("--seed", type=int)
     ap.add_argument("--dry-run", action="store_true")
+    ap.add_argument("--move", default="battle", help="heroes.json key holding the recipe (e.g. idle_move)")
     a = ap.parse_args()
     hero = json.loads((HERE / "heroes.json").read_text())[a.hero]
-    b = hero["battle"]
+    b = hero[a.move]
     first = stage(hero["sprite"])
     est = cost(a.engine, a.frames)
     if a.engine == "pixminimax":
         path = "/animate-pixminimax"
         body = {"first_frame": pl.b64image(first), "last_frame": pl.b64image(first),
-                "description": b["motion"], "frame_count": a.frames, "no_background": True,
+                "description": f'{b["motion"]}; {FACE}', "frame_count": a.frames, "no_background": True,
                 "direction": "south", "view": "side",
-                "subject_description": b["subject"], "initial_pose": b["pose"]}
+                "subject_description": f'{b["subject"]}, {FACE}', "initial_pose": b["pose"]}
     else:
         path = "/animate-with-text-v3"
         body = {"first_frame": pl.b64image(first), "last_frame": pl.b64image(first),
-                "action": b["motion"], "frame_count": a.frames, "no_background": True}
+                "action": f'{b["motion"]}; {FACE}', "frame_count": a.frames, "no_background": True}
     if a.seed is not None:
         body["seed"] = a.seed
     if a.dry_run:
@@ -87,10 +92,11 @@ def main():
         print(f"dry run: nothing sent. A real run costs about {est} generation(s) "
               f"(session total so far {pl.spent_so_far()}).")
         return
+    stem = a.hero if a.move == "battle" else f"{a.hero}-{a.move.replace('_', '-')}"
     n = 1
-    while (OUT / f"{a.hero}-{a.engine}-{n}").exists():
+    while (OUT / f"{stem}-{a.engine}-{n}").exists():
         n += 1
-    d = OUT / f"{a.hero}-{a.engine}-{n}"
+    d = OUT / f"{stem}-{a.engine}-{n}"
     so_far = pl.guard(est)
     print(f"{path} {a.frames} frames: est. {est} generation(s) (running total {so_far} -> {so_far + est})")
     sub = pl.post(path, body)
@@ -99,7 +105,8 @@ def main():
     d.mkdir(parents=True)
     (d / "job.json").write_text(json.dumps(strip_base64(job), indent=1))
     raw = [pl.decode_image(im).convert("RGBA") for im in images(job)]
-    snapped = [snap(im, hero.get("palette_file", a.hero)) for im in raw]  # the sprite's own palette
+    # the sprite's own palette, or the move's if it brings a new colour (Song Jiang's banner)
+    snapped = [snap(im, b.get("palette_file", hero.get("palette_file", a.hero))) for im in raw]
     for i, (r, s) in enumerate(zip(raw, snapped)):
         r.save(d / f"raw-{i:02d}.png")
         s.save(d / f"frame-{i:02d}.png")
