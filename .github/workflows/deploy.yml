@@ -157,8 +157,11 @@ jobs:
 
       # Copies only; nothing in the bucket is deleted (old Vue 2 files stay,
       # unused). Hashed files cache for a year. The files that name the current
-      # version (index.html, the service worker, its registration and the
-      # manifest) are never cached, so browsers pick up each deploy.
+      # version (index.html, the service worker, the notification script it
+      # imports and the manifest) are never cached, so browsers pick up each
+      # deploy. push-sw.js has no hash in its name and the service worker
+      # fetches imported scripts through the browser cache, so cached for a
+      # year it would never update.
       - name: Copy files to S3 (staging)
         run: |
           set -euo pipefail
@@ -166,8 +169,8 @@ jobs:
           GRANT="read=uri=http://acs.amazonaws.com/groups/global/AllUsers"
           aws s3 cp dist "$BUCKET" --recursive --grants "$GRANT" \
             --cache-control "public, max-age=31536000, immutable" \
-            --exclude index.html --exclude sw.js --exclude registerSW.js --exclude manifest.webmanifest --exclude "workbox-*.js"
-          for f in index.html sw.js registerSW.js manifest.webmanifest; do
+            --exclude index.html --exclude sw.js --exclude push-sw.js --exclude manifest.webmanifest --exclude "workbox-*.js"
+          for f in index.html sw.js push-sw.js manifest.webmanifest; do
             aws s3 cp "dist/$f" "$BUCKET/$f" --grants "$GRANT" --cache-control "no-cache"
           done
           for f in dist/workbox-*.js; do

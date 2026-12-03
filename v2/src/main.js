@@ -6,8 +6,10 @@ import router from './router'
 import i18n from './locales'
 import './assets/base.css'
 import { listenForInstall } from './lib/install'
+import { keepAppUpdated } from './lib/appUpdate'
 
 listenForInstall()
+keepAppUpdated()
 
 const app = createApp(App)
   .use(createPinia())
