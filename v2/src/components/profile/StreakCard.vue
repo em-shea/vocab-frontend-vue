@@ -98,7 +98,7 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 }
 .streak__mark svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
 .streak__mark--done { background-color: var(--c-red-solid); color: var(--c-on-red); }
-.streak__mark--missed { background-color: transparent; border-style: dotted; opacity: 0.55; }
+.streak__mark--missed { background-color: transparent; opacity: 0.4; }
 .streak__mark--open { background-color: transparent; border-style: dashed; }
 .streak__weekday { font-size: var(--t-sm); }
 

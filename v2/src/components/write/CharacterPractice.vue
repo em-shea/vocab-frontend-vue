@@ -31,7 +31,7 @@ let mistakes = 0
 const { t } = useI18n()
 
 const target = ref(null)
-const state = ref('loading') // loading | writing | watching | done | error
+const state = ref('loading') // loading | writing | watching | watched | done | error
 
 // Keep stroke clips working when the page address changes (lib/hanziClips.js).
 const route = useRoute()
@@ -87,7 +87,7 @@ function showMe () {
   writer.cancelQuiz()
   state.value = 'watching'
   writer.showCharacter()
-  writer.animateCharacter({ onComplete: () => { writer.hideCharacter(); startQuiz() } })
+  writer.animateCharacter({ onComplete: () => { writer.hideCharacter(); state.value = 'watched' } })
 }
 
 function again () {
@@ -151,8 +151,11 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
       <button type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="showMe">
         {{ t('writeShowMe') }}
       </button>
-      <button type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="again">
+      <button v-if="state !== 'watched'" type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="again">
         {{ t('writeAgain') }}
+      </button>
+      <button v-if="state === 'watched'" type="button" class="practice__btn practice__btn--test" @click="startQuiz">
+        {{ t('writeTestYourself') }}
       </button>
     </div>
     <p class="sr-only" role="status">{{ state === 'done' ? t('writeCharDone', { char }) : '' }}</p>
@@ -185,4 +188,5 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
   cursor: pointer;
 }
 .practice__btn:disabled { opacity: 0.4; cursor: default; }
+.practice__btn--test { font-weight: var(--w-semi); color: var(--c-seal); }
 </style>

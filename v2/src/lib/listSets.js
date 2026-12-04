@@ -17,8 +17,10 @@ export const setsOf = (subscriptions, listId) => ['simplified', 'traditional']
 export const usesBothSets = (subscriptions) =>
   new Set((subscriptions ?? []).map((s) => s.character_set).filter((set) => SET_MARK[set])).size > 1
 
-/** The list's one set, or '' for a list taken in both (or not found). */
+/** The list's one set, or '' to follow the globe menu. Only pinned when the
+ *  lists span both sets; otherwise the globe menu applies everywhere. */
 export const setFor = (subscriptions, listId) => {
+  if (!usesBothSets(subscriptions)) return ''
   const sets = setsOf(subscriptions, listId)
   return sets.length === 1 ? sets[0] : ''
 }

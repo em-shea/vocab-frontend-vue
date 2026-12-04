@@ -15,7 +15,7 @@ const auth = useAuthStore()
 
 const tabs = computed(() => [
   // Signed in, Home is the profile; signed out, the home page.
-  { key: 'home', label: t('navHome'), to: auth.signedIn ? { name: 'profile' } : { name: 'home' }, match: auth.signedIn ? ['profile'] : ['home'] },
+  { key: 'home', label: t('navProfile'), to: auth.signedIn ? { name: 'profile' } : { name: 'signin' }, match: auth.signedIn ? ['profile'] : ['signin'] },
   { key: 'quiz', label: t('navQuiz'), to: { name: 'quiz' }, match: ['quiz'] },
   SENTENCES_ENABLED && { key: 'sentences', label: t('navSentences'), to: { name: 'sentences' }, match: ['sentences'] },
   WRITING_ENABLED && { key: 'strokes', label: t('navWriting'), to: { name: 'write' }, match: ['write'] }
@@ -31,7 +31,7 @@ const current = (tab) => tab.match.includes(route.name)
       <svg class="tab__icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"
         fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" stroke-linejoin="miter">
         <template v-if="tab.key === 'home'">
-          <path d="M3 11 12 4l9 7" /><path d="M5.5 9.5V20h13V9.5" /><path d="M10 20v-5.5h4V20" />
+          <circle cx="12" cy="8" r="3.5" /><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7" />
         </template>
         <template v-else-if="tab.key === 'quiz'">
           <rect x="4" y="4" width="16" height="16" /><path d="m8 12.5 2.8 2.8L16.5 9.5" />

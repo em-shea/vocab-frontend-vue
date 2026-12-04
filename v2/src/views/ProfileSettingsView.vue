@@ -60,7 +60,7 @@ onMounted(async () => {
 
 // Daily word notifications, per device (each phone or browser opts in).
 const push = ref(pushState())
-const pushOn = ref(false)
+const pushOn = ref(null) // null until isSubscribed resolves, so the toggle renders at its real state
 const pushBusy = ref(false)
 const pushError = ref('')
 
@@ -175,7 +175,7 @@ async function saveName () {
 
       <div v-if="status === 'ready' && push !== 'off'" class="settings__field settings__push">
         <h2 class="label">{{ t('pushHeading') }}</h2>
-        <label v-if="push === 'ok'" class="settings__switch">
+        <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
           <input type="checkbox" role="switch" :checked="pushOn" :disabled="pushBusy" @change="togglePush">
           <span>{{ t('pushToggle') }}</span>
         </label>

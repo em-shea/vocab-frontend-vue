@@ -82,7 +82,8 @@ async function submit () {
   <form class="sub" :class="[`sub--${variant}`, { 'sub--stacked': stacked }]" @submit.prevent="submit">
     <div class="sub__field">
       <label class="label" :for="`level-${uid}`">{{ t('chooseLevel') }}</label>
-      <select :id="`level-${uid}`" v-model="listId" class="sub__select" :disabled="busy">
+      <select :id="`level-${uid}`" v-model="listId" class="sub__select" :disabled="busy || !lists.all.length">
+        <option v-if="!lists.all.length" value="" disabled>{{ t('chooseLevelLoading') }}</option>
         <option v-for="list in lists.all" :key="list.list_id" :value="list.list_id">
           {{ listLabel(list.list_name) }}
         </option>
