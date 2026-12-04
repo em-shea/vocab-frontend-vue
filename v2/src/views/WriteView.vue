@@ -19,11 +19,13 @@ import { charactersOf, writingPayload, combineResults, gradeOf, testUnlocked, un
 import { useListLabel } from '../lib/listLabel'
 import { isTraditionalFor, withSetMarks } from '../lib/listSets'
 import { useDefinition } from '../lib/cnDefinitions'
+import { useGuestWords } from '../lib/guestWords'
 
 // Handwriting practice (Emily, 2026-11-23): write each character of today's
 // words stroke by stroke. A word counts once all its characters are written;
 // that is saved (POST /writing) and ticks off the Writing task on the profile.
-// Signed-in only; behind WRITING_ENABLED (featureFlags.js, router).
+// Behind WRITING_ENABLED (featureFlags.js, router). Signed-out visitors pick
+// any list and practise its latest words; nothing is saved.
 //
 // Learn and Test (Emily, 2026-11-28): each word has the two as drop-downs,
 // one open at a time, so the outlined Learn boxes never sit beside a Test.
@@ -61,7 +63,11 @@ function pickList (id) {
   storeList(id)
   if (route.query.list_id !== id) router.replace({ query: { ...route.query, list_id: id } })
 }
-const shownWords = computed(() => words.value.filter((e) => e.list_id === listId.value))
+const guest = useGuestWords()
+const guestLists = computed(() => guest.lists.all.map((l) => ({ list_id: l.list_id, name: listLabel(l.list_name) })))
+const shownWords = computed(() => (status.value === 'signed-out'
+  ? guest.words.value
+  : words.value.filter((e) => e.list_id === listId.value)))
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
 
@@ -81,7 +87,11 @@ const boxSize = computed(() => (width.value < 480 ? Math.floor((width.value - 88
 
 async function load () {
   status.value = 'loading'
-  if (!(await getSession())) { status.value = 'signed-out'; return }
+  if (!(await getSession())) {
+    status.value = 'signed-out'
+    guest.start()
+    return
+  }
   try {
     const res = await api.userActivity()
     const body = res.data?.activity ? res.data : (res.data?.data ?? {})
@@ -112,10 +122,10 @@ async function save (entry) {
 
 function charDone (entry, char) {
   const key = keyOf(entry)
+  written[key] ||= new Set()
   written[key].add(char)
   if (!charsOf(entry).every((c) => written[key].has(c))) return
-  // Every character written: the word is done. Saved once per visit.
-  if (saved[key] === 'idle') save(entry)
+  finish(entry)
   // The first word ever finished in Learn opens Test, after a moment to see it.
   if (!unlocked.value) {
     unlocked.value = true
@@ -127,7 +137,14 @@ function charDone (entry, char) {
 function testDone (entry, char, result) {
   const key = keyOf(entry)
   tests[key] = { ...(tests[key] ?? {}), [char]: result }
-  if (charsOf(entry).every((c) => tests[key][c]) && saved[key] === 'idle') save(entry)
+  if (charsOf(entry).every((c) => tests[key][c])) finish(entry)
+}
+
+// The word is done: saved once per visit, or only ticked when signed out.
+function finish (entry) {
+  const key = keyOf(entry)
+  if (status.value === 'signed-out') saved[key] = 'saved'
+  else if (saved[key] === 'idle') save(entry)
 }
 
 /** The word's grade once every character is tested, else null. */
@@ -155,22 +172,31 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
 
-    <div v-else-if="status === 'signed-out'" class="write__state">
-      <p>{{ t('writeSignIn') }}</p>
-      <AppButton as="RouterLink" :to="signInRoute(route.fullPath)" variant="seal">{{ t('navSignIn') }}</AppButton>
-    </div>
+    <template v-else-if="status === 'signed-out'">
+      <p class="write__signin">
+        <i18n-t keypath="writeDemoNote" tag="span" scope="global">
+          <template #link><RouterLink :to="signInRoute(route.fullPath)">{{ t('demoSignInLink') }}</RouterLink></template>
+        </i18n-t>
+      </p>
+      <ListPicker class="write__picker write__picker--guest" :lists="guestLists" :model-value="guest.listId.value" @update:model-value="(id) => { guest.listId.value = id }" />
+      <LoadingState v-if="guest.status.value === 'loading'" :label="t('sentencesLoading')" />
+      <div v-else-if="guest.status.value === 'error'" class="write__state" role="alert">
+        <p>{{ t('sentencesError') }}</p>
+        <AppButton variant="seal" @click="guest.load">{{ t('sentencesRetry') }}</AppButton>
+      </div>
+    </template>
 
     <div v-else-if="status === 'error'" class="write__state" role="alert">
       <p>{{ t('sentencesError') }}</p>
       <AppButton variant="seal" @click="load">{{ t('sentencesRetry') }}</AppButton>
     </div>
 
-    <template v-else>
+    <template v-if="status === 'ready' || (status === 'signed-out' && guest.status.value === 'ready')">
       <p v-if="!shownWords.length" class="write__state">{{ t('sentencesNoWords') }}</p>
       <section v-for="entry in shownWords" :key="keyOf(entry)" class="word" :aria-labelledby="`word-${keyOf(entry)}`">
         <header class="word__head">
           <div>
-            <p class="label">{{ listName(entry.list_id) }}</p>
+            <p v-if="status === 'ready'" class="label">{{ listName(entry.list_id) }}</p>
             <!-- No characters here: the boxes show them (Emily, 2026-11-28),
                  and a Test must not. -->
             <h2 :id="`word-${keyOf(entry)}`" class="pinyin word__pinyin">{{ entry.word.pinyin }}</h2>
@@ -242,6 +268,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 
 <style scoped>
 .write__picker { margin: calc(-1 * var(--s-4)) 0 var(--s-8); }
+.write__picker--guest { margin-top: 0; }
+.write__signin { width: fit-content; margin: calc(-1 * var(--s-8)) 0 0; padding: var(--s-2) var(--s-4); font-size: var(--t-base); background-color: var(--c-panel); border-left: 4px solid var(--c-red-solid); }
+.write__signin a { color: var(--c-red); font-weight: 600; }
 .write__title { font-size: var(--t-2xl); line-height: var(--lh-tight); margin-bottom: var(--s-8); }
 .write__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 

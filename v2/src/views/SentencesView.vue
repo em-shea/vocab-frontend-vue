@@ -20,10 +20,12 @@ import {
   recentDays, wordsBySentenceId, activityFrom, sentencesFrom, newestFirst, upsert,
   clean, newSentenceId, savePayload, todayKey
 } from '../lib/sentences'
+import { useGuestWords } from '../lib/guestWords'
 
 // Practice sentences: write a sentence with each of today's words, and read
-// back the ones written before. Signed-in only. Held behind SENTENCES_ENABLED
-// (see featureFlags.js and the router).
+// back the ones written before. Held behind SENTENCES_ENABLED (see
+// featureFlags.js and the router). Signed-out visitors pick any list and
+// write with its latest words; nothing is saved.
 //
 // Words from the last 10 days, today first, can each be given a sentence. The
 // rules are in lib/sentences.js; this file loads, saves and keeps the page in
@@ -62,6 +64,8 @@ const heading = ref(null)
 // One subscribed list at a time, picked at the top (lib/activeList.js).
 const myLists = computed(() => subscribedLists(subscriptions.value))
 const listId = ref(null)
+const guest = useGuestWords()
+const guestLists = computed(() => guest.lists.all.map((l) => ({ list_id: l.list_id, name: listLabel(l.list_name) })))
 const pickerLists = computed(() => myLists.value.map((l) => ({ list_id: l.list_id, name: listNameFor(l) })))
 function pickList (id) {
   listId.value = id
@@ -78,6 +82,7 @@ async function load () {
   // Cognito directly rather than wait on the store.
   if (!(await getSession())) {
     status.value = 'signed-out'
+    guest.start()
     return
   }
   try {
@@ -117,6 +122,12 @@ async function save (entry, text) {
   if (saving[key] === 'saving') return
   if (!clean(text)) {
     saving[key] = 'empty'
+    return
+  }
+  // Signed out: shown as saved, never sent.
+  if (status.value === 'signed-out') {
+    saved[key] = { id: '', text: clean(text) }
+    saving[key] = 'saved'
     return
   }
   ids[key] ||= newSentenceId()
@@ -160,10 +171,31 @@ const dayLabel = (date) => {
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
 
-    <div v-else-if="status === 'signed-out'" class="sentences__state">
-      <p>{{ t('sentencesSignIn') }}</p>
-      <AppButton as="RouterLink" :to="signInRoute(route.fullPath)" variant="seal">{{ t('navSignIn') }}</AppButton>
-    </div>
+    <template v-else-if="status === 'signed-out'">
+      <p class="sentences__signin">
+        <i18n-t keypath="sentencesDemoNote" tag="span" scope="global">
+          <template #link><RouterLink :to="signInRoute(route.fullPath)">{{ t('demoSignInLink') }}</RouterLink></template>
+        </i18n-t>
+      </p>
+      <ListPicker class="sentences__picker sentences__picker--guest" :lists="guestLists" :model-value="guest.listId.value" @update:model-value="(id) => { guest.listId.value = id }" />
+      <LoadingState v-if="guest.status.value === 'loading'" :label="t('sentencesLoading')" />
+      <div v-else-if="guest.status.value === 'error'" class="sentences__state" role="alert">
+        <p>{{ t('sentencesError') }}</p>
+        <AppButton variant="seal" @click="guest.load">{{ t('sentencesRetry') }}</AppButton>
+      </div>
+      <ul v-else class="sentences__words">
+        <li v-for="entry in guest.words.value" :key="keyOf(entry)">
+          <SentenceWrite
+            :entry="entry"
+            :character-set="prefs.isTraditional ? 'traditional' : 'simplified'"
+            :saved="saved[keyOf(entry)]?.text ?? ''"
+            :status="saving[keyOf(entry)] ?? 'idle'"
+            @save="(text) => save(entry, text)"
+            @edit="saving[keyOf(entry)] = 'idle'"
+          />
+        </li>
+      </ul>
+    </template>
 
     <div v-else-if="status === 'error'" class="sentences__state" role="alert">
       <p>{{ t('sentencesError') }}</p>
@@ -205,6 +237,9 @@ const dayLabel = (date) => {
 
 <style scoped>
 .sentences__picker { margin: var(--s-4) 0 var(--s-6); }
+.sentences__picker--guest { margin: 0; }
+.sentences__signin { width: fit-content; margin: 0; padding: var(--s-2) var(--s-4); font-size: var(--t-base); background-color: var(--c-panel); border-left: 4px solid var(--c-red-solid); }
+.sentences__signin a { color: var(--c-red); font-weight: 600; }
 .sentences__title { font-size: var(--t-xl); outline: none; }
 
 .sentences__state {
