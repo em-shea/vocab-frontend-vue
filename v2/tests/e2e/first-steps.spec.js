@@ -59,8 +59,8 @@ test('finishing every step brings a well-done message linking to their place on 
   await page.goto('/profile')
   const card = page.getByRole('region', { name: '成功！' })
   await expect(card).toContainText('Check out your badges, and keep practicing each day to climb the leaderboard.')
-  // All earned badges in a line.
-  await expect(card.locator('.badge')).toHaveCount(4)
+  // Earned checklist badges in a line; new_user is left off.
+  await expect(card.locator('.badge')).toHaveCount(3)
   await expect(card.getByRole('link', { name: 'Leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
   await expect(card.getByRole('link', { name: 'Your profile' })).toHaveAttribute('href', '/u/k7mq2xpa')
   await card.getByRole('button', { name: 'Hide' }).click()

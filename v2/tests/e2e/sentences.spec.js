@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend as mockAll, signedIn, watchForErrors, sentencesSwitchedOn, sentencesSwitchedOff, HSK1, USER, ACTIVITY, audioFor } from './support/backend'
+import { mockBackend as mockAll, signedIn, watchForErrors, sentencesSwitchedOn, sentencesSwitchedOff, HSK1, HSK2, USER, ACTIVITY, audioFor } from './support/backend'
 
 // These tests use the fixed ACTIVITY days unless they give their own.
 const mockBackend = (page, options = {}) => mockAll(page, { activity: ACTIVITY, ...options })
@@ -127,7 +127,11 @@ test.describe('switched on', () => {
   test('editing today\'s existing sentence keeps its id', async ({ page }) => {
     await signedIn(page)
     // The list is taken in traditional, so its words (and the save) are too.
-    const TRAD = [{ list_id: HSK1, list_name: 'HSK Level 1', character_set: 'traditional', status: 'subscribed' }]
+    // A list is only pinned to its set when the lists span both sets.
+    const TRAD = [
+      { list_id: HSK1, list_name: 'HSK Level 1', character_set: 'traditional', status: 'subscribed' },
+      { list_id: HSK2, list_name: 'HSK Level 2', character_set: 'simplified', status: 'subscribed' }
+    ]
     const backend = await mockBackend(page, { userActivity: { ...USER, subscriptions: TRAD, activity: ACTIVITY } })
     await page.goto('/sentences')
 
@@ -244,13 +248,25 @@ test.describe('switched on', () => {
     await expect(page.getByRole('button', { name: 'Show more' })).toHaveCount(0)
   })
 
-  test('signed out: asked to sign in, and nothing is requested', async ({ page }) => {
+  test('signed out: the latest words of any list to write with, nothing saved', async ({ page }) => {
     const backend = await mockBackend(page)
     await page.goto('/sentences')
-    await expect(page.getByText('Sign in to write sentences with your daily words.')).toBeVisible()
+    await expect(page.getByText('to write and save sentences with your own words.')).toBeVisible()
+    // Newest first, from the public review list.
+    await expect(page.getByLabel('A sentence with 爱护')).toBeVisible()
+    await expect(page.getByLabel('A sentence with 朋友')).toBeVisible()
+    const field = page.getByLabel('A sentence with 爱护')
+    await field.fill('我们要爱护环境。')
+    await field.press('Enter')
+    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible()
+
+    await page.getByLabel('Vocab list').selectOption(HSK2)
+    await expect(page.getByLabel('A sentence with 帮助')).toBeVisible()
+    await expect(page.getByLabel('A sentence with 爱护')).toHaveCount(0)
+
+    expect(backend.api.some((c) => ['/sentences', '/user_activity'].includes(c.path))).toBe(false)
     await page.getByRole('main').getByRole('link', { name: 'Sign in' }).click()
     await expect(page).toHaveURL(/\/signin/)
-    expect(backend.api.some((c) => ['/sentences', '/user_activity'].includes(c.path))).toBe(false)
   })
 
   test('in Chinese', async ({ page }) => {

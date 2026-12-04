@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { mockBackend, signedIn, userActivity, HSK1 } from './support/backend.js'
+import { mockBackend, signedIn, userActivity, HSK1, HSK2 } from './support/backend.js'
 
 // Handwriting practice: each character of today's words is written stroke by
 // stroke in Hanzi Writer. The stroke data is served from the installed
@@ -120,10 +120,17 @@ test('stroke data that will not load says so', async ({ page }) => {
   await expect(page.getByText("Couldn't load the strokes for 爱.", { exact: false })).toBeVisible()
 })
 
-test('signed out, it asks to sign in', async ({ page }) => {
-  await mockBackend(page)
+test('signed out, the latest words of any list to practise, nothing saved', async ({ page }) => {
+  const backend = await mockBackend(page)
   await page.goto('/write')
-  await expect(page.getByText("Sign in to practice the stroke order of today's words.")).toBeVisible()
+  await expect(page.getByText('to practice the stroke order of your own words.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
+  await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
+
+  await page.getByLabel('Vocab list').selectOption(HSK2)
+  await expect(page.getByRole('heading', { name: 'bāng zhù' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'ài hù' })).toHaveCount(0)
+  expect(backend.api.some((c) => ['/writing', '/user_activity'].includes(c.path))).toBe(false)
 })
 
 test('a right-shaped stroke a little out of place still counts', async ({ page }) => {

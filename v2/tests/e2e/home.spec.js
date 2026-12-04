@@ -189,7 +189,7 @@ test('phones get a tab bar along the bottom; wide screens do not', async ({ page
   await page.goto('/quiz')
   const tabs = page.getByRole('navigation', { name: 'Main sections' })
   await expect(tabs).toBeVisible()
-  await expect(tabs.getByRole('link')).toHaveText(['Home', 'Quiz', 'Sentences', 'Stroke order'])
+  await expect(tabs.getByRole('link')).toHaveText(['Profile', 'Quiz', 'Sentences', 'Stroke order'])
   await expect(tabs.getByRole('link', { name: 'Quiz' })).toHaveAttribute('aria-current', 'page')
   const box = await tabs.boundingBox()
   expect(box.y + box.height).toBeCloseTo(800, 0)
