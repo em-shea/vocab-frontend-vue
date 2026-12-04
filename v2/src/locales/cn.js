@@ -394,6 +394,7 @@ export default {
   "sentencesTitle": "练习造句",
   "sentencesLoading": "正在加载词语…",
   "sentencesSignIn": "登录后即可用每日词语造句。",
+  "sentencesSignedOutPlaceholder": "你的句子 / Your sentence here",
   "sentencesDemoNote": "{link}后可用自己的词语造句并保存。",
   "sentencesError": "无法加载词语和句子，请检查网络后重试。",
   "sentencesRetry": "重试",

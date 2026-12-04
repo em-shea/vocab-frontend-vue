@@ -395,6 +395,7 @@ export default {
   "sentencesTitle": "Practice sentences",
   "sentencesLoading": "Loading your words…",
   "sentencesSignIn": "Sign in to write sentences with your daily words.",
+  "sentencesSignedOutPlaceholder": "你的句子 / Your sentence here",
   "sentencesDemoNote": "{link} to write and save sentences with your own words.",
   "sentencesError": "We could not load your words and sentences. Check your connection and try again.",
   "sentencesRetry": "Try again",

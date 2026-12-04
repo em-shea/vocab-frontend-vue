@@ -77,6 +77,7 @@ watch(() => props.status, (now) => { if (now === 'empty') field.value?.focus() }
           autocomplete="off"
           :maxlength="MAX_LENGTH"
           :disabled="disabled || status === 'saving'"
+          :placeholder="disabled ? t('sentencesSignedOutPlaceholder') : null"
           :aria-invalid="status === 'empty'"
           :aria-describedby="`${id}-msg`"
           @input="input"

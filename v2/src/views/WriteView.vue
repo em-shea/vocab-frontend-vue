@@ -89,6 +89,9 @@ async function load () {
   status.value = 'loading'
   if (!(await getSession())) {
     status.value = 'signed-out'
+    // Signed out, always start in Learn: the device's unlock may come from
+    // someone's account, and a visitor's own unlock is not kept.
+    unlocked.value = false
     guest.start()
     return
   }
@@ -129,7 +132,7 @@ function charDone (entry, char) {
   // The first word ever finished in Learn opens Test, after a moment to see it.
   if (!unlocked.value) {
     unlocked.value = true
-    unlockTest()
+    if (status.value === 'ready') unlockTest()
     setTimeout(() => { justUnlocked.value = true; open[key] = 'test' }, 1200)
   }
 }

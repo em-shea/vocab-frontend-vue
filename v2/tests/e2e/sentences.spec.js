@@ -257,6 +257,7 @@ test.describe('switched on', () => {
     await expect(page.getByLabel('A sentence with 朋友')).toBeVisible()
     // Writing needs an account: the field and Save are greyed out.
     await expect(page.getByLabel('A sentence with 爱护')).toBeDisabled()
+    await expect(page.getByLabel('A sentence with 爱护')).toHaveAttribute('placeholder', '你的句子 / Your sentence here')
     await expect(page.getByRole('button', { name: 'Save' }).first()).toBeDisabled()
 
     await page.getByLabel('Vocab list').selectOption(HSK2)

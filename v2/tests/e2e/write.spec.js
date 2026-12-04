@@ -121,9 +121,13 @@ test('stroke data that will not load says so', async ({ page }) => {
 })
 
 test('signed out, the latest words of any list to practise, nothing saved', async ({ page }) => {
+  // Learn first even on a device where an account has unlocked Test.
+  await page.addInitScript(() => window.localStorage.setItem('hhtt.writeTestUnlocked', '1'))
   const backend = await mockBackend(page)
   await page.goto('/write')
   await expect(page.getByText('to practice the stroke order of your own words.')).toBeVisible()
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
   await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
 
