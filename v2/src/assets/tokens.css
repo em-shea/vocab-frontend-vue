@@ -32,6 +32,8 @@
    * ground is darker still than body ink.
    * ------------------------------------------------------------------- */
   --c-ink: #1B2140;  /* navy. Primary ink: text and borders. Not for fills */
+  /* Drop-down chevron in --c-ink (base.css draws every select's arrow). */
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%231B2140' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --c-ink-deep: #14182B;  /* dark band ground, and the ground a dark mode would use */
   --c-ink-deeper: #0F1222;    /* deepest fills and highest-contrast text */
   --c-ink-edge: #0B0E1A;      /* border on dark surfaces */
@@ -256,6 +258,7 @@
   --c-sunk: #0F1222;
 
   --c-ink: #F1E8D4;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 12 12'%3E%3Cpath d='M2.5 4.5 6 8l3.5-3.5' fill='none' stroke='%23F1E8D4' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
   --c-ink-deep: #0B0E1A;
   --c-ink-deeper: #FFF8E8;
   --c-ink-edge: #3A4370;

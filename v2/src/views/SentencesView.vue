@@ -25,7 +25,7 @@ import { useGuestWords } from '../lib/guestWords'
 // Practice sentences: write a sentence with each of today's words, and read
 // back the ones written before. Held behind SENTENCES_ENABLED (see
 // featureFlags.js and the router). Signed-out visitors pick any list and
-// write with its latest words; nothing is saved.
+// see its latest words; writing needs an account.
 //
 // Words from the last 10 days, today first, can each be given a sentence. The
 // rules are in lib/sentences.js; this file loads, saves and keeps the page in
@@ -124,12 +124,6 @@ async function save (entry, text) {
     saving[key] = 'empty'
     return
   }
-  // Signed out: shown as saved, never sent.
-  if (status.value === 'signed-out') {
-    saved[key] = { id: '', text: clean(text) }
-    saving[key] = 'saved'
-    return
-  }
   ids[key] ||= newSentenceId()
   const id = ids[key]
   saving[key] = 'saving'
@@ -188,10 +182,7 @@ const dayLabel = (date) => {
           <SentenceWrite
             :entry="entry"
             :character-set="prefs.isTraditional ? 'traditional' : 'simplified'"
-            :saved="saved[keyOf(entry)]?.text ?? ''"
-            :status="saving[keyOf(entry)] ?? 'idle'"
-            @save="(text) => save(entry, text)"
-            @edit="saving[keyOf(entry)] = 'idle'"
+            disabled
           />
         </li>
       </ul>

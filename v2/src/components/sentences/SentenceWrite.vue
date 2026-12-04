@@ -19,7 +19,9 @@ const props = defineProps({
   // The word's list's character set (lib/listSets.js); the globe menu when not given.
   characterSet: { type: String, default: '' },
   // Which list the word is from, shown at the top of the card (Emily, 2026-11-28).
-  listName: { type: String, default: '' }
+  listName: { type: String, default: '' },
+  // Signed out: the field and Save are shown but greyed out.
+  disabled: { type: Boolean, default: false }
 })
 const emit = defineEmits(['save', 'edit'])
 const { t } = useI18n()
@@ -74,12 +76,12 @@ watch(() => props.status, (now) => { if (now === 'empty') field.value?.focus() }
           lang="zh"
           autocomplete="off"
           :maxlength="MAX_LENGTH"
-          :disabled="status === 'saving'"
+          :disabled="disabled || status === 'saving'"
           :aria-invalid="status === 'empty'"
           :aria-describedby="`${id}-msg`"
           @input="input"
         />
-        <AppButton type="submit" variant="primary" shape="sm" :disabled="status === 'saving'">
+        <AppButton type="submit" variant="primary" shape="sm" :disabled="disabled || status === 'saving'">
           {{ status === 'saving' ? t('sentencesSaving') : t('sentencesSave') }}
         </AppButton>
       </div>
@@ -142,6 +144,7 @@ watch(() => props.status, (now) => { if (now === 'empty') field.value?.focus() }
   border: var(--bw-rule) solid var(--c-ink);
   border-radius: var(--r-sm);
 }
+.write__input:disabled { color: var(--c-muted); background-color: transparent; border-color: var(--c-muted); opacity: 0.45; cursor: not-allowed; }
 .write__input:focus-visible { outline: var(--bw-heavy) solid var(--c-seal); outline-offset: 2px; }
 .write__input[aria-invalid='true'] { border-color: var(--c-red); border-width: var(--bw-heavy); }
 

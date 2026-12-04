@@ -248,17 +248,16 @@ test.describe('switched on', () => {
     await expect(page.getByRole('button', { name: 'Show more' })).toHaveCount(0)
   })
 
-  test('signed out: the latest words of any list to write with, nothing saved', async ({ page }) => {
+  test('signed out: the latest words of any list, with writing greyed out', async ({ page }) => {
     const backend = await mockBackend(page)
     await page.goto('/sentences')
     await expect(page.getByText('to write and save sentences with your own words.')).toBeVisible()
     // Newest first, from the public review list.
     await expect(page.getByLabel('A sentence with 爱护')).toBeVisible()
     await expect(page.getByLabel('A sentence with 朋友')).toBeVisible()
-    const field = page.getByLabel('A sentence with 爱护')
-    await field.fill('我们要爱护环境。')
-    await field.press('Enter')
-    await expect(page.getByRole('status').filter({ hasText: 'Saved.' })).toBeVisible()
+    // Writing needs an account: the field and Save are greyed out.
+    await expect(page.getByLabel('A sentence with 爱护')).toBeDisabled()
+    await expect(page.getByRole('button', { name: 'Save' }).first()).toBeDisabled()
 
     await page.getByLabel('Vocab list').selectOption(HSK2)
     await expect(page.getByLabel('A sentence with 帮助')).toBeVisible()
