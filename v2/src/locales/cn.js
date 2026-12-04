@@ -7,6 +7,8 @@
 export default {
   "tagline": "中文学习",
   "navHome": "首页",
+  "navProfile": "我的",
+  "writeTestYourself": "开始练习",
   "navQuiz": "测验",
   "navWriting": "笔顺",
   "writeTitle": "笔顺练习",
@@ -90,6 +92,7 @@ export default {
   "launchBody": "每天学一个新词，做个小测验，扩大你的中文词汇量。",
   "hskLevelName": "HSK {n}级",
   "chooseLevel": "选择 HSK 等级",
+  "chooseLevelLoading": "加载中…",
   "email": "电子邮箱",
   "subscribe": "订阅",
   "storyBody": "梁山泊一百单八将反抗朝廷，聚义结为兄弟。他们的故事就是《水浒传》，中国古典四大名著之一。",

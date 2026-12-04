@@ -28,10 +28,20 @@ const props = defineProps({
 })
 const { t } = useI18n()
 const auth = useAuthStore()
-const myHandle = computed(() => (auth.user?.public_profile && auth.user?.public_handle) || null)
+const myHandle = computed(() => {
+  if (!auth.user?.public_handle) return null
+  if (auth.user.public_profile) return auth.user.public_handle
+  if (props.entries.some((e) => e.handle === auth.user.public_handle)) return auth.user.public_handle
+  return null
+})
 const last = computed(() => props.period === 'last')
 const col = (key) => (last.value ? `${key}Last` : key)
-const canJoin = computed(() => !last.value && Boolean(auth.signedIn && auth.user && !auth.user.public_profile))
+const canJoin = computed(() => {
+  if (last.value || !auth.signedIn || !auth.user) return false
+  if (auth.user.public_profile) return false
+  if (auth.user.public_handle && props.entries.some((e) => e.handle === auth.user.public_handle)) return false
+  return true
+})
 
 const shown = computed(() => (props.limit ? props.entries.slice(0, props.limit) : props.entries))
 const pinned = computed(() => {

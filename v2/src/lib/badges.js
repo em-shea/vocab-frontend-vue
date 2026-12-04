@@ -33,7 +33,10 @@ export const BADGE_RARITY = [
 export const rarestBadges = (ids = [], max = 5) =>
   BADGE_RARITY.filter((id) => ids.includes(id) && id in BADGE_ART).slice(0, max)
 
-export const knownBadges = (ids = []) => ids.filter((id) => id in BADGE_ART)
+// Shown on the public profile: the four checklist badges, not new_user (auto-
+// granted on sign-up and too wide for the badge row on small phones).
+const PROFILE_BADGES = new Set(['founding_tester', 'first_quiz', 'first_sentence', 'first_stroke_order'])
+export const knownBadges = (ids = []) => ids.filter((id) => PROFILE_BADGES.has(id))
 
 /** The name a public profile shows, or null for "unnamed". */
 export const publicName = (entry) => entry?.name || null

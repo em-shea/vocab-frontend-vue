@@ -52,7 +52,7 @@ const quizRoute = (entry) => ({ name: 'quiz', query: { list_id: entry.list_id, d
             <span>{{ t('profileSentence') }}</span>
             <TaskBox v-if="sentence" done />
             <AppButton v-else as="RouterLink" variant="primary" shape="sm" :to="{ name: 'sentences', query: { list_id: entry.list_id } }"
-              :aria-label="t('profileSentenceWriteFor', { word: entry.word.simplified })">
+              :aria-label="t('profileSentenceWriteFor', { word: entry.word[setFor(entry.list_id) || 'simplified'] })">
               {{ t('profileSentenceWriteShort') }}
             </AppButton>
           </div>
@@ -60,7 +60,7 @@ const quizRoute = (entry) => ({ name: 'quiz', query: { list_id: entry.list_id, d
             <span>{{ t('profileWriting') }}</span>
             <TaskBox v-if="written" done />
             <AppButton v-else as="RouterLink" variant="primary" shape="sm" :to="{ name: 'write', query: { list_id: entry.list_id } }"
-              :aria-label="t('profileWritingStartFor', { word: entry.word.simplified })">
+              :aria-label="t('profileWritingStartFor', { word: entry.word[setFor(entry.list_id) || 'simplified'] })">
               {{ t('profileWritingStart') }}
             </AppButton>
           </div>

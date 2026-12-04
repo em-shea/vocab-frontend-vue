@@ -8,6 +8,8 @@
 export default {
   "tagline": "chinese language learning",
   "navHome": "Home",
+  "navProfile": "Profile",
+  "writeTestYourself": "Test yourself",
   "navQuiz": "Quiz",
   "navWriting": "Stroke order",
   "writeTitle": "Stroke order",
@@ -91,6 +93,7 @@ export default {
   "launchBody": "Expand your Chinese vocabulary with daily words and quizzes.",
   "hskLevelName": "HSK Level {n}",
   "chooseLevel": "Choose an HSK Level",
+  "chooseLevelLoading": "Loading levels…",
   "email": "Email address",
   "subscribe": "Subscribe",
   "storyBody": "The 108 outlaws of Mount Liang defied the court and swore brotherhood in the marshes below the mountain. Their story, Shuihuzhuan (The Water Margin), is one of the four great classic novels of Chinese literature.",
