@@ -134,7 +134,8 @@
    "pose": "standing facing the viewer, the long spear upright beside him with its butt on the ground",
    "motion": "he lifts the spear and thrusts it high above his head in one hand, the blade pointing to the sky, his chest out and his free arm sweeping wide in a rallying gesture to his army, his robe swinging, holds the pose proudly for a moment, then brings the spear back down and plants it upright beside him again",
    "_note": "pixminimax-2: no-face prompt, picked. pixminimax-1 (shouting) and pixminimax-1-blank (mouth filled, beard merged) kept for hand edits.",
-   "pick": "output/battle/lin-chong-pixminimax-2"
+   "pick": "output/battle/lin-chong-pixminimax-2",
+   "_streak": "4 Dec (Emily's comment): frame 4 (file 03) had a grey 8f836f streak trailing right of the flung hand; its 6 pixels cleared: (34,54) (35,55) (35,56) (36,57) (36,58) (37,59)."
   }
  },
  "song-jiang": {
@@ -211,7 +212,8 @@
    "motion": "He flicks the fan out and sweeps it in a broad, graceful arc in front of him as if conjuring a gust of wind, his other arm spreading out to balance; when the arms spread, both long wide navy sleeves with gold-trimmed cuffs hang and drape down the same way, his robe billowing with the motion, then he draws the fan back to his chest, lowers the other arm smoothly to his side and stands calm again",
    "pick": "output/battle/wu-yong-pixminimax-2",
    "_edit": "pixminimax-2 picked (2 Dec); a faint skin-shadow pixel under and right of each bare hand so it reads on the light tile (user: no hard outline). Originals in pre-edit/. -1 keeps its inpainted sleeve",
-   "_v2": "pixminimax-2/-3 (2 Dec): regenerated with matching long gold-cuffed sleeves; -1 kept with its inpainted sleeve"
+   "_v2": "pixminimax-2/-3 (2 Dec): regenerated with matching long gold-cuffed sleeves; -1 kept with its inpainted sleeve",
+   "_collar": "4 Dec: Emily's comment: the skin pixels in the collar between beard and red trim removed, matching frames 6-7: (38,33) to 0f1222 in frames 1, 2, 3, 5, 8-11; (37,32) to 0f1222 in 5; (37,34) c4755b to trim 6d301b in 8-11. Then (Emily's comment) frames 5-10 as numbered on the review page (files 04-09) take rows 30-42, cols 29-36 from frame 11 (file 10), so the beard and collar hold steady."
   }
  },
  "yan-qing": {

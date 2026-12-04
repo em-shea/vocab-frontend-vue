@@ -77,7 +77,7 @@ def export(slug, h):
     # anything held still, like Song Jiang's banner.
     a = np.asarray(sprite)[..., 3] > 127
     body = a.copy()
-    for m in h["parts"].get("rigid", []) + [h["parts"]["still"]] * ("still" in h["parts"]):
+    for m in h["parts"].get("rigid", []) + ([h["parts"]["still"]] if "still" in h["parts"] else []):
         body &= ~(np.asarray(Image.open(HERE / m).convert("RGBA"))[..., 3] > 0)
     cols = np.nonzero(body.any(0))[0]
     rows = np.nonzero(a.any(1))[0]
