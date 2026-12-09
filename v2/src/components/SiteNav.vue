@@ -27,7 +27,7 @@ const route = useRoute()
     </a>
 
     <div class="nav__bar">
-    <nav class="nav__links" :aria-label="t('navTabs')">
+    <nav class="nav__links" :aria-label="t('navHome')">
       <!-- The title is the way to the home page. Signed in, the first link is
            the profile, named "Profile" like the phone tab bar (Emily, 2026-12-09). -->
       <RouterLink v-if="auth.signedIn" class="nav__link nav__link--tabbed" active-class="nav__link--current" :to="{ name: 'profile' }">{{ t('navProfile') }}</RouterLink>
