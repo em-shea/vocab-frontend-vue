@@ -33,7 +33,7 @@ export default {
   "writeGrade_practice": "继续练习",
   "writeScore": "一次写对的笔画：{percent}%",
   "writeHints": "没用提示 | 用了1次提示 | 用了{n}次提示",
-  "writeTestUnlocked": "测试已解锁：试试凭记忆写出来。",
+  "writeNowTest": "现在凭记忆写一遍",
   "quizWritingSetting": "包括书写题",
   "quizWriteChars": "写出汉字",
   "quizShowAnswer": "看答案",

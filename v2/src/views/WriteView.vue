@@ -47,11 +47,11 @@ const subscriptions = ref([])
 const written = reactive({}) // key -> Set of characters written this visit
 const saved = reactive({}) // key -> idle | saving | saved | failed
 const tests = reactive({}) // key -> { char: result } for this visit's test
+const learned = reactive({}) // key -> { char: result } for this visit's Learn
 const testRun = reactive({}) // key -> run number, to reset a word's test boxes
 
 const unlocked = ref(testUnlocked())
 const open = reactive({}) // key -> learn | test | ''
-const justUnlocked = ref(false)
 const openFor = (entry) => open[keyOf(entry)] ?? (unlocked.value ? 'test' : 'learn')
 const toggle = (entry, section) => { open[keyOf(entry)] = openFor(entry) === section ? '' : section }
 
@@ -123,18 +123,36 @@ async function save (entry) {
   }
 }
 
-function charDone (entry, char) {
+function charDone (entry, char, result) {
   const key = keyOf(entry)
   written[key] ||= new Set()
   written[key].add(char)
+  if (result) learned[key] = { ...(learned[key] ?? {}), [char]: result }
   if (!charsOf(entry).every((c) => written[key].has(c))) return
   finish(entry)
-  // The first word ever finished in Learn opens Test, after a moment to see it.
+  // Finishing a word in Learn unlocks Test, but stays on Learn: the score
+  // shows first, with a "Now test yourself" button below (Emily, 2026-12-09).
   if (!unlocked.value) {
+    // Keep every word's open section as it is now; unlocking only changes
+    // what opens first next time.
+    for (const w of shownWords.value) open[keyOf(w)] ??= openFor(w)
     unlocked.value = true
     if (status.value === 'ready') unlockTest()
-    setTimeout(() => { justUnlocked.value = true; open[key] = 'test' }, 1200)
   }
+}
+
+/** The word's Learn score once every character is written, else null. */
+function learnScoreFor (entry) {
+  const results = learned[keyOf(entry)]
+  if (!results || !charsOf(entry).every((c) => results[c])) return null
+  const total = combineResults(charsOf(entry).map((c) => results[c]))
+  return { ...gradeOf(total), ...total }
+}
+
+function openTest (entry) {
+  open[keyOf(entry)] = 'test'
+  // Focus the Test heading's button so keyboard and screen reader users follow.
+  setTimeout(() => document.getElementById(`toggle-test-${keyOf(entry)}`)?.focus(), 0)
 }
 
 function testDone (entry, char, result) {
@@ -214,6 +232,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
               class="mode__toggle"
               :aria-expanded="openFor(entry) === section"
               :aria-controls="`${section}-${keyOf(entry)}`"
+              :id="`toggle-${section}-${keyOf(entry)}`"
               @click="toggle(entry, section)"
             >
               {{ section === 'learn' ? t('writeLearn') : t('writeTest') }}
@@ -221,9 +240,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
             </button>
           </h3>
           <div v-if="openFor(entry) === section" :id="`${section}-${keyOf(entry)}`" class="mode__body">
-            <p v-if="section === 'test'" class="mode__intro" :role="justUnlocked ? 'status' : null">
-              {{ justUnlocked ? t('writeTestUnlocked') : t('writeTestIntro') }}
-            </p>
+            <p v-if="section === 'test'" class="mode__intro">{{ t('writeTestIntro') }}</p>
             <div class="word__chars">
               <template v-if="section === 'learn'">
                 <CharacterPractice
@@ -231,7 +248,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                   :key="char"
                   :char="char"
                   :size="boxSize"
-                  @done="charDone(entry, char)"
+                  @done="(result) => charDone(entry, char, result)"
                 />
               </template>
               <template v-else>
@@ -256,12 +273,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                   <button type="button" class="word__retry" @click="save(entry)">{{ t('sentencesRetry') }}</button>
                 </template>
               </p>
+              <p v-if="section === 'learn' && learnScoreFor(entry)" class="grade__detail" role="status">
+                {{ t('quizWriteScore', { percent: learnScoreFor(entry).percent, clean: learnScoreFor(entry).clean, strokes: learnScoreFor(entry).strokes }) }}
+              </p>
               <p v-if="section === 'test' && gradeFor(entry)" class="grade__detail" role="status">
                 <!-- Same words as the quiz's stroke questions (Emily, 2026-11-30). -->
                 {{ t('quizWriteScore', { percent: gradeFor(entry).percent, clean: gradeFor(entry).clean, strokes: gradeFor(entry).strokes }) }}
               </p>
             </div>
             <button v-if="section === 'test' && gradeFor(entry)" type="button" class="word__retry mode__again" @click="retest(entry)">{{ t('writeTestAgain') }}</button>
+            <AppButton v-if="section === 'learn' && learnScoreFor(entry)" class="mode__next" variant="primary" shape="sm" @click="openTest(entry)">{{ t('writeNowTest') }}</AppButton>
           </div>
         </div>
       </section>
@@ -297,6 +318,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .mode__body { padding-bottom: var(--s-6); }
 .mode__intro { margin: 0 0 var(--s-4); color: var(--c-body); }
 .mode__again { margin-top: var(--s-4); }
+.mode__next { margin-top: var(--s-4); }
 /* Each word is a card, so it's clear where one word's Test ends and the next
    word begins (Emily, 2026-11-28). */
 .word {

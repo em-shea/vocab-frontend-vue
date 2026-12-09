@@ -6,7 +6,7 @@ import TaskBox from '../TaskBox.vue'
 import SectionHead from '../SectionHead.vue'
 import BadgeSeal from '../BadgeSeal.vue'
 import AppButton from '../AppButton.vue'
-import { knownBadges } from '../../lib/badges'
+import { allBadges } from '../../lib/badges'
 import stepsPrint from '../../assets/prints/hero-story.jpg'
 import { hideHere, modeHere } from '../../lib/firstSteps'
 
@@ -19,7 +19,7 @@ const props = defineProps({
   handle: { type: String, default: null } // public profile handle, for the link
 })
 // Each done step shows its badge; the well-done message shows them all in a line.
-const earned = computed(() => knownBadges(props.badges))
+const earned = computed(() => allBadges(props.badges))
 const hasBadge = (step) => step.done && step.badge && earned.value.includes(step.badge)
 const { t } = useI18n()
 

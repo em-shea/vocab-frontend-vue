@@ -38,5 +38,9 @@ export const rarestBadges = (ids = [], max = 5) =>
 const PROFILE_BADGES = new Set(['founding_tester', 'first_quiz', 'first_sentence', 'first_stroke_order'])
 export const knownBadges = (ids = []) => ids.filter((id) => PROFILE_BADGES.has(id))
 
+// The Getting started checklist and its well-done message show every badge
+// earned, New learner and On the leaderboard included (Emily, 2026-12-09).
+export const allBadges = (ids = []) => BADGE_RARITY.slice().reverse().filter((id) => ids.includes(id))
+
 /** The name a public profile shows, or null for "unnamed". */
 export const publicName = (entry) => entry?.name || null

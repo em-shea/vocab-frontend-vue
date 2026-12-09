@@ -191,7 +191,7 @@ test.describe('profile', () => {
 
     await signedIn(page)
     await page.goto('/review')
-    await page.getByRole('link', { name: 'Home', exact: true }).click()
+    await page.getByRole('link', { name: 'Profile', exact: true }).first().click()
     await expect(page).toHaveURL(/\/profile$/)
   })
 
