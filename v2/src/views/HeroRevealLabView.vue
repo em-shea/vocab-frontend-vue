@@ -76,7 +76,9 @@ const heroes = [
     print: songPrint,
     sprite: songIdle,
     battle: songBattle,
-    bodyX: 36,
+    // Centred on the frame, not on his body (36): with the banner beside him,
+    // body-centred sat him off to the left (Emily, 9 Dec 2026).
+    bodyX: 32,
     headroom: 21
   },
   {
@@ -236,7 +238,7 @@ const heroes = [
     nicknameEn: 'Wanderer',
     star: { cn: '天巧星', pinyin: 'tiān qiǎo / xīng', en: 'the Skillful Star' },
     // The sprite is the bare-fisted boxer, Emily's choice (3 Dec 2026).
-    weapon: { cn: '川弩', pinyin: 'chuān nǔ', en: 'a Sichuan crossbow with three short bolts' },
+    weapon: { cn: '川弩', pinyin: 'chuān nǔ', en: 'a Sichuan crossbow' },
     background: { cn: '卢府心腹家仆', pinyin: 'Lú fǔ / xīn fù / jiā pú', en: 'trusted retainer of a wealthy Daming household' },
     story: {
       en: 'An orphan raised in a rich Daming household, Yan Qing grew up tattooed, quick-witted and musical, a deft wrestler and a dead shot with a small crossbow. When his master was framed and marched off to be murdered, Yan Qing shot the escorts, then ran to Liangshan for help.',
