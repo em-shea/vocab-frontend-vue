@@ -8,6 +8,8 @@ import { useI18n } from 'vue-i18n'
 import PageShell from '../components/PageShell.vue'
 import AppPanel from '../components/AppPanel.vue'
 import AppButton from '../components/AppButton.vue'
+import BadgeSeal from '../components/BadgeSeal.vue'
+import { allBadges } from '../lib/badges'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
@@ -37,8 +39,21 @@ const save = ref('idle')      // idle | saving | saved | failed
 
 const options = computed(() => nameOptions(user.value))
 
+// Every badge earned, on this page for now (Emily, 2026-12-10). From GET
+// /progress; if that fails the row is simply left out.
+const badges = ref([])
+async function loadBadges () {
+  try {
+    const { data } = await api.progress()
+    badges.value = allBadges((data?.data ?? data)?.badges ?? [])
+  } catch {
+    badges.value = []
+  }
+}
+
 async function load () {
   status.value = 'loading'
+  loadBadges()
   try {
     const { data } = await api.user()
     user.value = data?.data ?? data
@@ -84,23 +99,24 @@ async function togglePush (event) {
   }
 }
 
-// Public profile and leaderboard entry (vocab POST /public_profile). Off
-// until the learner switches it on; shows the profile name, never the email.
-const publicBusy = ref(false)
-const publicError = ref(false)
+// News about new features (vocab POST /update_user `feature_updates`, on unless
+// switched off): the announcement in the daily email and one-off news emails
+// (Emily, 2026-12-10). Lists are unsubscribed on Manage lists.
+const newsBusy = ref(false)
+const newsError = ref(false)
 
-async function togglePublic (event) {
+async function toggleNews (event) {
   const want = event.target.checked
-  publicBusy.value = true
-  publicError.value = false
+  newsBusy.value = true
+  newsError.value = false
   try {
-    const { data } = await api.setPublicProfile(want)
-    user.value = { ...user.value, public_profile: data.data.public, public_handle: data.data.handle }
+    await api.updateUser({ feature_updates: want })
+    user.value = { ...user.value, feature_updates: want }
   } catch {
-    publicError.value = true
+    newsError.value = true
   } finally {
-    event.target.checked = Boolean(user.value?.public_profile)
-    publicBusy.value = false
+    event.target.checked = user.value?.feature_updates !== false
+    newsBusy.value = false
   }
 }
 
@@ -173,6 +189,13 @@ async function saveName () {
         </div>
       </form>
 
+      <div v-if="status === 'ready' && badges.length" class="settings__field">
+        <h2 id="settings-badges" class="label">{{ t('profileBadges') }}</h2>
+        <ul class="settings__badges" aria-labelledby="settings-badges">
+          <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
+        </ul>
+      </div>
+
       <div v-if="status === 'ready' && push !== 'off'" class="settings__field settings__push">
         <h2 class="label">{{ t('pushHeading') }}</h2>
         <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
@@ -185,18 +208,16 @@ async function saveName () {
         <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
       </div>
 
-      <div v-if="status === 'ready'" id="public" class="settings__field settings__push">
-        <h2 class="label">{{ t('publicHeading') }}</h2>
+      <div v-if="status === 'ready'" id="news" class="settings__field settings__push">
+        <h2 class="label">{{ t('newsHeading') }}</h2>
         <label class="settings__switch">
-          <input type="checkbox" role="switch" :checked="Boolean(user.public_profile)" :disabled="publicBusy" @change="togglePublic">
-          <span>{{ t('publicToggle') }}</span>
+          <input type="checkbox" role="switch" :checked="user.feature_updates !== false" :disabled="newsBusy" @change="toggleNews">
+          <span>{{ t('newsToggle') }}</span>
         </label>
-        <p class="settings__hint">{{ t('publicNote') }}</p>
-        <p v-if="user.public_profile && user.public_handle" class="settings__links">
-          <RouterLink :to="{ name: 'public-profile', params: { handle: user.public_handle } }">{{ t('publicSee') }}</RouterLink>
-          <RouterLink :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
+               <p class="settings__links">
+          <RouterLink :to="{ name: 'manage-lists' }">{{ t('newsManageLists') }}</RouterLink>
         </p>
-        <p v-if="publicError" class="settings__save settings__save--bad" role="alert">{{ t('publicFailed') }}</p>
+        <p v-if="newsError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
       </div>
     </AppPanel>
   </PageShell>
@@ -215,6 +236,8 @@ async function saveName () {
 }
 
 .settings__form { display: flex; flex-direction: column; gap: var(--s-6); }
+.settings__badges { display: flex; flex-wrap: wrap; gap: var(--s-3) 0; margin: 0 0 0 calc(-1 * var(--s-3)); padding: 0; list-style: none; }
+.settings__badges li:first-child :deep(.badge__why) { left: var(--s-3); transform: none; }
 .settings__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 
 .settings__field:is(dl) { margin: 0; }

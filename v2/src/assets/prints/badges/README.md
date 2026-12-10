@@ -12,7 +12,6 @@ on the leaderboard). The prints are only about 480px wide, so these are soft.
 | first_quiz.jpg | blue crest | hero-quest.jpg | 140, 55, 205, 120 |
 | first_sentence.jpg | posted name placard | heroes-board.jpg | 845, 30, 925, 110 |
 | first_stroke_order.jpg | eye of Wu Song | hero-story.jpg | 335, 185, 385, 235 |
-| joined_leaderboard.jpg | peony in bloom | heroes-board.jpg | 395, 345, 465, 415 |
 
 Pared down to four badges, then Founding Tester added back (Emily, 2026-11-25). Joined the leaderboard added so every Getting started step earns a badge (Emily, 2026-12-01); email copies live in `public/email/badges/`. The peony moved from First sentence to Joined the leaderboard, and First sentence took the name placard (Emily, 2026-12-01). Other crops tried are listed in
 the git history of this file.

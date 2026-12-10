@@ -28,20 +28,10 @@ const props = defineProps({
 })
 const { t } = useI18n()
 const auth = useAuthStore()
-const myHandle = computed(() => {
-  if (!auth.user?.public_handle) return null
-  if (auth.user.public_profile) return auth.user.public_handle
-  if (props.entries.some((e) => e.handle === auth.user.public_handle)) return auth.user.public_handle
-  return null
-})
+// Everyone is on the leaderboard (Emily, 2026-12-10), so a handle is yours.
+const myHandle = computed(() => auth.user?.public_handle || null)
 const last = computed(() => props.period === 'last')
 const col = (key) => (last.value ? `${key}Last` : key)
-const canJoin = computed(() => {
-  if (last.value || !auth.signedIn || !auth.user) return false
-  if (auth.user.public_profile) return false
-  if (auth.user.public_handle && props.entries.some((e) => e.handle === auth.user.public_handle)) return false
-  return true
-})
 
 const shown = computed(() => (props.limit ? props.entries.slice(0, props.limit) : props.entries))
 const pinned = computed(() => {
@@ -68,9 +58,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
         <span class="board__rank">{{ entry.rank }}</span>
         <SpriteAvatar size="sm" decorative :src="entry.avatar ?? null" class="board__avatar" />
         <span class="board__name">
-          <RouterLink :to="{ name: 'public-profile', params: { handle: entry.handle } }" :class="{ 'board__hanzi': publicName(entry) }">
-            {{ publicName(entry) ?? t('publicUnnamed') }}
-          </RouterLink>
+          <span :class="{ 'board__hanzi': publicName(entry) }">{{ publicName(entry) ?? t('publicUnnamed') }}</span>
           <span v-if="entry.handle === myHandle" class="board__you">{{ t('leaderboardYou') }}</span>
         </span>
         <span class="board__badges">
@@ -81,10 +69,6 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
         <span class="board__n board__streak"><span class="sr-only">{{ t('leaderboardColStreak') }}: </span>{{ entry.streak.current }}</span>
       </li>
     </template>
-    <li v-if="canJoin" class="board__join-row">
-      <span>{{ t('leaderboardNotOn') }}</span>
-      <RouterLink :to="{ name: 'profile-settings', hash: '#public' }">{{ t('leaderboardJoin') }}</RouterLink>
-    </li>
   </ol>
 </template>
 
@@ -122,7 +106,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
 .board__rank { grid-area: rank; font-family: var(--f-display); font-weight: var(--w-heavy); font-size: var(--t-md); text-align: center; }
 .board__avatar { grid-area: avatar; }
 .board__name { grid-area: name; display: flex; align-items: center; gap: var(--s-2); min-width: 0; }
-.board__name a { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.board__name > span:first-child { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .board__hanzi { font-family: var(--f-hanzi); font-size: var(--t-lead); }
 /* One row of badges (hidden on phones). Not clipped, so tooltips show. */
 .board__badges {
@@ -162,18 +146,6 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   background: var(--c-red-solid);
 }
 .board__gap { padding: var(--s-1) 0; text-align: center; color: var(--c-muted); border-bottom: var(--bw-hair) solid var(--c-rule); }
-.board__join-row {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--s-2) var(--s-4);
-  margin: 0 calc(-1 * var(--s-2));
-  padding: var(--s-3) var(--s-2);
-  color: var(--c-body);
-  border: var(--bw-hair) dashed var(--c-ink);
-  border-top: 0;
-}
 
 .board__short { display: none; }
 /* Phones: no badges; short headers. */
@@ -208,6 +180,6 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   .board__long { display: none; }
   .board__short { display: inline; }
   .board__rank { font-size: var(--t-base); }
-  .board__name a { font-size: var(--t-base); }
+  .board__name > span:first-child { font-size: var(--t-base); }
 }
 </style>

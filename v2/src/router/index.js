@@ -114,10 +114,10 @@ export const routes = [
     component: () => import('../views/CreditsView.vue')
   },
   {
-    // Opt-in public profile (switched on in profile settings). No sign-in.
+    // Public profile pages were removed when everyone joined the leaderboard
+    // (Emily, 2026-12-10); old links land on the leaderboard.
     path: '/u/:handle',
-    name: 'public-profile',
-    component: () => import('../views/PublicProfileView.vue')
+    redirect: { name: 'leaderboard' }
   },
   {
     // This week's ranking of public profiles. No sign-in.

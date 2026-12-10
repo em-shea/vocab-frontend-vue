@@ -38,7 +38,6 @@ const SCREENS = [
   { name: 'subscribed', path: '/subscribed' },
   { name: 'credits', path: '/credits' },
   { name: 'leaderboard', path: '/leaderboard' },
-  { name: 'public profile', path: '/u/k7mq2xpa' },
   { name: 'handwriting practice', path: '/write', before: async (page) => (await import('./support/backend')).signedIn(page) }
 ]
 

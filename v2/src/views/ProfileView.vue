@@ -127,8 +127,8 @@ const words = computed(() => latestWords(user.value?.activity, subscriptions.val
 // (Emily, 2026-11-30): the word cards and Getting started cover them.
 const progress = computed(() => wordProgress(words.value, quizzes.value, user.value?.activity))
 
-// First steps for a new learner (Emily, 2026-11-30): name and public profile,
-// then each kind of practice. Ticks come from the badges on GET /progress.
+// First steps for a new learner (Emily, 2026-11-30, profile step dropped
+// 2026-12-10): each kind of practice. Ticks come from the badges on GET /progress.
 const steps = computed(() => firstSteps({
   user: user.value,
   badges: progressBody.value?.badges,
@@ -185,7 +185,7 @@ function rawListName (id) {
         <!-- Getting started: under the streak on a phone, beside today's word on
              a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
         <div class="profile__steps">
-          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" :handle="user?.public_handle || null" />
+          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
         </div>
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />

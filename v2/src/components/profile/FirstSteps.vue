@@ -15,8 +15,7 @@ import { hideHere, modeHere } from '../../lib/firstSteps'
 // once all are done, or on this device with "Hide".
 const props = defineProps({
   steps: { type: Array, required: true },
-  badges: { type: Array, default: () => [] }, // earned, from GET /progress
-  handle: { type: String, default: null } // public profile handle, for the link
+  badges: { type: Array, default: () => [] } // earned, from GET /progress
 })
 // Each done step shows its badge; the well-done message shows them all in a line.
 const earned = computed(() => allBadges(props.badges))
@@ -51,9 +50,8 @@ function hide () {
         <BadgeSeal v-for="id in earned" :id="id" :key="id" />
       </div>
       <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
-      <!-- Links to their public profile and their row on the leaderboard (Emily, 2026-11-30). -->
+      <!-- Links to their row on the leaderboard (Emily, 2026-11-30). -->
       <div class="steps__links">
-        <AppButton v-if="handle" as="RouterLink" variant="primary" shape="sm" :to="{ name: 'public-profile', params: { handle } }">{{ t('firstStepsDoneProfile') }}</AppButton>
         <AppButton as="RouterLink" variant="primary" shape="sm" :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</AppButton>
       </div>
     </div>

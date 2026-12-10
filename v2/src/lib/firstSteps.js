@@ -1,7 +1,6 @@
 // First steps on the profile (Emily, 2026-11-30): a short checklist that walks
 // a new learner through setting up their profile and trying each kind of
-// practice. Every step earns a badge (joining the leaderboard included,
-// Emily 2026-12-01); each step ticks off with its badge (GET /progress
+// practice. Every step earns a badge; each step ticks off with its badge (GET /progress
 // `badges`, the same rules as public profiles), so it counts all-time activity.
 // Until the backend returns badges, the last ten days of activity stand in.
 // Once every step is done, a well-done message with a link to the learner's
@@ -31,9 +30,9 @@ function recent (activity, test) {
 export function firstSteps ({ user, badges, quizzes = [], sentencesOn = true, writingOn = true } = {}) {
   const activity = user?.activity
   const has = (id, fallback) => (Array.isArray(badges) ? badges.includes(id) : fallback)
-  const named = Boolean(user?.user_alias && user.user_alias !== 'Not set')
+  // Everyone is on the leaderboard with a name from the start, so the profile
+  // step and its badge were dropped (Emily, 2026-12-10).
   const steps = [
-    { id: 'profile', done: named && Boolean(user?.public_profile), to: { name: 'profile-settings' }, badge: 'joined_leaderboard' },
     {
       id: 'quiz',
       done: has('first_quiz', quizzes.length > 0 || Object.values(activity ?? {}).some((d) => d?.quiz)),
