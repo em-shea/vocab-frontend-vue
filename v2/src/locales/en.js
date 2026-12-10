@@ -34,7 +34,7 @@ export default {
   "writeGrade_practice": "Keep practicing",
   "writeScore": "{percent}% of strokes right first time",
   "writeHints": "no hints | 1 hint | {n} hints",
-  "writeTestUnlocked": "Test unlocked: now try writing them from memory.",
+  "writeNowTest": "Now test your memory",
   "quizWritingSetting": "Include writing questions",
   "quizWriteChars": "Write the characters",
   "quizShowAnswer": "Show answer",

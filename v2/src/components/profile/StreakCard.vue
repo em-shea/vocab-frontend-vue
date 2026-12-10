@@ -99,7 +99,19 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 .streak__mark svg { width: 70%; height: 70%; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: square; }
 .streak__mark--done { background-color: var(--c-red-solid); color: var(--c-on-red); }
 .streak__mark--missed { background-color: transparent; opacity: 0.4; }
-.streak__mark--open { background-color: transparent; border-style: dashed; }
+/* Days still to come: a dashed outline, drawn with gradients because iOS Safari
+   leaves out the sides of a thin dashed border (Emily, 2026-12-09). */
+.streak__mark--open {
+  --dash: var(--c-ink);
+  border-color: transparent;
+  background:
+    repeating-linear-gradient(90deg, var(--dash) 0 4px, transparent 4px 7px) top / 100% var(--bw-rule) no-repeat,
+    repeating-linear-gradient(90deg, var(--dash) 0 4px, transparent 4px 7px) bottom / 100% var(--bw-rule) no-repeat,
+    repeating-linear-gradient(180deg, var(--dash) 0 4px, transparent 4px 7px) left / var(--bw-rule) 100% no-repeat,
+    repeating-linear-gradient(180deg, var(--dash) 0 4px, transparent 4px 7px) right / var(--bw-rule) 100% no-repeat;
+  background-origin: border-box;
+  background-clip: border-box;
+}
 .streak__weekday { font-size: var(--t-sm); }
 
 /* On a phone the buffer days and best sit on one line to keep the card short. */

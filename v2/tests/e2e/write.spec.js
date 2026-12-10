@@ -55,10 +55,14 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   expect(call.body).toMatchObject({ list_id: HSK1, characters: '爱护', character_set: 'simplified' })
   expect(call.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
 
-  // The first word finished in Learn opens Test, and Learn closes.
-  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'false')
-  await expect(page.getByText('Test unlocked: now try writing them from memory.')).toBeVisible()
+  // Finishing Learn shows the score and stays on Learn; a button opens Test.
+  await expect(page.locator('.grade__detail').first()).toContainText('strokes)')
+  await page.waitForTimeout(1500)
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'false')
+  await page.getByRole('button', { name: 'Now test your memory' }).first().click()
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toBeFocused()
 })
 
 test('a test is graded: every stroke right with no hints is perfect, a hint costs', async ({ page }) => {
