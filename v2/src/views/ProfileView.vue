@@ -16,7 +16,6 @@ import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
-import BadgeSeal from '../components/BadgeSeal.vue'
 import { allBadges } from '../lib/badges'
 import { firstSteps } from '../lib/firstSteps'
 import { hasFinishedTask } from '../lib/install'
@@ -129,7 +128,7 @@ const words = computed(() => latestWords(user.value?.activity, subscriptions.val
 // (Emily, 2026-11-30): the word cards and Getting started cover them.
 const progress = computed(() => wordProgress(words.value, quizzes.value, user.value?.activity))
 
-// Every badge earned, under the name card (Emily, 2026-12-10): New learner from
+// Every badge earned, in the name card (Emily, 2026-12-10): New learner from
 // the start, then one per Getting started step.
 const myBadges = computed(() => allBadges(progressBody.value?.badges ?? []))
 
@@ -178,12 +177,9 @@ function rawListName (id) {
       <template v-else>
         <!-- Name card, streak, then the install prompt when it shows. -->
         <div class="profile__head">
-          <ProfileHeader :user="user">
+          <ProfileHeader :user="user" :badges="myBadges">
             <ProfileActions @sign-out="signOut" />
           </ProfileHeader>
-          <ul v-if="myBadges.length" class="profile__badges" :aria-label="t('profileBadges')">
-            <li v-for="id in myBadges" :key="id"><BadgeSeal :id="id" /></li>
-          </ul>
           <!-- The streak right under the name card (Emily, 2026-11-24). -->
           <div v-if="progressBody?.streak" class="profile__streak">
             <StreakCard :streak="progressBody.streak" />
@@ -219,8 +215,6 @@ function rawListName (id) {
   margin-inline: auto;
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
-.profile__badges { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-1); margin: calc(-1 * var(--s-4)) 0 0; padding: 0; list-style: none; }
-.profile__badges li:first-child :deep(.badge__why) { left: 0; transform: none; }
 .profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }

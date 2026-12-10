@@ -1,5 +1,6 @@
 <script setup>
 import SpriteAvatar from '../SpriteAvatar.vue'
+import BadgeSeal from '../BadgeSeal.vue'
 import headerPrint from '../../assets/prints/heroes-board.jpg'
 import { computed } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -8,10 +9,12 @@ import { profileName } from '../../lib/profile'
 // Who is signed in: a picture slot (hero heads later), their chosen name in
 // characters only, and when they started, on a navy card (Emily, 2026-11-22/23).
 // The email and the name's pinyin are on the settings page. The account links
-// sit in the card's slot.
+// sit in the card's slot. Earned badges sit under "Studying since", above the
+// links (Emily, 2026-12-10).
 
 const props = defineProps({
-  user: { type: Object, required: true }
+  user: { type: Object, required: true },
+  badges: { type: Array, default: () => [] } // ids, in the order to show
 })
 const { t, locale } = useI18n()
 
@@ -48,6 +51,10 @@ const meta = computed(() => [
     <RouterLink v-if="!name" class="head__set-name" :to="{ name: 'profile-settings' }">{{ t('profileSetName') }}</RouterLink>
     </div>
     </div>
+    <!-- On a phone the row runs the card's full width, under the picture and name. -->
+    <ul v-if="badges.length" class="head__badges" :aria-label="t('profileBadges')">
+      <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
+    </ul>
     <slot />
   </section>
 </template>
@@ -97,6 +104,14 @@ const meta = computed(() => [
 .head__title .hanzi { color: var(--c-on-band); }
 
 .head__meta { display: flex; flex-direction: column; gap: var(--s-1); font-size: var(--t-base); overflow-wrap: anywhere; opacity: 0.85; }
+.head__badges { flex-basis: 100%; display: flex; flex-wrap: wrap; gap: var(--s-2) 0; margin: calc(-1 * var(--s-2)) 0 0 calc(-1 * var(--s-3)); padding: 0; list-style: none; }
+/* On wider screens the row lines up under the name, beside the picture. */
+@media (min-width: 720px) {
+  .head__badges { margin-left: calc(var(--avatar-size, 4.5rem) + var(--s-6) - var(--s-3)); margin-top: calc(-1 * var(--s-4)); }
+}
+.head__badges :deep(.badge) { color: var(--c-on-band); }
+.head__badges :deep(.badge__seal) { border-color: var(--c-on-band); box-shadow: none; }
+.head__badges li:first-child :deep(.badge__why) { left: var(--s-3); transform: none; }
 .head__set-name, .head :deep(a), .head :deep(button) { color: var(--c-on-band); }
 .head :deep(a:focus-visible), .head :deep(button:focus-visible) { outline-color: var(--c-on-band); }
 </style>
