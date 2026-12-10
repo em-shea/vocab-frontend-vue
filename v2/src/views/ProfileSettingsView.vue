@@ -8,6 +8,8 @@ import { useI18n } from 'vue-i18n'
 import PageShell from '../components/PageShell.vue'
 import AppPanel from '../components/AppPanel.vue'
 import AppButton from '../components/AppButton.vue'
+import BadgeSeal from '../components/BadgeSeal.vue'
+import { allBadges } from '../lib/badges'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
@@ -37,8 +39,21 @@ const save = ref('idle')      // idle | saving | saved | failed
 
 const options = computed(() => nameOptions(user.value))
 
+// Every badge earned, on this page for now (Emily, 2026-12-10). From GET
+// /progress; if that fails the row is simply left out.
+const badges = ref([])
+async function loadBadges () {
+  try {
+    const { data } = await api.progress()
+    badges.value = allBadges((data?.data ?? data)?.badges ?? [])
+  } catch {
+    badges.value = []
+  }
+}
+
 async function load () {
   status.value = 'loading'
+  loadBadges()
   try {
     const { data } = await api.user()
     user.value = data?.data ?? data
@@ -174,6 +189,13 @@ async function saveName () {
         </div>
       </form>
 
+      <div v-if="status === 'ready' && badges.length" class="settings__field">
+        <h2 id="settings-badges" class="label">{{ t('profileBadges') }}</h2>
+        <ul class="settings__badges" aria-labelledby="settings-badges">
+          <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
+        </ul>
+      </div>
+
       <div v-if="status === 'ready' && push !== 'off'" class="settings__field settings__push">
         <h2 class="label">{{ t('pushHeading') }}</h2>
         <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
@@ -192,8 +214,7 @@ async function saveName () {
           <input type="checkbox" role="switch" :checked="user.feature_updates !== false" :disabled="newsBusy" @change="toggleNews">
           <span>{{ t('newsToggle') }}</span>
         </label>
-        <p class="settings__hint">{{ t('newsNote') }}</p>
-        <p class="settings__links">
+               <p class="settings__links">
           <RouterLink :to="{ name: 'manage-lists' }">{{ t('newsManageLists') }}</RouterLink>
         </p>
         <p v-if="newsError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
@@ -215,6 +236,8 @@ async function saveName () {
 }
 
 .settings__form { display: flex; flex-direction: column; gap: var(--s-6); }
+.settings__badges { display: flex; flex-wrap: wrap; gap: var(--s-3) 0; margin: 0 0 0 calc(-1 * var(--s-3)); padding: 0; list-style: none; }
+.settings__badges li:first-child :deep(.badge__why) { left: var(--s-3); transform: none; }
 .settings__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 
 .settings__field:is(dl) { margin: 0; }

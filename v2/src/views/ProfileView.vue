@@ -16,7 +16,6 @@ import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
-import { allBadges } from '../lib/badges'
 import { firstSteps } from '../lib/firstSteps'
 import { hasFinishedTask } from '../lib/install'
 import { progressRows, proficientRule } from '../lib/progress'
@@ -128,10 +127,6 @@ const words = computed(() => latestWords(user.value?.activity, subscriptions.val
 // (Emily, 2026-11-30): the word cards and Getting started cover them.
 const progress = computed(() => wordProgress(words.value, quizzes.value, user.value?.activity))
 
-// Every badge earned, in the name card (Emily, 2026-12-10): New learner from
-// the start, then one per Getting started step.
-const myBadges = computed(() => allBadges(progressBody.value?.badges ?? []))
-
 // First steps for a new learner (Emily, 2026-11-30, profile step dropped
 // 2026-12-10): each kind of practice. Ticks come from the badges on GET /progress.
 const steps = computed(() => firstSteps({
@@ -177,7 +172,7 @@ function rawListName (id) {
       <template v-else>
         <!-- Name card, streak, then the install prompt when it shows. -->
         <div class="profile__head">
-          <ProfileHeader :user="user" :badges="myBadges">
+          <ProfileHeader :user="user">
             <ProfileActions @sign-out="signOut" />
           </ProfileHeader>
           <!-- The streak right under the name card (Emily, 2026-11-24). -->
