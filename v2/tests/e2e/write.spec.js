@@ -60,7 +60,7 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   await page.waitForTimeout(1500)
   await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'false')
-  await page.getByRole('button', { name: 'Now test yourself' }).first().click()
+  await page.getByRole('button', { name: 'Now test your memory' }).first().click()
   await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'true')
   await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toBeFocused()
 })
