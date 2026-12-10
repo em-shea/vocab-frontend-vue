@@ -5,18 +5,12 @@ const named = { user_alias: '小安', public_profile: true, activity: {} }
 const ids = (steps) => steps.filter((s) => s.done).map((s) => s.id)
 
 describe('firstSteps', () => {
-  it('lists profile, quiz, sentence and stroke order in order', () => {
-    expect(firstSteps({ user: {}, badges: [] }).map((s) => s.id)).toEqual(['profile', 'quiz', 'sentence', 'write'])
+  it('lists quiz, sentence and stroke order in order (no profile step since 2026-12-10)', () => {
+    expect(firstSteps({ user: {}, badges: [] }).map((s) => s.id)).toEqual(['quiz', 'sentence', 'write'])
   })
 
-  it('needs both a name and a public profile for the first step', () => {
-    expect(ids(firstSteps({ user: { user_alias: 'Not set', public_profile: true }, badges: [] }))).toEqual([])
-    expect(ids(firstSteps({ user: { user_alias: '小安' }, badges: [] }))).toEqual([])
-    expect(ids(firstSteps({ user: named, badges: [] }))).toEqual(['profile'])
-  })
-
-  it('gives every step a badge, joining the leaderboard included', () => {
-    expect(firstSteps({ user: {}, badges: [] }).map((s) => s.badge)).toEqual(['joined_leaderboard', 'first_quiz', 'first_sentence', 'first_stroke_order'])
+  it('gives every step a badge', () => {
+    expect(firstSteps({ user: {}, badges: [] }).map((s) => s.badge)).toEqual(['first_quiz', 'first_sentence', 'first_stroke_order'])
   })
 
   it('ticks practice steps from badges', () => {
@@ -26,11 +20,11 @@ describe('firstSteps', () => {
 
   it('falls back to recent activity when there are no badges yet', () => {
     const user = { ...named, activity: { '2026-11-29': { review_words: [{ written: true }, { sentence: { sentence: '我好。' } }] } } }
-    expect(ids(firstSteps({ user, quizzes: [{ id: 'q' }] }))).toEqual(['profile', 'quiz', 'sentence', 'write'])
+    expect(ids(firstSteps({ user, quizzes: [{ id: 'q' }] }))).toEqual(['quiz', 'sentence', 'write'])
   })
 
   it('leaves out switched-off features', () => {
-    expect(firstSteps({ user: {}, badges: [], sentencesOn: false, writingOn: false }).map((s) => s.id)).toEqual(['profile', 'quiz'])
+    expect(firstSteps({ user: {}, badges: [], sentencesOn: false, writingOn: false }).map((s) => s.id)).toEqual(['quiz'])
   })
 })
 

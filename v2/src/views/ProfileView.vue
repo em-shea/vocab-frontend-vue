@@ -16,6 +16,8 @@ import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
+import BadgeSeal from '../components/BadgeSeal.vue'
+import { allBadges } from '../lib/badges'
 import { firstSteps } from '../lib/firstSteps'
 import { hasFinishedTask } from '../lib/install'
 import { progressRows, proficientRule } from '../lib/progress'
@@ -127,8 +129,12 @@ const words = computed(() => latestWords(user.value?.activity, subscriptions.val
 // (Emily, 2026-11-30): the word cards and Getting started cover them.
 const progress = computed(() => wordProgress(words.value, quizzes.value, user.value?.activity))
 
-// First steps for a new learner (Emily, 2026-11-30): name and public profile,
-// then each kind of practice. Ticks come from the badges on GET /progress.
+// Every badge earned, under the name card (Emily, 2026-12-10): New learner from
+// the start, then one per Getting started step.
+const myBadges = computed(() => allBadges(progressBody.value?.badges ?? []))
+
+// First steps for a new learner (Emily, 2026-11-30, profile step dropped
+// 2026-12-10): each kind of practice. Ticks come from the badges on GET /progress.
 const steps = computed(() => firstSteps({
   user: user.value,
   badges: progressBody.value?.badges,
@@ -175,6 +181,9 @@ function rawListName (id) {
           <ProfileHeader :user="user">
             <ProfileActions @sign-out="signOut" />
           </ProfileHeader>
+          <ul v-if="myBadges.length" class="profile__badges" :aria-label="t('profileBadges')">
+            <li v-for="id in myBadges" :key="id"><BadgeSeal :id="id" /></li>
+          </ul>
           <!-- The streak right under the name card (Emily, 2026-11-24). -->
           <div v-if="progressBody?.streak" class="profile__streak">
             <StreakCard :streak="progressBody.streak" />
@@ -185,7 +194,7 @@ function rawListName (id) {
         <!-- Getting started: under the streak on a phone, beside today's word on
              a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
         <div class="profile__steps">
-          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" :handle="user?.public_handle || null" />
+          <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
         </div>
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
@@ -210,6 +219,8 @@ function rawListName (id) {
   margin-inline: auto;
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
+.profile__badges { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-1); margin: calc(-1 * var(--s-4)) 0 0; padding: 0; list-style: none; }
+.profile__badges li:first-child :deep(.badge__why) { left: 0; transform: none; }
 .profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }

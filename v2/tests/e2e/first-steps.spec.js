@@ -11,12 +11,12 @@ const progress = (badges) => ({
 
 test.beforeEach(async ({ page }) => { await signedIn(page) })
 
-test('a new learner sees four steps, each linking to its page', async ({ page }) => {
+test('a new learner sees three steps, each linking to its page', async ({ page }) => {
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
   const steps = page.getByRole('region', { name: /Getting started/ })
   await expect(steps).toBeVisible()
-  await expect(steps.getByRole('listitem')).toHaveCount(4)
+  await expect(steps.getByRole('listitem')).toHaveCount(3)
   await steps.getByRole('link', { name: 'Take a quiz' }).click()
   await expect(page).toHaveURL(/\/quiz/)
 })
@@ -27,7 +27,7 @@ test('badges tick steps off, and Hide keeps it away on this device', async ({ pa
   const steps = page.getByRole('region', { name: /Getting started/ })
   await expect(steps.getByRole('link', { name: 'Take a quiz' })).toHaveCount(0)
   // The quiz step shows the badge it earned.
-  await expect(steps.getByRole('listitem').nth(1).locator('.badge')).toHaveCount(1)
+  await expect(steps.getByRole('listitem').nth(0).locator('.badge')).toHaveCount(1)
   await expect(steps.locator('.badge')).toHaveCount(1)
   await steps.getByRole('button', { name: 'Hide' }).click()
   await expect(steps).toHaveCount(0)
@@ -62,7 +62,6 @@ test('finishing every step brings a well-done message linking to their place on 
   // Every earned badge in a line, New learner included (Emily, 2026-12-09).
   await expect(card.locator('.badge')).toHaveCount(4)
   await expect(card.getByRole('link', { name: 'Leaderboard' })).toHaveAttribute('href', '/leaderboard#you')
-  await expect(card.getByRole('link', { name: 'Your profile' })).toHaveAttribute('href', '/u/k7mq2xpa')
   await card.getByRole('button', { name: 'Hide' }).click()
   await expect(card).toHaveCount(0)
 })
