@@ -64,7 +64,7 @@ onBeforeUnmount(() => {
       class="globe"
       :aria-expanded="open"
       aria-haspopup="true"
-      aria-label="Reading settings"
+      :aria-label="t('menuLabel')"
       @click="toggle"
     >
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -75,10 +75,10 @@ onBeforeUnmount(() => {
       <span class="globe__summary mono">{{ summary }}</span>
     </button>
 
-    <div v-if="open" ref="panel" class="menu" role="dialog" aria-label="Reading settings">
+    <div v-if="open" ref="panel" class="menu" role="dialog" :aria-label="t('menuLabel')">
       <fieldset class="menu__group">
-        <legend class="label">Interface</legend>
-        <p class="menu__hint">What the site's own words are written in.</p>
+        <legend class="label">{{ t('menuInterface') }}</legend>
+        <p class="menu__hint">{{ t('menuInterfaceHint') }}</p>
         <div class="menu__options">
           <button
             type="button"
@@ -93,13 +93,13 @@ onBeforeUnmount(() => {
             :class="{ 'opt--on': prefs.language === 'cn' }"
             :aria-pressed="prefs.language === 'cn'"
             @click="prefs.setLanguage('cn')"
-          >中文 <span class="opt__note">immersion</span></button>
+          >中文 <span class="opt__note">{{ t('menuImmersion') }}</span></button>
         </div>
       </fieldset>
 
       <fieldset class="menu__group">
-        <legend class="label">Characters</legend>
-        <p class="menu__hint">How vocabulary is written.</p>
+        <legend class="label">{{ t('menuCharacters') }}</legend>
+        <p class="menu__hint">{{ t('menuCharactersHint') }}</p>
         <div class="menu__options">
           <button
             type="button"
@@ -119,7 +119,7 @@ onBeforeUnmount(() => {
       </fieldset>
 
       <fieldset class="menu__group">
-        <legend class="label">Appearance</legend>
+        <legend class="label">{{ t('menuAppearance') }}</legend>
         <div class="menu__options">
           <button
             v-for="mode in THEMES"
