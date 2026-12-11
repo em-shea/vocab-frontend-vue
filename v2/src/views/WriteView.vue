@@ -52,7 +52,9 @@ const testRun = reactive({}) // key -> run number, to reset a word's test boxes
 
 const unlocked = ref(testUnlocked())
 const open = reactive({}) // key -> learn | test | ''
-const openFor = (entry) => open[keyOf(entry)] ?? (unlocked.value ? 'test' : 'learn')
+// Every word opens on Learn; Test is one tap or the "Now test your memory"
+// button away (Emily, 2026-12-11).
+const openFor = (entry) => open[keyOf(entry)] ?? 'learn'
 const toggle = (entry, section) => { open[keyOf(entry)] = openFor(entry) === section ? '' : section }
 
 // One subscribed list at a time, picked at the top (lib/activeList.js).
@@ -133,9 +135,6 @@ function charDone (entry, char, result) {
   // Finishing a word in Learn unlocks Test, but stays on Learn: the score
   // shows first, with a "Now test yourself" button below (Emily, 2026-12-09).
   if (!unlocked.value) {
-    // Keep every word's open section as it is now; unlocking only changes
-    // what opens first next time.
-    for (const w of shownWords.value) open[keyOf(w)] ??= openFor(w)
     unlocked.value = true
     if (status.value === 'ready') unlockTest()
   }
@@ -265,7 +264,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
             <!-- Done and the Test score sit under the boxes, not beside the
                  word (Emily, 2026-11-30); no grade word. -->
             <div class="word__result">
-              <p class="word__status" role="status">
+              <!-- Done belongs to Learn: Test shows only its score (Emily, 2026-12-11). -->
+              <p v-if="section === 'learn'" class="word__status" role="status">
                 <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
                 <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
                 <template v-else-if="saved[keyOf(entry)] === 'failed'">

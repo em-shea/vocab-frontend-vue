@@ -1,7 +1,10 @@
-# Pattern bands (not in use)
+# Pattern bands
+
+`waves.jpg` is in use as the faint texture of the "Install the app" banner
+(`InstallPrompt.vue`, Emily 2026-12-11). The rest are unused.
 
 Replaced on 2026-11-24 by `.activity-head` (the box title on a print under an orange-red wash).
-Kept in case they're wanted elsewhere; nothing imports them now.
+Kept in case they're wanted elsewhere.
 
 Cut from the bundled woodblock prints (Utagawa Kuniyoshi, public domain) for
 the `.print-trim` bands in `src/assets/base.css`. Each file is a small crop
