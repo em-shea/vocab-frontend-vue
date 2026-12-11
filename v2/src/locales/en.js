@@ -55,6 +55,7 @@ export default {
   "profileListsHow": "How is proficient worked out?",
   "profileListsHowProficient": "Proficient: asked in quizzes at least {answers} times with at least {pct}% right, plus a sentence and stroke order practice.",
   "profileListsHowOlder": " Words last sent before {date} count on quizzes alone.",
+  "footerTagline": "Daily Chinese language learning",
   "footerFeedback": "Got feedback?",
   "feedbackTitle": "Got feedback?",
   "feedbackIntro": "Help us keep improving Haohaotiantian.",
