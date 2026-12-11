@@ -327,7 +327,6 @@ export default {
   "pushPromptBody": "Swap your daily email subscription for a push notification right here in the app.",
   "pushPromptOn": "Turn on",
   "pushToggle": "Push notifications on this device",
-  "pushNote": "A notification each morning with your words for the day. Turn it on for each phone or computer you use.",
   "profileBadges": "Badges",
   "dailyWordsHeading": "Receiving your daily words",
   "dailyEmailToggle": "Email",

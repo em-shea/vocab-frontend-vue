@@ -326,7 +326,6 @@ export default {
   "pushPromptBody": "在应用里直接改用通知，不再收每日邮件。",
   "pushPromptOn": "开启",
   "pushToggle": "在此设备上接收推送通知",
-  "pushNote": "每天早上发送当天的词语。每部手机或电脑需分别开启。",
   "profileBadges": "徽章",
   "dailyWordsHeading": "接收每日词语",
   "dailyEmailToggle": "邮件",

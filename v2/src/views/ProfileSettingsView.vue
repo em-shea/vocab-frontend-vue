@@ -233,7 +233,6 @@ async function saveName () {
           </label>
           <p v-if="push === 'install'" class="settings__hint">{{ t('pushInstall') }}</p>
           <p v-else-if="push === 'blocked'" class="settings__hint">{{ t('pushBlocked') }}</p>
-          <p v-else class="settings__hint">{{ t('pushNote') }}</p>
           <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
         </template>
       </div>
