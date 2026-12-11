@@ -19,7 +19,10 @@ const props = defineProps({
   char: { type: String, required: true },
   size: { type: Number, default: 200 },
   done: { type: Boolean, default: false },
-  mode: { type: String, default: 'learn' } // learn | test
+  mode: { type: String, default: 'learn' }, // learn | test
+  // The 田字格 guide lines; off for the stroke order page's Test, which is a
+  // blank square (Emily, 2026-12-11).
+  guides: { type: Boolean, default: true }
 })
 const emit = defineEmits(['done'])
 const testing = props.mode === 'test'
@@ -132,7 +135,7 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
   <div class="practice" :class="`practice--${state}`" :style="{ width: `${size}px` }">
     <!-- The grid is drawn behind; Hanzi Writer draws into the box. -->
     <div class="practice__box" :style="{ width: `${size}px`, height: `${size}px` }">
-      <svg class="practice__grid" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
+      <svg v-if="guides" class="practice__grid" viewBox="0 0 100 100" aria-hidden="true" preserveAspectRatio="none">
         <line x1="0" y1="50" x2="100" y2="50" />
         <line x1="50" y1="0" x2="50" y2="100" />
         <line x1="0" y1="0" x2="100" y2="100" />

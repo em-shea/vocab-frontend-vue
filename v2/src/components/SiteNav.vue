@@ -18,12 +18,13 @@ const route = useRoute()
 
 <template>
   <header class="nav">
-    <a class="nav__brand" href="/">
+    <!-- Signed in, the logo goes to the profile (Emily, 2026-12-11). -->
+    <RouterLink class="nav__brand" :to="auth.signedIn ? { name: 'profile' } : '/'">
       <span class="brush nav__mark" lang="zh-Hans">好</span>
       <span class="nav__wordmark">
         <span class="nav__name">Haohaotiantian</span>
       </span>
-    </a>
+    </RouterLink>
 
     <div class="nav__bar">
     <nav class="nav__links" :aria-label="t('navHome')">
