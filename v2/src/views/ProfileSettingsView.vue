@@ -217,25 +217,25 @@ async function saveName () {
         </ul>
       </div>
 
-      <div v-if="status === 'ready' && push !== 'off'" class="settings__field settings__push">
-        <h2 class="label">{{ t('pushHeading') }}</h2>
-        <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
-          <input type="checkbox" role="switch" :checked="pushOn" :disabled="pushBusy" @change="togglePush">
-          <span>{{ t('pushToggle') }}</span>
-        </label>
-        <p v-if="push === 'install'" class="settings__hint">{{ t('pushInstall') }}</p>
-        <p v-else-if="push === 'blocked'" class="settings__hint">{{ t('pushBlocked') }}</p>
-        <p v-else class="settings__hint">{{ t('pushNote') }}</p>
-        <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
-      </div>
-
-      <div v-if="status === 'ready'" id="daily-email" class="settings__field settings__push">
-        <h2 class="label">{{ t('dailyEmailHeading') }}</h2>
+      <!-- One section for how the daily words arrive: email and this device's
+           notifications side by side (Emily, 2026-12-11). -->
+      <div v-if="status === 'ready'" id="daily-words" class="settings__field settings__push">
+        <h2 class="label">{{ t('dailyWordsHeading') }}</h2>
         <label class="settings__switch">
           <input type="checkbox" role="switch" :checked="user.daily_email !== false" :disabled="dailyBusy" @change="toggleDaily">
           <span>{{ t('dailyEmailToggle') }}</span>
         </label>
         <p v-if="dailyError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
+        <template v-if="push !== 'off'">
+          <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
+            <input type="checkbox" role="switch" :checked="pushOn" :disabled="pushBusy" @change="togglePush">
+            <span>{{ t('pushToggle') }}</span>
+          </label>
+          <p v-if="push === 'install'" class="settings__hint">{{ t('pushInstall') }}</p>
+          <p v-else-if="push === 'blocked'" class="settings__hint">{{ t('pushBlocked') }}</p>
+          <p v-else class="settings__hint">{{ t('pushNote') }}</p>
+          <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
+        </template>
       </div>
 
       <div v-if="status === 'ready'" id="news" class="settings__field settings__push">

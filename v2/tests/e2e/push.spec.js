@@ -41,7 +41,7 @@ test('turning notifications on and off saves this device', async ({ page }) => {
   const calls = await pushCalls(page)
   await page.goto('/profile-settings')
 
-  const toggle = page.getByRole('switch', { name: "Today's word on this device" })
+  const toggle = page.getByRole('switch', { name: 'Push notifications on this device' })
   await expect(toggle).not.toBeChecked()
   await toggle.click()
   await expect(toggle).toBeChecked()
@@ -57,14 +57,14 @@ test('turning notifications on and off saves this device', async ({ page }) => {
 test('a device already subscribed shows the toggle on', async ({ page }) => {
   await fakePush(page, { permission: 'granted', subscribed: true })
   await page.goto('/profile-settings')
-  await expect(page.getByRole('switch', { name: "Today's word on this device" })).toBeChecked()
+  await expect(page.getByRole('switch', { name: 'Push notifications on this device' })).toBeChecked()
 })
 
 test('saying no to the browser leaves it off and explains how to allow', async ({ page }) => {
   await fakePush(page, { answer: 'denied' })
   const calls = await pushCalls(page)
   await page.goto('/profile-settings')
-  await page.getByRole('switch', { name: "Today's word on this device" }).click()
+  await page.getByRole('switch', { name: 'Push notifications on this device' }).click()
   await expect(page.getByText('Notifications are blocked for this site.')).toBeVisible()
   expect(calls).toHaveLength(0)
 })
@@ -73,7 +73,7 @@ test('a failed save says so and leaves the toggle off', async ({ page }) => {
   await fakePush(page)
   await page.route('**/push', (route) => route.fulfill({ status: 502, body: '{}' }))
   await page.goto('/profile-settings')
-  const toggle = page.getByRole('switch', { name: "Today's word on this device" })
+  const toggle = page.getByRole('switch', { name: 'Push notifications on this device' })
   await toggle.click()
   await expect(page.getByRole('alert')).toHaveText("Couldn't change notifications. Please try again.")
   await expect(toggle).not.toBeChecked()
@@ -122,7 +122,7 @@ test('the daily email switch in settings saves on and off', async ({ page }) => 
     await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
   })
   await page.goto('/profile-settings')
-  const daily = page.getByRole('switch', { name: "Email me today's words every day." })
+  const daily = page.getByRole('switch', { name: 'Email', exact: true })
   await expect(daily).toBeChecked()
   await daily.click()
   await expect(daily).not.toBeChecked()
