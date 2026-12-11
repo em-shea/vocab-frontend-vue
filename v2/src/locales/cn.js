@@ -54,6 +54,7 @@ export default {
   "profileListsHow": "“已掌握”如何计算？",
   "profileListsHowProficient": "已掌握：在测验中至少被问到 {answers} 次且正确率不低于 {pct}%，并且用它造过句、练过笔顺。",
   "profileListsHowOlder": "{date}之前最后一次收到的词语只看测验成绩。",
+  "footerTagline": "每天一点中文",
   "footerFeedback": "意见反馈",
   "feedbackTitle": "意见反馈",
   "feedbackIntro": "帮助我们不断改进好好天天。",
