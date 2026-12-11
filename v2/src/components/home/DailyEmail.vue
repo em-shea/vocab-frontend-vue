@@ -7,9 +7,9 @@ import AudioButton from '../AudioButton.vue'
 // fixed so the example is always correct.
 const { t } = useI18n()
 
-// The Polly recording of 爱护 from the word table ('Audio file key'). Until it is
-// filled in, the button shows in its muted, no-recording state.
-const AIHU_AUDIO = ''
+// The Polly recording of 爱护 from the word table ('Audio file key', looked up
+// with the backend's scripts/find_word_audio.py, 2026-12-11).
+const AIHU_AUDIO = 'https://s3.us-east-1.amazonaws.com/vocab-audio-staging/audio/.ed842cd4-68f1-4bca-97f8-2ca21b917067.mp3'
 </script>
 
 <template>
