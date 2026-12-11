@@ -118,7 +118,7 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 .streak__side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
 .streak__best { margin-left: auto !important; }
 .streak__spare { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
-.streak__label { font-family: var(--f-label); font-size: var(--t-sm); font-weight: var(--w-semi); letter-spacing: var(--ls-wide, 0.08em); text-transform: uppercase; }
+.streak__label { font-family: var(--f-label); font-size: var(--t-sm); font-weight: var(--w-semi); }
 .streak__pips { display: flex; gap: var(--s-2); margin: 0; }
 .streak__pip { width: 1.25rem; height: 1.25rem; border: var(--bw-rule) solid var(--c-ink); background-color: transparent; }
 .streak__pip--full { background-color: var(--c-fill); }

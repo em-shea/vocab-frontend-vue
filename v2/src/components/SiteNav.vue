@@ -22,7 +22,6 @@ const route = useRoute()
       <span class="brush nav__mark" lang="zh-Hans">好</span>
       <span class="nav__wordmark">
         <span class="nav__name">Haohaotiantian</span>
-        <span class="label nav__tagline">{{ t('tagline') }}</span>
       </span>
     </a>
 
@@ -93,9 +92,9 @@ const route = useRoute()
   font-family: var(--f-display);
   font-weight: var(--w-heavy);
   color: var(--c-ink);
+  font-size: var(--t-md);
   line-height: 1.1;
 }
-.nav__tagline { font-size: var(--t-2xs); }
 
 .nav__bar { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
 
@@ -127,6 +126,7 @@ const route = useRoute()
      (Emily, 2026-11-24). The page links are in the tab bar along the bottom. */
   .nav { flex-wrap: nowrap; gap: var(--s-3); }
   .nav__brand { margin-right: 0; flex: none; }
+  .nav__name { font-size: 1.25rem; }
   .nav__bar { flex: 1; justify-content: flex-end; gap: var(--s-3); }
   /* The links scroll sideways in one line rather than wrapping. */
   .nav__links {

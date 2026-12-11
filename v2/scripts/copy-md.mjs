@@ -24,7 +24,7 @@ const MD = join(HERE, '..', 'content', 'homepage.md')
 // Section order follows the page. Anything not listed lands under "Other", so a
 // new key is never silently lost.
 const SECTIONS = [
-  ['Header and navigation', ['tagline', 'navHome', 'navQuiz', 'navReview', 'navSignIn', 'immersion', 'simplified', 'traditional']],
+  ['Header and navigation', ['navHome', 'navQuiz', 'navReview', 'navSignIn', 'immersion', 'simplified', 'traditional']],
   ['1. Top: quest and subscribe', ['questKicker', 'questHeadlineA', 'questHeadlineB', 'questBody', 'questNote', 'launchHeadline', 'launchBody', 'chooseLevel', 'email', 'subscribe', 'subNote']],
   ['2. Choose what to study', ['markLevels', 'chooseHeadline', 'levelHeadline', 'levelBody', 'whichLevel', 'launchingSoon',
     'catalogueHeadline', 'catalogueBody', 'uploadHeadline', 'uploadBody',

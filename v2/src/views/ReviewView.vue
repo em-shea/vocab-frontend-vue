@@ -151,7 +151,7 @@ function exportWords () {
     <p v-else-if="!words.length" class="review__state" role="status">{{ t('reviewEmpty') }}</p>
 
     <template v-else>
-      <p class="label review__count" role="status">{{ listName }} · {{ t('reviewCount', { count: words.length }) }}</p>
+      <p class="meta review__count" role="status">{{ listName }} · {{ t('reviewCount', { count: words.length }) }}</p>
       <ul class="review__grid">
         <li v-for="entry in words" :key="entry.list_id + entry.date_sent">
           <WordCard

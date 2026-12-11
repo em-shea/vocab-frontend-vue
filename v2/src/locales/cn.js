@@ -5,7 +5,6 @@
 // people who need it.
 
 export default {
-  "tagline": "中文学习",
   "navHome": "首页",
   "navProfile": "我的",
   "writeTestYourself": "开始练习",
@@ -24,7 +23,7 @@ export default {
   "writeSaveFailed": "练习记录保存失败。",
   "writeLearn": "学习",
   "writeTest": "测试",
-  "writeTestIntro": "凭记忆写出每个字。需要时点“提示”看下一笔。",
+  "writeTestIntro": "凭记忆写出每个字。",
   "writeHint": "提示",
   "writeTestAgain": "再试一次",
   "writeGrade_perfect": "完美",
@@ -57,7 +56,7 @@ export default {
   "footerTagline": "每天一点中文",
   "footerFeedback": "意见反馈",
   "feedbackTitle": "意见反馈",
-  "feedbackIntro": "帮助我们不断改进好好天天。",
+  "feedbackIntro": "告诉我们哪些好用、哪些有问题，或者你还想要什么。",
   "feedbackLabel": "你的反馈",
   "feedbackSend": "发送",
   "feedbackSending": "发送中…",
@@ -92,7 +91,7 @@ export default {
   "questHeadlineB": "集齐一百单八将",
   "questBody": "每天通过邮件或通知送来一个中文词，还有一个小测验。坚持练习，梁山好汉就会一位接一位入伙。",
   "launchHeadline": "每天一个中文词",
-  "launchBody": "每天学一个新词，做个小测验，扩大你的中文词汇量。",
+  "launchBody": "选择你的 HSK 等级，每天通过邮件收到一个新词。",
   "hskLevelName": "HSK {n}级",
   "chooseLevel": "选择 HSK 等级",
   "chooseLevelLoading": "加载中…",

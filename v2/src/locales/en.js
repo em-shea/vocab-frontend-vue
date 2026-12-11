@@ -6,7 +6,6 @@
 // traditional characters) is a separate axis, held in the preferences store.
 
 export default {
-  "tagline": "chinese language learning",
   "navHome": "Home",
   "navProfile": "Profile",
   "writeTestYourself": "Test yourself",
@@ -25,7 +24,7 @@ export default {
   "writeSaveFailed": "Couldn't save your practice.",
   "writeLearn": "Learn",
   "writeTest": "Test",
-  "writeTestIntro": "Write each character from memory. Tap Hint to see the next stroke.",
+  "writeTestIntro": "Write each character from memory.",
   "writeHint": "Hint",
   "writeTestAgain": "Try again",
   "writeGrade_perfect": "Perfect",
@@ -58,7 +57,7 @@ export default {
   "footerTagline": "Daily Chinese language learning",
   "footerFeedback": "Got feedback?",
   "feedbackTitle": "Got feedback?",
-  "feedbackIntro": "Help us keep improving Haohaotiantian.",
+  "feedbackIntro": "Tell us what works, what's broken or what you'd like next.",
   "feedbackLabel": "Your feedback",
   "feedbackSend": "Send",
   "feedbackSending": "Sending…",
@@ -93,7 +92,7 @@ export default {
   "questHeadlineB": "Unite the 108",
   "questBody": "One Chinese word arrives each day, by email or as a notification, with a short quiz after it. Keep practicing and the 108 outlaws of Liangshan join you one by one.",
   "launchHeadline": "One Chinese vocabulary word a day",
-  "launchBody": "Expand your Chinese vocabulary with daily words and quizzes.",
+  "launchBody": "Choose your HSK level and get a new word by email every day.",
   "hskLevelName": "HSK Level {n}",
   "chooseLevel": "Choose an HSK Level",
   "chooseLevelLoading": "Loading levels…",

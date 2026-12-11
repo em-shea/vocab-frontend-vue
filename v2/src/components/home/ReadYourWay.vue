@@ -18,13 +18,13 @@ const { t } = useI18n()
 
     <div class="pair" aria-hidden="true">
       <div class="pair__card">
-        <p class="label pair__mode">简 · EN</p>
+        <p class="meta pair__mode">简 · EN</p>
         <p class="hanzi pair__word" lang="zh-Hans">爱护</p>
         <p class="pinyin pair__pinyin">ài hù</p>
         <p class="pair__meaning">to cherish; to take care of</p>
       </div>
       <div class="pair__card">
-        <p class="label pair__mode">繁 · 中文</p>
+        <p class="meta pair__mode">繁 · 中文</p>
         <p class="hanzi pair__word" lang="zh-Hant">愛護</p>
         <p class="pinyin pair__pinyin">ài hù</p>
         <p class="pair__meaning" lang="zh-Hant">關心並保護；珍惜</p>
