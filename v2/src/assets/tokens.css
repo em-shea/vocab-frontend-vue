@@ -93,7 +93,6 @@
    * those characters is never requested. */
   --f-display: 'Archivo', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
   --f-ui: 'Instrument Sans', 'Noto Sans SC', 'Helvetica Neue', Arial, sans-serif;
-  --f-serif: 'Instrument Serif', 'Noto Serif SC', Georgia, serif; /* editorial display serif */
   /* Study content: a Kai (regular script) face, the handwritten-style form
    * textbooks use, so characters look the way a learner will write them. The
    * Latin face sits second so pinyin or English mixed into a study line does

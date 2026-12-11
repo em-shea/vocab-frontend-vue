@@ -78,17 +78,12 @@ button:focus-visible,
   font-weight: var(--w-body);
 }
 
-.serif {
-  font-family: var(--f-serif);
-  color: var(--c-ink);
-}
-
 .mono {
-  font-family: var(--f-mono);
+  font-family: var(--f-ui);
   font-variant-numeric: tabular-nums;
 }
 
-/* Uppercase tracked label, used for every section eyebrow. */
+/* Uppercase tracked label: form fields and card labels only. */
 .label {
   font-family: var(--f-label);
   font-size: var(--t-sm);
@@ -96,6 +91,14 @@ button:focus-visible,
   letter-spacing: var(--ls-label);
   text-transform: uppercase;
   color: var(--c-muted);
+}
+
+/* Small sentence-case note: counts, progress, tags. */
+.meta {
+  font-family: var(--f-ui);
+  font-size: var(--t-base-sm);
+  color: var(--c-muted);
+  font-variant-numeric: tabular-nums;
 }
 
 /* Wide content scrolls inside its own container so the page never scrolls

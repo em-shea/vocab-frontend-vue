@@ -252,7 +252,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 
       <template v-else-if="status === 'asking'">
         <div class="quiz__progress">
-          <p class="label">{{ t('quizProgress', { n: number, total: length }) }}</p>
+          <p class="meta">{{ t('quizProgress', { n: number, total: length }) }}</p>
           <div
             class="quiz__bar"
             role="progressbar"

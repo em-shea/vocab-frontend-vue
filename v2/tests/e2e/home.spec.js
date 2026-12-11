@@ -138,7 +138,7 @@ test('launch: leads with the daily word, has no launching-soon notes, previews t
   await page.goto('/?home=launch')
 
   await expect(page.getByRole('heading', { level: 1 })).toHaveText('One Chinese vocabulary word a day')
-  await expect(page.getByText('Expand your Chinese vocabulary with daily words and quizzes.')).toBeVisible()
+  await expect(page.getByText('Choose your HSK level and get a new word by email every day.')).toBeVisible()
   await expect(page.getByText('Climb the mountain')).toHaveCount(0)
   await expect(page.getByText('替天行道')).toHaveCount(0)
   await expect(page.getByText('Launching soon')).toHaveCount(0)
