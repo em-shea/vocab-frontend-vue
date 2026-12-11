@@ -116,10 +116,12 @@ async function submit () {
 
     <!-- Outcomes say what happened and what to do next, rather than just failing. -->
     <p v-if="status === 'exists'" class="sub__msg" role="status">
-      That address is already subscribed. <a href="/signin">Sign in</a> to change your lists.
+      <i18n-t keypath="subExists" tag="span" scope="global">
+        <template #link><RouterLink :to="{ name: 'signin' }">{{ t('subExistsLink') }}</RouterLink></template>
+      </i18n-t>
     </p>
     <p v-else-if="status === 'error'" class="sub__msg sub__msg--bad" role="alert">
-      Could not subscribe just now. Please try again.
+      {{ t('subError') }}
     </p>
   </form>
 </template>
