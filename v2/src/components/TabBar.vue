@@ -64,14 +64,15 @@ const current = (tab) => tab.match.includes(route.name)
     grid-auto-columns: 1fr;
     padding-bottom: env(safe-area-inset-bottom, 0px);
     background-color: var(--c-ground);
-    border-top: var(--bw-hair) solid var(--c-ink);
+    border-top: var(--bw-rule) solid var(--c-ink);
   }
   .tab {
+    position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 2px;
+    gap: 4px;
     min-height: var(--tabbar-h);
     padding: var(--s-2) var(--s-1);
     font-family: var(--f-label);
@@ -83,8 +84,24 @@ const current = (tab) => tab.match.includes(route.name)
     user-select: none;
   }
   .tab:active { background-color: color-mix(in srgb, var(--c-ink) 6%, transparent); }
-  .tab__icon { width: 24px; height: 24px; }
-  .tab--current { color: var(--c-seal); font-weight: var(--w-semi); }
+  .tab__icon { width: 26px; height: 26px; }
+  /* The current page stands out (Emily, 2026-12-11): a seal-red bar along the
+     top edge, a faint red wash, red icon and label, thicker icon lines. */
+  .tab--current {
+    color: var(--c-seal);
+    font-weight: var(--w-semi);
+    background-color: color-mix(in srgb, var(--c-seal) 10%, transparent);
+  }
+  .tab--current::before {
+    content: '';
+    position: absolute;
+    top: calc(-1 * var(--bw-rule));
+    left: 0;
+    right: 0;
+    height: 4px;
+    background-color: var(--c-seal);
+  }
+  .tab--current .tab__icon { stroke-width: 2.3; }
   .tab__label { white-space: nowrap; }
 }
 </style>

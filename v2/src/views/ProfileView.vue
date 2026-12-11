@@ -14,6 +14,7 @@ import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
 import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
+import PushPrompt from '../components/profile/PushPrompt.vue'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
 import { firstSteps } from '../lib/firstSteps'
@@ -181,6 +182,7 @@ function rawListName (id) {
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
           <InstallPrompt :ready="finishedSomething" />
+          <PushPrompt />
         </div>
         <!-- Getting started: under the streak on a phone, beside today's word on
              a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->

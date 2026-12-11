@@ -2,6 +2,7 @@
 import { useI18n } from 'vue-i18n'
 import AppPanel from '../AppPanel.vue'
 import SubscribeForm from '../SubscribeForm.vue'
+import { useAuthStore } from '../../stores/auth'
 import SectionHead from '../SectionHead.vue'
 import SoonNote from './SoonNote.vue'
 import printSingle from '../../assets/prints/heroes-band.jpg'
@@ -13,6 +14,8 @@ import printSingle from '../../assets/prints/heroes-band.jpg'
 // headline already says the heroes are coming, so it has no note.
 defineProps({ heroes: { type: Boolean, default: false } })
 const { t } = useI18n()
+// Signed in: no second subscribe form (Emily, 2026-12-11).
+const auth = useAuthStore()
 </script>
 
 <template>
@@ -28,7 +31,7 @@ const { t } = useI18n()
       <SoonNote v-if="heroes" band />
       <p v-if="heroes" class="oath__body">{{ t('closeBody') }}</p>
     </AppPanel>
-    <div class="signup">
+    <div v-if="!auth.signedIn" class="signup">
       <SectionHead :title="t('closingSubscribeHeadline')" />
       <SubscribeForm variant="light" id-prefix="closing" />
     </div>

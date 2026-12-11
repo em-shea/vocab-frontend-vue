@@ -148,7 +148,7 @@ html {
 }
 
 /* Phones: room at the foot of every page for the tab bar (TabBar.vue). */
-:root { --tabbar-h: 3.5rem; }
+:root { --tabbar-h: 4.25rem; } /* taller, easier to see and tap (Emily, 2026-12-11) */
 @media (max-width: 719px) {
   body { padding-bottom: calc(var(--tabbar-h) + env(safe-area-inset-bottom, 0px)); }
 }

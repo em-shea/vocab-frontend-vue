@@ -55,7 +55,7 @@ const open = reactive({}) // key -> learn | test | ''
 // Every word opens on Learn; Test is one tap or the "Now test your memory"
 // button away (Emily, 2026-12-11).
 const openFor = (entry) => open[keyOf(entry)] ?? 'learn'
-const toggle = (entry, section) => { open[keyOf(entry)] = openFor(entry) === section ? '' : section }
+const setMode = (entry, section) => { open[keyOf(entry)] = section }
 
 // One subscribed list at a time, picked at the top (lib/activeList.js).
 const listId = ref(null)
@@ -150,7 +150,7 @@ function learnScoreFor (entry) {
 
 function openTest (entry) {
   open[keyOf(entry)] = 'test'
-  // Focus the Test heading's button so keyboard and screen reader users follow.
+  // Focus the Test switch so keyboard and screen reader users follow.
   setTimeout(() => document.getElementById(`toggle-test-${keyOf(entry)}`)?.focus(), 0)
 }
 
@@ -224,21 +224,23 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
           </div>
         </header>
 
-        <div v-for="section in ['learn', 'test']" :key="section" class="mode" :class="{ 'is-open': openFor(entry) === section }">
-          <h3 class="mode__head">
+        <!-- Practice and Test share one set of boxes: a switch above them, the
+             square stays put, and Test drops the outline but keeps the dashed guides
+             (Emily, 2026-12-11; it was two Learn/Test dropdowns). -->
+        <template v-for="section in [openFor(entry)]" :key="section">
+          <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')">
             <button
+              v-for="m in ['learn', 'test']"
+              :key="m"
               type="button"
-              class="mode__toggle"
-              :aria-expanded="openFor(entry) === section"
-              :aria-controls="`${section}-${keyOf(entry)}`"
-              :id="`toggle-${section}-${keyOf(entry)}`"
-              @click="toggle(entry, section)"
-            >
-              {{ section === 'learn' ? t('writeLearn') : t('writeTest') }}
-              <svg class="mode__chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M2.5 4.5 6 8l3.5-3.5" /></svg>
-            </button>
-          </h3>
-          <div v-if="openFor(entry) === section" :id="`${section}-${keyOf(entry)}`" class="mode__body">
+              class="mode__option"
+              :class="{ 'is-on': section === m }"
+              :aria-pressed="section === m"
+              :id="`toggle-${m}-${keyOf(entry)}`"
+              @click="setMode(entry, m)"
+            >{{ m === 'learn' ? t('writeLearn') : t('writeTest') }}</button>
+          </div>
+          <div :id="`${section}-${keyOf(entry)}`" class="mode__body">
             <p v-if="section === 'test'" class="mode__intro">{{ t('writeTestIntro') }}</p>
             <div class="word__chars">
               <template v-if="section === 'learn'">
@@ -261,10 +263,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                 />
               </template>
             </div>
-            <!-- Done and the Test score sit under the boxes, not beside the
-                 word (Emily, 2026-11-30); no grade word. -->
+            <!-- Done and the score sit under the boxes (Emily, 2026-11-30); no
+                 grade word. Done belongs to Practice (2026-12-11). -->
             <div class="word__result">
-              <!-- Done belongs to Learn: Test shows only its score (Emily, 2026-12-11). -->
               <p v-if="section === 'learn'" class="word__status" role="status">
                 <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
                 <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
@@ -284,7 +285,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
             <button v-if="section === 'test' && gradeFor(entry)" type="button" class="word__retry mode__again" @click="retest(entry)">{{ t('writeTestAgain') }}</button>
             <AppButton v-if="section === 'learn' && learnScoreFor(entry)" class="mode__next" variant="primary" shape="sm" @click="openTest(entry)">{{ t('writeNowTest') }}</AppButton>
           </div>
-        </div>
+        </template>
       </section>
     </template>
   </PageShell>
@@ -298,24 +299,28 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .write__title { font-size: var(--t-2xl); line-height: var(--lh-tight); margin-bottom: var(--s-8); }
 .write__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 
-.mode { border-top: var(--bw-hair) solid var(--c-rule); }
-.mode__head { margin: 0; font-size: var(--t-lg); }
-.mode__toggle {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  width: 100%;
-  padding: var(--s-3) 0;
+/* Practice | Test: a two-part switch above the boxes (Emily, 2026-12-11). */
+.mode__switch {
+  display: inline-flex;
+  margin-bottom: var(--s-4);
+  border: var(--bw-rule) solid var(--c-ink);
+}
+.mode__option {
+  min-width: 6.5rem;
+  min-height: 2.75rem;
+  padding: var(--s-2) var(--s-4);
   font: inherit;
-  font-family: var(--f-display);
+  font-family: var(--f-label);
+  font-weight: var(--w-semi);
   color: var(--c-ink);
-  background: none;
+  background-color: var(--c-panel);
   border: 0;
   cursor: pointer;
 }
-.mode__chev { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.6; transition: transform 150ms; }
-.is-open .mode__chev { transform: rotate(180deg); }
-.mode__body { padding-bottom: var(--s-6); }
+.mode__option + .mode__option { border-left: var(--bw-rule) solid var(--c-ink); }
+.mode__option.is-on { color: var(--c-ground); background-color: var(--c-ink); }
+.mode__option:focus-visible { outline: 3px solid var(--c-seal); outline-offset: 2px; }
+.mode__body { padding-bottom: var(--s-6); border-top: var(--bw-hair) solid var(--c-rule); padding-top: var(--s-4); }
 .mode__intro { margin: 0 0 var(--s-4); color: var(--c-body); }
 .mode__again { margin-top: var(--s-4); }
 .mode__next { margin-top: var(--s-4); }
@@ -332,7 +337,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
 .word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }
 .grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
-@media (prefers-reduced-motion: reduce) { .mode__chev { transition: none; } }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
 .word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }
 .word__definition { margin-top: var(--s-2); color: var(--c-body); }

@@ -39,8 +39,8 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
   await expect(page.getByRole('heading', { name: /爱护/ })).toHaveCount(0)
   // Learn is open first; Test is closed.
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Practice', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Writing box for 护' })).toBeVisible()
   await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
@@ -58,10 +58,10 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   // Finishing Learn shows the score and stays on Learn; a button opens Test.
   await expect(page.locator('.grade__detail').first()).toContainText('strokes)')
   await page.waitForTimeout(1500)
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Practice', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'false')
   await page.getByRole('button', { name: 'Now test your memory' }).first().click()
-  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
   await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toBeFocused()
 })
 
@@ -72,9 +72,9 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await page.goto('/write')
 
   // Every word opens on Learn, even once Test is unlocked (Emily, 2026-12-11).
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Practice', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
   await page.getByRole('button', { name: 'Test', exact: true }).first().click()
-  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
   await expect.poll(() => [...new Set(backend.strokes)].sort()).toEqual(['护', '爱'].sort())
 
   await write(page, '爱')
@@ -103,8 +103,8 @@ test('opening Learn closes Test, so the outlines are never beside a test', async
   await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
   await page.getByRole('button', { name: 'Test', exact: true }).first().click()
-  await page.getByRole('button', { name: 'Learn' }).first().click()
-  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'false')
+  await page.getByRole('button', { name: 'Practice', exact: true }).first().click()
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'false')
   await expect(page.locator('[id^="test-"]')).toHaveCount(0)
   await expect(page.locator('[id^="learn-"]').first()).toBeVisible()
 })
@@ -133,8 +133,8 @@ test('signed out, the latest words of any list to practise, nothing saved', asyn
   const backend = await mockBackend(page)
   await page.goto('/write')
   await expect(page.getByText('to practice the stroke order of your own words.')).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Practice', exact: true }).first()).toHaveAttribute('aria-pressed', 'true')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-pressed', 'false')
   await expect(page.getByRole('heading', { name: 'ài hù' })).toBeVisible()
   await expect(page.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
 
@@ -162,4 +162,15 @@ test('a right-shaped stroke a little out of place still counts', async ({ page }
   await write(page, '爱')
   await write(page, '护', { shift: [6, -240, 0] })
   await expect(page.locator('.word__result').first()).toContainText(/% \(\d+ of 17 strokes\)/)
+})
+
+test('Test has no outline but keeps the dashed guides (Emily, 2026-12-11)', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  const word = page.locator('.word').first()
+  await expect(word.locator('.practice__grid').first()).toBeVisible()
+  await word.getByRole('button', { name: 'Test', exact: true }).click()
+  await expect(word.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
+  await expect(word.locator('.practice__grid').first()).toBeVisible()
 })

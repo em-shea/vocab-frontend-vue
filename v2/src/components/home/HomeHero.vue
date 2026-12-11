@@ -2,6 +2,8 @@
 import { useI18n } from 'vue-i18n'
 import PrintFrame from '../PrintFrame.vue'
 import SubscribeForm from '../SubscribeForm.vue'
+import AppButton from '../AppButton.vue'
+import { useAuthStore } from '../../stores/auth'
 import printQuest from '../../assets/prints/hero-quest.jpg'
 
 // The top of the page: headline, intro, the subscribe form, and a print. The
@@ -9,6 +11,9 @@ import printQuest from '../../assets/prints/hero-quest.jpg'
 // `heroes` is the full-game version (brush line, climb headline); the launch
 // version leads with the daily word.
 defineProps({ heroes: { type: Boolean, default: false } })
+// Signed in, the subscribe form gives way to a button to the profile
+// (Emily, 2026-12-11).
+const auth = useAuthStore()
 const { t } = useI18n()
 </script>
 
@@ -20,13 +25,17 @@ const { t } = useI18n()
         <h1 class="quest__headline">
           {{ t('questHeadlineA') }}<br />{{ t('questHeadlineB') }}
         </h1>
-        <p class="quest__body">{{ t('questBody') }}</p>
+        <!-- Signed in, no "choose your level" line (Emily, 2026-12-11). -->
+        <p v-if="!auth.signedIn" class="quest__body">{{ t('questBody') }}</p>
       </template>
       <template v-else>
         <h1 class="quest__headline">{{ t('launchHeadline') }}</h1>
-        <p class="quest__body">{{ t('launchBody') }}</p>
+        <p v-if="!auth.signedIn" class="quest__body">{{ t('launchBody') }}</p>
       </template>
-      <SubscribeForm variant="light" class="quest__form" />
+      <div v-if="auth.signedIn" class="quest__form">
+        <AppButton as="RouterLink" variant="primary" :to="{ name: 'profile' }">{{ t('homeGoProfile') }}</AppButton>
+      </div>
+      <SubscribeForm v-else variant="light" class="quest__form" />
     </div>
     <PrintFrame
       ratio="auto"
