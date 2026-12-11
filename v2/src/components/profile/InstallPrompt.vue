@@ -1,4 +1,7 @@
 <script setup>
+// A faint wave pattern behind, unlike the Getting started card's figure print
+// so the two red boxes don't match (Emily, 2026-12-11).
+import wavesPrint from '../../assets/prints/patterns/waves.jpg'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
@@ -24,6 +27,7 @@ async function install () {
 
 <template>
   <section v-if="shown" class="install" aria-labelledby="install-title">
+    <div class="install__print" :style="{ backgroundImage: `url(${wavesPrint})` }" aria-hidden="true"></div>
     <div class="install__text">
       <h2 id="install-title" class="install__title">{{ t('installTitle') }}</h2>
       <p>{{ mode === 'ios' ? t('installIos') : t('installBody') }}</p>
@@ -48,6 +52,20 @@ async function install () {
   color: var(--c-on-red);
   border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+.install__print {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* The crop tiles without a seam (patterns/README.md). */
+  background-repeat: repeat;
+  background-size: 9rem auto;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.18;
 }
 .install__go { background-color: var(--c-panel); }
 .install__later {

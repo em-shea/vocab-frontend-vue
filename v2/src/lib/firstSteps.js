@@ -9,9 +9,8 @@
 // this device; the well-done message DONE_DAYS (Emily, 2026-11-30).
 
 const HIDDEN_KEY = 'hhtt.firstStepsHidden'
-// Set once the unfinished checklist has been shown here, so finishing it brings
-// a well-done message, but someone who had already done everything never sees it.
-// Both hold the time (ms) each was first shown; an older '1' counts from now.
+// When the unfinished checklist, and then the well-done message, were first
+// shown here. Both hold the time (ms) each was first shown; an older '1' counts from now.
 const SEEN_KEY = 'hhtt.firstStepsSeen'
 const DONE_SEEN_KEY = 'hhtt.firstStepsDoneSeen'
 export const LIST_DAYS = 14
@@ -86,8 +85,10 @@ export function modeHere ({ steps, now = Date.now() }) {
     if (seenAt == null) writeTime(SEEN_KEY, now)
     return 'list'
   }
-  // Done: only for someone who saw the list unfinished here.
-  if (seenAt == null) return 'none'
+  // Done: shown for DONE_DAYS from the first time it appears on this device,
+  // to everyone who has finished. It used to need the unfinished list seen on
+  // this device first, and Emily finished hers without ever seeing the badges
+  // and message (2026-12-11).
   const doneAt = readTime(DONE_SEEN_KEY)
   if (expired(doneAt, now, DONE_DAYS)) return 'none'
   if (doneAt == null) writeTime(DONE_SEEN_KEY, now)

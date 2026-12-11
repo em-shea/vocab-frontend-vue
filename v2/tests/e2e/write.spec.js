@@ -71,16 +71,18 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   const backend = await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
 
-  // Once unlocked, Test is the default.
-  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'true')
-  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'false')
-  await expect.poll(() => backend.strokes.sort()).toEqual(['护', '爱'].sort())
+  // Every word opens on Learn, even once Test is unlocked (Emily, 2026-12-11).
+  await expect(page.getByRole('button', { name: 'Learn' }).first()).toHaveAttribute('aria-expanded', 'true')
+  await page.getByRole('button', { name: 'Test', exact: true }).first().click()
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'true')
+  await expect.poll(() => [...new Set(backend.strokes)].sort()).toEqual(['护', '爱'].sort())
 
   await write(page, '爱')
   await write(page, '护')
-  // Done and the score sit under the boxes, with no grade word (Emily, 2026-11-30).
+  // The score sits under the boxes, with no grade word (Emily, 2026-11-30);
+  // Done shows only in Learn (2026-12-11).
   const result = page.locator('.word__result').first()
-  await expect(result).toContainText('Done')
+  await expect(result).not.toContainText('Done')
   await expect(result).toContainText('100% (17 of 17 strokes)')
   await expect(page.getByText('Perfect')).toHaveCount(0)
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
@@ -100,8 +102,9 @@ test('opening Learn closes Test, so the outlines are never beside a test', async
   await signedIn(page)
   await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
+  await page.getByRole('button', { name: 'Test', exact: true }).first().click()
   await page.getByRole('button', { name: 'Learn' }).first().click()
-  await expect(page.getByRole('button', { name: 'Test' }).first()).toHaveAttribute('aria-expanded', 'false')
+  await expect(page.getByRole('button', { name: 'Test', exact: true }).first()).toHaveAttribute('aria-expanded', 'false')
   await expect(page.locator('[id^="test-"]')).toHaveCount(0)
   await expect(page.locator('[id^="learn-"]').first()).toBeVisible()
 })
@@ -149,6 +152,7 @@ test('a right-shaped stroke a little out of place still counts', async ({ page }
   await signedIn(page)
   await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
+  await page.getByRole('button', { name: 'Test', exact: true }).first().click()
   await expect(page.getByRole('img', { name: 'Writing box for 护' })).toBeVisible()
   await page.waitForTimeout(500)
   await write(page, '爱')

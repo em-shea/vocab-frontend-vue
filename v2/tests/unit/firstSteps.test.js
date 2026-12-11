@@ -50,8 +50,9 @@ describe('modeHere: hides itself a few days after first shown', () => {
     expect(modeHere({ steps: done, now: T0 + 5 * DAY })).toBe('none')
   })
 
-  it('never shows the well-done message to someone who never saw the list here', () => {
-    expect(modeHere({ steps: done, now: T0 })).toBe('none')
+  it('shows the well-done message even if the list was never seen here (2026-12-11)', () => {
+    expect(modeHere({ steps: done, now: T0 })).toBe('done')
+    expect(modeHere({ steps: done, now: T0 + 3 * DAY })).toBe('none')
   })
 
   it('counts an older seen flag from now', () => {
