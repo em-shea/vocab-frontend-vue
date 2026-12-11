@@ -78,3 +78,53 @@ test('a failed save says so and leaves the toggle off', async ({ page }) => {
   await expect(page.getByRole('alert')).toHaveText("Couldn't change notifications. Please try again.")
   await expect(toggle).not.toBeChecked()
 })
+
+// The red card on Profile (Emily, 2026-12-11): only in the installed app, only
+// after a practice saved there, and Turn on swaps the daily email for push.
+async function inApp (page, { practiced }) {
+  await page.addInitScript((practiced) => {
+    const mm = window.matchMedia.bind(window)
+    window.matchMedia = (q) => q.includes('standalone')
+      ? { matches: true, media: q, addEventListener () {}, removeEventListener () {}, addListener () {}, removeListener () {} }
+      : mm(q)
+    if (practiced) localStorage.setItem('hhtt.appActivity', '1')
+  }, practiced)
+}
+
+test('the notifications card waits for a practice in the app', async ({ page }) => {
+  await fakePush(page)
+  await inApp(page, { practiced: false })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: 'Streak' }).or(page.locator('.streak')).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: "Get today's word as a notification" })).toHaveCount(0)
+})
+
+test('Turn on saves this device and stops the daily email', async ({ page }) => {
+  await fakePush(page)
+  await inApp(page, { practiced: true })
+  const calls = await pushCalls(page)
+  const updates = []
+  await page.route('**/update_user', async (route) => {
+    updates.push(route.request().postDataJSON())
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+  })
+  await page.goto('/profile')
+  await page.getByRole('button', { name: 'Turn on' }).click()
+  await expect(page.getByRole('heading', { name: "Get today's word as a notification" })).toHaveCount(0)
+  expect(calls.map((c) => c.action)).toEqual(['subscribe'])
+  expect(updates).toEqual([{ daily_email: false }])
+})
+
+test('the daily email switch in settings saves on and off', async ({ page }) => {
+  const updates = []
+  await page.route('**/update_user', async (route) => {
+    updates.push(route.request().postDataJSON())
+    await route.fulfill({ status: 200, contentType: 'application/json', body: '{}' })
+  })
+  await page.goto('/profile-settings')
+  const daily = page.getByRole('switch', { name: "Email me today's words every day." })
+  await expect(daily).toBeChecked()
+  await daily.click()
+  await expect(daily).not.toBeChecked()
+  expect(updates).toEqual([{ daily_email: false }])
+})

@@ -27,6 +27,18 @@ client.interceptors.request.use(async (config) => {
 
 // Endpoints, named for what they do rather than where they live, so views never
 // hold URL strings.
+// Practice saved while running as the installed app. The notifications card
+// waits for one (PushPrompt.vue) so it never lands right after the install
+// banner (Emily, 2026-12-11).
+export const APP_ACTIVITY_KEY = 'hhtt.appActivity'
+function inApp () {
+  return window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true
+}
+const noteActivity = (request) => request.then((response) => {
+  try { if (inApp()) localStorage.setItem(APP_ACTIVITY_KEY, '1') } catch {}
+  return response
+})
+
 export const api = {
   // --- public ---
   sampleVocab: () => client.get('/sample_vocab', { auth: false }),
@@ -44,10 +56,10 @@ export const api = {
   updateLastLogin: (payload) => client.post('/update_login', payload),
   updateSubscriptions: (subscriptions) => client.post('/subscriptions', { subscriptions }),
   quizzes: (dateRange) => client.get('/quizzes', { params: { date_range: dateRange } }),
-  saveQuiz: (payload) => client.post('/quizzes', payload),
+  saveQuiz: (payload) => noteActivity(client.post('/quizzes', payload)),
   sentences: () => client.get('/sentences'),
-  saveSentence: (payload) => client.post('/sentences', payload),
-  saveWriting: (payload) => client.post('/writing', payload),
+  saveSentence: (payload) => noteActivity(client.post('/sentences', payload)),
+  saveWriting: (payload) => noteActivity(client.post('/writing', payload)),
   progress: () => client.get('/progress'),
   sendFeedback: (message, page) => client.post('/feedback', { message, page })
 }

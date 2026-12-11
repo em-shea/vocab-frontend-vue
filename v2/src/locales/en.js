@@ -330,6 +330,8 @@ export default {
   "pushToggle": "Today's word on this device",
   "pushNote": "A notification each morning with your words for the day. Turn it on for each phone or computer you use.",
   "profileBadges": "Badges",
+  "dailyEmailHeading": "Daily email",
+  "dailyEmailToggle": "Email me today's words every day.",
   "newsHeading": "Product announcements",
   "newsToggle": "Email me about new features, events, and more from Haohaotiantian.",
   "newsManageLists": "Manage or unsubscribe from your lists",

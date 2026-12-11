@@ -329,6 +329,8 @@ export default {
   "pushToggle": "在此设备上接收今日词语",
   "pushNote": "每天早上发送当天的词语。每部手机或电脑需分别开启。",
   "profileBadges": "徽章",
+  "dailyEmailHeading": "每日邮件",
+  "dailyEmailToggle": "每天通过邮件接收今日词语。",
   "newsHeading": "产品公告",
   "newsToggle": "通过邮件接收好好天天的新功能、活动等消息。",
   "newsManageLists": "管理或退订词表",

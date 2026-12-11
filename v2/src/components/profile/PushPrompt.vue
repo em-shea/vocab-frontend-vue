@@ -1,16 +1,17 @@
 <script setup>
-// Pops up once someone has installed the app, in the spot the install banner
-// held, red like it (Emily, 2026-12-11). Shown only where push can work and
-// the browser hasn't asked yet: the app opened from the home screen, push supported, the browser's
+// In the installed app, after the first practice saved there, in the spot the
+// install banner held and red like it (Emily, 2026-12-11), so the two never
+// come back to back. Shown only where push can work and the browser hasn't
+// asked yet: the app opened from the home screen, push supported, the browser's
 // permission still unasked. "Not now" hides it on this device for 30 days.
 // Same switch as on Profile settings (lib/push).
-import { onMounted, ref, watch } from 'vue'
+import { onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import AppButton from '../AppButton.vue'
 import wavesPrint from '../../assets/prints/patterns/waves.jpg'
 import { pushState, isSubscribed, subscribe } from '../../lib/push'
-import { justInstalled } from '../../lib/install'
+import { api, APP_ACTIVITY_KEY } from '../../api/client'
 
 const { t } = useI18n()
 const KEY = 'hhtt.pushPromptDismissed'
@@ -33,16 +34,15 @@ function dismissedRecently () {
   }
 }
 
-async function check () {
-  if (!(standalone() || justInstalled.value) || pushState() !== 'ok' || dismissedRecently()) return
-  if (Notification.permission !== 'default') return
-  shown.value = !(await isSubscribed().catch(() => true))
+function practicedInApp () {
+  try { return localStorage.getItem(APP_ACTIVITY_KEY) === '1' } catch { return false }
 }
 
-// Opened from the home screen, or straight after installing from the banner
-// in this same tab (the banner goes and this takes its place).
-onMounted(check)
-watch(justInstalled, (now) => { if (now) check() })
+onMounted(async () => {
+  if (!standalone() || !practicedInApp() || pushState() !== 'ok' || dismissedRecently()) return
+  if (Notification.permission !== 'default') return
+  shown.value = !(await isSubscribed().catch(() => true))
+})
 
 function notNow () {
   try { localStorage.setItem(KEY, String(Date.now())) } catch {}
@@ -53,7 +53,9 @@ async function turnOn () {
   busy.value = true
   failed.value = false
   try {
-    await subscribe()
+    // Push replaces the daily email, so they aren't sent the words twice;
+    // product announcements carry on. Back on from Profile settings.
+    if (await subscribe()) await api.updateUser({ daily_email: false })
     shown.value = false // on, or the person said no in the browser's prompt
   } catch {
     failed.value = true

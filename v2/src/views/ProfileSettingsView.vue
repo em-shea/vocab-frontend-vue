@@ -99,6 +99,27 @@ async function togglePush (event) {
   }
 }
 
+// The daily word email (vocab /update_user `daily_email`, on unless off).
+// Turning on notifications from the app's card switches it off (Emily,
+// 2026-12-11); this switch brings it back.
+const dailyBusy = ref(false)
+const dailyError = ref(false)
+
+async function toggleDaily (event) {
+  const want = event.target.checked
+  dailyBusy.value = true
+  dailyError.value = false
+  try {
+    await api.updateUser({ daily_email: want })
+    user.value = { ...user.value, daily_email: want }
+  } catch {
+    dailyError.value = true
+  } finally {
+    event.target.checked = user.value?.daily_email !== false
+    dailyBusy.value = false
+  }
+}
+
 // News about new features (vocab POST /update_user `feature_updates`, on unless
 // switched off): the announcement in the daily email and one-off news emails
 // (Emily, 2026-12-10). Lists are unsubscribed on Manage lists.
@@ -206,6 +227,15 @@ async function saveName () {
         <p v-else-if="push === 'blocked'" class="settings__hint">{{ t('pushBlocked') }}</p>
         <p v-else class="settings__hint">{{ t('pushNote') }}</p>
         <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
+      </div>
+
+      <div v-if="status === 'ready'" id="daily-email" class="settings__field settings__push">
+        <h2 class="label">{{ t('dailyEmailHeading') }}</h2>
+        <label class="settings__switch">
+          <input type="checkbox" role="switch" :checked="user.daily_email !== false" :disabled="dailyBusy" @change="toggleDaily">
+          <span>{{ t('dailyEmailToggle') }}</span>
+        </label>
+        <p v-if="dailyError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
       </div>
 
       <div v-if="status === 'ready'" id="news" class="settings__field settings__push">
