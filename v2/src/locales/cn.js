@@ -323,7 +323,7 @@ export default {
   "profileName": "昵称",
   "profileNameNone": "不设昵称",
   "pushPromptTitle": "通过通知接收今日词语",
-  "pushPromptBody": "每天一条通知，提醒你今天的词语。可以在个人资料设置中关闭。",
+  "pushPromptBody": "在应用里直接改用通知，不再收每日邮件。",
   "pushPromptOn": "开启",
   "pushHeading": "通知",
   "pushToggle": "在此设备上接收今日词语",

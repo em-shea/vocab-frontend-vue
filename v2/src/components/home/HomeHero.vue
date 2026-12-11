@@ -25,11 +25,12 @@ const { t } = useI18n()
         <h1 class="quest__headline">
           {{ t('questHeadlineA') }}<br />{{ t('questHeadlineB') }}
         </h1>
-        <p class="quest__body">{{ t('questBody') }}</p>
+        <!-- Signed in, no "choose your level" line (Emily, 2026-12-11). -->
+        <p v-if="!auth.signedIn" class="quest__body">{{ t('questBody') }}</p>
       </template>
       <template v-else>
         <h1 class="quest__headline">{{ t('launchHeadline') }}</h1>
-        <p class="quest__body">{{ t('launchBody') }}</p>
+        <p v-if="!auth.signedIn" class="quest__body">{{ t('launchBody') }}</p>
       </template>
       <div v-if="auth.signedIn" class="quest__form">
         <AppButton as="RouterLink" variant="primary" :to="{ name: 'profile' }">{{ t('homeGoProfile') }}</AppButton>

@@ -225,7 +225,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
         </header>
 
         <!-- Practice and Test share one set of boxes: a switch above them, the
-             square stays put, and Test drops the outline and the guide lines
+             square stays put, and Test drops the outline but keeps the dashed guides
              (Emily, 2026-12-11; it was two Learn/Test dropdowns). -->
         <template v-for="section in [openFor(entry)]" :key="section">
           <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')">
@@ -259,7 +259,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                   :char="char"
                   :size="boxSize"
                   mode="test"
-                  :guides="false"
                   @done="(result) => testDone(entry, char, result)"
                 />
               </template>

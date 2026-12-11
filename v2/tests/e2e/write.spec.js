@@ -164,7 +164,7 @@ test('a right-shaped stroke a little out of place still counts', async ({ page }
   await expect(page.locator('.word__result').first()).toContainText(/% \(\d+ of 17 strokes\)/)
 })
 
-test('Test is a blank square: no outline and no guide lines (Emily, 2026-12-11)', async ({ page }) => {
+test('Test has no outline but keeps the dashed guides (Emily, 2026-12-11)', async ({ page }) => {
   await signedIn(page)
   await mockBackend(page, { userActivity: userActivity() })
   await page.goto('/write')
@@ -172,5 +172,5 @@ test('Test is a blank square: no outline and no guide lines (Emily, 2026-12-11)'
   await expect(word.locator('.practice__grid').first()).toBeVisible()
   await word.getByRole('button', { name: 'Test', exact: true }).click()
   await expect(word.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
-  await expect(word.locator('.practice__grid')).toHaveCount(0)
+  await expect(word.locator('.practice__grid').first()).toBeVisible()
 })

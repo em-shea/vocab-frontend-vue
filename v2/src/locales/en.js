@@ -324,7 +324,7 @@ export default {
   "profileName": "Profile name",
   "profileNameNone": "No name",
   "pushPromptTitle": "Get today's word as a notification",
-  "pushPromptBody": "One notification a day with your words. You can turn it off in Profile settings.",
+  "pushPromptBody": "Swap your daily email subscription for a push notification right here in the app.",
   "pushPromptOn": "Turn on",
   "pushHeading": "Notifications",
   "pushToggle": "Today's word on this device",

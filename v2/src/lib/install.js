@@ -11,6 +11,8 @@ const QUIET_DAYS = 30
 
 const deferred = ref(null)
 const installed = ref(false)
+// True once the browser reports an install in this tab (Chrome, Edge, Android).
+export const justInstalled = installed
 
 // Called once at start-up: the browser's event can fire before the profile opens.
 export function listenForInstall () {

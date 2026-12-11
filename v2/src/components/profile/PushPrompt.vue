@@ -1,14 +1,16 @@
 <script setup>
-// Once someone is using the installed app, offer daily word notifications
-// (Emily, 2026-12-11). Shown only where they can work and haven't been asked
-// yet: the app opened from the home screen, push supported, the browser's
+// Pops up once someone has installed the app, in the spot the install banner
+// held, red like it (Emily, 2026-12-11). Shown only where push can work and
+// the browser hasn't asked yet: the app opened from the home screen, push supported, the browser's
 // permission still unasked. "Not now" hides it on this device for 30 days.
 // Same switch as on Profile settings (lib/push).
-import { onMounted, ref } from 'vue'
+import { onMounted, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 
 import AppButton from '../AppButton.vue'
+import wavesPrint from '../../assets/prints/patterns/waves.jpg'
 import { pushState, isSubscribed, subscribe } from '../../lib/push'
+import { justInstalled } from '../../lib/install'
 
 const { t } = useI18n()
 const KEY = 'hhtt.pushPromptDismissed'
@@ -31,11 +33,16 @@ function dismissedRecently () {
   }
 }
 
-onMounted(async () => {
-  if (!standalone() || pushState() !== 'ok' || dismissedRecently()) return
+async function check () {
+  if (!(standalone() || justInstalled.value) || pushState() !== 'ok' || dismissedRecently()) return
   if (Notification.permission !== 'default') return
   shown.value = !(await isSubscribed().catch(() => true))
-})
+}
+
+// Opened from the home screen, or straight after installing from the banner
+// in this same tab (the banner goes and this takes its place).
+onMounted(check)
+watch(justInstalled, (now) => { if (now) check() })
 
 function notNow () {
   try { localStorage.setItem(KEY, String(Date.now())) } catch {}
@@ -58,41 +65,63 @@ async function turnOn () {
 
 <template>
   <section v-if="shown" class="push" aria-labelledby="push-title">
+    <div class="push__print" :style="{ backgroundImage: `url(${wavesPrint})` }" aria-hidden="true"></div>
     <div class="push__text">
       <h2 id="push-title" class="push__title">{{ t('pushPromptTitle') }}</h2>
       <p>{{ t('pushPromptBody') }}</p>
       <p v-if="failed" class="push__error" role="alert">{{ t('pushFailed') }}</p>
     </div>
     <div class="push__actions">
-      <AppButton variant="primary" shape="sm" :disabled="busy" @click="turnOn">{{ t('pushPromptOn') }}</AppButton>
+      <AppButton class="push__go" variant="quiet" shape="sm" :disabled="busy" @click="turnOn">{{ t('pushPromptOn') }}</AppButton>
       <button type="button" class="push__later" @click="notNow">{{ t('installNotNow') }}</button>
     </div>
   </section>
 </template>
 
 <style scoped>
-/* A page notice (light panel, 4px red left edge), not another red card. */
 .push {
   display: flex;
-  flex-direction: column;
-  gap: var(--s-3);
-  padding: var(--s-4);
-  background-color: var(--c-panel);
-  border: var(--bw-hair) solid var(--c-rule);
-  border-left: 4px solid var(--c-seal);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-4) var(--s-6);
+  padding: var(--s-6);
+  /* Same red box as the install banner it follows (InstallPrompt.vue). */
+  background-color: var(--c-red-solid);
+  color: var(--c-on-red);
+  border: var(--bw-heavy) solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
 }
-.push__text { display: flex; flex-direction: column; gap: var(--s-1); }
-.push__text p { margin: 0; }
-.push__title { font-size: var(--t-md); }
-.push__error { color: var(--c-seal); }
-.push__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
+.push__print {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  /* The crop tiles without a seam (patterns/README.md). */
+  background-repeat: repeat;
+  background-size: 9rem auto;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+}
+.push__go { background-color: var(--c-panel); }
 .push__later {
-  padding: 0;
+  padding: var(--s-3) var(--s-2);
   font: inherit;
-  color: var(--c-body);
-  text-decoration: underline;
+  font-size: var(--t-base);
+  color: inherit;
   background: none;
   border: 0;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
   cursor: pointer;
 }
+.push__later:focus-visible { outline: 2px solid var(--c-on-red); outline-offset: 2px; }
+.push__text { flex: 1 1 18rem; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.push__title { margin: 0; font-size: var(--t-lg); color: inherit; }
+.push__text p { margin: 0; color: inherit; }
+.push__actions { display: flex; gap: var(--s-3); flex-wrap: wrap; }
+.push__error { font-weight: var(--w-semi); }
 </style>
