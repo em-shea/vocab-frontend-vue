@@ -35,6 +35,9 @@ function load () {
   }
 }
 
+// Set by a ?lang=…&keep=1 link until the account has been updated.
+const KEEP_KEY = 'hhtt.keepLanguage'
+
 export const usePreferencesStore = defineStore('preferences', {
   state: () => {
     const saved = load()
@@ -92,10 +95,19 @@ export const usePreferencesStore = defineStore('preferences', {
       watchSystemTheme(() => this.theme)
     },
 
-    /** Applies ?char= / ?lang= from a shared or emailed link. */
+    /** Applies ?char= / ?lang= from a shared or emailed link. With ?keep=1
+     *  (the "Switch to English" link in 中文 emails, 2026-12-11) the language
+     *  is also saved to the account, now or right after signing in, so the
+     *  emails change too. */
     applyFromQuery (query = {}) {
       if (query.char) this.setCharacterSet(query.char, { sync: false })
-      if (query.lang) this.setLanguage(query.lang, { sync: false })
+      if (query.lang) {
+        this.setLanguage(query.lang, { sync: false })
+        if (query.keep) {
+          try { localStorage.setItem(KEEP_KEY, normalise(query.lang)) } catch {}
+          this.syncToAccount()
+        }
+      }
     },
 
     /** Both preferences as the API expects them. */
@@ -124,6 +136,14 @@ export const usePreferencesStore = defineStore('preferences', {
     adoptFromUser (user) {
       if (!user) return
       this.signedIn = true
+      // A language chosen from an email link wins over the account's, once.
+      let kept = null
+      try { kept = localStorage.getItem(KEEP_KEY); localStorage.removeItem(KEEP_KEY) } catch {}
+      if (kept) {
+        this.setLanguage(kept, { sync: false })
+        this.syncToAccount()
+        user = { ...user, language_preference: kept, 'Language preference': kept }
+      }
       if (user['Character set preference'] || user.character_set_preference) {
         this.setCharacterSet(
           user['Character set preference'] ?? user.character_set_preference,
