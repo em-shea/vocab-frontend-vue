@@ -177,15 +177,15 @@ async function saveName () {
               {{ optionLabel(option) }}
             </option>
           </select>
-        </div>
-
-        <p id="settings-save" class="settings__save" :class="{ 'settings__save--bad': save === 'failed' }" role="status">
+          <!-- Status sits right under the picker, so no empty band before Badges (Emily, 2026-12-11). -->
+          <p id="settings-save" class="settings__save" :class="{ 'settings__save--bad': save === 'failed' }" role="status">
           <template v-if="save === 'saving'">{{ t('profileSaving') }}</template>
           <template v-else-if="save === 'saved'">{{ t('profileSaved') }}</template>
           <template v-else-if="save === 'failed'">{{ t('profileSaveFailed') }}</template>
         </p>
-        <div v-if="save === 'failed'">
-          <AppButton type="submit" variant="quiet" shape="sm">{{ t('profileSaveRetry') }}</AppButton>
+          <div v-if="save === 'failed'">
+            <AppButton type="submit" variant="quiet" shape="sm">{{ t('profileSaveRetry') }}</AppButton>
+          </div>
         </div>
       </form>
 
@@ -254,7 +254,7 @@ async function saveName () {
   min-width: 0;
 }
 
-.settings__save { min-height: 1.4em; font-size: var(--t-base); font-weight: var(--w-semi); color: var(--c-seal); }
+.settings__save { margin: 0; font-size: var(--t-base); font-weight: var(--w-semi); color: var(--c-seal); }
 .settings__save--bad { color: var(--c-red); font-weight: var(--w-body); }
 
 .settings__push { padding-top: var(--s-6); border-top: var(--bw-rule) solid var(--c-rule); }
