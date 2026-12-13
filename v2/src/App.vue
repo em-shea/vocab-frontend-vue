@@ -3,6 +3,8 @@ import { onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePreferencesStore } from './stores/preferences'
 import { useAuthStore } from './stores/auth'
+import OfflineNotice from './components/OfflineNotice.vue'
+import TabBar from './components/TabBar.vue'
 
 const route = useRoute()
 const router = useRouter()
@@ -38,5 +40,7 @@ watch(
 </script>
 
 <template>
+  <OfflineNotice />
   <RouterView />
+  <TabBar />
 </template>

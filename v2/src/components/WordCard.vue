@@ -2,6 +2,7 @@
 import { computed } from 'vue'
 import AudioButton from './AudioButton.vue'
 import { usePreferencesStore } from '../stores/preferences'
+import { useDefinition } from '../lib/cnDefinitions'
 
 // The 每日一词 card. Renders whichever character form the reader has chosen, with
 // pinyin, definition and pronunciation.
@@ -14,7 +15,11 @@ const props = defineProps({
   word: { type: Object, required: true },
   date: { type: String, default: '' },
   level: { type: String, default: '' },
-  compact: { type: Boolean, default: false }
+  compact: { type: Boolean, default: false },
+  // 'simplified' or 'traditional' to show the word in that set whatever the
+  // site setting, e.g. a profile card for a list taken in one set. Empty:
+  // follow the globe menu.
+  characterSet: { type: String, default: '' }
 })
 
 const prefs = usePreferencesStore()
@@ -24,12 +29,16 @@ const pick = (a, b) => props.word?.[a] ?? props.word?.[b] ?? ''
 const simplified = computed(() => pick('simplified', 'Simplified'))
 const traditional = computed(() => pick('traditional', 'Traditional'))
 const pinyin = computed(() => pick('pinyin', 'Pinyin'))
-const definition = computed(() => pick('definition', 'Definition'))
+// In 中文 mode, the Chinese definition where there is one.
+const definitionOf = useDefinition()
+const definition = computed(() => definitionOf(props.word))
 const audio = computed(() => pick('audio_file_key', 'Audio file key'))
 
 // Traditional is not always recorded; fall back rather than render nothing.
+const showTraditional = computed(() =>
+  props.characterSet ? props.characterSet === 'traditional' : prefs.isTraditional)
 const characters = computed(() =>
-  prefs.isTraditional ? (traditional.value || simplified.value) : simplified.value
+  showTraditional.value ? (traditional.value || simplified.value) : simplified.value
 )
 </script>
 
@@ -48,6 +57,9 @@ const characters = computed(() =>
     </div>
 
     <p v-if="definition" class="word__definition" :title="definition">{{ definition }}</p>
+
+    <!-- Anything a screen wants under the word: a link, a status, an action. -->
+    <slot />
   </article>
 </template>
 

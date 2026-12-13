@@ -1,0 +1,231 @@
+<script setup>
+import { useI18n } from 'vue-i18n'
+import SectionHead from '../SectionHead.vue'
+import StrokeMock from './StrokeMock.vue'
+
+// Ways to practise: a heading, then one section per kind of practice, each with
+// a small illustration of the screen beside its text, like the daily email. The
+// mocks are decorative and fixed: the study words are literal so the examples
+// are always correct, and nothing in them is interactive. Both versions list
+// quizzes and example sentences.
+// Both versions also have sentences and stroke order practice. Review was
+// dropped from the home page (Emily, 2026-11-24). Sides alternate from one to
+// the next.
+defineProps({ heroes: { type: Boolean, default: false } })
+const { t } = useI18n()
+</script>
+
+<template>
+  <div class="ways">
+    <SectionHead :title="t('studyHeadline')" />
+    <section class="split">
+      <div class="split__text">
+        <SectionHead as="h3" :title="t('quizHeadline')" />
+        <p>{{ t('quizBody') }}</p>
+      </div>
+      <div class="stage">
+        <figure class="mock mock--quiz" :aria-label="t('mockQuizLabel')">
+          <div class="mock__body" aria-hidden="true">
+            <p class="hanzi mock__word">爱护</p>
+            <p class="pinyin">ài hù</p>
+            <ul class="opts">
+              <li class="opt opt--right">{{ t('emailMeaning') }}</li>
+              <li class="opt">{{ t('mockOptionB') }}</li>
+              <li class="opt opt--wrong">{{ t('mockOptionC') }}</li>
+              <li class="opt">{{ t('mockOptionD') }}</li>
+            </ul>
+          </div>
+        </figure>
+      </div>
+    </section>
+    <!-- Practice sentences: in both versions since sentences went live (2026-11-21),
+         in place of the example-sentences section; the sentences page links to
+         example sentences for ideas. -->
+    <section class="split split--flip">
+        <div class="split__text">
+          <SectionHead as="h3">{{ t('sentenceHeadline') }}</SectionHead>
+          <p>{{ t('sentenceBody') }}</p>
+        </div>
+        <div class="stage">
+          <figure class="mock mock--sentence" :aria-label="t('mockSentenceLabel')">
+            <div class="mock__bar" aria-hidden="true">
+              <span class="hanzi mock__barword">爱护</span>
+              <span class="pinyin">ài hù</span>
+            </div>
+            <div class="mock__body" aria-hidden="true">
+              <div class="field">
+                <span class="hanzi field__text"><span class="field__typed">请爱护你的书。</span></span>
+              </div>
+            </div>
+          </figure>
+        </div>
+      </section>
+    <!-- Stroke order practice (/write), built 2026-11-23: in both versions. -->
+    <section class="split">
+      <div class="split__text">
+        <SectionHead as="h3">{{ t('writeHeadline') }}</SectionHead>
+        <p>{{ t('writeBody') }}</p>
+      </div>
+      <div class="stage">
+        <figure class="mock mock--write" :aria-label="t('mockWriteLabel')">
+          <div class="mock__body mock__body--write" aria-hidden="true">
+            <div class="grid">
+              <StrokeMock />
+            </div>
+            <span class="mock__link">{{ t('mockShowStrokes') }}</span>
+          </div>
+        </figure>
+      </div>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+/* Less space above each practice heading (Emily, 2026-11-24; was 64/96px). */
+.ways { display: flex; flex-direction: column; gap: var(--s-16); }
+/* More space between the practice sections so each reads as its own
+   (Emily, 2026-11-30). */
+@media (min-width: 720px) { .ways { gap: var(--s-24); } }
+
+.split { display: grid; gap: var(--s-8); align-items: start; }
+.split__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+
+/* The mock sits alone on the paper, like the email. */
+.stage { display: flex; justify-content: center; min-width: 0; }
+
+
+/* ---------- Mock screens. Same look as the mock email. ---------- */
+.mock {
+  margin: 0;
+  min-width: 0;
+  width: 100%;
+  max-width: 26rem;
+  background-color: var(--c-raised);
+  border: var(--bw-rule) solid var(--c-ink);
+  box-shadow: var(--shadow-hard);
+  pointer-events: none;
+  user-select: none;
+}
+.mock__bar { display: flex; align-items: baseline; gap: var(--s-3); padding: var(--s-2) var(--s-4); background-color: var(--c-sunk); border-bottom: var(--bw-rule) solid var(--c-ink); }
+.mock__bar--split { justify-content: space-between; align-items: center; }
+.mock__barword { font-size: var(--t-lead); font-weight: var(--w-bold); }
+.mock__title { font-family: var(--f-ui); font-weight: var(--w-semi); color: var(--c-ink); }
+.mock__body { display: flex; flex-direction: column; gap: var(--s-2); padding: var(--s-4); }
+.mock__word { font-size: var(--t-2xl); line-height: var(--lh-tight); font-weight: var(--w-bold); }
+.mock__gloss { color: var(--c-body); font-size: var(--t-base); }
+
+/* Quiz options. A wrong guess first (red, a shake, a cross), then the right
+ * answer (ink, a tick). The right answer's resting style is the chosen one, so
+ * reduced motion shows only the right answer picked. */
+.opts { --opt-shadow: 4px 4px 0 rgb(var(--c-shadow-rgb) / 0.18); list-style: none; margin: var(--s-2) 0 0; padding: 0; display: grid; gap: var(--s-2); }
+.opt { position: relative; padding: var(--s-2) var(--s-3); padding-right: var(--s-8); border: var(--bw-rule) solid var(--c-ink); background-color: var(--c-panel); color: var(--c-ink); font-size: var(--t-base); line-height: var(--lh-snug); }
+.opt::after { position: absolute; right: var(--s-3); top: 50%; transform: translateY(-50%); font-weight: var(--w-bold); opacity: 0; }
+.opt--wrong { animation: miss 9s ease-in-out infinite; }
+.opt--wrong::after { content: '✗'; animation: miss-mark 9s ease-in-out infinite; }
+.opt--right {
+  background-color: var(--c-fill);
+  color: var(--c-on-button);
+  /* Smaller than the panel shadow, so it doesn't touch the option below. */
+  box-shadow: var(--opt-shadow);
+  animation: pick 9s ease-in-out infinite;
+}
+.opt--right::after { content: '✓'; opacity: 1; animation: pick-mark 9s ease-in-out infinite; }
+@keyframes miss {
+  0%, 14% { background-color: var(--c-panel); color: var(--c-ink); border-color: var(--c-ink); transform: none; }
+  17% { background-color: var(--c-red-solid); color: var(--c-on-red); border-color: var(--c-red-solid); transform: translateX(-4px); }
+  19% { transform: translateX(4px); }
+  21% { transform: translateX(-3px); }
+  23% { transform: translateX(2px); }
+  25%, 38% { background-color: var(--c-red-solid); color: var(--c-on-red); border-color: var(--c-red-solid); transform: none; }
+  44%, 100% { background-color: var(--c-panel); color: var(--c-ink); border-color: var(--c-ink); }
+}
+@keyframes miss-mark {
+  0%, 15% { opacity: 0; }
+  17%, 38% { opacity: 1; }
+  44%, 100% { opacity: 0; }
+}
+@keyframes pick {
+  0%, 48% { background-color: var(--c-panel); color: var(--c-ink); box-shadow: none; }
+  53%, 92% { background-color: var(--c-fill); color: var(--c-on-button); box-shadow: var(--opt-shadow); }
+  100% { background-color: var(--c-panel); color: var(--c-ink); box-shadow: none; }
+}
+@keyframes pick-mark {
+  0%, 50% { opacity: 0; }
+  53%, 92% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* Example sentence: the word is marked, and the mark sweeps in. */
+.mock__sentence { font-size: var(--t-md); line-height: var(--lh-snug); }
+.hit {
+  color: var(--c-seal);
+  background: linear-gradient(var(--c-seal), var(--c-seal)) no-repeat 0 100% / 100% 2px;
+  animation: sweep 6s ease-in-out infinite;
+}
+.hit--latin { background: none; animation: none; font-weight: var(--w-semi); }
+/* The English meaning: red and semibold like the pinyin, no underline or motion. */
+.hit--plain { background: none; animation: none; font-weight: var(--w-semi); }
+@keyframes sweep {
+  0%, 15% { background-size: 0 2px; }
+  35%, 90% { background-size: 100% 2px; }
+  100% { background-size: 0 2px; }
+}
+
+/* Sentence box: the learner types, one character at a time. */
+.field { min-height: 6rem; padding: var(--s-3); border: var(--bw-rule) solid var(--c-ink); background-color: var(--c-panel); }
+.field__text { font-size: var(--t-md); line-height: var(--lh-snug); }
+.field__typed {
+  display: inline-block;
+  vertical-align: bottom;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 7em;
+  border-right: 2px solid var(--c-seal);
+  animation: type 8s steps(7, end) infinite;
+}
+@keyframes type {
+  0% { width: 0; }
+  50%, 92% { width: 7em; }
+  100% { width: 0; }
+}
+
+/* Practice grid (田字格) with a character and a stroke-order link. */
+.mock__body--write { align-items: center; gap: var(--s-4); }
+.mock__link { font-size: var(--t-base); color: var(--c-ink); text-decoration: underline; text-underline-offset: 0.2em; }
+.grid {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 10rem;
+  aspect-ratio: 1;
+  border: var(--bw-rule) solid var(--c-ink);
+  background-color: var(--c-panel);
+  background-image:
+    linear-gradient(to right, transparent calc(50% - 0.5px), var(--c-seal) calc(50% - 0.5px), var(--c-seal) calc(50% + 0.5px), transparent calc(50% + 0.5px)),
+    linear-gradient(to bottom, transparent calc(50% - 0.5px), var(--c-seal) calc(50% - 0.5px), var(--c-seal) calc(50% + 0.5px), transparent calc(50% + 0.5px));
+  background-size: 100% 100%;
+}
+.grid::before,
+.grid::after { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: 0.45; }
+.grid::before { background: linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--c-seal) calc(50% - 0.5px), var(--c-seal) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+.grid::after { background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--c-seal) calc(50% - 0.5px), var(--c-seal) calc(50% + 0.5px), transparent calc(50% + 0.5px)); }
+
+/* Still pictures for people who ask for less motion: the final state of each. */
+@media (prefers-reduced-motion: reduce) {
+  .opt--right,
+  .opt--right::after,
+  .opt--wrong,
+  .opt--wrong::after,
+  .hit,
+  .export,
+  .field__typed { animation: none; }
+  .hit:not(.hit--latin) { background-size: 100% 2px; }
+}
+
+@media (min-width: 720px) {
+  .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
+  /* Every other section swaps sides: the mock moves left, the text right. */
+  .split--flip { grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr); }
+  .split--flip .split__text { order: 2; }
+}
+</style>

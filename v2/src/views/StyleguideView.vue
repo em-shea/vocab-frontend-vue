@@ -39,7 +39,7 @@ const inks = [
 
 const texts = [
   ['--c-body', 'body', 'running text'],
-  ['--c-muted', 'muted', 'most used text colour'],
+  ['--c-muted', 'muted', 'most used text color'],
   ['--c-muted-warm', 'muted-warm', 'on warm surfaces'],
   ['--c-pinyin', 'pinyin', 'pronunciation']
 ]
@@ -107,9 +107,9 @@ const pressed = ref(0)
       </header>
 
       <section class="stack">
-        <SectionHead label="Colour" title="Palette" hanzi="色" />
+        <SectionHead label="Color" title="Palette" hanzi="色" />
         <p class="note">
-          Reconciled against the design file. The brief listed ten colours; the
+          Reconciled against the design file. The brief listed ten colors; the
           design uses these — four reds and four darks, each with a distinct job.
         </p>
         <div v-for="[groupName, items] in groups" :key="groupName" class="group">
@@ -159,11 +159,7 @@ const pressed = ref(0)
             <p class="hanzi-ui faces__hanzi">订阅每日一词</p>
           </AppPanel>
           <AppPanel>
-            <p class="faces__label">Serif · Instrument Serif</p>
-            <p class="serif faces__serif">One word a day</p>
-          </AppPanel>
-          <AppPanel>
-            <p class="faces__label">Mono · DM Mono</p>
+            <p class="faces__label">Numbers · Instrument Sans, tabular</p>
             <p class="mono faces__mono">HSK 1–6 · 2 734 characters</p>
           </AppPanel>
         </div>
@@ -427,7 +423,6 @@ const pressed = ref(0)
   border: var(--bw-rule) solid var(--c-ink);
 }
 .radius__label { font-size: var(--t-sm); color: var(--c-muted); }
-.faces__serif { font-size: var(--t-lg); }
 .scale__sample {
   font-family: var(--f-display);
   font-weight: var(--w-heavy);

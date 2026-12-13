@@ -1,36 +1,47 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
+import { useRoute } from 'vue-router'
+import { signInRoute } from '../lib/signInReturn'
+import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
 import LanguageMenu from './LanguageMenu.vue'
 import { useAuthStore } from '../stores/auth'
 
-// Home, Quiz, Review, Sign in — replacing the old navBar. Quiz and Review are
-// not ported yet, so they point at the current site rather than at dead routes.
+// The site's header, fixed to the top of the screen (Emily, 2026-11-23).
+// One row at every width: the logo, then the links and the language menu. On a
+// phone the page links live in the tab bar along the bottom, so the row holds
+// only the logo, Sign in (when signed out) and the globe (Emily, 2026-11-24).
 
 const { t } = useI18n()
 const auth = useAuthStore()
+const route = useRoute()
 </script>
 
 <template>
   <header class="nav">
-    <a class="nav__brand" href="/">
-      <span class="brush nav__mark">好</span>
+    <!-- Signed in, the logo goes to the profile (Emily, 2026-12-11). -->
+    <RouterLink class="nav__brand" :to="auth.signedIn ? { name: 'profile' } : '/'">
+      <span class="brush nav__mark" lang="zh-Hans">好</span>
       <span class="nav__wordmark">
         <span class="nav__name">Haohaotiantian</span>
-        <span class="label nav__tagline">{{ t('tagline') }}</span>
       </span>
-    </a>
+    </RouterLink>
 
+    <div class="nav__bar">
     <nav class="nav__links" :aria-label="t('navHome')">
-      <a class="nav__link nav__link--current" href="/">{{ t('navHome') }}</a>
-      <a class="nav__link" href="/quiz">{{ t('navQuiz') }}</a>
-      <a class="nav__link" href="/review">{{ t('navReview') }}</a>
-      <a class="nav__link nav__link--strong" href="/signin">
-        {{ auth.signedIn ? auth.email : t('navSignIn') }}
-      </a>
+      <!-- The title is the way to the home page. Signed in, the first link is
+           the profile, named "Profile" like the phone tab bar (Emily, 2026-12-09). -->
+      <RouterLink v-if="auth.signedIn" class="nav__link nav__link--tabbed" active-class="nav__link--current" :to="{ name: 'profile' }">{{ t('navProfile') }}</RouterLink>
+      <RouterLink class="nav__link nav__link--tabbed" active-class="nav__link--current" :to="{ name: 'quiz' }">{{ t('navQuiz') }}</RouterLink>
+      <RouterLink v-if="SENTENCES_ENABLED" class="nav__link nav__link--tabbed" active-class="nav__link--current" :to="{ name: 'sentences' }">{{ t('navSentences') }}</RouterLink>
+      <RouterLink v-if="WRITING_ENABLED" class="nav__link nav__link--tabbed" active-class="nav__link--current" :to="{ name: 'write' }">{{ t('navWriting') }}</RouterLink>
+      <RouterLink v-if="!auth.signedIn" class="nav__link nav__link--strong" :to="signInRoute(route.fullPath)">
+        {{ t('navSignIn') }}
+      </RouterLink>
     </nav>
 
     <div class="nav__prefs">
       <LanguageMenu />
+    </div>
     </div>
 
   </header>
@@ -38,11 +49,16 @@ const auth = useAuthStore()
 
 <style scoped>
 .nav {
+  position: sticky;
+  top: 0;
+  z-index: 30;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   gap: var(--s-4);
-  padding: var(--s-4) 0;
+  margin: 0 calc(-1 * var(--s-4));
+  padding: var(--s-4);
+  background-color: var(--c-ground);
   border-bottom: var(--bw-hair) solid var(--c-rule);
 }
 
@@ -60,10 +76,16 @@ const auth = useAuthStore()
   place-items: center;
   width: 38px;
   height: 38px;
-  background-color: var(--c-seal);
+  background-color: var(--c-red-solid);
   color: var(--c-on-red);
   border-radius: var(--r-sm);
   font-size: var(--t-lg);
+  /* The 好 is always set as Chinese (lang="zh-Hans" in the template), so it
+     sits in the same place in English and 中文 mode: under a Chinese page lang,
+     Chrome used Chinese line metrics and dropped it about 2px (Emily,
+     2026-11-28). The padding lifts it back to where it sat in English. */
+  line-height: 1;
+  padding-bottom: 4px;
 }
 
 .nav__wordmark { display: flex; flex-direction: column; }
@@ -71,9 +93,11 @@ const auth = useAuthStore()
   font-family: var(--f-display);
   font-weight: var(--w-heavy);
   color: var(--c-ink);
+  font-size: var(--t-md);
   line-height: 1.1;
 }
-.nav__tagline { font-size: var(--t-2xs); }
+
+.nav__bar { display: flex; align-items: center; gap: var(--s-4); min-width: 0; }
 
 .nav__links { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); }
 
@@ -83,6 +107,7 @@ const auth = useAuthStore()
   font-weight: var(--w-medium);
   color: var(--c-body);
   text-decoration: none;
+  white-space: nowrap;
 }
 
 .nav__link:hover { color: var(--c-seal); }
@@ -97,7 +122,31 @@ const auth = useAuthStore()
 .nav__prefs { display: flex; align-items: center; }
 
 @media (max-width: 719px) {
-  .nav__brand { margin-right: 0; width: 100%; }
-  .nav__links { order: 3; width: 100%; }
+  .nav { padding-top: var(--s-3); padding-bottom: var(--s-3); }
+  /* One row: the logo, then sign in and the language menu on the right
+     (Emily, 2026-11-24). The page links are in the tab bar along the bottom. */
+  .nav { flex-wrap: nowrap; gap: var(--s-3); }
+  .nav__brand { margin-right: 0; flex: none; }
+  .nav__name { font-size: 1.25rem; }
+  .nav__bar { flex: 1; justify-content: flex-end; gap: var(--s-3); }
+  /* The links scroll sideways in one line rather than wrapping. */
+  .nav__links {
+    flex: 1;
+    flex-wrap: nowrap;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: var(--s-1) 0;
+    /* Fade the last link, so it's clear the row scrolls. */
+    mask-image: linear-gradient(to right, #000 calc(100% - 1.5rem), transparent);
+  }
+  .nav__links::-webkit-scrollbar { display: none; }
+  .nav__prefs { flex: none; }
+  /* These are in the tab bar along the bottom on a phone. */
+  .nav__link--tabbed { display: none; }
+  .nav__link--strong { padding: var(--s-1) var(--s-3); }
+  .nav__links { justify-content: flex-end; mask-image: none; }
 }
+
+
 </style>

@@ -33,8 +33,9 @@ defineProps({
 /* The dark band inverts the panel. Gold is only legible here, which is why the
  * token is documented as band-only. */
 .panel--band {
-  background-color: var(--c-ink-deep);
-  color: var(--c-on-dark);
+  background-color: var(--c-band);
+  color: var(--c-on-band);
+  outline: var(--bw-hair) solid var(--c-band-edge);
 }
 
 .panel--band :deep(h1),

@@ -2,6 +2,7 @@
 import { ref, computed, onMounted, onBeforeUnmount, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { usePreferencesStore } from '../stores/preferences'
+import { THEMES } from '../lib/theme'
 
 // One globe button covering both reading settings.
 //
@@ -13,6 +14,8 @@ import { usePreferencesStore } from '../stores/preferences'
 
 const { t } = useI18n()
 const prefs = usePreferencesStore()
+
+const themeLabel = { system: 'themeSystem', light: 'themeLight', dark: 'themeDark' }
 
 const open = ref(false)
 const root = ref(null)
@@ -61,7 +64,7 @@ onBeforeUnmount(() => {
       class="globe"
       :aria-expanded="open"
       aria-haspopup="true"
-      aria-label="Reading settings"
+      :aria-label="t('menuLabel')"
       @click="toggle"
     >
       <svg viewBox="0 0 20 20" aria-hidden="true" focusable="false">
@@ -72,10 +75,10 @@ onBeforeUnmount(() => {
       <span class="globe__summary mono">{{ summary }}</span>
     </button>
 
-    <div v-if="open" ref="panel" class="menu" role="dialog" aria-label="Reading settings">
+    <div v-if="open" ref="panel" class="menu" role="dialog" :aria-label="t('menuLabel')">
       <fieldset class="menu__group">
-        <legend class="label">Interface</legend>
-        <p class="menu__hint">What the site's own words are written in.</p>
+        <legend class="label">{{ t('menuInterface') }}</legend>
+        <p class="menu__hint">{{ t('menuInterfaceHint') }}</p>
         <div class="menu__options">
           <button
             type="button"
@@ -90,13 +93,13 @@ onBeforeUnmount(() => {
             :class="{ 'opt--on': prefs.language === 'cn' }"
             :aria-pressed="prefs.language === 'cn'"
             @click="prefs.setLanguage('cn')"
-          >中文 <span class="opt__note">immersion</span></button>
+          >中文 <span class="opt__note">{{ t('menuImmersion') }}</span></button>
         </div>
       </fieldset>
 
       <fieldset class="menu__group">
-        <legend class="label">Characters</legend>
-        <p class="menu__hint">How vocabulary is written.</p>
+        <legend class="label">{{ t('menuCharacters') }}</legend>
+        <p class="menu__hint">{{ t('menuCharactersHint') }}</p>
         <div class="menu__options">
           <button
             type="button"
@@ -112,6 +115,21 @@ onBeforeUnmount(() => {
             :aria-pressed="prefs.isTraditional"
             @click="prefs.setCharacterSet('traditional')"
           >{{ t('traditional') }}</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="menu__group">
+        <legend class="label">{{ t('menuAppearance') }}</legend>
+        <div class="menu__options">
+          <button
+            v-for="mode in THEMES"
+            :key="mode"
+            type="button"
+            class="opt"
+            :class="{ 'opt--on': prefs.theme === mode }"
+            :aria-pressed="prefs.theme === mode"
+            @click="prefs.setTheme(mode)"
+          >{{ t(themeLabel[mode]) }}</button>
         </div>
       </fieldset>
     </div>
@@ -186,9 +204,9 @@ onBeforeUnmount(() => {
 }
 
 .opt--on {
-  background-color: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-on-dark);
+  background-color: var(--c-fill);
+  border-color: var(--c-fill);
+  color: var(--c-on-fill);
 }
 
 .opt__note {
@@ -199,8 +217,16 @@ onBeforeUnmount(() => {
   opacity: 0.75;
 }
 
-/* On narrow screens the menu would otherwise run off the right edge. */
+/* On a phone the globe shares the logo's row, so it shows just the icon; the
+   menu itself says what's chosen. */
+@media (max-width: 719px) {
+  .globe { padding: var(--s-2); }
+  .globe__summary { display: none; }
+}
+
+/* The globe sits at the right of the bar, so the menu opens leftward from it,
+   and on a phone it never grows wider than the screen. */
 @media (max-width: 480px) {
-  .menu { right: auto; left: 0; }
+  .menu { min-width: 0; width: min(20rem, calc(100vw - 2 * var(--s-4))); }
 }
 </style>
