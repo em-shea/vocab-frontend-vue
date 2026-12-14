@@ -450,7 +450,7 @@ export default {
   "badge_first_quiz": "第一次测验",
   "badge_first_sentence": "第一个句子",
   "badge_first_stroke_order": "第一次笔顺练习",
-  "homeLeaderboardHeadline": "每周排行榜",
+  "homeLeaderboardHeadline": "冲上排行榜",
   "homeLeaderboardMore": "查看完整排行榜",
   "leaderboardYou": "我",
   "leaderboardDaysWeek": "本周 {n} 天",
