@@ -451,7 +451,7 @@ export default {
   "badge_first_quiz": "First quiz",
   "badge_first_sentence": "First sentence",
   "badge_first_stroke_order": "First stroke order",
-  "homeLeaderboardHeadline": "Weekly leaderboard",
+  "homeLeaderboardHeadline": "Climb the leaderboard",
   "homeLeaderboardMore": "See the full leaderboard",
   "leaderboardYou": "You",
   "leaderboardDaysWeek": "{n} days this week | {n} day this week | {n} days this week",
