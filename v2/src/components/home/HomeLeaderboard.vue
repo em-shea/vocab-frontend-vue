@@ -8,9 +8,10 @@ import RankingTip from '../RankingTip.vue'
 import { api } from '../../api/client'
 import { showThisWeek, showLastWeek } from '../../lib/leaderboard'
 
-// Top of this week's leaderboard on the home page (Emily, 2026-11-25), above
-// "Pick your HSK level". Hidden until 3 people are on it, and on errors.
-// Mondays: last week's top 3 first.
+// Top of this week's leaderboard on the home page (Emily, 2026-11-25), below
+// the practice sections, headed "Climb the leaderboard" (2026-12-14).
+// Hidden until 3 people are on it, and on errors.
+// Mondays: last week's top 3 instead.
 const TOP = 5
 const { t } = useI18n()
 const board = ref(null)
@@ -29,12 +30,13 @@ onMounted(async () => {
   <section v-if="showThisWeek(board) || showLastWeek(board)" class="home-board">
     <SectionHead :title="t('homeLeaderboardHeadline')" />
     <div class="home-board__card">
+      <!-- Mondays: last week's top 3 in place of this week's, which has barely
+           started (Emily, 2026-12-14). The full page shows both. -->
       <template v-if="showLastWeek(board)">
         <h3 class="home-board__sub">{{ t('leaderboardLastTop') }}</h3>
         <LeaderboardList :entries="board.last_week" period="last" />
-        <h3 v-if="showThisWeek(board)" class="home-board__sub">{{ t('leaderboardThisWeek') }}</h3>
       </template>
-      <LeaderboardList v-if="showThisWeek(board)" :entries="board.entries" :limit="TOP" />
+      <LeaderboardList v-else :entries="board.entries" :limit="TOP" />
       <div class="home-board__foot">
         <RouterLink :to="{ name: 'leaderboard' }">{{ t('homeLeaderboardMore') }}</RouterLink>
         <RankingTip />

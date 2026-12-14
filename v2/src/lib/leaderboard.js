@@ -9,7 +9,7 @@ export const MIN_ON_BOARD = 3
 export const MIN_ON_PAGE = 1
 
 // Last week's top 3 are shown on Mondays (UTC), when the new week is empty.
-// On hold behind LAST_WEEK_TOP3.
+// Behind LAST_WEEK_TOP3 (on since 2026-12-14).
 export const isMonday = (board) => Boolean(board && board.today === board.week_start)
 
 export const showThisWeek = (board, min = MIN_ON_BOARD) => (board?.entries?.length ?? 0) >= min

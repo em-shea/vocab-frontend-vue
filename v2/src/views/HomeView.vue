@@ -38,15 +38,18 @@ const heroes = computed(() => {
       <SiteNav />
 
       <HomeHero :heroes="heroes" />
-      <HomeLeaderboard />
-      <!-- Pick your level, the daily word and simplified/traditional on a band
-           of darker paper, in place of the print strip (Emily, 2026-11-30). -->
+      <ChooseStudy :heroes="heroes" />
+      <!-- The daily word and simplified/traditional on a band of darker paper
+           (Emily, 2026-11-30). Pick your level stays on the page's paper so the
+           band doesn't cut through the top of the page (2026-12-13). -->
       <div class="band">
-        <ChooseStudy :heroes="heroes" />
         <DailyEmail />
         <ReadYourWay />
       </div>
       <StudyWays :heroes="heroes" />
+      <!-- After the practice sections, as what practice earns you (Emily,
+           2026-12-14; it was right under the hero). -->
+      <HomeLeaderboard />
       <CollectHeroes v-if="heroes" />
       <ClosingBand :heroes="heroes" />
       <SiteFooter />

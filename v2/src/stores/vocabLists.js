@@ -25,6 +25,9 @@ export const useVocabListsStore = defineStore('vocabLists', {
   state: () => ({
     lists: [],
     samples: {},
+    // The level last picked in the home page's sample words; the subscribe
+    // forms follow it.
+    picked: '',
     loading: false,
     error: null
   }),
