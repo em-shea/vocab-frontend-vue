@@ -45,6 +45,9 @@ watch(
   { immediate: true, deep: true }
 )
 
+// A level picked in the home page's sample words carries into the form.
+watch(() => lists.picked, (id) => { if (id) listId.value = id })
+
 // Load the lists here too: on the home page another section loads them, but
 // the form also appears on its own (sign-in, when no account is found).
 onMounted(() => { lists.load() })
