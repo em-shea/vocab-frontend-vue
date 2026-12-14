@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend, HSK1, HSK2 } from './support/backend'
+import { mockBackend, HSK1, HSK2, LEADERBOARD } from './support/backend'
 
 // The home page shipped in Phase 3 without tests. These pin what it already
 // does, so later phases cannot quietly break subscribing.
@@ -217,4 +217,23 @@ test('picking a sample level shows its words and sets the subscribe form', async
   await expect(samples.getByText('帮助', { exact: true })).toBeVisible()
   await expect(samples.getByText('我想帮助你。')).toBeVisible()
   await expect(page.locator('form').first().getByRole('combobox')).toHaveValue(HSK2)
+})
+
+// Mondays show last week's top 3 instead of this week's barely started board
+// (Emily, 2026-12-14); other days show this week.
+test('on a Monday the home leaderboard shows last week\'s top 3', async ({ page }) => {
+  await mockBackend(page, { leaderboard: { ...LEADERBOARD, today: LEADERBOARD.week_start } })
+  await page.goto('/')
+  const board = page.locator('.home-board')
+  await expect(board.getByRole('heading', { name: "Last week's top 3" })).toBeVisible()
+  await expect(board.getByText('小安').first()).toBeVisible()
+  await expect(board.getByRole('heading', { name: 'This week' })).toHaveCount(0)
+})
+
+test('on other days the home leaderboard shows this week', async ({ page }) => {
+  await mockBackend(page)
+  await page.goto('/')
+  const board = page.locator('.home-board')
+  await expect(board.getByText('林冲').first()).toBeVisible()
+  await expect(board.getByRole('heading', { name: "Last week's top 3" })).toHaveCount(0)
 })
