@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend, HSK1 } from './support/backend'
+import { mockBackend, HSK1, HSK2 } from './support/backend'
 
 // The home page shipped in Phase 3 without tests. These pin what it already
 // does, so later phases cannot quietly break subscribing.
@@ -198,4 +198,23 @@ test('phones get a tab bar along the bottom; wide screens do not', async ({ page
 
   await page.setViewportSize({ width: 1120, height: 800 })
   await expect(tabs).toBeHidden()
+})
+
+// Levels down the left on desktop, a dropdown on phones; either way the pick
+// shows that level's words with an example sentence and sets the subscribe
+// form (Emily, 2026-12-14).
+test('picking a sample level shows its words and sets the subscribe form', async ({ page }, info) => {
+  await mockBackend(page)
+  await page.goto('/')
+  const samples = page.getByRole('region', { name: 'Sample words' })
+  await expect(samples.getByText('我们每天学习汉语。')).toBeAttached()
+  if (info.project.name === 'desktop') {
+    await page.getByRole('tab', { name: 'HSK Level 2' }).click()
+    await expect(page.getByRole('tab', { name: 'HSK Level 2' })).toHaveAttribute('aria-selected', 'true')
+  } else {
+    await page.locator('#level-pick').selectOption(HSK2)
+  }
+  await expect(samples.getByText('帮助', { exact: true })).toBeVisible()
+  await expect(samples.getByText('我想帮助你。')).toBeVisible()
+  await expect(page.locator('form').first().getByRole('combobox')).toHaveValue(HSK2)
 })
