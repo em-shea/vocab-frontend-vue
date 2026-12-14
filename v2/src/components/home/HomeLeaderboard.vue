@@ -8,7 +8,7 @@ import RankingTip from '../RankingTip.vue'
 import { api } from '../../api/client'
 import { showThisWeek, showLastWeek } from '../../lib/leaderboard'
 
-// Top of this week's leaderboard on the home page (Emily, 2026-11-25), above
+// Top of this week's leaderboard on the home page (Emily, 2026-11-25), below
 // "Pick your HSK level". Hidden until 3 people are on it, and on errors.
 // Mondays: last week's top 3 first.
 const TOP = 5

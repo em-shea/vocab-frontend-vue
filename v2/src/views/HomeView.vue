@@ -38,8 +38,9 @@ const heroes = computed(() => {
       <SiteNav />
 
       <HomeHero :heroes="heroes" />
-      <HomeLeaderboard />
       <ChooseStudy :heroes="heroes" />
+      <!-- Below the level picker (Emily, 2026-12-14; it was right under the hero). -->
+      <HomeLeaderboard />
       <!-- The daily word and simplified/traditional on a band of darker paper
            (Emily, 2026-11-30). Pick your level stays on the page's paper so the
            band doesn't cut through the top of the page (2026-12-13). -->
