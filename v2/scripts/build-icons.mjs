@@ -1,17 +1,19 @@
 // Renders the app icons (public/icons). Run: node scripts/build-icons.mjs
 // Uses the installed Chrome via Playwright.
 //
-// Draws them from the nav's 好 mark: white brush 好 on vermilion.
+// Draws them from the nav's 好 mark: white brush 好 on vermilion (production),
+// and the same mark on navy in public/icons/staging, so a staging install is
+// easy to tell apart on a phone. vite.config.js picks the set by build mode.
 import { chromium } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
-import { readFileSync } from 'node:fs'
+import { mkdirSync, readFileSync } from 'node:fs'
 const here = (p) => fileURLToPath(new URL(p, import.meta.url))
 const out = here('../public/icons')
 // Inlined: a page made with setContent may not load fonts from file:// URLs.
 const font = 'data:font/woff2;base64,' + readFileSync(here('../src/assets/fonts/MaShanZheng-400.woff2')).toString('base64')
-const html = (size, inset) => `<!doctype html><html><head><style>
+const html = (size, inset, bg) => `<!doctype html><html><head><style>
 @font-face { font-family: Brush; src: url('${font}') format('woff2'); }
-html,body{margin:0;width:${size}px;height:${size}px;background:#C93F1F}
+html,body{margin:0;width:${size}px;height:${size}px;background:${bg}}
 div{width:100%;height:100%;display:grid;place-items:center;font-family:Brush;color:#fff;
 font-size:${Math.round(size * (1 - 2 * inset) * 0.86)}px;line-height:1}
 span{transform:translateY(${Math.round(size * 0.02)}px)}
@@ -25,12 +27,22 @@ const icons = [
   ['apple-touch-icon.png', 180, 0.1],
   ['favicon-32.png', 32, 0.02]
 ]
+const sets = [
+  ['', '#C93F1F'],
+  ['/staging', '#1F3A5F']
+]
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage()
-for (const [name, size, inset] of icons) {
-  await page.setViewportSize({ width: size, height: size })
-  await page.setContent(html(size, inset))
-  await page.evaluate(() => document.fonts.ready)
-  await page.screenshot({ path: `${out}/${name}` })
+for (const [dir, bg] of sets) {
+  mkdirSync(out + dir, { recursive: true })
+  for (const [name, size, inset] of icons) {
+    await page.setViewportSize({ width: size, height: size })
+    await page.setContent(html(size, inset, bg))
+    await page.evaluate(() => document.fonts.ready)
+    // Let the resized viewport lay out before capturing, or a small icon can
+    // come out with the glyph half-drawn.
+    await page.evaluate(() => new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r))))
+    await page.screenshot({ path: `${out}${dir}/${name}` })
+  }
 }
 await browser.close()

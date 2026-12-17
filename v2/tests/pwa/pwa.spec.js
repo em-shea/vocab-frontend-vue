@@ -12,7 +12,16 @@ test('has a manifest an app can be installed from', async ({ page, request }) =>
   expect(sizes).toEqual(expect.arrayContaining(['192x192', '512x512']))
   expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true)
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok(), icon.src).toBe(true)
-  await expect(page.locator('link[rel="apple-touch-icon"]')).toHaveAttribute('href', '/icons/apple-touch-icon.png')
+  // This suite builds in staging mode, which uses the navy icon set.
+  for (const icon of manifest.icons) expect(icon.src).toMatch(/^\/icons\/staging\//)
+  const touch = page.locator('link[rel="apple-touch-icon"]')
+  await expect(touch).toHaveAttribute('href', '/icons/staging/apple-touch-icon.png')
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/staging/favicon-32.png')
+  expect((await request.get(await touch.getAttribute('href'))).ok()).toBe(true)
+  // Daily-word notifications use the same set.
+  const pushSw = await (await request.get('/push-sw.js')).text()
+  expect(pushSw).toContain("icon: '/icons/staging/icon-192.png'")
+  expect(pushSw).not.toMatch(/'\/icons\/icon-/)
 })
 
 test('a service worker takes charge of the site', async ({ page }) => {
