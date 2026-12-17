@@ -18,6 +18,10 @@ test('has a manifest an app can be installed from', async ({ page, request }) =>
   await expect(touch).toHaveAttribute('href', '/icons/staging/apple-touch-icon.png')
   await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/staging/favicon-32.png')
   expect((await request.get(await touch.getAttribute('href'))).ok()).toBe(true)
+  // Daily-word notifications use the same set.
+  const pushSw = await (await request.get('/push-sw.js')).text()
+  expect(pushSw).toContain("icon: '/icons/staging/icon-192.png'")
+  expect(pushSw).not.toMatch(/'\/icons\/icon-/)
 })
 
 test('a service worker takes charge of the site', async ({ page }) => {
