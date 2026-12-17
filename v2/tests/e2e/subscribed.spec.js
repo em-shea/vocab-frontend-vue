@@ -15,7 +15,7 @@ test('subscribing emails a sign-in link and leads to the confirmation', async ({
   await form.getByRole('button').click()
 
   await expect(page).toHaveURL(/\/subscribed/)
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText("You're subscribed")
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Confirm your email')
   await expect(page.getByText('We have emailed a sign-in link and a 6-digit code to new@example.com.')).toBeVisible()
   await expect(page.getByText('The link and code expire after 10 minutes.')).toBeVisible()
   // Sign-up, then the sign-in link, in that order.
@@ -43,7 +43,7 @@ test('in Chinese, the confirmation keeps the language', async ({ page }) => {
   const form = page.locator('form').first()
   await form.getByRole('textbox').fill('new@example.com')
   await form.getByRole('button').click()
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText('订阅成功')
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('确认你的邮箱')
   await expect(page).toHaveURL(/\/subscribed\?lang=cn/)
 })
 
@@ -84,7 +84,7 @@ test('subscribing from the sign-in page also offers the code box', async ({ page
 test('an old link to /subscribed still opens', async ({ page }) => {
   await mockBackend(page)
   await page.goto('/subscribed')
-  await expect(page.getByRole('heading', { level: 1 })).toHaveText("You're subscribed")
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Confirm your email')
   await expect(page.getByText('We have emailed you a sign-in link.')).toBeVisible()
   // Nothing was asked for from this browser, so there is no code to type.
   await expect(page.getByLabel('6-digit code')).toHaveCount(0)
