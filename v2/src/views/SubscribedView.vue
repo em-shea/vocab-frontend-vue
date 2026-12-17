@@ -8,7 +8,10 @@ import SignInCodeForm from '../components/SignInCodeForm.vue'
 import { useAuthStore } from '../stores/auth'
 
 // Where the subscribe form leads once it has worked. Subscribing also emails a
-// sign-in link (see SubscribeForm), so this says where to look for it.
+// sign-in link (see SubscribeForm), so this says where to look for it. Signing
+// in with it confirms the address, and the daily email only starts after that
+// (backend em-shea/vocab#57: sign-up is public, so anyone could enter anyone's
+// address).
 //
 // The sign-in email carries a 6-digit code too, so the box for it is here as
 // well: on an iPhone the installed app never sees the emailed link (see

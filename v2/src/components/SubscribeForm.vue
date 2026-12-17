@@ -71,7 +71,8 @@ async function submit () {
     return
   }
   // As on the old site, subscribing also emails a sign-in link, which is the
-  // email /subscribed tells the reader to look for. The subscription has
+  // email /subscribed tells the reader to look for. Signing in with it confirms
+  // the address; the daily email only starts after that (em-shea/vocab#57). The subscription has
   // already worked, so a failure here must not be reported as a failure to
   // subscribe; the sign-in page can always send another link.
   try {
