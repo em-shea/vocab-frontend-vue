@@ -18,7 +18,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 // New versions install in the background, take over at once and reload the
 // page (registerType 'autoUpdate', see src/lib/appUpdate.js). Deploys must serve sw.js and index.html
 // uncached so browsers notice them (see deploy notes in the project status).
-const pwa = VitePWA({
+const pwa = (iconDir) => VitePWA({
   registerType: 'autoUpdate',
   // Registered from src/lib/appUpdate.js, which also reloads the page onto a
   // new version and checks for one whenever the app returns to the screen.
@@ -35,13 +35,13 @@ const pwa = VitePWA({
     // Cream, so the phone's status and navigation bars match the page (Emily, 2026-11-27).
     theme_color: '#FAF5EA',
     icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      { src: `${iconDir}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+      { src: `${iconDir}/icon-512.png`, sizes: '512x512', type: 'image/png' },
+      { src: `${iconDir}/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
     ]
   },
   workbox: {
-    globPatterns: ['**/*.{html,js,css}', 'icons/*.png'],
+    globPatterns: ['**/*.{html,js,css}', `${iconDir.slice(1)}/*.png`],
     // Example sentences (src/data/examples, about 1 MB gzipped in all) are
     // cached as they are opened, not at install.
     globIgnores: ['**/examples-*.js'],
@@ -81,9 +81,21 @@ const pwa = VitePWA({
   devOptions: { enabled: false }
 })
 
+// Staging builds use a navy icon set (public/icons/staging, made by
+// scripts/build-icons.mjs) so a staging install is easy to tell apart from
+// the red production one on a phone. Production and local dev keep the red
+// set. iOS caches Home Screen icons: remove and re-add the app to see a change.
+const iconDirFor = (mode) => (mode === 'staging' ? '/icons/staging' : '/icons')
 
-export default defineConfig({
-  plugins: [vue(), pwa],
+// index.html links the red favicon and apple-touch-icon; point them at the
+// stage's set.
+const stageIcons = (iconDir) => ({
+  name: 'stage-icons',
+  transformIndexHtml: (html) => html.replaceAll('href="/icons/', `href="${iconDir}/`)
+})
+
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), pwa(iconDirFor(mode)), stageIcons(iconDirFor(mode))],
   // amazon-cognito-identity-js pulls in the `buffer` package, which expects
   // Node's `global`. Webpack shimmed that automatically, so the Vue 2 app never
   // needed this; Vite does not, and without it the SDK throws
@@ -124,4 +136,4 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.js'],
     restoreMocks: true
   }
-})
+}))
