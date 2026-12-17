@@ -1,4 +1,6 @@
 import { fileURLToPath, URL } from 'node:url'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { resolve } from 'node:path'
 import { defineConfig } from 'vite'
 import vue from '@vitejs/plugin-vue'
 import { VitePWA } from 'vite-plugin-pwa'
@@ -18,7 +20,7 @@ import { VitePWA } from 'vite-plugin-pwa'
 // New versions install in the background, take over at once and reload the
 // page (registerType 'autoUpdate', see src/lib/appUpdate.js). Deploys must serve sw.js and index.html
 // uncached so browsers notice them (see deploy notes in the project status).
-const pwa = VitePWA({
+const pwa = (iconDir) => VitePWA({
   registerType: 'autoUpdate',
   // Registered from src/lib/appUpdate.js, which also reloads the page onto a
   // new version and checks for one whenever the app returns to the screen.
@@ -35,13 +37,13 @@ const pwa = VitePWA({
     // Cream, so the phone's status and navigation bars match the page (Emily, 2026-11-27).
     theme_color: '#FAF5EA',
     icons: [
-      { src: '/icons/icon-192.png', sizes: '192x192', type: 'image/png' },
-      { src: '/icons/icon-512.png', sizes: '512x512', type: 'image/png' },
-      { src: '/icons/icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+      { src: `${iconDir}/icon-192.png`, sizes: '192x192', type: 'image/png' },
+      { src: `${iconDir}/icon-512.png`, sizes: '512x512', type: 'image/png' },
+      { src: `${iconDir}/icon-maskable-512.png`, sizes: '512x512', type: 'image/png', purpose: 'maskable' }
     ]
   },
   workbox: {
-    globPatterns: ['**/*.{html,js,css}', 'icons/*.png'],
+    globPatterns: ['**/*.{html,js,css}', `${iconDir.slice(1)}/*.png`],
     // Example sentences (src/data/examples, about 1 MB gzipped in all) are
     // cached as they are opened, not at install.
     globIgnores: ['**/examples-*.js'],
@@ -81,9 +83,39 @@ const pwa = VitePWA({
   devOptions: { enabled: false }
 })
 
+// Staging builds use a navy icon set (public/icons/staging, made by
+// scripts/build-icons.mjs) so a staging install is easy to tell apart from
+// the red production one on a phone. Production and local dev keep the red
+// set. iOS caches Home Screen icons: remove and re-add the app to see a change.
+const iconDirFor = (mode) => (mode === 'staging' ? '/icons/staging' : '/icons')
 
-export default defineConfig({
-  plugins: [vue(), pwa],
+// index.html links the red favicon and apple-touch-icon, and public/push-sw.js
+// names the red icon for daily-word notifications; point them at the stage's
+// set. push-sw.js is copied from public/ untouched, so it is rewritten in the
+// output, before the service worker is generated (order 'pre'), so its
+// precache revision matches what is served.
+const stageIcons = (iconDir) => {
+  let outDir
+  return {
+    name: 'stage-icons',
+    configResolved: (config) => { outDir = resolve(config.root, config.build.outDir) },
+    transformIndexHtml: (html) => html.replaceAll('href="/icons/', `href="${iconDir}/`),
+    closeBundle: {
+      order: 'pre',
+      handler() {
+        if (iconDir === '/icons') return
+        const file = resolve(outDir, 'push-sw.js')
+        const src = readFileSync(file, 'utf8')
+        const out = src.replaceAll("'/icons/", `'${iconDir}/`)
+        if (out === src) throw new Error('stage-icons: no icon paths found in push-sw.js')
+        writeFileSync(file, out)
+      }
+    }
+  }
+}
+
+export default defineConfig(({ mode }) => ({
+  plugins: [vue(), pwa(iconDirFor(mode)), stageIcons(iconDirFor(mode))],
   // amazon-cognito-identity-js pulls in the `buffer` package, which expects
   // Node's `global`. Webpack shimmed that automatically, so the Vue 2 app never
   // needed this; Vite does not, and without it the SDK throws
@@ -124,4 +156,4 @@ export default defineConfig({
     include: ['tests/unit/**/*.test.js'],
     restoreMocks: true
   }
-})
+}))
