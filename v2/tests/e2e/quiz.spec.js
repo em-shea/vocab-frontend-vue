@@ -93,6 +93,13 @@ test('after answering, the answers can be looked at in full', async ({ page }) =
   await answer(page)
   await page.getByRole('button', { name: 'Show answers' }).click()
   await expect(page.getByRole('article')).toHaveCount(4)
+  // Each word card has its example sentences behind a toggle.
+  const examples = page.getByRole('button', { name: 'Example sentences' })
+  await expect(examples.first()).toBeVisible()
+  await expect(examples.first()).toHaveAttribute('aria-expanded', 'false')
+  await examples.first().click()
+  await expect(examples.first()).toHaveAttribute('aria-expanded', 'true')
+  await expect(page.locator('.examples__item').first()).toBeVisible()
   await page.getByRole('button', { name: 'Hide answers' }).click()
   await expect(page.getByRole('article')).toHaveCount(0)
 })
