@@ -165,9 +165,7 @@ async function saveName () {
 </script>
 
 <template>
-  <PageShell>
-    <RouterLink class="settings__back" :to="{ name: 'profile' }">{{ t('profileBack') }}</RouterLink>
-
+  <PageShell back>
     <AppPanel>
       <h1 class="settings__title">{{ t('profileSettingsTitle') }}</h1>
 
@@ -253,7 +251,6 @@ async function saveName () {
 </template>
 
 <style scoped>
-.settings__back { align-self: flex-start; font-size: var(--t-base); }
 .settings__title { font-size: var(--t-xl); }
 
 .settings__state {

@@ -33,7 +33,7 @@ const CREDITS = [
 </script>
 
 <template>
-  <PageShell width="narrow">
+  <PageShell width="narrow" back>
     <h1 class="credits__title">{{ t('creditsTitle') }}</h1>
     <section v-for="item in CREDITS" :key="item.key" class="credit">
       <h2 class="credit__heading">{{ t(`credits${item.key}Heading`) }}</h2>

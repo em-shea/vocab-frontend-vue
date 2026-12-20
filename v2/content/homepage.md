@@ -997,9 +997,9 @@ key: profileSettingsTitle
 en: Profile settings
 cn: 个人设置
 
-key: profileBack
-en: Back to your profile
-cn: 返回个人主页
+key: back
+en: Back
+cn: 返回
 
 key: profileName
 en: Profile name
@@ -1028,10 +1028,6 @@ cn: 重试
 key: listsTitle
 en: Your lists
 cn: 我的词表
-
-key: listsBack
-en: Back to your profile
-cn: 返回个人主页
 
 key: listsLoading
 en: Loading your lists…

@@ -2,7 +2,7 @@
 import LoadingState from '../components/LoadingState.vue'
 import { useListLabel } from '../lib/listLabel'
 import { ref, computed, onMounted, nextTick } from 'vue'
-import { useRoute, useRouter } from 'vue-router'
+import { useRoute } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 import { useI18n } from 'vue-i18n'
 
@@ -28,7 +28,6 @@ import { catalogue, subscribed, available, adding, removing, subscriptionsPayloa
 const { t } = useI18n()
 const listLabel = useListLabel()
 const route = useRoute()
-const router = useRouter()
 const auth = useAuthStore()
 const prefs = usePreferencesStore()
 
@@ -39,7 +38,6 @@ const outcome = ref(null) // { kind: 'added' | 'removed' | 'failed', list }
 const root = ref(null)
 
 const extra = computed(() => available(catalogue(undefined, prefs.characterSet), current.value))
-const backLink = computed(() => (router.hasRoute('profile') ? { name: 'profile' } : null))
 
 // The app restores the session in App.vue, which mounts after this screen, so
 // wait for it rather than reading a store that is not filled in yet.
@@ -98,9 +96,8 @@ onMounted(load)
 </script>
 
 <template>
-  <PageShell>
+  <PageShell back>
     <div ref="root" class="lists">
-      <RouterLink v-if="backLink" class="lists__back" :to="backLink">{{ t('listsBack') }}</RouterLink>
       <h1 class="lists__title">{{ t('listsTitle') }}</h1>
 
       <LoadingState v-if="status === 'loading'" :label="t('listsLoading')" />
@@ -156,7 +153,6 @@ onMounted(load)
 
 <style scoped>
 .lists { display: flex; flex-direction: column; gap: var(--s-6); }
-.lists__back { align-self: flex-start; font-size: var(--t-base); }
 .lists__title { font-size: var(--t-xl); }
 
 .lists__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
