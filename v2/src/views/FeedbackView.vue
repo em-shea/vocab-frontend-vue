@@ -46,7 +46,6 @@ async function send () {
 
       <div v-if="state === 'sent'" class="feedback__done" role="status">
         <p>{{ t('feedbackThanks') }}</p>
-        <RouterLink :to="{ name: 'home' }">{{ t('feedbackHome') }}</RouterLink>
       </div>
 
       <form v-else class="feedback__form" @submit.prevent="send">

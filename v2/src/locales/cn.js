@@ -63,7 +63,6 @@ export default {
   "feedbackSending": "发送中…",
   "feedbackFailed": "没有发送成功，请再试一次。",
   "feedbackThanks": "谢谢！我们会通过邮件回复你。",
-  "feedbackHome": "返回首页",
   "footerCredits": "致谢",
   "creditsTitle": "致谢",
   "creditsPrintsHeading": "木版画",

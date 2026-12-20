@@ -64,7 +64,6 @@ export default {
   "feedbackSending": "Sending…",
   "feedbackFailed": "That didn't send. Please try again.",
   "feedbackThanks": "Thanks! We'll reply to you by email.",
-  "feedbackHome": "Back to home",
   "footerCredits": "Credits",
   "creditsTitle": "Credits",
   "creditsPrintsHeading": "Woodblock prints",
