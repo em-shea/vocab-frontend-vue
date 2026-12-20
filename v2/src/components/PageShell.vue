@@ -1,6 +1,7 @@
 <script setup>
 import SiteNav from './SiteNav.vue'
 import SiteFooter from './SiteFooter.vue'
+import BackLink from './BackLink.vue'
 
 // The frame every ported screen sits in: the nav (no scroll rods since
 // 2026-11-27),
@@ -9,7 +10,9 @@ import SiteFooter from './SiteFooter.vue'
 // so they cannot drift apart.
 defineProps({
   // narrow suits a single form or message; wide suits tables and card grids.
-  width: { type: String, default: 'narrow' } // narrow | wide
+  width: { type: String, default: 'narrow' }, // narrow | wide
+  // Screens that aren't tabs get a way back (components/BackLink.vue).
+  back: { type: Boolean, default: false }
 })
 </script>
 
@@ -18,6 +21,7 @@ defineProps({
     <div class="shell__inner">
       <SiteNav />
       <main class="shell__main" :class="`shell__main--${width}`">
+        <BackLink v-if="back" />
         <slot />
       </main>
       <SiteFooter class="shell__footer" />

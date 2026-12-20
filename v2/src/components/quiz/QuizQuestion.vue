@@ -3,6 +3,7 @@ import { ref, computed, nextTick, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
 import WordCard from '../WordCard.vue'
+import ExampleSentences from '../ExampleSentences.vue'
 import { fieldText } from '../../lib/quiz'
 import CharacterPractice from '../write/CharacterPractice.vue'
 import { charactersOf, combineResults, gradeOf } from '../../lib/writing'
@@ -197,7 +198,10 @@ defineExpose({ focusPrompt: () => prompt.value?.focus() })
 
     <ul v-if="answered && showWords" class="question__words">
       <li v-for="entry in (writing ? [question.answer] : question.options)" :key="entry.word.word_id ?? entry.word.simplified">
-        <WordCard :word="entry.word" compact />
+        <!-- Example sentences under each word, as on the profile cards (Emily, 2026-12-20). -->
+        <WordCard :word="entry.word" compact>
+          <ExampleSentences :word="entry.word" />
+        </WordCard>
       </li>
     </ul>
   </section>

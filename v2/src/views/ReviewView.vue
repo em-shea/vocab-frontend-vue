@@ -109,7 +109,7 @@ function exportWords () {
 </script>
 
 <template>
-  <PageShell width="wide">
+  <PageShell width="wide" back>
     <div class="review__intro">
       <h1 class="review__title">{{ t('reviewTitle') }}</h1>
       <p>{{ t('reviewBody') }}</p>
