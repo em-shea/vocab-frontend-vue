@@ -319,7 +319,6 @@ export default {
   "profileHistoryError": "无法加载你过去的测验。",
   "profileListFallback": "词表",
   "profileSettingsTitle": "个人资料设置",
-  "profileBack": "返回个人资料",
   "profileName": "昵称",
   "profileNameNone": "不设昵称",
   "pushPromptTitle": "通过通知接收今日词语",
@@ -376,7 +375,7 @@ export default {
   "profileSaveRetry": "重试",
   // Lists, unsubscribe and subscribed screens
   "listsTitle": "我的词表",
-  "listsBack": "返回个人资料",
+  "back": "返回",
   "listsLoading": "正在加载词表…",
   "listsSignedOut": "登录后即可选择订阅哪些词表。",
   "listsError": "无法加载词表，请检查网络后重试。",

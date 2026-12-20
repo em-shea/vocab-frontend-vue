@@ -320,7 +320,6 @@ export default {
   "profileHistoryError": "We could not load your past quizzes.",
   "profileListFallback": "Vocab list",
   "profileSettingsTitle": "Profile settings",
-  "profileBack": "Back to your profile",
   "profileName": "Profile name",
   "profileNameNone": "No name",
   "pushPromptTitle": "Get today's word as a notification",
@@ -377,7 +376,7 @@ export default {
   "profileSaveRetry": "Try again",
   // Lists, unsubscribe and subscribed screens
   "listsTitle": "Your lists",
-  "listsBack": "Back to your profile",
+  "back": "Back",
   "listsLoading": "Loading your lists…",
   "listsSignedOut": "Sign in to choose which lists you get.",
   "listsError": "We could not load your lists. Check your connection and try again.",

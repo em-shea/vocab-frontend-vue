@@ -49,7 +49,7 @@ const weekOf = (iso) => new Intl.DateTimeFormat(locale.value === 'cn' ? 'zh-CN' 
 </script>
 
 <template>
-  <PageShell width="wide">
+  <PageShell width="wide" back>
     <AppPanel>
       <div class="board__head">
         <h1 class="board__title">{{ t('leaderboardWeekly') }}</h1>

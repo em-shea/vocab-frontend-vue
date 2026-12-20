@@ -294,7 +294,7 @@ test.describe('profile settings', () => {
     await signedIn(page)
     await mockBackend(page)
     await page.goto('/profile-settings')
-    await page.getByRole('link', { name: 'Back to your profile' }).click()
+    await page.getByRole('link', { name: 'Back', exact: true }).click()
     await expect(page).toHaveURL(/\/profile$/)
   })
 })

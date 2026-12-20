@@ -40,7 +40,7 @@ async function send () {
 </script>
 
 <template>
-  <PageShell>
+  <PageShell back>
     <AppPanel>
       <h1 class="feedback__title">{{ t('feedbackTitle') }}</h1>
 
