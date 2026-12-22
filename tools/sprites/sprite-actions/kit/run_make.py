@@ -7,6 +7,9 @@ import pixellab as pl
 K = Path(__file__).resolve().parent
 PAL = json.load(open(K / "palettes.json"))
 job, tr = sys.argv[1], sys.argv[2]
+STYLE = []
+for n in ["lin-chong-64", "wu-yong-64", "marshal-hong-64"]:
+    c = Image.new("RGBA", (96, 96)); c.alpha_composite(Image.open(K / "inputs" / f"{n}.png").convert("RGBA"), (16, 32)); STYLE.append(pl.b64image(c))
 d = K / "results" / job / tr; d.mkdir(parents=True, exist_ok=False)
 def fetch(u): return Image.open(io.BytesIO(urllib.request.urlopen(u).read()))
 def log(call, gens):
@@ -15,7 +18,8 @@ def log(call, gens):
 if job == "tiger":
     sub = pl.post("/create-1-direction-object", {"description": "Chinese tiger crouched low, ready to spring, snarling with open jaws, "
         "facing left, side view. Slanted fierce eyes, white forehead and brow, golden coat, bold black stripes, long tail raised behind. "
-        "No rock, no background. Body about 75 px wide.", "size": 96, "view": "sidescroller",
+        "No rock, no background. Body about 75 px wide. Simple low-detail pixel art like the style images: flat colours, few shades, "
+        "chunky dark outline, bold simple stripes, not realistic.", "view": "sidescroller", "style_images": STYLE,
         "target_palette": {"colors": PAL["tiger"], "name": "tiger"}})
 else:
     hero = job.replace("-side", "")

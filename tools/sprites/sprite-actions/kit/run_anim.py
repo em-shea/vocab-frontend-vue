@@ -16,6 +16,10 @@ JOBS = {
  "hong-startled": dict(inp="marshal-hong-64", n=4, desc="jolts back in fright, shoulders up, both hands raised in front of his chest, "
     "leaning away, holds that pose. Feet stay planted.",
     subj="a Song dynasty court marshal in a purple robe and black official's hat", pose="standing upright facing right"),
+    "lin-chong-walk": dict(inp="../results/lin-chong-side/1/01-east", n=8, desc="walking to the right at a steady pace, side view, clear steps: legs cross and each foot lifts. Long spear held upright, does not change shape or length.",
+    subj="Lin Chong, a Song dynasty arms instructor in blue armour and a tan cape holding a long spear", pose="standing in side view facing right, spear upright"),
+ "wu-yong-walk": dict(inp="../results/wu-yong-side/1/01-east", n=8, desc="walking to the right at a steady pace, side view, clear steps: legs cross and each foot lifts. Long robe sways, shoes show below the hem at each step, feather fan held at his chest.",
+    subj="Wu Yong, a Song dynasty scholar in a long dark blue robe holding a feather fan", pose="standing in side view facing right, fan at his chest"),
 }
 job, tr = sys.argv[1], sys.argv[2]; j = JOBS[job]
 first = Image.open(K / "inputs" / f"{j['inp']}.png").convert("RGBA")
