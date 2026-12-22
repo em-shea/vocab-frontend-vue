@@ -1,0 +1,910 @@
+{
+ "du-qian": {
+  "breathe": {
+   "file": "du-qian/du-qian-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "du-qian/du-qian-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "du-qian/du-qian-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "du-qian/du-qian-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "hu-sanniang": {
+  "breathe": {
+   "file": "hu-sanniang/hu-sanniang-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "hu-sanniang/hu-sanniang-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "hu-sanniang/hu-sanniang-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "hu-sanniang/hu-sanniang-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "li-kui": {
+  "breathe": {
+   "file": "li-kui/li-kui-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "li-kui/li-kui-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "li-kui/li-kui-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "li-kui/li-kui-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "lin-chong": {
+  "breathe": {
+   "file": "lin-chong/lin-chong-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "lin-chong/lin-chong-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "lin-chong/lin-chong-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "lin-chong/lin-chong-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "lu-zhishen": {
+  "breathe": {
+   "file": "lu-zhishen/lu-zhishen-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "lu-zhishen/lu-zhishen-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "lu-zhishen/lu-zhishen-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "lu-zhishen/lu-zhishen-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "ruan-xiaoer": {
+  "breathe": {
+   "file": "ruan-xiaoer/ruan-xiaoer-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "ruan-xiaoer/ruan-xiaoer-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "ruan-xiaoer/ruan-xiaoer-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "ruan-xiaoer/ruan-xiaoer-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "ruan-xiaoqi": {
+  "breathe": {
+   "file": "ruan-xiaoqi/ruan-xiaoqi-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "ruan-xiaoqi/ruan-xiaoqi-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "ruan-xiaoqi/ruan-xiaoqi-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "ruan-xiaoqi/ruan-xiaoqi-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "ruan-xiaowu": {
+  "breathe": {
+   "file": "ruan-xiaowu/ruan-xiaowu-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "ruan-xiaowu/ruan-xiaowu-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "ruan-xiaowu/ruan-xiaowu-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "ruan-xiaowu/ruan-xiaowu-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "song-jiang": {
+  "breathe": {
+   "file": "song-jiang/song-jiang-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "song-jiang/song-jiang-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "song-jiang/song-jiang-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "song-jiang/song-jiang-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "song-wan": {
+  "breathe": {
+   "file": "song-wan/song-wan-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "song-wan/song-wan-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "song-wan/song-wan-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "song-wan/song-wan-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "wu-song": {
+  "breathe": {
+   "file": "wu-song/wu-song-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "wu-song/wu-song-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "wu-song/wu-song-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "wu-song/wu-song-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "wu-yong": {
+  "breathe": {
+   "file": "wu-yong/wu-yong-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "wu-yong/wu-yong-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "wu-yong/wu-yong-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "wu-yong/wu-yong-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "yan-qing": {
+  "breathe": {
+   "file": "yan-qing/yan-qing-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "yan-qing/yan-qing-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "yan-qing/yan-qing-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "yan-qing/yan-qing-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "zhu-gui": {
+  "breathe": {
+   "file": "zhu-gui/zhu-gui-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "zhu-gui/zhu-gui-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "zhu-gui/zhu-gui-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "zhu-gui/zhu-gui-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "marshal-hong": {
+  "breathe": {
+   "file": "marshal-hong/marshal-hong-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "marshal-hong/marshal-hong-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "marshal-hong/marshal-hong-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "marshal-hong/marshal-hong-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  }
+ },
+ "the-abbot": {
+  "breathe": {
+   "file": "the-abbot/the-abbot-breathe.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    420,
+    140,
+    420,
+    140
+   ],
+   "loop": true
+  },
+  "talk": {
+   "file": "the-abbot/the-abbot-talk.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    130,
+    70,
+    130,
+    90
+   ],
+   "loop": true
+  },
+  "hop": {
+   "file": "the-abbot/the-abbot-hop.png",
+   "frames": 8,
+   "size": 64,
+   "ms": [
+    80,
+    110,
+    50,
+    60,
+    110,
+    60,
+    100,
+    80
+   ],
+   "loop": false
+  },
+  "turn": {
+   "file": "the-abbot/the-abbot-turn.png",
+   "frames": 6,
+   "size": 48,
+   "ms": [
+    80,
+    60,
+    50,
+    50,
+    60,
+    120
+   ],
+   "loop": false
+  },
+  "plead-faces-left": {
+   "file": "the-abbot/the-abbot-plead-faces-left.png",
+   "frames": 4,
+   "size": 48,
+   "ms": [
+    200,
+    120,
+    260,
+    140
+   ],
+   "loop": true
+  }
+ }
+}

@@ -1,0 +1,15 @@
+# PixelLab charges
+
+| Date | Job | Try | Call | Generations |
+|---|---|---|---|---|
+| 2026-12-22 | hong-startled | try 1 | animate-pixminimax 4 frames | 1.0 |
+| 2026-12-22 | abbot-hurt | try 1 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | hong-hurt | try 2 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | hong-hurt | try 1 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | hong-hurt | try 3 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | abbot-hurt | try 2 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | hong-startled | try 2 | animate-pixminimax 4 frames | 1.0 |
+| 2026-12-22 | abbot-hurt | try 3 | animate-pixminimax 8 frames | 1.0 |
+| 2026-12-22 | wu-yong-side | try 1 | create-character-v3 reference, 4 dirs | 1.0 |
+| 2026-12-22 | lin-chong-side | try 1 | create-character-v3 reference, 4 dirs | 1.0 |
+| 2026-12-22 | tiger | try 1 | create-1-direction-object 96 | 10.0 |

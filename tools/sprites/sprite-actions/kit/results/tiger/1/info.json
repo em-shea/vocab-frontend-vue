@@ -1,0 +1,64 @@
+{
+ "id": "013f98e0-da71-45cf-827f-4f652c3faa7b",
+ "name": "Chinese tiger crouched low, re",
+ "state_name": "base",
+ "prompt": "Chinese tiger crouched low, ready to spring, snarling with open jaws, facing left, side view. Slanted fierce eyes, white forehead and brow, golden coat, bold black stripes, long tail raised behind. No rock, no background. Body about 75 px wide.",
+ "size": {
+  "width": 96,
+  "height": 96
+ },
+ "directions": 1,
+ "created_at": "2026-12-22T17:47:33.049368+00:00",
+ "view": null,
+ "rotation_urls": {
+  "south": null,
+  "west": null,
+  "east": null,
+  "north": null,
+  "south-east": null,
+  "south-west": null,
+  "north-east": null,
+  "north-west": null
+ },
+ "storage_urls": {
+  "frame_0": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_0.png",
+  "frame_1": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_1.png",
+  "frame_2": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_2.png",
+  "frame_3": "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_3.png"
+ },
+ "frame_urls": [
+  "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_0.png",
+  "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_1.png",
+  "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_2.png",
+  "https://backblaze.pixellab.ai/file/pixellab-characters/objects/4c4c86f2-0842-46a9-8ae6-6c7d5393130d/013f98e0-da71-45cf-827f-4f652c3faa7b/rotations/frame_3.png"
+ ],
+ "style_settings": {
+  "object_view": "sidescroller",
+  "no_background": true,
+  "target_palette": {
+   "name": "tiger",
+   "colors": [
+    "#f1dccb",
+    "#ffe6b3",
+    "#f2ce80",
+    "#e9c26c",
+    "#d9862f",
+    "#a25a33",
+    "#6b3b21",
+    "#1e130f",
+    "#0f1222",
+    "#872814",
+    "#c3502b"
+   ]
+  },
+  "generation_mode": "pro",
+  "style_image_count": 0
+ },
+ "tags": [],
+ "status": "review",
+ "expansion_review": null,
+ "group_id": "bcffff86-f5fd-4ff7-854a-9365e602f10d",
+ "progress_percent": 41,
+ "eta_seconds": 105,
+ "animations": []
+}
