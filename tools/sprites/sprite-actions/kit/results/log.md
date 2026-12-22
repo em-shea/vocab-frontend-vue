@@ -28,3 +28,4 @@
 | 2026-12-22 | escort-official-2 | 1 | create-character-v3 from scratch 64 | 2.0 |
 | 2026-12-22 | escort-banner | 1 | create-character-v3 from scratch 64 | 2.0 |
 | 2026-12-22 | escort-official-1 | 1 | create-character-v3 from scratch 64 | 2.0 |
+| 2026-12-22 | escort-official-1 | 2 | create-image-bitforge 64, Hong style | 1.0 |
