@@ -23,3 +23,8 @@
 | 2026-12-22 | tiger-b | - | create-image-pixflux 48x32 | 1.0 |
 | 2026-12-22 | guard | - | create-image-pixflux 64x64 | 1.0 |
 | 2026-12-22 | tiger-a | - | create-image-pixflux 64x48 | 1.0 |
+| 2026-12-22 | escort-official-3 | 1 | create-character-v3 from scratch 64 | 2.0 |
+| 2026-12-22 | escort-parasol | 1 | create-character-v3 from scratch 64 | 2.0 |
+| 2026-12-22 | escort-official-2 | 1 | create-character-v3 from scratch 64 | 2.0 |
+| 2026-12-22 | escort-banner | 1 | create-character-v3 from scratch 64 | 2.0 |
+| 2026-12-22 | escort-official-1 | 1 | create-character-v3 from scratch 64 | 2.0 |
