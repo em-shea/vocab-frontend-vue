@@ -18,3 +18,8 @@
 | 2026-12-22 | lin-chong-walk | try 2 | animate-pixminimax 8 frames | 1.0 |
 | 2026-12-22 | lin-chong-walk | try 1 | animate-pixminimax 8 frames | 1.0 |
 | 2026-12-22 | tiger | try 2 | create-1-direction-object 96 | 10.0 |
+| 2026-12-22 | banner | - | create-image-pixflux 64x64 | 1.0 |
+| 2026-12-22 | attendant | - | create-image-pixflux 64x64 | 1.0 |
+| 2026-12-22 | tiger-b | - | create-image-pixflux 48x32 | 1.0 |
+| 2026-12-22 | guard | - | create-image-pixflux 64x64 | 1.0 |
+| 2026-12-22 | tiger-a | - | create-image-pixflux 64x48 | 1.0 |
