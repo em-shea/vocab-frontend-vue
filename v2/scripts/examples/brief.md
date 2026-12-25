@@ -24,6 +24,7 @@ You are writing example sentences for learners of Mandarin Chinese on Haohaotian
 3. **Level-appropriate:** apart from the headword, use only words a learner at that HSK level knows: words from that level and below (for HSK 1, HSK 1–2). `hsk-words-by-level.json` lists them. Avoid names, idioms and rare characters.
 4. **Length** (Chinese characters, not counting punctuation): HSK 1–2 at most 12, HSK 3–4 at most 18, HSK 5–6 at most 26. At least 4.
 5. **Natural, everyday, varied:** different sentence patterns across the three (statement, question, negative…), real situations (home, school, work, travel, food). No politics, religion, violence, alcohol-heavy or adult topics. No famous people.
+   Picture the scene: a real person would say this, and a learner would be happy to learn it. No cruelty to animals, children or family (even "don't hit the puppy"), no remarks about someone's looks, no empty statements ("The ocean is very big"). American English, words as well as spelling.
 6. **Full-width punctuation**, ending in 。！or ？
 7. **Pinyin:** standard Hanyu Pinyin with tone marks, words joined as in a dictionary (`bāngzhù`, `péngyou`), first letter capitalised, same punctuation as the Chinese (ASCII `. ! ? ,`). Write the tones a dictionary gives (no tone-sandhi changes, except 一 and 不 may be written as spoken or as citation: either is accepted).
 8. **English:** a natural translation, not word-for-word.

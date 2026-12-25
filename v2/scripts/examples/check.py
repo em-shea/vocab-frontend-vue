@@ -62,7 +62,7 @@ def problems_for(entry):
         tag = f'{word} #{i}'
         if not zh or not py or not en:
             out.append(f'{tag}: missing zh, pinyin or en'); continue
-        if word not in zh:
+        if word.strip('…') not in zh:  # "…分之…" is a pattern: 三分之一
             out.append(f'{tag}: headword not in sentence')
         n = len(HAN.findall(zh))
         if n < 4 or n > MAX_LEN[level]:
