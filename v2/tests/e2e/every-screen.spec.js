@@ -42,6 +42,7 @@ const SCREENS = [
   { name: 'profile with heroes', path: '/profile', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], days: 2 }) } },
   { name: 'inbox', path: '/inbox', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) } },
   { name: 'new hero', path: '/new-hero/2', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) } },
+  { name: 'water margin', path: '/water-margin' },
   { name: 'heroes', path: '/heroes', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'] }) } },
   { name: 'handwriting practice', path: '/write', before: async (page) => (await import('./support/backend')).signedIn(page) }
 ]
@@ -61,7 +62,7 @@ for (const screen of SCREENS) {
       // vue-i18n renders the key itself when a translation is missing. Keys are
       // camelCase with no spaces; real copy in either language is not.
       const text = await page.locator('body').innerText()
-      expect(text.match(/\b(signIn|verify|review|quiz|profile|lists|unsub|subscribed|sentences|write|inbox|hero|heroes|newHero|credits|public|leaderboard|badge|nav|quest|story|faq)[A-Z]\w+\b/g) ?? []).toEqual([])
+      expect(text.match(/\b(signIn|verify|review|quiz|profile|lists|unsub|subscribed|sentences|write|inbox|hero|heroes|newHero|wm|credits|public|leaderboard|badge|nav|quest|story|faq)[A-Z]\w+\b/g) ?? []).toEqual([])
 
       expect(await overflowsSideways(page), 'page scrolls sideways').toBe(false)
       expect(problems).toEqual([])

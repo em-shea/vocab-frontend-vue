@@ -53,7 +53,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   <PageShell width="wide" back>
     <header class="heroes__head">
       <h1 class="heroes__title">{{ t('heroesTitle') }}</h1>
-      <p class="heroes__intro">{{ t('heroesIntro') }}</p>
+      <p class="heroes__intro">{{ t('heroesIntro') }} <RouterLink :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink></p>
     </header>
     <LoadingState v-if="heroes.status === 'idle' || heroes.status === 'loading'" :label="t('heroesLoading')" />
     <div v-else-if="heroes.status === 'error'" class="heroes__state" role="alert">
