@@ -32,9 +32,9 @@ describe('cnDefinitionFrom', () => {
 
 describe('the definition files', () => {
   it('cover every HSK word, in both character sets, with the same keys', () => {
-    // 5,003 HSK entries, less 尽量 listed twice with the same reading, plus six
+    // 5,003 HSK entries, less 尽量 listed twice with the same reading, plus 51
     // keys for corrected entries' old pinyin/English (scripts/word-fixes.json).
-    expect(Object.keys(simplified).length).toBe(5008)
+    expect(Object.keys(simplified).length).toBe(5053)
     expect(Object.keys(traditional)).toEqual(Object.keys(simplified))
   })
 
@@ -44,5 +44,8 @@ describe('the definition files', () => {
     expect(cnDefinitionFrom(simplified, { simplified: '扛', pinyin: 'gāng', definition: 'to raise aloft with both hands' })).toBe(kang)
     expect(cnDefinitionFrom(simplified, { simplified: '尽量', pinyin: 'jìn liàng', definition: 'to the full' }))
       .toBe(cnDefinitionFrom(simplified, { simplified: '尽量', pinyin: 'jǐn liàng', definition: 'as much as possible; to the greatest extent' }))
+    const yun = '用熨斗烫平衣物'
+    expect(cnDefinitionFrom(simplified, { simplified: '熨', pinyin: 'yù', definition: 'reconciled; smooth' })).toBe(yun)
+    expect(cnDefinitionFrom(simplified, { simplified: '熨', pinyin: 'yùn', definition: 'to iron; to press (clothes)' })).toBe(yun)
   })
 })
