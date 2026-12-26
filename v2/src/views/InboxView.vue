@@ -5,14 +5,15 @@ import { useRoute, useRouter } from 'vue-router'
 import PageShell from '../components/PageShell.vue'
 import LoadingState from '../components/LoadingState.vue'
 import AppButton from '../components/AppButton.vue'
-import HeroSprite from '../components/heroes/HeroSprite.vue'
+import wavesPrint from '../assets/prints/patterns/waves.jpg'
 import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
 import { arrivals } from '../lib/heroes'
 
 // The inbox (Emily, 2026-12-26): a new hero waits here to be revealed. Only
-// heroes for now; badges and announcements could come later.
+// heroes for now; badges and announcements could come later. One still to open
+// is a red box like the notifications prompt, giving nothing away.
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
@@ -41,11 +42,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
     <ul v-else class="inbox__list">
       <li v-for="m in messages" :key="m.id">
         <RouterLink v-if="!m.opened" class="msg msg--new" :to="{ name: 'new-hero', params: { n: m.n } }">
-          <!-- The silhouette stands on the side away from the face in the print. -->
-          <span class="msg__art" :class="{ 'msg__art--right': m.hero.teaserSide === 'right' }" aria-hidden="true">
-            <img :src="m.hero.teaser" alt="">
-            <HeroSprite :hero="m.hero" :scale="3" silhouette />
-          </span>
+          <span class="msg__print" :style="{ backgroundImage: `url(${wavesPrint})` }" aria-hidden="true" />
           <span class="msg__text">
             <span class="msg__title">{{ t('inboxNewHero') }}</span>
             <span>{{ t('inboxNewHeroBody') }}</span>
@@ -75,14 +72,29 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   text-decoration: none;
   border: var(--bw-rule) solid var(--c-ink);
 }
-.msg--new { padding: 0 0 var(--s-4); background-color: var(--c-panel); border-width: var(--bw-heavy); box-shadow: var(--shadow-hard); }
-.msg--new .msg__text { padding-left: var(--s-4); }
-.msg--new .msg__when { padding-right: var(--s-4); }
-.msg__art { position: relative; grid-column: 1 / -1; display: flex; justify-content: flex-start; align-items: flex-end; height: 11rem; overflow: hidden; border-bottom: var(--bw-heavy) solid var(--c-ink); }
-.msg__art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; }
-.msg__art--right { justify-content: flex-end; }
-.msg__art .hs { position: relative; }
+.msg--new {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: var(--s-6);
+  color: var(--c-on-red);
+  /* Same red box as the notifications prompt (PushPrompt.vue). */
+  background-color: var(--c-red-solid);
+  border-width: var(--bw-heavy);
+  box-shadow: var(--shadow-hard);
+}
+.msg__print {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-repeat: repeat;
+  background-size: 9rem auto;
+  filter: grayscale(1) contrast(1.2);
+  mix-blend-mode: multiply;
+  opacity: 0.18;
+}
 .msg__text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-.msg__title { font-size: var(--t-lead); font-weight: var(--w-bold, 700); color: var(--c-ink); }
+.msg__title { font-family: var(--f-display); font-size: var(--t-lg); font-weight: var(--w-heavy); line-height: var(--lh-tight); }
 .msg__when { font-size: var(--t-base); color: var(--c-muted); white-space: nowrap; }
+.msg--new .msg__when { color: inherit; }
 </style>
