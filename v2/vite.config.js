@@ -20,14 +20,14 @@ import { VitePWA } from 'vite-plugin-pwa'
 // New versions install in the background, take over at once and reload the
 // page (registerType 'autoUpdate', see src/lib/appUpdate.js). Deploys must serve sw.js and index.html
 // uncached so browsers notice them (see deploy notes in the project status).
-const pwa = (iconDir) => VitePWA({
+const pwa = (iconDir, stagingName) => VitePWA({
   registerType: 'autoUpdate',
   // Registered from src/lib/appUpdate.js, which also reloads the page onto a
   // new version and checks for one whenever the app returns to the screen.
   injectRegister: false,
   manifest: {
-    name: 'Haohaotiantian',
-    short_name: 'HHTT',
+    name: stagingName || 'Haohaotiantian',
+    short_name: stagingName || 'HHTT',
     description: 'A Chinese vocabulary word a day, with quizzes and practice sentences.',
     lang: 'en',
     start_url: '/',
@@ -83,23 +83,31 @@ const pwa = (iconDir) => VitePWA({
   devOptions: { enabled: false }
 })
 
-// Staging builds use a navy icon set (public/icons/staging, made by
+// Staging builds are called "HHTT Staging" and use a pale red icon set
+// (Emily, 2026-12-26; public/icons/staging-pale, made by
 // scripts/build-icons.mjs) so a staging install is easy to tell apart from
 // the red production one on a phone. Production and local dev keep the red
 // set. iOS caches Home Screen icons: remove and re-add the app to see a change.
-const iconDirFor = (mode) => (mode === 'staging' ? '/icons/staging' : '/icons')
+const iconDirFor = (mode) => (mode === 'staging' ? '/icons/staging-pale' : '/icons')
+const stagingNameFor = (mode) => (mode === 'staging' ? 'HHTT Staging' : '')
 
 // index.html links the red favicon and apple-touch-icon, and public/push-sw.js
 // names the red icon for daily-word notifications; point them at the stage's
 // set. push-sw.js is copied from public/ untouched, so it is rewritten in the
 // output, before the service worker is generated (order 'pre'), so its
 // precache revision matches what is served.
-const stageIcons = (iconDir) => {
+const stageIcons = (iconDir, stagingName) => {
   let outDir
   return {
     name: 'stage-icons',
     configResolved: (config) => { outDir = resolve(config.root, config.build.outDir) },
-    transformIndexHtml: (html) => html.replaceAll('href="/icons/', `href="${iconDir}/`),
+    transformIndexHtml: (html) => {
+      const out = html.replaceAll('href="/icons/', `href="${iconDir}/`)
+      // The tab title, and the name iOS suggests for the Home Screen.
+      return stagingName
+        ? out.replace('<title>Haohaotiantian</title>', `<title>${stagingName}</title>\n    <meta name="apple-mobile-web-app-title" content="${stagingName}" />`)
+        : out
+    },
     closeBundle: {
       order: 'pre',
       handler() {
@@ -115,7 +123,7 @@ const stageIcons = (iconDir) => {
 }
 
 export default defineConfig(({ mode }) => ({
-  plugins: [vue(), pwa(iconDirFor(mode)), stageIcons(iconDirFor(mode))],
+  plugins: [vue(), pwa(iconDirFor(mode), stagingNameFor(mode)), stageIcons(iconDirFor(mode), stagingNameFor(mode))],
   // amazon-cognito-identity-js pulls in the `buffer` package, which expects
   // Node's `global`. Webpack shimmed that automatically, so the Vue 2 app never
   // needed this; Vite does not, and without it the SDK throws

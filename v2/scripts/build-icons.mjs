@@ -2,7 +2,7 @@
 // Uses the installed Chrome via Playwright.
 //
 // Draws them from the nav's 好 mark: white brush 好 on vermilion (production),
-// and the same mark on navy in public/icons/staging, so a staging install is
+// and the same mark on pale red in public/icons/staging-pale, so a staging install is
 // easy to tell apart on a phone. vite.config.js picks the set by build mode.
 import { chromium } from '@playwright/test'
 import { fileURLToPath } from 'node:url'
@@ -29,7 +29,8 @@ const icons = [
 ]
 const sets = [
   ['', '#C93F1F'],
-  ['/staging', '#1F3A5F']
+  // Changing these colors? Rename the folder too: browsers keep icons for a year.
+  ['/staging-pale', '#E8907C']
 ]
 const browser = await chromium.launch({ channel: 'chrome' })
 const page = await browser.newPage()
