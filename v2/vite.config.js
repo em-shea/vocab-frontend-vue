@@ -51,6 +51,10 @@ const pwa = (iconDir, stagingName) => VitePWA({
     // Daily word notifications (public/push-sw.js).
     importScripts: ['/push-sw.js'],
     cleanupOutdatedCaches: true,
+    // A new version takes over as soon as it has downloaded. The plugin only sets
+    // these itself when it injects its own registration, which is off above.
+    skipWaiting: true,
+    clientsClaim: true,
     runtimeCaching: [
       {
         urlPattern: ({ url, sameOrigin }) => sameOrigin && url.pathname.startsWith('/fonts/'),
