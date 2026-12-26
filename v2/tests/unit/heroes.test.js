@@ -14,16 +14,27 @@ describe('the hero cards', () => {
     expect(heroIds).toHaveLength(18)
     for (const id of heroIds) {
       const h = heroById(id)
-      for (const v of [h.sprite, h.battle, h.print, h.teaser, h.story.en, h.story.cn, h.quote.cn, h.quote.en]) expect(v, id).toBeTruthy()
+      for (const v of [h.sprite, h.battle, h.print, h.teaser, h.story.en, h.story.cn]) expect(v, id).toBeTruthy()
+      // A quote is optional (Emily, 2026-12-26), but never half there.
+      if (h.quote) for (const k of ['cn', 'pinyin', 'en', 'sourceEn', 'sourceCn']) expect(h.quote[k], `${id} ${k}`).toBeTruthy()
       expect(existsSync(`src/assets/prints/heroes/teasers/${id}.jpg`)).toBe(true)
     }
   })
   it('has one pinyin syllable per character in every fact and quote', () => {
     for (const id of heroIds) {
       const h = heroById(id)
-      for (const part of [h.star, h.weapon, h.background, h.quote]) {
+      for (const part of [h.star, h.weapon, h.background, h.quote].filter(Boolean)) {
         expect(part.pinyin.replaceAll('/', ' ').trim().split(/\s+/).length, `${id} ${part.cn}`).toBe(part.cn.match(/[\u4e00-\u9fff]/g).length)
       }
+    }
+  })
+})
+
+describe('the stories', () => {
+  it('name no other hero', () => {
+    for (const id of heroIds) for (const other of heroIds.filter((o) => o !== id)) {
+      expect(heroById(id).story.cn, id).not.toContain(heroById(other).name)
+      expect(heroById(id).story.en, id).not.toContain(heroById(other).nameEn)
     }
   })
 })
