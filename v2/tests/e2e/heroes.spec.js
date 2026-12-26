@@ -80,3 +80,22 @@ test('Getting started promises the first hero', async ({ page }) => {
   await expect(page.getByText('Finish all three to meet your first hero.')).toBeVisible()
   await expect(page.getByText(/or practice on 4 more days/)).toBeVisible()
 })
+
+test('the collection leads to the Water Margin story and back', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes')
+  await page.getByRole('link', { name: 'Read about the story' }).click()
+  await expect(page.getByRole('heading', { name: 'The story of Water Margin' })).toBeVisible()
+  await page.getByRole('link', { name: 'Your heroes' }).click()
+  await expect(page).toHaveURL(/\/heroes/)
+})
+
+test('the Water Margin story opens signed out, with no hero talk while heroes are off', async ({ browser, baseURL }) => {
+  const context = await browser.newContext({ baseURL })
+  const page = await context.newPage()
+  await mockBackend(page, {})
+  await page.goto('/water-margin')
+  await expect(page.getByRole('heading', { name: 'The sealed hall' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Meet them yourself' })).toHaveCount(0)
+  await context.close()
+})
