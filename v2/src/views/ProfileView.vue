@@ -15,6 +15,8 @@ import ProfileWords from '../components/profile/ProfileWords.vue'
 import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import PushPrompt from '../components/profile/PushPrompt.vue'
+import HeroProgress from '../components/heroes/HeroProgress.vue'
+import { useHeroesStore } from '../stores/heroes'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
 import { firstSteps } from '../lib/firstSteps'
@@ -45,6 +47,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const prefs = usePreferencesStore()
 const lists = useVocabListsStore()
+const heroes = useHeroesStore()
 
 const user = ref(null)
 const status = ref('loading') // loading | ready | error
@@ -101,6 +104,8 @@ onMounted(async () => {
   }
   lists.load()
   loadProgress()
+  // A new day or practice on another device may have moved the bar.
+  heroes.load()
   await Promise.all([load(), loadQuizzes()])
   scrollToHash()
 })
@@ -181,6 +186,7 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
+          <HeroProgress collection />
           <InstallPrompt :ready="finishedSomething" />
           <PushPrompt />
         </div>

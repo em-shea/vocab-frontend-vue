@@ -4,6 +4,7 @@ import { useRoute } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
 import LanguageMenu from './LanguageMenu.vue'
+import InboxLink from './heroes/InboxLink.vue'
 import { useAuthStore } from '../stores/auth'
 
 // The site's header, fixed to the top of the screen (Emily, 2026-11-23).
@@ -40,6 +41,7 @@ const route = useRoute()
     </nav>
 
     <div class="nav__prefs">
+      <InboxLink />
       <LanguageMenu />
     </div>
     </div>
@@ -119,7 +121,7 @@ const route = useRoute()
   color: var(--c-ink);
 }
 
-.nav__prefs { display: flex; align-items: center; }
+.nav__prefs { display: flex; align-items: center; gap: var(--s-2); }
 
 @media (max-width: 719px) {
   .nav { padding-top: var(--s-3); padding-bottom: var(--s-3); }

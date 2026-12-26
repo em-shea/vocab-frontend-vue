@@ -64,11 +64,21 @@ export const routes = [
     name: 'styleguide',
     component: () => import('../views/StyleguideView.vue')
   },
+  // --- heroes (Emily, 2026-12-26): signed in only ---
+  { path: '/inbox', name: 'inbox', component: () => import('../views/InboxView.vue') },
+  { path: '/new-hero/:n', name: 'new-hero', component: () => import('../views/NewHeroView.vue') },
+  { path: '/heroes', name: 'heroes', component: () => import('../views/HeroesView.vue') },
   {
     // Internal preview of the collectible hero card in its three layouts.
     path: '/hero-card',
     name: 'hero-card',
     component: () => import('../views/HeroCardLabView.vue')
+  },
+  {
+    // Internal preview of the new-hero reveal on the full-art card.
+    path: '/hero-reveal',
+    name: 'hero-reveal',
+    component: () => import('../views/HeroRevealLabView.vue')
   },
   // --- lists, unsubscribe, subscribed ---
   {

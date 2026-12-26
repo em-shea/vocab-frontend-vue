@@ -3,6 +3,8 @@ import LoadingState from '../components/LoadingState.vue'
 import { useListLabel } from '../lib/listLabel'
 import { ref, computed, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
+import HeroProgress from '../components/heroes/HeroProgress.vue'
+import { useHeroesStore } from '../stores/heroes'
 import { useI18n } from 'vue-i18n'
 
 import PageShell from '../components/PageShell.vue'
@@ -41,6 +43,8 @@ const router = useRouter()
 const lists = useVocabListsStore()
 const prefs = usePreferencesStore()
 const auth = useAuthStore()
+// Practice can bring a new hero, so the hero bar is refreshed after each save.
+const heroes = useHeroesStore()
 
 const HSK1 = '1ebcad3f-5dfd-6bfe-bda4-acde48001122'
 
@@ -124,6 +128,7 @@ async function submit () {
       answers: answers.value
     }))
     save.value = 'saved'
+    if (heroes.enabled) heroes.load()
   } catch {
     save.value = 'failed'
   }
@@ -282,6 +287,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
         @again="start"
         @retry-save="submit"
       />
+      <HeroProgress v-if="status === 'done' && save === 'saved'" collection />
     </div>
   </PageShell>
 </template>

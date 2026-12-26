@@ -69,7 +69,12 @@ function addTier (name, chars) {
   if (unique.length) tiers.push({ name, chars: unique.join('') })
 }
 
-addTier('ui', [...UI_CHARS, ...PUNCT].filter((c) => isHan(c) || PUNCT.includes(c)))
+// Hero cards (src/data/heroes.json): names and nicknames are set in brush script,
+// which carries the ui tier only; the rest of the card text gets its own chunk below.
+const HEROES = JSON.parse(readFileSync(join(HERE, '..', 'src', 'data', 'heroes.json'), 'utf8'))
+const HERO_NAMES = HEROES.map((h) => h.name + h.nickname).join('')
+
+addTier('ui', [...UI_CHARS, ...HERO_NAMES, ...PUNCT].filter((c) => isHan(c) || PUNCT.includes(c)))
 for (const level of [...byLevel.keys()].sort()) addTier(`hsk${level}`, [...byLevel.get(level)])
 
 // Chinese definitions shown in 中文 mode (src/data/cn-definitions.json, both
@@ -93,6 +98,8 @@ try {
 } catch (err) {
   if (err.code !== 'ENOENT') throw err
 }
+
+addTier('heroes', [...HEROES.map((h) => [h.star, h.weapon, h.background, h.story, h.quote].map((x) => x.cn).join('') + h.quote.sourceCn).join('')].filter(isHan))
 
 const total = tiers.reduce((n, t) => n + [...t.chars].length, 0)
 writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), tiers }, null, 2))

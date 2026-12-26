@@ -3,6 +3,8 @@ import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import HeroProgress from '../components/heroes/HeroProgress.vue'
+import { useHeroesStore } from '../stores/heroes'
 import { signInRoute } from '../lib/signInReturn'
 
 import PageShell from '../components/PageShell.vue'
@@ -34,6 +36,8 @@ import { useGuestWords } from '../lib/guestWords'
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
+// Practice can bring a new hero, so the hero bar is refreshed after each save.
+const heroes = useHeroesStore()
 const prefs = usePreferencesStore()
 
 const status = ref('loading') // loading | signed-out | error | ready
@@ -140,6 +144,7 @@ async function save (entry, text) {
     })
     sentenceWords.value = { ...sentenceWords.value, [id]: entry.word }
     saving[key] = 'saved'
+    if (heroes.enabled) heroes.load()
   } catch {
     saving[key] = 'failed'
   }
@@ -161,6 +166,8 @@ const dayLabel = (date) => {
 <template>
   <PageShell>
     <h1 ref="heading" class="sentences__title" tabindex="-1">{{ t('sentencesTitle') }}</h1>
+    <!-- Only once a hero is waiting. -->
+    <HeroProgress v-if="status === 'ready'" only-waiting />
     <ListPicker v-if="status === 'ready'" class="sentences__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />
