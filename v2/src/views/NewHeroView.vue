@@ -9,11 +9,13 @@ import HeroCard from '../components/HeroCard.vue'
 import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
-import { arrivals } from '../lib/heroes'
+import { arrivals, canReplay } from '../lib/heroes'
 
 // A new hero's reveal: the sealed doors, then the hero, then the card. The
 // address holds the hero's number in order of arrival, not the name. It counts
 // as opened once the reveal has finished, so leaving midway keeps it waiting.
+// ?replay=1 (staging only) plays it again for a hero already opened, and
+// changes nothing on the account.
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
@@ -21,6 +23,8 @@ const heroes = useHeroesStore()
 
 const shown = ref(null) // stays put once opened
 const revealed = ref(false)
+const plays = ref(0)
+const replay = computed(() => canReplay && Boolean(route.query.replay))
 const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened && h.id !== shown.value?.id))
 
 function pick () {
@@ -28,7 +32,7 @@ function pick () {
   const mine = arrivals(heroes.body).find((h) => h.n === Number(route.params.n))
   if (shown.value && shown.value.id === mine?.id) return
   if (!mine) return router.replace({ name: 'inbox' })
-  if (mine.opened) return router.replace({ name: 'heroes', query: { hero: mine.id } })
+  if (mine.opened && !replay.value) return router.replace({ name: 'heroes', query: { hero: mine.id } })
   revealed.value = false
   shown.value = mine
 }
@@ -42,7 +46,11 @@ watch(() => route.params.n, pick)
 function done () {
   if (revealed.value) return
   revealed.value = true
-  heroes.open(shown.value.id)
+  if (!replay.value) heroes.open(shown.value.id)
+}
+function again () {
+  revealed.value = false
+  plays.value++
 }
 const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.hero.name : shown.value.hero.nameEn) : ''))
 </script>
@@ -52,13 +60,14 @@ const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.
     <div v-if="shown" class="new">
       <h1 class="new__title" aria-live="polite">{{ revealed ? t('newHeroJoined', { name }) : t('inboxNewHero') }}</h1>
       <div class="new__card">
-        <HeroCard :key="shown.id" :hero="shown.hero" variant="full-art" reveal flippable
+        <HeroCard :key="`${shown.id}-${plays}`" :hero="shown.hero" variant="full-art" reveal flippable
           :reading="locale === 'cn' ? 'immersive' : 'guided'" @revealed="done" />
       </div>
       <!-- Held open while the reveal plays, so the page doesn't jump. -->
       <div class="new__go" :class="{ 'new__go--ready': revealed }" :inert="!revealed">
         <AppButton as="RouterLink" shape="sm" :variant="waiting.length ? 'quiet' : 'primary'" :to="{ name: 'heroes' }">{{ t('newHeroCollection') }}</AppButton>
         <AppButton v-if="waiting.length" as="RouterLink" shape="sm" variant="solid" :to="{ name: 'new-hero', params: { n: waiting[0].n } }">{{ t('newHeroNext') }}</AppButton>
+        <AppButton v-if="replay" shape="sm" variant="solid" @click="again">Replay again (staging)</AppButton>
         <RouterLink class="new__about" :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink>
       </div>
     </div>

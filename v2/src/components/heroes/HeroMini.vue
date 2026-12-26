@@ -4,7 +4,8 @@ import HeroSprite from './HeroSprite.vue'
 
 // A small card in the collection. Plain paper behind the hero, no print; the
 // print shows when the card is opened. Name only: a nickname here had no
-// translation beside it, so it waits for the full card (Emily, 2026-12-26).
+// translation beside it, so it waits for the full card. The hero stands still:
+// a whole page of idle loops is too much (Emily, 2026-12-26).
 defineProps({ hero: { type: Object, required: true } })
 defineEmits(['open'])
 const { t, locale } = useI18n()
@@ -19,7 +20,7 @@ const scale = window.matchMedia?.('(min-width: 720px)').matches ? 4 : 3
       <span v-if="locale !== 'cn'" class="mini__pinyin">{{ hero.pinyin }}</span>
       <span class="mini__rank">{{ hero.rank }}</span>
     </span>
-    <span class="mini__figure"><i class="mini__shade" /><HeroSprite :hero="hero" :scale="scale" /></span>
+    <span class="mini__figure"><i class="mini__shade" /><HeroSprite :hero="hero" :scale="scale" still /></span>
   </button>
 </template>
 
