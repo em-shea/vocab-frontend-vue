@@ -8,6 +8,7 @@ import BadgeSeal from '../BadgeSeal.vue'
 import AppButton from '../AppButton.vue'
 import { allBadges } from '../../lib/badges'
 import stepsPrint from '../../assets/prints/hero-story.jpg'
+import { useHeroesStore } from '../../stores/heroes'
 import { hideHere, modeHere } from '../../lib/firstSteps'
 
 // The getting-started checklist under the name card (rules in lib/firstSteps.js).
@@ -21,6 +22,9 @@ const props = defineProps({
 const earned = computed(() => allBadges(props.badges))
 const hasBadge = (step) => step.done && step.badge && earned.value.includes(step.badge)
 const { t } = useI18n()
+// Finishing the list brings the first hero (Emily, 2026-12-26).
+const heroes = useHeroesStore()
+const bringsHero = computed(() => heroes.enabled && Boolean(heroes.body?.next?.first))
 
 const hidden = ref(false)
 // The list while there is something to do; once all is done, the well-done
@@ -49,16 +53,17 @@ function hide () {
       <div v-if="earned.length" class="steps__badges">
         <BadgeSeal v-for="id in earned" :id="id" :key="id" />
       </div>
-      <p class="steps__text">{{ t('firstStepsDoneBody') }}</p>
+      <p class="steps__text">{{ heroes.unopened ? t('firstStepsDoneHero') : t('firstStepsDoneBody') }}</p>
       <!-- Links to their row on the leaderboard (Emily, 2026-11-30). -->
       <div class="steps__links">
+        <AppButton v-if="heroes.unopened" as="RouterLink" variant="primary" shape="sm" :to="{ name: 'inbox' }">{{ t('heroOpenInbox') }}</AppButton>
         <AppButton as="RouterLink" variant="primary" shape="sm" :to="{ name: 'leaderboard', hash: '#you' }">{{ t('firstStepsDoneLink') }}</AppButton>
       </div>
     </div>
     <div v-else class="steps">
       <img class="steps__print" :src="stepsPrint" alt="" aria-hidden="true">
       <!-- Tells people the steps earn badges (Emily, 2026-12-01). -->
-      <p class="steps__intro">{{ t('firstStepsIntro') }}</p>
+      <p class="steps__intro">{{ bringsHero ? t('firstStepsIntroHero') : t('firstStepsIntro') }}</p>
       <ol class="steps__list">
         <li v-for="step in steps" :key="step.id" class="steps__item" :class="{ 'steps__item--done': step.done }">
           <TaskBox :done="step.done" />

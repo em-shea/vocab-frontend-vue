@@ -3,6 +3,8 @@ import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import HeroProgress from '../components/heroes/HeroProgress.vue'
+import { useHeroesStore } from '../stores/heroes'
 import { signInRoute } from '../lib/signInReturn'
 
 import PageShell from '../components/PageShell.vue'
@@ -37,6 +39,8 @@ import { useGuestWords } from '../lib/guestWords'
 const { t } = useI18n()
 const route = useRoute()
 const router = useRouter()
+// Practice can bring a new hero, so the hero bar is refreshed after each save.
+const heroes = useHeroesStore()
 const prefs = usePreferencesStore()
 const listLabel = useListLabel()
 const definitionOf = useDefinition()
@@ -120,6 +124,7 @@ async function save (entry) {
   try {
     await api.saveWriting(writingPayload(entry, traditionalFor(entry.list_id) ? 'traditional' : 'simplified'))
     saved[key] = 'saved'
+    if (heroes.enabled) heroes.load()
   } catch {
     saved[key] = 'failed'
   }
@@ -188,6 +193,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 <template>
   <PageShell>
     <h1 class="write__title">{{ t('writeTitle') }}</h1>
+    <!-- Only once a hero is waiting. -->
+    <HeroProgress v-if="status === 'ready'" only-waiting />
     <ListPicker v-if="status === 'ready'" class="write__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />

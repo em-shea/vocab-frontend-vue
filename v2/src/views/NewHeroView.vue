@@ -1,0 +1,78 @@
+<script setup>
+import { computed, onMounted, ref, watch } from 'vue'
+import { useI18n } from 'vue-i18n'
+import { useRoute, useRouter } from 'vue-router'
+import PageShell from '../components/PageShell.vue'
+import LoadingState from '../components/LoadingState.vue'
+import AppButton from '../components/AppButton.vue'
+import HeroCard from '../components/HeroCard.vue'
+import { useHeroesStore } from '../stores/heroes'
+import { getSession } from '../api/session'
+import { signInRoute } from '../lib/signInReturn'
+import { arrivals } from '../lib/heroes'
+
+// A new hero's reveal: the sealed doors, then the hero, then the card. The
+// address holds the hero's number in order of arrival, not the name. It counts
+// as opened once the reveal has finished, so leaving midway keeps it waiting.
+const { t, locale } = useI18n()
+const route = useRoute()
+const router = useRouter()
+const heroes = useHeroesStore()
+
+const shown = ref(null) // stays put once opened
+const revealed = ref(false)
+const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened && h.id !== shown.value?.id))
+
+function pick () {
+  if (heroes.status !== 'ready') return
+  const mine = arrivals(heroes.body).find((h) => h.n === Number(route.params.n))
+  if (shown.value && shown.value.id === mine?.id) return
+  if (!mine) return router.replace({ name: 'inbox' })
+  if (mine.opened) return router.replace({ name: 'heroes', query: { hero: mine.id } })
+  revealed.value = false
+  shown.value = mine
+}
+onMounted(async () => {
+  if (!(await getSession())) return router.replace(signInRoute(route.fullPath))
+  await heroes.load()
+  pick()
+})
+watch(() => route.params.n, pick)
+
+function done () {
+  if (revealed.value) return
+  revealed.value = true
+  heroes.open(shown.value.id)
+}
+const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.hero.name : shown.value.hero.nameEn) : ''))
+</script>
+
+<template>
+  <PageShell back>
+    <div v-if="shown" class="new">
+      <h1 class="new__title" aria-live="polite">{{ revealed ? t('newHeroJoined', { name }) : t('inboxNewHero') }}</h1>
+      <div class="new__card">
+        <HeroCard :key="shown.id" :hero="shown.hero" variant="full-art" reveal flippable
+          :reading="locale === 'cn' ? 'immersive' : 'guided'" @revealed="done" />
+      </div>
+      <!-- Held open while the reveal plays, so the page doesn't jump. -->
+      <div class="new__go" :class="{ 'new__go--ready': revealed }" :inert="!revealed">
+        <AppButton as="RouterLink" shape="sm" :variant="waiting.length ? 'quiet' : 'primary'" :to="{ name: 'heroes' }">{{ t('newHeroCollection') }}</AppButton>
+        <AppButton v-if="waiting.length" as="RouterLink" shape="sm" variant="solid" :to="{ name: 'new-hero', params: { n: waiting[0].n } }">{{ t('newHeroNext') }}</AppButton>
+      </div>
+    </div>
+    <template v-else-if="heroes.status === 'error'">
+      <h1 class="new__title">{{ t('inboxTitle') }}</h1>
+      <p role="alert">{{ t('inboxError') }}</p>
+    </template>
+    <LoadingState v-else :label="t('inboxLoading')" />
+  </PageShell>
+</template>
+
+<style scoped>
+.new { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); }
+.new__title { font-size: var(--t-2xl); text-align: center; }
+.new__card { width: 100%; max-width: 320px; }
+.new__go { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4); visibility: hidden; opacity: 0; transition: opacity 300ms; }
+.new__go--ready { visibility: visible; opacity: 1; }
+</style>

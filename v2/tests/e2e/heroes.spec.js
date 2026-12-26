@@ -1,0 +1,82 @@
+import { test, expect } from '@playwright/test'
+import { mockBackend, signedIn, heroesBody, QUIZ_REVIEW } from './support/backend'
+
+// Earning and collecting heroes (Emily, 2026-12-26).
+test.beforeEach(async ({ page }) => { await signedIn(page) })
+// Reduced motion shows the whole card at once, so a reveal doesn't take ten seconds.
+const calm = (page) => page.emulateMedia({ reducedMotion: 'reduce' })
+
+test('nothing about heroes shows while they are off, or when they fail to load', async ({ page }) => {
+  for (const options of [{}, { heroesFail: true }]) {
+    await mockBackend(page, options)
+    await page.goto('/profile')
+    await expect(page.getByRole('heading', { name: /Today's words?/ })).toBeVisible()
+    await expect(page.getByRole('link', { name: /Inbox/ })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: 'Your next hero' })).toHaveCount(0)
+  }
+})
+
+test('the profile bar says how many practice days are left', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 3 }) })
+  await page.goto('/profile')
+  await expect(page.getByRole('img', { name: '3 of 4 practice days' })).toBeVisible()
+  await expect(page.getByText('1 more practice day', { exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Your heroes (1)' }).click()
+  await expect(page.getByRole('heading', { name: '1 hero has joined you' })).toBeVisible()
+})
+
+test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
+  await calm(page)
+  const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) })
+  await page.goto('/profile')
+  await expect(page.getByText('A new hero is waiting in your inbox.')).toBeVisible()
+  await page.getByRole('link', { name: 'Inbox, 1 new' }).click()
+  // The name stays secret until the reveal, in the page and in the address.
+  await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
+  await expect(page.locator('main')).not.toContainText('Du Qian')
+  await page.getByRole('link', { name: /A new hero is here/ }).click()
+  await expect(page).toHaveURL(/\/new-hero\/2/)
+  await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
+  await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
+  await expect(page.getByRole('link', { name: 'Inbox', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Go to your heroes' }).click()
+  await expect(page.getByRole('heading', { name: '2 heroes have joined you' })).toBeVisible()
+})
+
+test('leaving before the doors open keeps the hero waiting', async ({ page }) => {
+  const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
+  await page.goto('/new-hero/1')
+  await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
+  await page.goto('/heroes')
+  await expect(page.getByText('No one has joined you yet.')).toBeVisible()
+  expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes')).toEqual([])
+})
+
+test('opening the doors plays the reveal through to the card', async ({ page }) => {
+  const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
+  await page.goto('/new-hero/1')
+  await page.getByRole('button', { name: 'Reveal hero' }).click()
+  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 15000 })
+  expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(true)
+})
+
+test('a card opens from the collection, turns over, and Back closes it', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'] }) })
+  await page.goto('/heroes')
+  await page.getByRole('button', { name: "Open Lin Chong's card" }).click()
+  const card = page.getByRole('dialog', { name: 'Lin Chong' })
+  await expect(card).toBeVisible()
+  await card.getByRole('button', { name: 'Flip card' }).first().click()
+  await expect(card.getByText(/Gao Qiu's adopted son/)).toBeVisible()
+  await page.goBack()
+  await expect(card).toHaveCount(0)
+  await expect(page).toHaveURL(/\/heroes/)
+})
+
+test('Getting started promises the first hero', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody() })
+  await page.goto('/profile')
+  await expect(page.getByText('Finish all three to meet your first hero.')).toBeVisible()
+  await expect(page.getByText(/or practice on 4 more days/)).toBeVisible()
+})

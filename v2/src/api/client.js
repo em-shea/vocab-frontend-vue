@@ -61,6 +61,8 @@ export const api = {
   saveSentence: (payload) => noteActivity(client.post('/sentences', payload)),
   saveWriting: (payload) => noteActivity(client.post('/writing', payload)),
   progress: () => client.get('/progress'),
+  heroes: () => client.get('/heroes'),
+  openHero: (hero) => client.post('/heroes', { hero }),
   sendFeedback: (message, page) => client.post('/feedback', { message, page })
 }
 

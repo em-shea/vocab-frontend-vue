@@ -191,6 +191,20 @@ export function fakeToken (claims = {}) {
   return `${b64({ alg: 'none' })}.${b64({ sub: 'sub-123', email: EMAIL, iat: now, exp: now + 3600, ...claims })}.sig`
 }
 
+// GET /heroes with heroes on: `joined` ids, the last `unopened` of them still to open.
+export function heroesBody ({ joined = [], unopened = 0, days = 0 } = {}) {
+  return {
+    enabled: true,
+    heroes: joined.map((hero, i) => ({ hero, earned_on: `2026-12-${String(10 + i).padStart(2, '0')}`, opened: i < joined.length - unopened })),
+    unopened,
+    total: 18,
+    all_joined: joined.length >= 18,
+    next: { days, days_needed: 4, days_left: 4 - days, first: joined.length === 0 },
+    earned_today: false,
+    practiced_today: false
+  }
+}
+
 /**
  * Installs the stand-ins on a page. Returns a log of what the app asked for,
  * and knobs for making the backend misbehave.
@@ -220,6 +234,7 @@ export async function mockBackend (page, options = {}) {
     saveWritingFails: options.saveWritingFails ?? false,
     progressFails: options.progressFails ?? false,
     saveSentenceFails: options.saveSentenceFails ?? false,
+    heroes: options.heroes ?? null,
     cognito: [],   // X-Amz-Target action names, in order
     api: [],       // { method, path, headers, body }
     unexpected: [] // anything else that tried to leave the page
@@ -347,6 +362,16 @@ export async function mockBackend (page, options = {}) {
         proficient_rule: { min_quiz_answers: 2, min_quiz_accuracy: 0.8, sentence: true, stroke_order: true, quizzes_only_before: '2026-11-23' },
         streak: streakFixture()
       } })
+    }
+    // Heroes (vocab heroes_service.sync): off unless a test turns them on.
+    if (path === '/heroes') {
+      if (options.heroesFail) return json({ success: false, message: 'Failed to retrieve heroes.', data: null }, 502)
+      if (method === 'POST') {
+        const id = request.postDataJSON()?.hero
+        const mine = state.heroes?.heroes.find((h) => h.hero === id)
+        if (mine) { mine.opened = true; state.heroes.unopened = state.heroes.heroes.filter((h) => !h.opened).length }
+      }
+      return json({ success: true, message: 'Successfully retrieved heroes.', data: state.heroes ?? { enabled: false } })
     }
     if (method === 'POST' && path === '/writing') {
       if (state.saveWritingFails) return json({ success: false, message: 'Failed to save writing practice.', data: null }, 502)
