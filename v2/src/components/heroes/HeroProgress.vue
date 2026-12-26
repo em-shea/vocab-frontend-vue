@@ -13,7 +13,9 @@ const props = defineProps({
   // Only once a hero is waiting, for screens where practice was just saved.
   onlyWaiting: { type: Boolean, default: false },
   // The way to the collection, left out on the collection itself.
-  collection: { type: Boolean, default: false }
+  collection: { type: Boolean, default: false },
+  // 'h3' where the page puts its own heading above.
+  heading: { type: String, default: 'h2' }
 })
 const { t } = useI18n()
 const heroes = useHeroesStore()
@@ -47,12 +49,12 @@ const width = computed(() => `${seen.value ? (100 * next.value.filled) / next.va
 
 <template>
   <section v-if="show" class="next" aria-labelledby="next-hero-title">
-    <h2 id="next-hero-title" class="next__title" aria-live="polite">{{ title }}</h2>
+    <component :is="heading" id="next-hero-title" class="next__title" aria-live="polite">{{ title }}</component>
     <div v-if="!next.done || next.waiting" ref="bar" class="next__bar" role="img" :aria-label="t('heroNextBar', { n: next.filled, max: next.needed })">
       <span class="next__fill" :style="{ width }" />
     </div>
     <AppButton v-if="next.waiting" as="RouterLink" variant="solid" shape="sm" class="next__open" :to="{ name: 'inbox' }">{{ t('heroOpenInbox') }}</AppButton>
-    <RouterLink v-if="collection && joined" class="next__all" :to="{ name: 'heroes' }">{{ t('heroesLink', { n: joined }) }}</RouterLink>
+    <RouterLink v-if="collection && joined" class="next__all" :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
   </section>
 </template>
 

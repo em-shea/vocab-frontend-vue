@@ -24,7 +24,8 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   // The bar fills to three quarters once it is on screen.
   await page.locator('.next__bar').scrollIntoViewIfNeeded()
   await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(75)
-  await page.getByRole('link', { name: 'Your heroes (1)' }).click()
+  await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
+  await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
 })
 
