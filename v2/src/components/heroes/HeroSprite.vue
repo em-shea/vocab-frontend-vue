@@ -6,7 +6,9 @@ import { computed } from 'vue'
 const props = defineProps({
   hero: { type: Object, required: true },
   scale: { type: Number, default: 2 },
-  silhouette: { type: Boolean, default: false }
+  silhouette: { type: Boolean, default: false },
+  // Standing still, for screens with many heroes at once.
+  still: { type: Boolean, default: false }
 })
 const style = computed(() => ({
   '--k': props.scale,
@@ -19,7 +21,7 @@ const style = computed(() => ({
 </script>
 
 <template>
-  <span class="hs" :class="{ 'hs--dark': silhouette }" :style="style" aria-hidden="true" />
+  <span class="hs" :class="{ 'hs--dark': silhouette, 'hs--still': still }" :style="style" aria-hidden="true" />
 </template>
 
 <style scoped>
@@ -37,6 +39,7 @@ const style = computed(() => ({
 }
 /* A cream edge so the dark shape stands clear of a busy print. */
 .hs--dark { filter: brightness(0) drop-shadow(1.5px 0 0 #FAF5EA) drop-shadow(-1.5px 0 0 #FAF5EA) drop-shadow(0 -1.5px 0 #FAF5EA); }
+.hs--still { animation: none; }
 @keyframes hs-idle { to { background-position: calc(var(--n) * -64px * var(--k)) 100%; } }
 @media (prefers-reduced-motion: reduce) { .hs { animation: none; } }
 </style>

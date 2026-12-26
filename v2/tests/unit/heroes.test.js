@@ -1,4 +1,4 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { existsSync } from 'node:fs'
 import { heroIds, heroById, arrivals, nextHero } from '../../src/lib/heroes'
 
@@ -46,5 +46,14 @@ describe('the next-hero bar', () => {
   })
   it('counts on toward the next one while an earlier hero still waits', () => {
     expect(nextHero(body([['lin-chong', false]], { days: 2, days_left: 2 }))).toMatchObject({ filled: 2, waiting: true })
+  })
+})
+
+describe('replaying a reveal', () => {
+  it.each([['staging', true], ['production', false]])('in a %s build: %s', async (mode, expected) => {
+    vi.resetModules()
+    vi.stubEnv('MODE', mode)
+    expect((await import('../../src/lib/heroes')).canReplay).toBe(expected)
+    vi.unstubAllEnvs()
   })
 })

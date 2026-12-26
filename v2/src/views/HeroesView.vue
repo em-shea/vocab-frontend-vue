@@ -11,7 +11,7 @@ import HeroProgress from '../components/heroes/HeroProgress.vue'
 import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
-import { arrivals } from '../lib/heroes'
+import { arrivals, canReplay } from '../lib/heroes'
 
 // The collection: every hero who has joined and been revealed, newest first.
 // A card opens at full size over the page and turns over. The open card is in
@@ -53,7 +53,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   <PageShell width="wide" back>
     <header class="heroes__head">
       <h1 class="heroes__title">{{ t('heroesTitle') }}</h1>
-      <p class="heroes__intro">{{ t('heroesIntro') }} <RouterLink :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink></p>
+      <RouterLink class="heroes__story" :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink>
     </header>
     <LoadingState v-if="heroes.status === 'idle' || heroes.status === 'loading'" :label="t('heroesLoading')" />
     <div v-else-if="heroes.status === 'error'" class="heroes__state" role="alert">
@@ -77,6 +77,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
       <div v-if="current" class="big__body" tabindex="-1" autofocus>
         <HeroCard :key="current.id" :hero="current.hero" variant="full-art" flippable :reading="locale === 'cn' ? 'immersive' : 'guided'" />
         <AppButton shape="sm" variant="primary" @click="dialog.close()">{{ t('heroCardClose') }}</AppButton>
+        <AppButton v-if="canReplay" as="RouterLink" shape="sm" variant="quiet" class="big__replay" :to="{ name: 'new-hero', params: { n: current.n }, query: { replay: 1 } }">Replay reveal (staging)</AppButton>
       </div>
     </dialog>
   </PageShell>
@@ -85,7 +86,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 <style scoped>
 .heroes__head { display: flex; flex-direction: column; gap: var(--s-3); max-width: 40rem; }
 .heroes__title { font-size: var(--t-2xl); }
-.heroes__intro { font-size: var(--t-body-lg); }
+.heroes__story { align-self: flex-start; font-size: var(--t-body-lg); }
 .heroes__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 .heroes__next { max-width: 34rem; }
 .heroes__joined { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-4); }
@@ -97,4 +98,5 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 .big[open] { display: grid; place-items: center; }
 .big__body:focus { outline: none; }
 .big__body { display: flex; flex-direction: column; align-items: center; gap: var(--s-6); width: min(320px, calc(100vw - 2rem)); padding: var(--s-6) 0; }
+.big__body .big__replay { color: #1B2140; background-color: #FAF5EA; border-color: #1B2140; }
 </style>

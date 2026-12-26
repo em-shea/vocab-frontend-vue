@@ -84,7 +84,7 @@ test('Getting started promises the first hero', async ({ page }) => {
 test('the collection leads to the Water Margin story and back', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
   await page.goto('/heroes')
-  await page.getByRole('link', { name: 'Read about the story' }).click()
+  await page.getByRole('link', { name: 'Read the story of the Water Margin heroes' }).click()
   await expect(page.getByRole('heading', { name: 'The story of Water Margin' })).toBeVisible()
   await page.getByRole('link', { name: 'Your heroes' }).click()
   await expect(page).toHaveURL(/\/heroes/)
@@ -98,4 +98,26 @@ test('the Water Margin story opens signed out, with no hero talk while heroes ar
   await expect(page.getByRole('heading', { name: 'The sealed hall' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Meet them yourself' })).toHaveCount(0)
   await context.close()
+})
+
+test('heroes stand still in the collection and move on the open card', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'] }) })
+  await page.goto('/heroes')
+  const moving = (root) => root.evaluate((el) => el.getAnimations({ subtree: true }).length)
+  await expect(page.locator('.mini')).toHaveCount(2)
+  expect(await moving(page.locator('.heroes__grid'))).toBe(0)
+  await page.getByRole('button', { name: "Open Lin Chong's card" }).click()
+  await expect.poll(() => moving(page.getByRole('dialog', { name: 'Lin Chong' }))).toBeGreaterThan(0)
+})
+
+test('on staging a reveal can be replayed without touching the account', async ({ page }) => {
+  test.slow() // the reveal takes about ten seconds
+  const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes?hero=lin-chong')
+  await page.getByRole('link', { name: 'Replay reveal (staging)' }).click()
+  await page.getByRole('button', { name: 'Reveal hero' }).click()
+  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 20000 })
+  await page.getByRole('button', { name: 'Replay again (staging)' }).click()
+  await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
+  expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(false)
 })

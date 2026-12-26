@@ -29,6 +29,9 @@ const byId = Object.fromEntries(heroes.map(({ art, ...hero }) => [hero.id, {
   printCredit
 }]))
 
+/** Replaying a reveal is for testing: staging and local only, never the live site. */
+export const canReplay = import.meta.env.MODE !== 'production'
+
 export const heroIds = Object.keys(byId)
 /** The hero as HeroCard takes it, or null for one this build doesn't know yet. */
 export const heroById = (id) => byId[id] ?? null
