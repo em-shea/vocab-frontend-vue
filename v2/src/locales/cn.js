@@ -484,7 +484,7 @@ export default {
   "inboxError": "无法加载你的好汉，请稍后再试。",
   "inboxEmpty": "这里还没有消息。坚持练习，新的好汉会来这里报到。",
   "inboxNewHero": "有新好汉到来",
-  "inboxNewHeroBody": "打开看看是谁。",
+  "inboxNewHeroBody": "点击查看新好汉",
   "inboxJoined": "{name}已入伙",
   "newHeroJoined": "{name}入伙了",
   "newHeroCollection": "查看我的好汉",

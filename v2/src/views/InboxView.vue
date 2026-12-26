@@ -44,8 +44,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
         <RouterLink v-if="!m.opened" class="msg msg--new" :to="{ name: 'new-hero', params: { n: m.n } }">
           <span class="msg__print" :style="{ backgroundImage: `url(${wavesPrint})` }" aria-hidden="true" />
           <span class="msg__text">
-            <span class="msg__title">{{ t('inboxNewHero') }}</span>
-            <span>{{ t('inboxNewHeroBody') }}</span>
+            <span class="msg__title">{{ t('inboxNewHeroBody') }}</span>
           </span>
           <span class="msg__when">{{ day(m.earnedOn) }}</span>
         </RouterLink>
@@ -67,6 +66,8 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: baseline;
   gap: var(--s-4);
+  min-height: 3.75rem; /* every message the same height */
+  align-content: center;
   padding: var(--s-4);
   color: var(--c-body);
   text-decoration: none;
@@ -76,11 +77,9 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   position: relative;
   isolation: isolate;
   overflow: hidden;
-  padding: var(--s-6);
   color: var(--c-on-red);
   /* Same red box as the notifications prompt (PushPrompt.vue). */
   background-color: var(--c-red-solid);
-  border-width: var(--bw-heavy);
   box-shadow: var(--shadow-hard);
 }
 .msg__print {
@@ -94,7 +93,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   opacity: 0.18;
 }
 .msg__text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
-.msg__title { font-family: var(--f-display); font-size: var(--t-lg); font-weight: var(--w-heavy); line-height: var(--lh-tight); }
+.msg__title { font-weight: var(--w-bold, 700); }
 .msg__when { font-size: var(--t-base); color: var(--c-muted); white-space: nowrap; }
 .msg--new .msg__when { color: inherit; }
 </style>

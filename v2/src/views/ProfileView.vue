@@ -187,12 +187,14 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
+          <!-- Banners above the heroes on a phone, below them on a wide screen
+               (Emily, 2026-12-26). -->
+          <InstallPrompt class="profile__banner" :ready="finishedSomething" />
+          <PushPrompt class="profile__banner" />
           <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
             <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
             <HeroProgress collection heading="h3" />
           </section>
-          <InstallPrompt :ready="finishedSomething" />
-          <PushPrompt />
         </div>
         <!-- Getting started: under the streak on a phone, beside today's word on
              a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
@@ -236,6 +238,7 @@ function rawListName (id) {
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
 
 @media (min-width: 860px) {
+  .profile__banner { order: 1; }
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     /* Your lists beside today's words; Getting started tops that narrow column
