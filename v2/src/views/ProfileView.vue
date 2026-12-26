@@ -9,6 +9,7 @@ import { useI18n } from 'vue-i18n'
 
 import PageShell from '../components/PageShell.vue'
 import AppButton from '../components/AppButton.vue'
+import SectionHead from '../components/SectionHead.vue'
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
 import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
@@ -186,7 +187,10 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
-          <HeroProgress collection />
+          <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
+            <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
+            <HeroProgress collection heading="h3" />
+          </section>
           <InstallPrompt :ready="finishedSomething" />
           <PushPrompt />
         </div>
@@ -219,6 +223,7 @@ function rawListName (id) {
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
 .profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; margin-top: var(--s-4); }
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__lists { grid-area: lists; min-width: 0; align-self: start; }
