@@ -71,7 +71,7 @@ test('a card opens from the collection, turns over, and Back closes it', async (
   const card = page.getByRole('dialog', { name: 'Lin Chong' })
   await expect(card).toBeVisible()
   await card.getByRole('button', { name: 'Flip card' }).first().click()
-  await expect(card.getByText(/Gao Qiu's adopted son/)).toBeVisible()
+  await expect(card.getByText(/A corrupt official's son/)).toBeVisible()
   await page.goBack()
   await expect(card).toHaveCount(0)
   await expect(page).toHaveURL(/\/heroes/)
