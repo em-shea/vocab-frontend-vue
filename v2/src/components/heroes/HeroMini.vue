@@ -2,20 +2,18 @@
 import { useI18n } from 'vue-i18n'
 import HeroSprite from './HeroSprite.vue'
 
-// A small card in the collection. Textured paper behind the hero, no print; the
+// A small card in the collection. The banners' wave pattern behind the hero, no print; the
 // print shows when the card is opened. Name only: a nickname here had no
 // translation beside it, so it waits for the full card. The hero stands still:
 // a whole page of idle loops is too much (Emily, 2026-12-26).
-const props = defineProps({ hero: { type: Object, required: true } })
+defineProps({ hero: { type: Object, required: true } })
 defineEmits(['open'])
 const { t, locale } = useI18n()
 const scale = window.matchMedia?.('(min-width: 720px)').matches ? 4 : 3
-// The paper starts at a different place on each card, so no two look the same.
-const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) % 320}px`
 </script>
 
 <template>
-  <button type="button" class="mini" :class="hero.tier === '天罡' ? 'mini--heavenly' : 'mini--earthly'" :style="{ backgroundPosition: paperAt }"
+  <button type="button" class="mini" :class="hero.tier === '天罡' ? 'mini--heavenly' : 'mini--earthly'"
     :aria-label="t('heroesOpenCard', { name: locale === 'cn' ? hero.name : hero.nameEn })" @click="$emit('open')">
     <span class="mini__plate">
       <span class="mini__name brush" lang="zh-Hans">{{ hero.name }}</span>
@@ -40,10 +38,20 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
   text-align: left;
   color: var(--c-ink);
   /* Paper in dark mode too: the sprites are drawn for it, and navy ones vanish on navy. */
-  background: #EFE8D8 url('../../assets/prints/patterns/paper.jpg') 0 0 / 320px 320px;
+  background-color: #F6EEDC;
   border: 3px solid var(--tier);
   box-shadow: var(--shadow-hard);
   cursor: pointer;
+}
+/* The red banners' wave pattern, in cream (Emily, 2026-12-26). */
+.mini::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: url('../../assets/prints/patterns/waves.jpg') 0 0 / 9rem auto;
+  filter: grayscale(1) contrast(1.2) sepia(1) saturate(1.3);
+  mix-blend-mode: multiply;
+  opacity: 0.2;
 }
 .mini--earthly { --tier: #1B2140; }
 /* The plate goes dark in dark mode, so its number can't stay navy. */

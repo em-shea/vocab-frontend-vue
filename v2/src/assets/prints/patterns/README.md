@@ -1,9 +1,9 @@
 # Pattern bands
 
 `waves.jpg` is in use as the faint texture of the "Install the app" banner
-(`InstallPrompt.vue`, Emily 2026-12-11). `paper.jpg` is the paper on the small hero
-cards (`HeroMini.vue`, Emily 2026-12-26): not cut from a print, repeats both ways,
-shown at 320 px. The rest are unused.
+(`InstallPrompt.vue`, Emily 2026-12-11). It is also
+the pattern on the small hero cards, in cream (`HeroMini.vue`) and on new inbox
+messages (`InboxView.vue`), both Emily 2026-12-26. The rest are unused.
 
 Replaced on 2026-11-24 by `.activity-head` (the box title on a print under an orange-red wash).
 Kept in case they're wanted elsewhere.
