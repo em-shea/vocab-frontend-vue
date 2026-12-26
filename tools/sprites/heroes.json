@@ -21,6 +21,12 @@
    "pose": "standing facing the viewer, a sabre held point-down at each side",
    "motion": "she steps forward into a low lunge and cuts both sabres together in one wide horizontal sweep across in front of her, her torso and hips twisting with the cut and her robe swinging, then steps back, straightens up and lowers the sabres to her sides into her standing pose",
    "pick": "output/battle/hu-sanniang-pixminimax-2"
+  },
+  "variety": {
+   "idle": "Held low at sides",
+   "battle": "Sideways sweep",
+   "move": "both sabres cut in one wide sweep",
+   "status": "done"
   }
  },
  "lu-zhishen": {
@@ -50,6 +56,12 @@
    "pose": "standing facing the viewer, the staff planted upright beside him",
    "motion": "he bends his knees and twists his whole torso to heave the heavy iron staff up, swings it in a full overhead circle with his shoulders and hips turning to follow it and his robe swinging, steps forward and drops into a deep crouch as he slams its end into the ground with an impact that jolts his whole body, then rises, steps back and plants it upright beside him",
    "pick": "output/battle/lu-zhishen-pixminimax-1"
+  },
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Overhead chop",
+   "move": "staff whirled overhead, slammed into the ground",
+   "status": "done"
   }
  },
  "wu-song": {
@@ -83,7 +95,13 @@
   "_v1": "look v1 saved in output/saved/wu-song-v1 (29 Nov): dreadlock-like hair, no tiger print",
   "_v2": "look v2 saved in output/saved/wu-song-v2 (30 Nov): candidate 19 of wu-song-2, pale headband, tiger wrap",
   "_v3": "wu-song-3 (30 Nov): no headband, blue/red draped sash, tiger wrap; not picked",
-  "_v4": "look v4 (30 Nov): candidate 24 of wu-song-4, tiger slayer from the print, overhead club smash"
+  "_v4": "look v4 (30 Nov): candidate 24 of wu-song-4, tiger slayer from the print, overhead club smash",
+  "variety": {
+   "idle": "Held low at sides",
+   "battle": "Overhead chop",
+   "move": "cudgel heaved overhead and crashed down",
+   "status": "done"
+  }
  },
  "li-kui": {
   "name": "Li Kui",
@@ -108,6 +126,12 @@
    "pose": "standing facing the viewer, feet wide, an axe held low in each hand",
    "motion": "he drops into a low wide crouch, then lifts both axes high above his head with his whole body stretching up and his wild hair flying, and brings them crashing down together in front of him as he bends deep at the knees and waist, then pushes back up into his wide stance with the axes low",
    "pick": "output/battle/li-kui-pixminimax-2"
+  },
+  "variety": {
+   "idle": "Held low at sides",
+   "battle": "Overhead chop",
+   "move": "both axes raised and crashed down",
+   "status": "done"
   }
  },
  "_skin": "Skin follows each hero's print, face included; faces stay blank (no eyes or mouth). Decided 24 Nov.",
@@ -136,6 +160,12 @@
    "_note": "pixminimax-2: no-face prompt, picked. pixminimax-1 (shouting) and pixminimax-1-blank (mouth filled, beard merged) kept for hand edits.",
    "pick": "output/battle/lin-chong-pixminimax-2",
    "_streak": "4 Dec (Emily's comment): frame 4 (file 03) had a grey 8f836f streak trailing right of the flung hand; its 6 pixels cleared: (34,54) (35,55) (35,56) (36,57) (36,58) (37,59)."
+  },
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Show of strength",
+   "move": "spear raised high in a rallying cry",
+   "status": "done"
   }
  },
  "song-jiang": {
@@ -185,6 +215,12 @@
    "subject": "a short stocky leader, dark brown skin, black beard, black cap, slate-blue robe, long vermilion cloak, sword at hip, tall banner pole with a parchment banner",
    "pose": "standing still facing the viewer, one hand on the planted banner pole beside him, the other at his sword hilt",
    "motion": "he stands perfectly still and calm, breathing gently; only the long parchment banner cloth flutters softly in a light breeze, rippling a little at its edges and tassels, then settles back"
+  },
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Show of strength",
+   "move": "banner lifted and planted with a thump",
+   "status": "done"
   }
  },
  "wu-yong": {
@@ -214,6 +250,12 @@
    "_edit": "pixminimax-2 picked (2 Dec); a faint skin-shadow pixel under and right of each bare hand so it reads on the light tile (user: no hard outline). Originals in pre-edit/. -1 keeps its inpainted sleeve",
    "_v2": "pixminimax-2/-3 (2 Dec): regenerated with matching long gold-cuffed sleeves; -1 kept with its inpainted sleeve",
    "_collar": "4 Dec: Emily's comment: the skin pixels in the collar between beard and red trim removed, matching frames 6-7: (38,33) to 0f1222 in frames 1, 2, 3, 5, 8-11; (37,32) to 0f1222 in 5; (37,34) c4755b to trim 6d301b in 8-11. Then (Emily's comment) frames 5-10 as numbered on the review page (files 04-09) take rows 30-42, cols 29-36 from frame 11 (file 10), so the beard and collar hold steady."
+  },
+  "variety": {
+   "idle": "Held in front",
+   "battle": "Magic",
+   "move": "fan sweep that conjures a gust",
+   "status": "done"
   }
  },
  "yan-qing": {
@@ -239,6 +281,299 @@
   },
   "_v1": "yan-qing-1 #7 (1 Dec): bare-fisted boxer, made before the hero text; replaced by the crossbow redo",
   "_v2": "yan-qing-2 (1 Dec): white turban and robe from the novel's looks, crossbow; too pale, not picked",
-  "_v3": "yan-qing-3 (2 Dec): 25 with wild hair, blue tattoos and a crossbow; user kept the original boxer #7 with the punch move (3 Dec). description/pose above are the v3 crossbow recipe, not the kept sprite"
+  "_v3": "yan-qing-3 (2 Dec): 25 with wild hair, blue tattoos and a crossbow; user kept the original boxer #7 with the punch move (3 Dec). description/pose above are the v3 crossbow recipe, not the kept sprite",
+  "variety": {
+   "idle": "Fighting stance",
+   "battle": "Unarmed",
+   "move": "jab, cross and uppercut",
+   "status": "done"
+  }
+ },
+ "du-qian": {
+  "name": "Du Qian",
+  "set": "standard",
+  "palette": "print_palette.py input/du-qian.png --shared (print S2-46)",
+  "description": "very tall powerfully built man with a bushy black beard, a short black topknot and a bare hairy chest, a rust-brown robe with gold leaf patterns open over the chest, light blue cuffs, a long coral and black patterned skirt with a frayed hem, olive-gold boots, holding a long spear; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, leaning easily on the long spear planted beside him, the spear standing even taller than he is, weight on one leg, never turned away or in mid-air",
+  "_battle_pick": "long overhand spear strike from his full height (Emily, 10 Dec 2026)",
+  "sprite": "output/du-qian-1/du-qian-10.png",
+  "battle": {
+   "subject": "a very tall burly man with a bushy black beard and topknot, a rust-brown robe open over a bare chest, a long coral and black skirt, holding a very long spear",
+   "pose": "standing facing the viewer, leaning easily on the long spear planted beside him",
+   "motion": "he lifts the spear off the ground, steps out wide and bends his knees low, then swings the long spear round in one wide low sweep at knee height, his hips and shoulders turning with it and his robe and skirt flaring out, then straightens up and plants the spear beside him to lean on it again",
+   "_pick_option": "3: wide low sweep (Emily, 11 Dec)"
+  },
+  "_idle": "idle.py output/du-qian-1/du-qian-10.png --still output/idle/mask-du-qian-still.png --cut-rows 15 26 40 --name du-qian (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec)",
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Sideways sweep",
+   "move": "long spear swept low at knee height",
+   "status": "done"
+  }
+ },
+ "song-wan": {
+  "name": "Song Wan",
+  "set": "bulky",
+  "palette": "print_palette.py input/song-wan.png --shared --hues 262 30 84 (print: right figure of song-wan+kong-liang S2-73, cropped x170-482 y60-700)",
+  "description": "huge broad giant of a man with black hair and a full black beard, a long indigo blue robe with large pale blue peony and wave patterns, a vermilion collar and small red tassels, bare muscular forearms, dark navy boots, holding a heavy halberd with a long plain wooden shaft; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, temple-guardian stance with feet set wide, the halberd planted upright in one hand, the other fist on his hip, never turned away or in mid-air",
+  "_battle_pick": "heavy two-handed downward chop (Emily, 10 Dec 2026)",
+  "sprite": "output/song-wan-1/song-wan-13b.png",
+  "_13b": "song-wan-13 with the left arm's scattered f1dccb highlight pixels (20, x<=16, rows 19-30) set to skin cfae98 (Emily: white spots on his left arm and hand, 10 Dec)",
+  "battle": {
+   "subject": "a huge broad giant of a man with black hair and a full black beard, a long indigo blue robe with pale blue patterns and a vermilion collar, holding a heavy halberd with a long wooden shaft",
+   "pose": "a temple-guardian stance facing the viewer, feet wide, the halberd planted upright in one hand and the other fist on his hip",
+   "motion": "he flings both arms out wide like a temple guardian and stamps one foot hard, his whole body dropping into the stamp, then swings the halberd up and whirls it once in a full circle above his head, his robe swirling, and brings it down to plant it upright beside him again, fist back on his hip",
+   "_pick_option": "2: temple-guardian stamp and halberd whirl (Emily, 11 Dec)",
+   "_trail": "11 Dec: Emily wants his tan halberd trail cream. Frames 9, 10, 11 and 13 redrawn from orig-NN.png with the trail's cfae98 pixels (long thin same-colour runs, not his arms) set to f1dccb. Other heroes' trails stay as generated for now"
+  },
+  "_idle": "idle.py output/song-wan-1/song-wan-13b.png --still output/idle/mask-song-wan-still.png --cut-rows 15 27 42 --name song-wan (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec)",
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Show of strength",
+   "move": "temple-guardian stamp, halberd whirled overhead",
+   "status": "done"
+  }
+ },
+ "zhu-gui": {
+  "name": "Zhu Gui",
+  "set": "lean",
+  "palette": "print_palette.py input/zhu-gui.png --shared (print S2-27)",
+  "description": "wiry man with black hair in a small topknot with a red bead and a short black beard, shoulders, chest and arms covered in grey-blue dragon tattoos, a dark blue robe with orange flower patterns tied low at the waist, a long vermilion sash hanging down the front, bare legs, barefoot, holding a red painted bow, one long arrow tucked in his sash; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing relaxed and at ease, the bow held loosely at his side in one hand, the other arm hanging relaxed, never turned away or in mid-air",
+  "_battle_pick": "drawing the painted bow and loosing the whistling arrow skyward (Emily, 10 Dec 2026)",
+  "_v1": "zhu-gui-1 (10 Dec): Emily liked the look (#11) but shading his eyes was too specific for an idle; re-run standing at ease",
+  "sprite": "output/zhu-gui-2/zhu-gui-14b.png",
+  "_14b": "zhu-gui-2 #14 with its 17 scattered f1dccb highlight pixels set to skin cfae98 (Emily: white dots on his skin, 11 Dec); then 11 Dec: the coral d17861 outline on the lower torso set to skin cfae98, with two shadow pixels b0927f (a step darker than the skin, new colour) under each armpit",
+  "battle": {
+   "subject": "a wiry man with a black topknot and beard, grey-blue dragon tattoos on his chest and arms, a dark blue robe tied low with a vermilion sash, barefoot, holding a red bow",
+   "pose": "standing relaxed facing the viewer, the bow held low at his side, an arrow tucked in his sash",
+   "motion": "he pulls the arrow from his sash, nocks it and raises the bow, leaning back with his chest open and his knees bent as he draws the string to full draw aimed high at the sky, then looses the arrow upward with a streak behind it, the bow kicking in his hand, and lowers the bow back to his side, standing relaxed again",
+   "_pick_option": "1: whistling arrow skyward (Emily, 11 Dec)"
+  },
+  "_arrows": "11 Dec (Emily): a second arrow tucked beside the first, fanned steeper, on idle 14b and battle frames 0-16; output/zhu-gui-2/zhu_arrow.py (backups 14b-onearrow, battle orig-NN)",
+  "_idle": "idle.py output/zhu-gui-2/zhu-gui-14b.png --rigid output/idle/mask-zhu-gui-rigid.png --cut-rows 15 26 43 --seam-legs 514f55 --name zhu-gui (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec); --seam-legs keeps the grey leggings off his ankles on the dip (Emily, 11 Dec)",
+  "variety": {
+   "idle": "Held low at sides",
+   "battle": "Ranged shot",
+   "move": "whistling arrow loosed skyward",
+   "status": "done"
+  }
+ },
+ "ruan-xiaoer": {
+  "name": "Ruan Xiaoer",
+  "set": "standard",
+  "palette": "print_palette.py input/ruan-xiaoer.png --shared (print S2-53)",
+  "description": "eldest of three fisherman brothers, stocky and strong, pale peach skin, the face the same single flat colour as the hands, a broad square face and thick wild black hair hanging loose, a knee-length cross-collared vermilion orange cotton tunic of a Song dynasty fisherman, tied at the waist with a blue and white checked cloth sash, loose plain trousers bound at the calf, straw sandals, dark navy trousers, a long-handled iron hoe with two small fish hanging from it; costume details vary between versions; blank face in the same skin colour as the hands, no black outline",
+  "pose": "full body, facing the viewer, the hoe resting over one shoulder with the fish hanging from it, the other arm relaxed at his side, never turned away or in mid-air",
+  "_battle_pick": "swinging the hoe overhead (Emily, 10 Dec 2026)",
+  "_v1": "ruan-xiaoer-1 (10 Dec): none picked. Emily: too much going on, ditch the net; trousers looked like jeans and the jacket too modern (should reach the knees); face shouldn't be orange",
+  "sprite": "output/ruan-xiaoer-2/ruan-xiaoer-01.png",
+  "battle": {
+   "subject": "a stocky fisherman with wild black hair, a knee-length orange tunic with a checked sash, dark navy trousers, straw sandals, an iron hoe with two small fish hanging from it",
+   "pose": "standing facing the viewer, the hoe resting over one shoulder, the other arm relaxed at his side",
+   "motion": "he swings the hoe off his shoulder and lifts it high overhead in both hands, rising onto his toes, then brings it down in a big chop with his whole body bending forward and his knees bending, the fish swinging, then straightens up and lifts the hoe back onto his shoulder",
+   "_pick_option": "1: overhead hoe chop (Emily, 11 Dec)"
+  },
+  "_idle": "idle.py output/ruan-xiaoer-2/ruan-xiaoer-01.png --rigid output/idle/mask-ruan-xiaoer-rigid.png --name ruan-xiaoer (masks: output/idle/batch03_masks.py)",
+  "variety": {
+   "idle": "Over the shoulder",
+   "battle": "Overhead chop",
+   "move": "hoe lifted overhead and chopped down",
+   "status": "done"
+  }
+ },
+ "ruan-xiaowu": {
+  "name": "Ruan Xiaowu",
+  "set": "standard",
+  "palette": "print_palette.py input/ruan-xiaowu.png --shared --hues 35 230 300 (print S2-69; v1 also had hue 90, an olive that turned his skin green)",
+  "description": "middle of three fisherman brothers, stocky, pale peach skin, the face the same single flat colour as the hands, a broad square face and thick wild black hair, a knee-length cross-collared grey-blue patterned cotton tunic of a Song dynasty fisherman, tied at the waist with a blue and white checked cloth sash, loose plain trousers bound at the calf, straw sandals, the tunic hanging open at the chest to show a blue-green leopard tattoo, blue-green tattoos on his forearms, coral orange trousers, a small wicker fish creel at his hip, holding a short wooden oar; costume details vary between versions; blank face in the same skin colour as the hands, no black outline",
+  "pose": "full body, facing the viewer, standing relaxed and at ease, the short oar resting on one shoulder, the other arm hanging relaxed at his side, never turned away or in mid-air",
+  "_battle_pick": "swinging the oar like a club (Emily, 10 Dec 2026)",
+  "_v1": "ruan-xiaowu-1 (10 Dec): #5 closest. Emily: oar good; drop the singing hand, stand at ease; skin not green; outfit not of the era, wants a robe or tunic and tattoos",
+  "sprite": "output/ruan-xiaowu-2/ruan-xiaowu-11b.png",
+  "_11b": "ruan-xiaowu-2 #11 rebuilt by output/ruan-xiaowu-2/xiaowu_fix.py: flower painted out; one-colour peach face, hands and chest; oar shaft hidden behind the hair; basket with dark rim, smooth shiny middle and weave round the sides; silver fish tail hanging over the basket front (Emily's notes, 10-11 Dec); 11 Dec: skin set to Ruan Xiaoer's (f5c28d->cfae98, skin shadow d99d73->b0927f; basket and trousers untouched) and the fish tail darkened (4f4a59, 6e7f86, 8899a0)",
+  "battle": {
+   "subject": "a stocky fisherman with wild black hair, a knee-length grey-blue tunic open over a chest tattoo, a checked sash, a wicker basket at his hip, coral trousers, a short wooden oar",
+   "pose": "standing relaxed facing the viewer, the short oar resting on one shoulder",
+   "motion": "he swings the oar off his shoulder and sweeps it in a big sideways arc like a club, stepping into the swing with his hips and shoulders turning all the way round and his hair flying, then turns back and rests the oar on his shoulder again",
+   "_pick_option": "1: sideways oar swing (Emily, 11 Dec)",
+   "_fish": "11 Dec, at Emily's notes (a flopping fish tail like Ruan Xiaoqi's; too tall and kept moving; then hard to see, drape it over the front): a light silver V of a tail (a2b4ba, f1dccb, stem 6e7f86) hanging over the front of the basket, flicked up and out in frames 2, 3, 6, 7 and 11 while he swings, still otherwise; left out in 8-10, where the basket is behind him. Frames redrawn from orig-NN.png by output/ruan-xiaowu-2/xiaowu_fix.py, which also rebuilds the idle 11b with all its hand fixes",
+   "_skin": "11 Dec: f5c28d skin set to cfae98 in every frame, to match Ruan Xiaoer (xiaowu_fix.py)"
+  },
+  "_skin": "; battle skin shadows above the belt d99d73 -> b0927f too (Emily, 11 Dec)",
+  "_idle": "idle.py output/ruan-xiaowu-2/ruan-xiaowu-11b.png --rigid output/idle/mask-ruan-xiaowu-rigid.png --name ruan-xiaowu (masks: output/idle/batch03_masks.py)",
+  "variety": {
+   "idle": "Over the shoulder",
+   "battle": "Sideways sweep",
+   "move": "oar swung sideways like a club",
+   "status": "done"
+  }
+ },
+ "ruan-xiaoqi": {
+  "name": "Ruan Xiaoqi",
+  "set": "standard",
+  "palette": "print_palette.py input/ruan-xiaoqi.png --shared --hues 270 25 85 150 (print S2-40)",
+  "description": "youngest of three fisherman brothers, stocky, pale peach skin, the face the same single flat colour as the hands, a broad square face and thick wild black hair tied with a red cord, a knee-length cross-collared red cotton tunic with navy blue collar and cuffs of a Song dynasty fisherman, tied at the waist with a blue and white checked cloth sash, loose plain trousers bound at the calf, straw sandals, dark green trousers, a slender spear with a wicker fish basket hanging from one end, a fish tail sticking out of the basket; costume details vary between versions; blank face in the same skin colour as the hands, no black outline",
+  "pose": "full body, facing the viewer, the spear laid across his shoulders behind his neck with both arms hooked over it, the fish basket hanging from one end, a relaxed swagger, never turned away or in mid-air",
+  "_battle_pick": "quick two-handed spear thrust straight down, like spearing a fish (Emily, 10 Dec 2026)",
+  "_v1": "ruan-xiaoqi-1 (10 Dec): #22 pose good. Emily: face two-tone and wrong; vest and trousers not of the era; put a fish in the basket; re-run. Dropped the yellow beard, which split the face colour",
+  "sprite": "output/ruan-xiaoqi-2/ruan-xiaoqi-01b.png",
+  "_01b": "ruan-xiaoqi-2 #1, hand-fixed 11 Dec: coral ec936e line under the neck set to the skin shadow b78e4a (as in 2-18); near-white f1dccb ankle on his right (viewer's left) foot set to skin cfae98 so it doesn't vanish into the card",
+  "battle": {
+   "subject": "a stocky young fisherman with wild black hair tied with a red cord, a knee-length red tunic with a checked sash, dark green trousers, a slender spear with a wicker fish basket on one end",
+   "pose": "standing facing the viewer, the spear laid across his shoulders with both arms hooked over it, the fish basket hanging from one end",
+   "motion": "he flicks the spear up off his shoulders so the fish basket flies up into the air above him, grips the spear in both hands and stabs it forward in one quick thrust, his knees bending into the lunge, then reaches up and catches the falling basket on the end of the spear and swings the spear back across his shoulders",
+   "_pick_option": "Emily's own move (11 Dec note): throws up the basket with the spear, stabs, catches the basket before it falls, spear back on his shoulders",
+   "_specks": "11 Dec (Emily): stray 1-3 px specks on the left removed from frames 3, 9, 11, 13 (originals in orig-NN.png)"
+  },
+  "_skin": "11 Dec: already Ruan Xiaoer's cfae98; left as is",
+  "_idle": "idle.py output/ruan-xiaoqi-2/ruan-xiaoqi-01b.png --rigid output/idle/mask-ruan-xiaoqi-rigid.png --name ruan-xiaoqi (masks: output/idle/batch03_masks.py)",
+  "variety": {
+   "idle": "Over the shoulder",
+   "battle": "Thrust",
+   "move": "basket tossed up, spear stab, basket caught",
+   "status": "done"
+  }
+ },
+ "hong-xin": {
+  "name": "Marshal Hong Xin",
+  "set": "bulky",
+  "palette": "hand-built: shared ink and skin + Song court purples, cap black, jade and gold belt, ivory tablet, boot brown (no print has a purple robe; 11 Dec 2026)",
+  "description": "portly Song dynasty court official in a long purple round-collared robe reaching his black boots, a black cap with two very long thin horizontal wings sticking straight out to each side, a jade-green belt with gold plaques across his stomach, a short black moustache and pointed beard, holding a pale ivory court tablet upright in front of his chest with both hands, wide sleeves; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing with his chest puffed out and chin raised high, the ivory tablet held upright, impatient and self-important, never turned away or in mid-air",
+  "_note": "Prologue story character, not one of the 108. Court dress throughout, including the mountain climb (Emily, 11 Dec 2026).",
+  "sprite": "output/hong-xin-1/hong-xin-11.png",
+  "walk": {
+   "subject": "a portly Song dynasty court official in a long purple robe, black cap with long thin horizontal wings, jade-green belt, black boots, hands tucked in his wide sleeves",
+   "pose": "standing facing the viewer, hands tucked into his sleeves",
+   "motion": "a slow pompous walk cycle in place: he steps left foot then right foot, his boots lifting a little from under the robe hem, his belly and robe swaying side to side with each step, chin held high, cap wings bobbing slightly, staying on the same spot and facing the viewer throughout",
+   "pick": "output/battle/hong-xin-walk-v3-1 (Emily, 11 Dec: start with v3; pixminimax-1 also liked)"
+  }
+ },
+ "abbot": {
+  "name": "The Abbot",
+  "set": "lean",
+  "palette_file": "yan-qing",
+  "palette": "Yan Qing's palette (borrowed; card back would use only a crop of the print)",
+  "description": "elderly Daoist abbot, tall and thin, in a long slate-blue Daoist robe with wide hanging sleeves edged in dark blue, a cream outer cloak over his shoulders, a small gold crown pinned on a grey topknot, a long white beard to his chest, a white horsetail fly-whisk with a red-brown handle resting over one forearm, cloth shoes; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing upright, the whisk resting in the crook of his left arm, right palm raised outward in a gentle warning gesture, never turned away or in mid-air",
+  "_note": "Prologue story character (住持真人 of the Shangqing Palace, Longhu Mountain), not one of the 108.",
+  "sprite": "output/abbot-1/abbot-24.png",
+  "_block_pose": "output/abbot-1/abbot-16.png (Emily, 11 Dec: blocking Marshal Hong at the hall doors)"
+ },
+ "gongsun-sheng": {
+  "name": "Gongsun Sheng",
+  "variety": {
+   "idle": "Held in front",
+   "battle": "Magic",
+   "move": "sword pointed skyward, lightning strikes",
+   "status": "recommended"
+  },
+  "set": "standard",
+  "description": "Taoist priest with a thick black beard and moustache, black hair in a topknot under a small dark Taoist cap, a long pale yellow Taoist robe with wide sleeves over a red and gold under-robe, a teal and blue sash, holding a long straight sword; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing calm and upright, the long straight sword held upright before his face in one hand, a paper talisman pinched between two fingers of the other hand, both feet on the ground, never turned away or in mid-air",
+  "_pick": "pose 1: sword upright before his face, talisman in the other hand (Emily, 21 Dec)",
+  "palette": "print_palette.py input/gongsun-sheng.png --shared (print S2-26)",
+  "sprite": "output/gongsun-sheng-1/gongsun-sheng-11b.png",
+  "battle": {
+   "subject": "a Taoist priest with a thick black beard, a small dark Taoist cap, a long pale yellow robe with wide sleeves over a red under-robe, a teal sash, empty-handed except for a paper talisman",
+   "pose": "standing calm and upright facing the viewer, one hand raised beside his chest with two fingers pointing up in a Taoist spell gesture, a paper talisman pinched in the other raised hand",
+   "motion": "he opens his fingers and the paper talisman floats up out of his hand, drifting slowly just above his hand and fluttering side to side like a falling leaf, turning over several times as it rises a little, then it dissolves into glowing sparks just above his hand; he sweeps both arms up and his sleeves blow, then a jagged teal-green bolt of lightning strikes down onto the ground in front of him with a bright flash and crackling sparks along the ground, then his arms settle and a fresh talisman is back in his hand",
+   "_pick_option": "option 1 (Emily, 22 Dec): points the sword at the sky; lightning strikes in front of him",
+   "_note": "23 Dec (Emily) run 4: no sword; talisman leaps from his hand as in run 2; lightning strikes the ground in front as in run 1; 23 Dec (Emily) run 5: talisman flutters slowly like run 2, teal bolt; empty hand now makes the sword-finger spell sign (11b redrawn)"
+  },
+  "_nosword": "23 Dec (Emily): sword removed from the sprite base (11b) for the battle move; blade, guard and pommel cleared, hand and sleeve kept; 23 Dec: the empty hand looked odd, redrawn as the sword-finger spell sign (two fingers up); previous 11b kept as orig-11b-emptyhand.png"
+ },
+ "liu-tang": {
+  "name": "Liu Tang",
+  "variety": {
+   "idle": "Fighting stance",
+   "battle": "Diagonal cut",
+   "move": "springs up and cuts down and across his body",
+   "status": "recommended"
+  },
+  "set": "standard",
+  "description": "fierce rough man with wild shaggy red hair and a short red beard, an orange-red jacket under a blue and gold scale armour vest, a black panel skirt with gold patterns, grey trousers and boots, holding a long-handled broadsword (podao); costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, half-crouched in a ready stance with knees bent, the long-handled broadsword held low behind him in one hand, both feet on the ground, never turned away or in mid-air",
+  "_pick": "pose 1: half-crouched ready stance, podao low; red hair instead of the red birthmark (Emily, 21 Dec)",
+  "palette": "print_palette.py input/liu-tang.png --shared --hues 215 15 56 99 (print S2-59; blue for the armour, red for the hair)",
+  "sprite": "output/liu-tang-1/liu-tang-03b.png",
+  "battle": {
+   "subject": "a fierce rough man with wild shaggy red hair and a short red beard, an orange-red jacket under a blue scale armour vest, a black panel skirt, grey trousers and boots, a long-handled broadsword",
+   "pose": "half-crouched in a ready stance facing the viewer, knees bent, the long-handled broadsword held low in one hand",
+   "motion": "he springs up out of the crouch, lifting the broadsword high over his right shoulder, then cuts it down and across his body in one big diagonal slash from high right to low left, his torso twisting and knees bending into the blow, then settles back into the low crouch with the blade held low",
+   "_pick_option": "option 1 (Emily, 22 Dec): rising diagonal slash out of the crouch, spins back down",
+   "_note": "23 Dec (Emily): the upward swing looked odd; now a downward diagonal cut across the body",
+   "_kept": "run 2: output/battle/liu-tang-pixminimax-2 (Emily, 23 Dec: looks good, proceed)"
+  },
+  "_idle": "idle.py output/liu-tang-1/liu-tang-03b.png --rigid output/idle/mask-liu-tang-rigid.png --cut-rows 15 25 37 --name liu-tang (masks: output/idle/batch04_masks.py)"
+ },
+ "hua-rong": {
+  "name": "Hua Rong",
+  "variety": {
+   "idle": "Held low at sides",
+   "battle": "Ranged shot",
+   "move": "kneeling, three fast arrows straight ahead",
+   "status": "recommended"
+  },
+  "set": "lean",
+  "description": "young handsome archer officer, slim and upright, black hair in a topknot with a red and green cap, a long green robe with red and gold patterns, a layered black and coral hem, a pale yellow sash, blue boots, holding a curved bow, a quiver of arrows at his hip, no other weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing relaxed, the bow held low in one hand with an arrow nocked on the string, the other hand resting loosely on the arrow, both feet on the ground, never turned away or in mid-air",
+  "_pick": "pose 2: bow held low with an arrow nocked; bow and arrows only, no spear (Emily, 21 Dec)",
+  "palette": "print_palette.py input/hua-rong.png --shared --hues 140 50 215 81 (print S2-64 alt1; green robe, blue boots)",
+  "sprite": "output/hua-rong-1/hua-rong-20b.png",
+  "battle": {
+   "subject": "a slim young archer officer with a black topknot and a red and green cap, a long green robe with red and gold patterns, a pale yellow sash, blue boots, a curved bow and a quiver of arrows",
+   "pose": "standing relaxed facing the viewer, the bow held low in one hand with an arrow nocked",
+   "motion": "he drops to one knee, raises the bow, draws the string back to his cheek and looses a single arrow that flies straight ahead, holds the follow-through for a moment, then rises back to standing with the bow held low",
+   "_pick_option": "option 1 (Emily, 22 Dec): drops to one knee and looses three arrows in quick succession",
+   "_note": "23 Dec (Emily): one arrow, not three",
+   "_arrow": "23 Dec (Emily): run 2's arrow shaft recoloured from green 4d5c46 to the quiver arrows' tan af9e6e in frames 2-9, two green fletching pixels kept at the nock (originals in orig-NN.png)",
+   "_hands": "23 Dec (Emily): pale f1dccb hands recoloured to skin cfae98 in the base (20b) and every battle frame; arrowhead navy to 76673f, fletching to 71826b"
+  }
+ },
+ "qin-ming": {
+  "name": "Qin Ming",
+  "variety": {
+   "idle": "Planted beside",
+   "battle": "Charge",
+   "move": "two charging steps and a rising mace upswing",
+   "status": "recommended"
+  },
+  "set": "bulky",
+  "description": "burly hot-tempered general with a thick black beard and moustache, a gold helmet band, wearing a long loose olive-green robe covered in red and gold flame and cloud patterns, wide sleeves, a white collar and a gold sash, no armour, holding a wolf-fang mace: a long red shaft topped with a spiked iron club head; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, feet set wide, gripping the wolf-fang mace upright at his right side in one fist, the long red shaft standing vertical beside his body with its butt on the ground and the spiked club head raised above his head, other hand on his sash, tense and angry, never turned away or in mid-air",
+  "_pick": "pose 2 changed: mace held upright at his side like the print; sprite base 3-23 (Emily, 22 Dec)",
+  "palette": "print_palette.py input/qin-ming.png --shared (print IV-2)",
+  "_robe": "robe like the print instead of armour (Emily, 21 Dec)",
+  "sprite": "output/qin-ming-3/qin-ming-23b.png",
+  "battle": {
+   "subject": "a burly general with a thick black beard, a gold helmet band, a long olive-green robe with red and gold flame patterns, a gold sash, a wolf-fang mace with a long red shaft and a spiked iron head",
+   "pose": "standing facing the viewer, feet wide, gripping the mace upright at his side with its spiked head above his own",
+   "motion": "he charges two heavy steps forward, swings the mace up high in a great rising arc in front of him, his robe flaring, then steps back and slams the butt of the mace down upright at his side, a burst of dust and cracked earth bursting up and a shockwave ring spreading along the ground where it hits, his knees bending with the weight",
+   "_pick_option": "option 1 (Emily, 22 Dec): charges two steps and swings the mace up in a rising arc",
+   "_note": "23 Dec (Emily) run 3: run 1's charge and rising swing, with an impact burst when he plants the mace at his side",
+   "_burst": "23 Dec (Emily): run 3's red burst pixels (994827 away from his hem) recoloured to dust tan b49669 in frames 9-16 (originals orig-NN)"
+  },
+  "_face": "3-23: mouth pixels inside the beard blanked (22 Dec), 23b"
+ },
+ "escort-officials": {
+  "name": "Hong's escort officials",
+  "set": "standard",
+  "_note": "Prologue extras for Marshal Hong's entourage, below his rank. Song colour rules: purple 3rd rank and up (Hong), vermilion 4th-5th, green 6th-7th; clerks and runners in black or plain cloth with soft caps. Refs: Kaihua Temple murals (officials in green and black), Li Gonglin's Classic of Filial Piety, Kings of Hells leaf 29 (clerks), Qingming scroll (bearers). Emily, 23 Dec 2026.",
+  "description": "Song dynasty minor court officials of varied builds, some tall and thin, some short and stout, some stooped and elderly, each in a plain long round-collared robe in either dull vermilion red or deep green, no pattern, reaching black boots, a plain black belt, a black cap with two short stiff horizontal wings, much shorter than a marshal's, some with a thin moustache, holding a small rolled document scroll or a plain wooden court tablet; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing respectfully with head slightly bowed and the scroll or tablet held in both hands in front of the chest, both feet on the ground, never turned away or in mid-air",
+  "palette_file": "escort-officials",
+  "sprite": ""
+ },
+ "escort-attendants": {
+  "name": "Hong's escort bearers",
+  "set": "lean",
+  "_note": "Prologue extras for Marshal Hong's entourage, below his rank. Song colour rules: purple 3rd rank and up (Hong), vermilion 4th-5th, green 6th-7th; clerks and runners in black or plain cloth with soft caps. Refs: Kaihua Temple murals (officials in green and black), Li Gonglin's Classic of Filial Piety, Kings of Hells leaf 29 (clerks), Qingming scroll (bearers). Emily, 23 Dec 2026.",
+  "description": "Song dynasty procession bearers and runners of varied builds, some lanky, some broad and stocky, some young and slight, each in a plain knee-length tunic in dull red or black with the hem tucked into a sash over plain trousers and cloth leggings, black cloth shoes, a soft black cloth cap with short soft ties at the back, holding a tall wooden pole topped either with a small square ochre-yellow banner or with a round ochre-yellow ceremonial parasol; no armour, no weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing at attention, the tall pole held upright in the right hand at his side with the banner or parasol well above his head, both feet on the ground, never turned away or in mid-air",
+  "palette_file": "escort-attendants",
+  "sprite": ""
  }
 }
