@@ -101,7 +101,7 @@ try {
   if (err.code !== 'ENOENT') throw err
 }
 
-addTier('heroes', [...HEROES.map((h) => [h.star, h.weapon, h.background, h.story, h.quote].map((x) => x.cn).join('') + h.quote.sourceCn).join('')].filter(isHan))
+addTier('heroes', [...HEROES.map((h) => [h.star, h.weapon, h.background, h.story, h.quote].filter(Boolean).map((x) => x.cn).join('') + (h.quote?.sourceCn || '')).join('')].filter(isHan))
 
 const total = tiers.reduce((n, t) => n + [...t.chars].length, 0)
 writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), tiers }, null, 2))
