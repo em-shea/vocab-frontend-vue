@@ -872,6 +872,7 @@ test('only one pop-up is open per card, and flipping closes it', async ({ page }
 })
 
 test('every word pop-up stays inside the face, on every guided lab card, in en and cn, and moves nothing', async ({ page }) => {
+  test.slow() // taps every word on eight cards, twice; names and nicknames count too
   for (const lang of ['en', 'cn']) {
     await open(page, lang)
     for (const id of ['A-front', 'A-earthly', 'A-stress', 'B-front', 'B-stress', 'B-back', 'C-front', 'C-earthly']) {
