@@ -62,13 +62,12 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
     </div>
     <template v-else>
       <HeroProgress class="heroes__next" />
-      <section v-if="joined.length" class="heroes__joined" aria-labelledby="joined-title">
-        <h2 id="joined-title" class="heroes__count">{{ t('heroesCount', { n: joined.length }, joined.length) }}</h2>
-        <ul class="heroes__grid">
+      <section v-if="heroes.enabled" class="heroes__joined" aria-labelledby="joined-title">
+        <h2 id="joined-title" class="heroes__count">{{ t('heroesCount', { n: joined.length, total: heroes.body?.total ?? joined.length }) }}</h2>
+        <ul v-if="joined.length" class="heroes__grid">
           <li v-for="h in joined" :key="h.id"><HeroMini :hero="h.hero" @open="open(h.id)" /></li>
         </ul>
       </section>
-      <p v-else>{{ t('heroesEmpty') }}</p>
     </template>
 
     <!-- A native modal: Escape, the close button and the backdrop close it. -->
