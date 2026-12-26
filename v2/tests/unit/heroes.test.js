@@ -37,7 +37,7 @@ describe('arrivals', () => {
 })
 
 describe('the next-hero bar', () => {
-  it('fills a box for each practice day', () => {
+  it('counts the practice days done', () => {
     expect(nextHero(body([['lin-chong', true]], { days: 1, days_left: 3 }))).toMatchObject({ filled: 1, needed: 4, left: 3, waiting: false })
   })
   it('is full on the day a hero arrives, until it is opened', () => {

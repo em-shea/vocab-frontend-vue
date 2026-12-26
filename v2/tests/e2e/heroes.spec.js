@@ -12,7 +12,7 @@ test('nothing about heroes shows while they are off, or when they fail to load',
     await page.goto('/profile')
     await expect(page.getByRole('heading', { name: /Today's words?/ })).toBeVisible()
     await expect(page.getByRole('link', { name: /Inbox/ })).toHaveCount(0)
-    await expect(page.getByRole('heading', { name: 'Your next hero' })).toHaveCount(0)
+    await expect(page.getByRole('heading', { name: /next hero|first hero/ })).toHaveCount(0)
   }
 })
 
@@ -20,16 +20,19 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 3 }) })
   await page.goto('/profile')
   await expect(page.getByRole('img', { name: '3 of 4 practice days' })).toBeVisible()
-  await expect(page.getByText('1 more practice day', { exact: true })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your next hero arrives in 1 practice day', exact: true })).toBeVisible()
+  // The bar fills to three quarters once it is on screen.
+  await page.locator('.next__bar').scrollIntoViewIfNeeded()
+  await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(75)
   await page.getByRole('link', { name: 'Your heroes (1)' }).click()
-  await expect(page.getByRole('heading', { name: '1 hero has joined you' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
 })
 
 test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
   await calm(page)
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) })
   await page.goto('/profile')
-  await expect(page.getByText('A new hero is waiting in your inbox.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'A new hero is waiting in your inbox' })).toBeVisible()
   await page.getByRole('link', { name: 'Inbox, 1 new' }).click()
   // The name stays secret until the reveal, in the page and in the address.
   await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
@@ -40,7 +43,7 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
   await expect(page.getByRole('link', { name: 'Inbox', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Go to your heroes' }).click()
-  await expect(page.getByRole('heading', { name: '2 heroes have joined you' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
 })
 
 test('leaving before the doors open keeps the hero waiting', async ({ page }) => {
@@ -48,7 +51,7 @@ test('leaving before the doors open keeps the hero waiting', async ({ page }) =>
   await page.goto('/new-hero/1')
   await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
   await page.goto('/heroes')
-  await expect(page.getByText('No one has joined you yet.')).toBeVisible()
+  await expect(page.getByRole('heading', { name: '0 of 18 heroes gathered' })).toBeVisible()
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes')).toEqual([])
 })
 
@@ -78,7 +81,7 @@ test('Getting started promises the first hero', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody() })
   await page.goto('/profile')
   await expect(page.getByText('Finish all three to meet your first hero.')).toBeVisible()
-  await expect(page.getByText(/or practice on 4 more days/)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your first hero arrives in 4 practice days' })).toBeVisible()
 })
 
 test('the collection leads to the Water Margin story and back', async ({ page }) => {
