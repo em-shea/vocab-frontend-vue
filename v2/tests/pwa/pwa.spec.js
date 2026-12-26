@@ -1,4 +1,6 @@
 import { test, expect } from '@playwright/test'
+import { readFileSync, writeFileSync } from 'node:fs'
+import { fileURLToPath } from 'node:url'
 import { mockBackend } from '../e2e/support/backend'
 
 // The site as an installable app: manifest, icons, service worker, offline.
@@ -64,4 +66,26 @@ test('API answers are never served from the cache', async ({ page }) => {
   })
   expect(cached.length).toBeGreaterThan(0)
   expect(cached.filter((u) => !u.startsWith(new URL(page.url()).origin))).toEqual([])
+})
+
+// A new version used to download and then wait until every window was closed,
+// which an installed app on a phone may not do for days (Emily, 2026-12-26).
+test('an open app moves to a new version by itself', async ({ page }) => {
+  await mockBackend(page)
+  await page.goto('/')
+  await page.evaluate(async () => { await navigator.serviceWorker.ready })
+  await page.reload()
+  await page.evaluate(() => { window.oldVersion = true })
+
+  const file = fileURLToPath(new URL('../../dist/sw.js', import.meta.url))
+  const built = readFileSync(file, 'utf8')
+  try {
+    writeFileSync(file, `${built}\n// a new deploy`)
+    await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update() })
+    await expect.poll(() => page.evaluate(() => window.oldVersion === true).catch(() => true), { timeout: 15000 }).toBe(false)
+    const waiting = await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting))
+    expect(waiting).toBe(false)
+  } finally {
+    writeFileSync(file, built)
+  }
 })
