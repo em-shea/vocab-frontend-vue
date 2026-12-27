@@ -3,7 +3,6 @@ import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import HeroProgress from '../components/heroes/HeroProgress.vue'
 import { useHeroesStore } from '../stores/heroes'
 import { signInRoute } from '../lib/signInReturn'
 
@@ -193,8 +192,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 <template>
   <PageShell>
     <h1 class="write__title">{{ t('writeTitle') }}</h1>
-    <!-- Only once a hero is waiting. -->
-    <HeroProgress v-if="status === 'ready'" only-waiting />
     <ListPicker v-if="status === 'ready'" class="write__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />

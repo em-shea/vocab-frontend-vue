@@ -52,15 +52,10 @@ export function arrivals (body) {
 export function nextHero (body) {
   const needed = body?.next?.days_needed ?? 3
   const days = body?.next?.days ?? 0
-  const waiting = arrivals(body).some((h) => !h.opened)
-  // The day a hero arrives the count is already back at 0: show the bar full
-  // while that hero waits to be opened.
-  const full = waiting && days === 0
   return {
     needed,
-    filled: full ? needed : days,
+    filled: days,
     left: body?.next?.days_left ?? needed,
-    waiting,
     first: Boolean(body?.next?.first),
     done: Boolean(body?.all_joined)
   }

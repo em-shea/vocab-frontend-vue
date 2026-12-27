@@ -97,7 +97,7 @@ import HeroLine from './HeroLine.vue'
 // strength, then a solid plate with the name line, the story and the quote. A locked card has no back: `face` and `flippable` are ignored.
 //
 // `reveal` (full art only): plays the new-hero reveal once on mount. The card
-// lies face down until it is tapped; then it turns over twice and lands with
+// lies face down until it is tapped (or, with `autoTurn`, for a moment); then it turns over twice and lands with
 // the print, two empty text boxes and no hero. The hero shimmers into view and
 // holds still for a moment, then the card jolts and they play their battle move
 // once (`battle`, a strip of `battleFrames` 64px frames at `battleMs` a frame,
@@ -129,6 +129,8 @@ const props = defineProps({
   flippable: { type: Boolean, default: false },
   // Play the new-hero reveal on mount (full art only).
   reveal: { type: Boolean, default: false },
+  // Turn over by itself after a moment, for someone who already tapped Reveal.
+  autoTurn: { type: Boolean, default: false },
   // How much help the card gives: pinyin and English, or Chinese only. Independent of the locale.
   reading: { type: String, default: 'guided', validator: (v) => ['guided', 'immersive'].includes(v) }
 })
@@ -232,6 +234,7 @@ const REVEAL_STEP = 400
 const REVEAL_FADE = 550 // matches the CSS
 const TURN_MS = 1500 // the card lifts, turns over and lands; matches the CSS
 const LAND_MS = 750 // a still moment on the landed card before the hero arrives; longer than the CSS gleam
+const AUTO_TURN_MS = 600 // with autoTurn, long enough to see the card lying face down
 const SHIMMER_MS = 1600 // matches the CSS
 const POSE_MS = 500
 const revealAt = (i) => REVEAL_FIRST + i * REVEAL_STEP
@@ -252,10 +255,12 @@ const tellDetails = () => {
 }
 onMounted(() => {
   if (revealing.value && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) finishReveal()
+  else if (revealing.value && props.autoTurn) revealTimer = setTimeout(turnOver, AUTO_TURN_MS)
 })
 const faceDown = computed(() => revealing.value && (phase.value === 'ready' || phase.value === 'turn'))
 const turnOver = () => {
   if (phase.value !== 'ready') return
+  clearTimeout(revealTimer)
   phase.value = 'turn'
   revealTimer = setTimeout(() => {
     phase.value = 'land'
