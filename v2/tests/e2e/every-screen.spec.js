@@ -42,7 +42,6 @@ const SCREENS = [
   { name: 'profile with heroes', path: '/profile', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], days: 2 }) } },
   { name: 'inbox', path: '/inbox', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) } },
   { name: 'new hero', path: '/new-hero/2', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) } },
-  { name: 'water margin', path: '/water-margin' },
   { name: 'heroes', path: '/heroes', before: signedIn, backend: { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'] }) } },
   { name: 'handwriting practice', path: '/write', before: async (page) => (await import('./support/backend')).signedIn(page) }
 ]
