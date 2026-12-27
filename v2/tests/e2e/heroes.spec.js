@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend, signedIn, heroesBody, QUIZ_REVIEW } from './support/backend'
+import { mockBackend, signedIn, heroesBody, LEADERBOARD, QUIZ_REVIEW } from './support/backend'
 
 // Earning and collecting heroes (Emily, 2026-12-26).
 test.beforeEach(async ({ page }) => { await signedIn(page) })
@@ -17,13 +17,13 @@ test('nothing about heroes shows while they are off, or when they fail to load',
 })
 
 test('the profile bar says how many practice days are left', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 3 }) })
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 2 }) })
   await page.goto('/profile')
-  await expect(page.getByRole('img', { name: '3 of 4 practice days' })).toBeVisible()
+  await expect(page.getByRole('img', { name: '2 of 3 practice days' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Your next hero arrives in 1 practice day', exact: true })).toBeVisible()
-  // The bar fills to three quarters once it is on screen.
+  // The bar fills to two thirds once it is on screen.
   await page.locator('.next__bar').scrollIntoViewIfNeeded()
-  await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(75)
+  await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(67)
   await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
@@ -118,7 +118,7 @@ test('Getting started promises the first hero', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody() })
   await page.goto('/profile')
   await expect(page.getByText('Finish all three to meet your first hero.')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Your first hero arrives in 4 practice days' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Your first hero arrives in 3 practice days' })).toBeVisible()
 })
 
 test('the old story page address leads to the home page', async ({ page }) => {
@@ -154,4 +154,15 @@ test('profile settings links to the heroes gallery', async ({ page }) => {
   await page.goto('/profile-settings')
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page).toHaveURL(/\/heroes/)
+})
+
+test('the leaderboard has a Heroes column only once the backend counts them', async ({ page }) => {
+  const column = page.locator('.board__heroes')
+  await mockBackend(page, {})
+  await page.goto('/leaderboard')
+  await expect(page.locator('.board__badges').first()).toBeVisible()
+  await expect(column).toHaveCount(0)
+  await mockBackend(page, { leaderboard: { ...LEADERBOARD, entries: LEADERBOARD.entries.map((e, i) => ({ ...e, heroes: [18, 4, 0][i] })) } })
+  await page.goto('/leaderboard')
+  await expect(column).toHaveText(['Heroes: 18', 'Heroes: 4', 'Heroes: 0'])
 })

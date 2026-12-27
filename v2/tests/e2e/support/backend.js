@@ -199,7 +199,7 @@ export function heroesBody ({ joined = [], unopened = 0, days = 0 } = {}) {
     unopened,
     total: 18,
     all_joined: joined.length >= 18,
-    next: { days, days_needed: 4, days_left: 4 - days, first: joined.length === 0 },
+    next: { days, days_needed: 3, days_left: 3 - days, first: joined.length === 0 },
     earned_today: false,
     practiced_today: false
   }
