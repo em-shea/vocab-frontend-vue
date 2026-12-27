@@ -1,6 +1,8 @@
-import { createRouter, createWebHistory } from 'vue-router'
+import { createRouter, createWebHistory, START_LOCATION } from 'vue-router'
 import HomeView from '../views/HomeView.vue'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
+import { currentUser } from '../api/session'
+import { standalone } from '../lib/install'
 
 // Routes are ported from the Vue 2 app one at a time in Phase 4. What is still
 // outstanding is listed in ./legacy.js, and a test holds this file to it.
@@ -139,8 +141,21 @@ export const routes = [
   }
 ]
 
-export default createRouter({
+const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes,
   scrollBehavior: (to) => (to.hash ? { el: to.hash, behavior: 'smooth' } : { top: 0 })
 })
+
+// Signed in, the installed app opens to the profile, not the home page (Emily,
+// 2026-12-27). Done here rather than in the manifest's start_url so apps already
+// on people's phones get it too. Only the opening screen: in a browser, and for
+// links to home inside the app, nothing changes. This reads the sign-in saved on
+// the device without waiting for the network, so the app still opens at once;
+// the profile sends anyone whose sign-in has expired to sign in.
+router.beforeEach((to, from) => {
+  if (from !== START_LOCATION || to.name !== 'home' || !standalone()) return
+  if (currentUser()) return { name: 'profile', query: to.query, replace: true }
+})
+
+export default router
