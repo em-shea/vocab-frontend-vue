@@ -217,7 +217,7 @@ async function saveName () {
         </ul>
       </div>
 
-      <div v-if="status === 'ready' && heroes.enabled" class="settings__field">
+      <div v-if="status === 'ready' && heroes.enabled" class="settings__field settings__push">
         <h2 class="label">{{ t('heroesHeading') }}</h2>
         <p class="settings__links">
           <RouterLink :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
