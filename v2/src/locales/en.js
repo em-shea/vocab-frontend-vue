@@ -501,6 +501,8 @@ export default {
   "heroesHeading": "Heroes",
   "heroesLink": "Heroes gallery",
   "heroesTitle": "Your heroes",
+  "heroesIntro": "Practice daily and gather the heroes of Liangshan, the outlaw stronghold in the marshes from {title}.",
+  "heroCardLiangshan": "The outlaws' mountain stronghold, hidden in the marshes",
   "heroesLoading": "Loading your heroes…",
   "heroesError": "We couldn't load your heroes. Try again in a moment.",
   "heroesCount": "{n} of {total} heroes gathered",

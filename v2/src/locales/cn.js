@@ -500,6 +500,8 @@ export default {
   "heroesHeading": "好汉",
   "heroesLink": "好汉图鉴",
   "heroesTitle": "我的好汉",
+  "heroesIntro": "每天练习，集齐梁山好汉。梁山是{title}中好汉们聚义的山寨，四面都是水泊。",
+  "heroCardLiangshan": "好汉们聚义的山寨，四面都是水泊",
   "heroesLoading": "正在加载你的好汉…",
   "heroesError": "无法加载你的好汉，请稍后再试。",
   "heroesCount": "好汉集结 {n}/{total}",
