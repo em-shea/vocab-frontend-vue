@@ -2,7 +2,6 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HeroLine from './HeroLine.vue'
-import HeroStory from './heroes/HeroStory.vue'
 
 // The collectible hero card. One component, three layouts:
 //
@@ -198,7 +197,7 @@ const root = ref(null)
 provide('heroPinyin', { openId })
 watch(showBack, () => { openId.value = null })
 const onKey = (e) => { if (e.key === 'Escape') openId.value = null }
-const onPointer = (e) => { if (openId.value && !(e.target instanceof Element && root.value?.contains(e.target) && e.target.closest('.hl__btn, .gl__btn'))) openId.value = null }
+const onPointer = (e) => { if (openId.value && !(e.target instanceof Element && root.value?.contains(e.target) && e.target.closest('.hl__btn'))) openId.value = null }
 onMounted(() => { document.addEventListener('keydown', onKey); document.addEventListener('pointerdown', onPointer) })
 onBeforeUnmount(() => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer) })
 // The print viewer: a native modal dialog on the back face.
@@ -496,7 +495,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               </div>
               <p v-if="showSub" class="pinyin">{{ subline }}</p>
             </div>
-            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'"><HeroStory class="story__text" :text="story" :zh="zh" /></p>
+            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'"><span class="story__text">{{ story }}</span></p>
             <figure v-if="quote" class="quote">
               <blockquote class="quote__text"><HeroLine :cn="quote.cn" :pinyin="quote.pinyin" :en="immersive ? '' : quote.en" :ruby="!immersive" /></blockquote>
               <figcaption class="quote__src" :lang="zh ? 'zh-Hans' : 'en'">{{ quoteSource }}</figcaption>

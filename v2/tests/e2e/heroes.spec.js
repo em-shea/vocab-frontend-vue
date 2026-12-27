@@ -173,18 +173,3 @@ test('the gallery says who the heroes are, with a link to the novel', async ({ p
   await expect(page.getByText('Liangshan is a mountain stronghold deep in the marshes')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
 })
-
-test('tapping Liangshan in a hero story says what it is', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
-  await page.goto('/heroes?hero=lin-chong')
-  await page.locator('.flipicon').first().click()
-  const tip = page.getByText("The outlaws' mountain stronghold, deep in the marshes")
-  await expect(tip).toBeHidden()
-  await page.getByRole('button', { name: 'Liangshan', exact: true }).click()
-  await expect(tip).toBeVisible()
-  // It stays inside the card.
-  const box = await tip.boundingBox()
-  const face = await page.locator('.face--back').boundingBox()
-  expect(box.x).toBeGreaterThanOrEqual(face.x)
-  expect(box.x + box.width).toBeLessThanOrEqual(face.x + face.width)
-})
