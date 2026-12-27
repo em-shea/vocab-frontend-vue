@@ -11,7 +11,7 @@ import { useAuthStore } from '../stores/auth'
 // /leaderboard and the home page (top few). Emily, 2026-11-25:
 // - Columns line up: rank, avatar, name (fixed width), badges, metrics.
 // - Up to 5 badges, rarest first; none on phones.
-// - Heroes gathered, after the badges, once the backend sends the number
+// - Heroes gathered, between the name and the badges, once the backend sends the number
 //   (heroes on for everyone; Emily, 2026-12-27). Shown on phones too.
 // - Columns: days this week (ranks), tasks this week (breaks ties), days in
 //   streak (faded: for interest only). A ? in the header explains the order.
@@ -49,8 +49,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   <ol class="board__list" :class="{ 'board__list--heroes': heroes }">
     <li class="board__row board__row--head">
       <span class="board__h-user" aria-hidden="true">{{ t('leaderboardColUser') }}</span>
-      <span class="board__h-badges" aria-hidden="true">{{ t('leaderboardColBadges') }}</span>
       <span v-if="heroes" class="board__h-heroes" aria-hidden="true">{{ t('heroesHeading') }}</span>
+      <span class="board__h-badges" aria-hidden="true">{{ t('leaderboardColBadges') }}</span>
       <span class="board__h-week" aria-hidden="true">{{ t(col('leaderboardColWeek')) }}</span>
       <span class="board__h-days" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColDays')) }}</span><span class="board__short">{{ t('leaderboardColDaysShort') }}</span></span>
       <span class="board__h-acts" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColActs')) }}</span><span class="board__short">{{ t('leaderboardColActsShort') }}</span></span>
@@ -65,10 +65,10 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
           <span :class="{ 'board__hanzi': publicName(entry) }">{{ publicName(entry) ?? t('publicUnnamed') }}</span>
           <span v-if="entry.handle === myHandle" class="board__you">{{ t('leaderboardYou') }}</span>
         </span>
+        <span v-if="heroes" class="board__n board__heroes"><span class="sr-only">{{ t('heroesHeading') }}: </span>{{ entry.heroes ?? 0 }}</span>
         <span class="board__badges">
           <BadgeSeal v-for="id in rarestBadges(entry.badges, MAX_BADGES)" :id="id" :key="id" small />
         </span>
-        <span v-if="heroes" class="board__n board__heroes"><span class="sr-only">{{ t('heroesHeading') }}: </span>{{ entry.heroes ?? 0 }}</span>
         <span class="board__n board__days"><span class="sr-only">{{ t(col('leaderboardColDays')) }}: </span>{{ entry.week.active_days }}</span>
         <span class="board__n board__acts"><span class="sr-only">{{ t(col('leaderboardColActs')) }}: </span>{{ entry.week.actions }}</span>
         <span class="board__n board__streak"><span class="sr-only">{{ t('leaderboardColStreak') }}: </span>{{ entry.streak.current }}</span>
@@ -91,8 +91,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   border-bottom: var(--bw-hair) solid var(--c-rule);
 }
 .board__list--heroes .board__row {
-  grid-template-columns: 2rem 2rem 10rem minmax(0, 1fr) 4rem 4.5rem 4.5rem 4.5rem;
-  grid-template-areas: "rank avatar name badges heroes days acts streak";
+  grid-template-columns: 2rem 2rem 10rem 4.5rem minmax(0, 1fr) 4.5rem 4.5rem 4.5rem;
+  grid-template-areas: "rank avatar name heroes badges days acts streak";
 }
 .board__row--head {
   padding: 0 0 var(--s-2);
@@ -106,7 +106,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   line-height: 1.2;
 }
 .board__h-heroes { grid-area: heroes; } .board__h-days { grid-area: days; } .board__h-acts { grid-area: acts; } .board__h-streak { grid-area: streak; }
-.board__h-heroes, .board__h-days, .board__h-acts, .board__h-streak { text-align: right; align-self: end; }
+.board__h-days, .board__h-acts, .board__h-streak { text-align: right; align-self: end; }
+.board__h-heroes { align-self: end; }
 .board__h-week { display: none; }
 /* "User" over the avatar and name, "Badges" over the badges (Emily, 2026-12-01). */
 .board__h-user { grid-column: avatar-start / name-end; align-self: end; }
@@ -126,7 +127,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   min-width: 0;
 }
 .board__n { text-align: right; font-family: var(--f-display); font-weight: var(--w-heavy); font-size: var(--t-base); color: var(--c-ink); font-variant-numeric: tabular-nums; }
-.board__heroes { grid-area: heroes; } .board__days { grid-area: days; } .board__acts { grid-area: acts; color: var(--c-muted); font-weight: var(--w-semi); } .board__streak { grid-area: streak; color: var(--c-muted); font-weight: var(--w-body); opacity: 0.7; }
+.board__heroes { grid-area: heroes; text-align: left; } .board__days { grid-area: days; } .board__acts { grid-area: acts; color: var(--c-muted); font-weight: var(--w-semi); } .board__streak { grid-area: streak; color: var(--c-muted); font-weight: var(--w-body); opacity: 0.7; }
 
 /* Gold, silver, bronze for the top three: rank number and avatar frame. */
 .board__row--gold { --medal: #C9962E; }
@@ -177,6 +178,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
     grid-template-columns: 1.25rem 2rem minmax(0, 1fr) 2.5rem 2rem 2.25rem 3.25rem;
     grid-template-areas: "rank avatar name heroes days acts streak";
   }
+  .board__heroes, .board__h-heroes { text-align: right; }
   .board__list--heroes .board__row--head {
     grid-template-areas:
       "rank avatar name heroes week week streak"
