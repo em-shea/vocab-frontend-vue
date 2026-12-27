@@ -42,6 +42,9 @@ import HeroLine from './HeroLine.vue'
 // shadow (24 x 4 frame pixels, translucent navy) is drawn under the feet, on
 // the centre line, with its centre at `feetRow`. Locked cards have none.
 //
+// `printY` (0 to 100, default 30) is how far down the print the back of the card
+// is cropped, for prints whose head sits at the very top (Wu Yong).
+//
 // Name line, every layout: the nickname (绰号, the epithet) and the name read as
 // ONE title in the novel's own word order, 大刀关胜: same size, same ink colour,
 // same brush font, a small gap between, on ONE line that never wraps. One shared
@@ -466,7 +469,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
         >
           <div class="backprint">
             <div class="backprint__art" role="img" :aria-label="msg('heroCardPrintArt')">
-              <img class="backprint__img" :src="hero.print" alt="" />
+              <img class="backprint__img" :src="hero.print" :style="{ objectPosition: `50% ${hero.printY ?? 30}%` }" alt="" />
             </div>
             <!-- Outside the role="img" block, so it stays reachable. -->
             <button ref="expandBtn" type="button" class="expandbtn" :aria-label="t('heroCardViewPrint')" @click="openViewer">
@@ -976,7 +979,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .face--back { overflow: hidden; }
 .backprint { position: relative; flex: 1; min-height: 4.5rem; background-color: var(--c-sunk); }
 .backprint__art { position: absolute; inset: 0; }
-.backprint__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 30%; opacity: 1; }
+.backprint__img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 1; }
 .plate--back {
   display: flex;
   flex-direction: column;
@@ -1072,6 +1075,10 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
+/* Dark mode keeps the art on light paper, like the collection's small cards: the
+ * sprites are drawn for it, and navy ones vanish on navy (Emily, 2026-12-27). */
+[data-theme='dark'] .card--full-art .stage { background-color: #FAF5EA; }
+[data-theme='dark'] .card--full-art .stage__halftone { background-image: radial-gradient(circle, rgb(27 33 64 / 0.12) 0.9px, transparent 1px); }
 .card--full-art .flow {
   position: relative;
   z-index: 1;
