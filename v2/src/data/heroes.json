@@ -200,6 +200,7 @@
    "bodyX": 32,
    "headroom": 22,
    "feetRow": 61,
+   "printY": 0,
    "teaserSide": "left"
   }
  },
