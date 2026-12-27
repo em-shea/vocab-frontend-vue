@@ -85,14 +85,10 @@ test('Getting started promises the first hero', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Your first hero arrives in 4 practice days' })).toBeVisible()
 })
 
-test('the Water Margin story opens signed out, with no hero talk while heroes are off', async ({ browser, baseURL }) => {
-  const context = await browser.newContext({ baseURL })
-  const page = await context.newPage()
+test('the old story page address leads to the home page', async ({ page }) => {
   await mockBackend(page, {})
   await page.goto('/water-margin')
-  await expect(page.getByRole('heading', { name: 'The sealed hall' })).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Meet them yourself' })).toHaveCount(0)
-  await context.close()
+  await expect(page).toHaveURL(/\/$/)
 })
 
 test('heroes stand still in the collection and move on the open card', async ({ page }) => {
