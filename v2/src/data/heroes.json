@@ -758,7 +758,9 @@
    "bodyX": 32,
    "headroom": 19,
    "feetRow": 61,
-   "teaserSide": "left"
+   "teaserSide": "left",
+   "printOpacity": 0.75,
+   "printBrightness": 0.7
   }
  }
 ]

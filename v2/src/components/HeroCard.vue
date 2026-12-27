@@ -52,6 +52,10 @@ import HeroStory from './heroes/HeroStory.vue'
 // size per layout (--name-size) is chosen so the worst case, a four-character
 // nickname with a three-character name, fits next to the rank.
 //
+// `printOpacity` (default 0.4) and `printBrightness` (default 1) set how strong
+// and how dark the print is behind the hero, for a light figure that gets lost
+// against a pale print (Yan Qing). The back always shows the print as it is.
+//
 // `reading` ('guided' by default, or 'immersive') is how much help the card
 // gives. It is independent of the interface locale (`lang`).
 //   guided     pinyin and English. Pinyin is on demand: each Chinese WORD is a
@@ -293,6 +297,8 @@ const spriteStyle = computed(() => {
     backgroundImage: image
   }
 })
+// The print behind the hero; unset values fall back to the CSS defaults.
+const printStyle = computed(() => ({ '--print-opacity': props.hero.printOpacity, '--print-brightness': props.hero.printBrightness }))
 // The drop shadow under the feet needs only the scale and the feet row.
 const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feetRow ?? 63 }))
 </script>
@@ -320,7 +326,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
                footer: the tier shows by colour and is read out in the hidden text. -->
           <template v-if="variant === 'full-art'">
             <div class="stage" role="img" :aria-label="artLabel">
-              <img class="stage__print" :src="hero.print" alt="" />
+              <img class="stage__print" :src="hero.print" :style="printStyle" alt="" />
               <div class="stage__halftone" aria-hidden="true"></div>
             </div>
 
@@ -378,7 +384,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
           <!-- Compact: art window on the left, text on the right. -->
           <template v-else-if="variant === 'compact'">
             <div class="window" role="img" :aria-label="artLabel">
-              <img class="window__print" :src="hero.print" alt="" />
+              <img class="window__print" :src="hero.print" :style="printStyle" alt="" />
               <div class="window__halftone" aria-hidden="true"></div>
               <i v-if="!locked" class="shade" :style="shadeStyle" aria-hidden="true"></i>
               <div class="sprite" :class="{ 'sprite--still': locked }" :style="spriteStyle" aria-hidden="true"></div>
@@ -426,7 +432,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
             </header>
 
             <div class="window" role="img" :aria-label="artLabel">
-              <img class="window__print" :src="hero.print" alt="" />
+              <img class="window__print" :src="hero.print" :style="printStyle" alt="" />
               <div class="window__halftone" aria-hidden="true"></div>
               <i v-if="!locked" class="shade" :style="shadeStyle" aria-hidden="true"></i>
               <div class="sprite" :class="{ 'sprite--still': locked }" :style="spriteStyle" aria-hidden="true"></div>
@@ -941,7 +947,8 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   height: 100%;
   object-fit: cover;
   object-position: 50% 30%;
-  opacity: 0.4;
+  opacity: var(--print-opacity, 0.4);
+  filter: brightness(var(--print-brightness, 1));
 }
 .window__halftone, .stage__halftone {
   position: absolute;
