@@ -65,3 +65,14 @@ export function nextHero (body) {
     done: Boolean(body?.all_joined)
   }
 }
+
+/**
+ * How large to draw a sprite in a space (CSS px). The widest hero is 42 sprite
+ * pixels across and the tallest reaches 45 up from the sheet's foot; a weapon
+ * may lean a little into the card's padding. Rounded down so that each sprite
+ * pixel covers whole screen pixels and stays crisp.
+ */
+export function fitScale (width, height, dpr = window.devicePixelRatio || 1) {
+  const fit = Math.min((width + 12) / 42, height / 46)
+  return Math.max(1, Math.floor(fit * dpr) / dpr)
+}
