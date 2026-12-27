@@ -3,8 +3,10 @@ import { api } from './client'
 
 // Anonymous sign-up.
 //
-// Two steps, in this order, matching the existing backend:
+// Three steps, in this order, matching the existing backend:
 //
+//   0. Ask the API for a sign-up token. Cognito refuses a sign-up without one,
+//      which keeps bots out (vocab: src/layer/python/signup_check.py).
 //   1. Create the Cognito user. Sign-in is a one-time emailed code, so the
 //      password here is a throwaway the user never sees or needs.
 //   2. POST /set_subs with the resulting sub, creating the DynamoDB user record
@@ -30,12 +32,22 @@ function throwawayPassword () {
   return 'Aa1!' + btoa(String.fromCharCode(...bytes)).replace(/[^a-zA-Z0-9]/g, '').slice(0, 24)
 }
 
-function cognitoSignUp (email) {
+/** The token, or null. Whether sign-up works without one is the backend's decision. */
+async function signupToken () {
+  try {
+    const { data } = await api.signupToken()
+    return data?.data?.token ?? null
+  } catch {
+    return null
+  }
+}
+
+function cognitoSignUp (email, token) {
   return new Promise((resolve, reject) => {
     pool().signUp(email, throwawayPassword(), [], null, (err, result) => {
       if (err) reject(err)
       else resolve(result)
-    })
+    }, token ? { signupToken: token } : undefined)
   })
 }
 
@@ -46,7 +58,7 @@ function cognitoSignUp (email) {
 export async function signUp ({ email, list, characterSet }) {
   if (!list) throw new Error('No vocab list selected.')
 
-  const result = await cognitoSignUp(email)
+  const result = await cognitoSignUp(email, await signupToken())
   const cognitoId = result.userSub
 
   await api.signUp({

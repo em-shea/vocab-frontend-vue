@@ -38,7 +38,7 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   // The name stays secret until the reveal, in the page and in the address.
   await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
   await expect(page.locator('main')).not.toContainText('Du Qian')
-  await page.getByRole('link', { name: /Click to open your new hero/ }).click()
+  await page.getByRole('link', { name: /A new hero arrives/ }).click()
   await expect(page).toHaveURL(/\/new-hero\/2/)
   await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
@@ -165,4 +165,26 @@ test('the leaderboard has a Heroes column only once the backend counts them', as
   await mockBackend(page, { leaderboard: { ...LEADERBOARD, entries: LEADERBOARD.entries.map((e, i) => ({ ...e, heroes: [18, 4, 0][i] })) } })
   await page.goto('/leaderboard')
   await expect(column).toHaveText(['Heroes: 18', 'Heroes: 4', 'Heroes: 0'])
+})
+
+test('the gallery says who the heroes are, with a link to the novel', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes')
+  await expect(page.getByText('Liangshan is a mountain stronghold deep in the marshes')).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
+})
+
+test('tapping Liangshan in a hero story says what it is', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes?hero=lin-chong')
+  await page.locator('.flipicon').first().click()
+  const tip = page.getByText("The outlaws' mountain stronghold, deep in the marshes")
+  await expect(tip).toBeHidden()
+  await page.getByRole('button', { name: 'Liangshan', exact: true }).click()
+  await expect(tip).toBeVisible()
+  // It stays inside the card.
+  const box = await tip.boundingBox()
+  const face = await page.locator('.face--back').boundingBox()
+  expect(box.x).toBeGreaterThanOrEqual(face.x)
+  expect(box.x + box.width).toBeLessThanOrEqual(face.x + face.width)
 })

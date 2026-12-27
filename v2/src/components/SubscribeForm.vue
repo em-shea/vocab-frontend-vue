@@ -35,7 +35,7 @@ const router = useRouter()
 
 const email = ref(props.initialEmail)
 const listId = ref('')
-const status = ref('idle') // idle | sending | exists | error
+const status = ref('idle') // idle | sending | exists | refused | error
 
 // The lists arrive asynchronously, so the select starts empty. Without this it
 // stays empty and the form submits with nothing chosen.
@@ -65,9 +65,10 @@ async function submit () {
       characterSet: prefs.characterSet
     })
   } catch (err) {
-    // Cognito reports an existing account by name; everything else is a genuine
-    // failure and should not be dressed up as one.
-    status.value = err?.code === 'UsernameExistsException' ? 'exists' : 'error'
+    // Cognito reports an existing account by name, and a sign-up its bot check
+    // refused; everything else is a genuine failure and should not be dressed up
+    // as one.
+    status.value = { UsernameExistsException: 'exists', UserLambdaValidationException: 'refused' }[err?.code] ?? 'error'
     return
   }
   // As on the old site, subscribing also emails a sign-in link, which is the
@@ -123,6 +124,9 @@ async function submit () {
       <i18n-t keypath="subExists" tag="span" scope="global">
         <template #link><RouterLink :to="{ name: 'signin' }">{{ t('subExistsLink') }}</RouterLink></template>
       </i18n-t>
+    </p>
+    <p v-else-if="status === 'refused'" class="sub__msg sub__msg--bad" role="alert">
+      {{ t('subRefused') }}
     </p>
     <p v-else-if="status === 'error'" class="sub__msg sub__msg--bad" role="alert">
       {{ t('subError') }}

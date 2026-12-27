@@ -1,6 +1,6 @@
 import { describe, it, expect, vi } from 'vitest'
 import { existsSync } from 'node:fs'
-import { heroIds, heroById, arrivals, nextHero } from '../../src/lib/heroes'
+import { heroIds, heroById, arrivals, nextHero, fitScale } from '../../src/lib/heroes'
 
 const body = (heroes, next = {}, extra = {}) => ({
   enabled: true,
@@ -66,5 +66,11 @@ describe('replaying a reveal', () => {
     vi.stubEnv('MODE', mode)
     expect((await import('../../src/lib/heroes')).canReplay).toBe(expected)
     vi.unstubAllEnvs()
+  })
+})
+
+describe('the size of a hero on a small card', () => {
+  it.each([[224, 261, 1, 5], [224, 261, 2, 5.5], [149, 159, 3, 10 / 3], [60, 400, 1, 1], [0, 0, 1, 1]])('fits %i by %i at %ix', (w, h, dpr, k) => {
+    expect(fitScale(w, h, dpr)).toBeCloseTo(k)
   })
 })
