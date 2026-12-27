@@ -18,7 +18,7 @@ const show = (i) => { current.value = i; run.value++ }
   <main class="lab">
     <h1>New hero reveal</h1>
     <p class="lab__note">
-      Tap the lattice doors of the Hall of Subduing Demons: they burst open, the hero shimmers into view and plays their battle move, then the card's details fade in one by one. Tap the hero to see the move again, or tap the turn icon in the corner for the full print and their story.
+      Tap the card: it turns over twice and lands, the hero shimmers into view and plays their battle move, then the name and facts fade in. Tap the hero to see the move again, or tap the turn icon in the corner for the full print and their story.
     </p>
 
     <div class="pick" role="group" aria-label="Hero">

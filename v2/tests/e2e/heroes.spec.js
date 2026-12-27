@@ -47,16 +47,18 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
 })
 
-test('leaving before the doors open keeps the hero waiting', async ({ page }) => {
+test('leaving before the card is turned over keeps the hero waiting', async ({ page }) => {
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
   await page.goto('/new-hero/1')
   await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
+  // Face down, the hero isn't given away to a screen reader either.
+  await expect(page.getByRole('heading', { name: /Lin Chong|林冲/ })).toHaveCount(0)
   await page.goto('/heroes')
   await expect(page.getByRole('heading', { name: '0 of 18 heroes gathered' })).toBeVisible()
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes')).toEqual([])
 })
 
-test('opening the doors plays the reveal through to the card', async ({ page }) => {
+test('turning the card over plays the reveal through to the card', async ({ page }) => {
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
   await page.goto('/new-hero/1')
   await page.getByRole('button', { name: 'Reveal hero' }).click()
@@ -76,6 +78,40 @@ test('a card opens from the collection, turns over, and Back closes it', async (
   await page.goBack()
   await expect(card).toHaveCount(0)
   await expect(page).toHaveURL(/\/heroes/)
+})
+
+test('the turn icon sits in the same spot on both sides, clear of the text', async ({ page }) => {
+  await calm(page)
+  // One hero with a quote on the back, one with only a story.
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'] }) })
+  for (const name of ['Lin Chong', 'Du Qian']) {
+    await page.goto('/heroes')
+    await page.getByRole('button', { name: `Open ${name}'s card` }).click()
+    const card = page.getByRole('dialog', { name })
+    const front = await card.locator('.flipicon--front').boundingBox()
+    await card.locator('.flipicon--front').click()
+    const icon = card.locator('.flipicon--back')
+    await expect(icon).toBeVisible()
+    const back = await icon.boundingBox()
+    expect(Math.abs(back.x - front.x), name).toBeLessThanOrEqual(1)
+    expect(Math.abs(back.y - front.y), name).toBeLessThanOrEqual(1)
+    const under = await card.locator('.face--back').evaluate((face) => {
+      const i = face.querySelector('.flipicon--back').getBoundingClientRect()
+      const words = document.createTreeWalker(face.querySelector('.plate--back'), NodeFilter.SHOW_TEXT)
+      const range = document.createRange()
+      let low = 0
+      let hit = false
+      while (words.nextNode()) {
+        range.selectNodeContents(words.currentNode)
+        for (const r of range.getClientRects()) {
+          low = Math.max(low, r.bottom)
+          if (r.width > 1 && r.right > i.left + 3 && r.bottom > i.top + 4 && r.top < i.bottom - 4) hit = true
+        }
+      }
+      return { hit, fits: low <= face.getBoundingClientRect().bottom }
+    })
+    expect(under, name).toEqual({ hit: false, fits: true })
+  }
 })
 
 test('Getting started promises the first hero', async ({ page }) => {

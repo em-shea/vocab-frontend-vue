@@ -89,14 +89,13 @@ import HeroLine from './HeroLine.vue'
 // `face`: 'front' (default) or 'back'. The back shows the print at full
 // strength, then a solid plate with the name line, the story and the quote. A locked card has no back: `face` and `flippable` are ignored.
 //
-// `reveal` (full art only, a mock-up for now): plays the new-hero reveal once on
-// mount. The print and plates are in place from the start with "??" where each
-// value goes; the nickname, name, pinyin, rank and each fact fade in over their
-// placeholders one by one, slowly, with the hero's spot empty. Then a "Reveal
-// hero" button appears there. Pressing it shimmers the hero into view; they
-// hold still for a moment, then the card jolts and they play their battle move
+// `reveal` (full art only): plays the new-hero reveal once on mount. The card
+// lies face down until it is tapped; then it turns over twice and lands with
+// the print, two empty text boxes and no hero. The hero shimmers into view and
+// holds still for a moment, then the card jolts and they play their battle move
 // once (`battle`, a strip of `battleFrames` 64px frames at `battleMs` a frame,
-// ending on the idle's first frame), then settle into the idle. Tapping an
+// ending on the idle's first frame) and settle into the idle. Then the words
+// fade in: the rank and name, then each fact. Tapping an
 // idling hero with a battle strip plays the move again (any card, not only
 // the reveal). Without
 // a battle strip the hero goes straight to the idle. Under prefers-reduced-motion
@@ -175,7 +174,8 @@ const backUp = computed(() => hasBack.value && showBack.value)
 // Static back: only the back is rendered. Flippable: both, one hidden.
 const renderFront = computed(() => canFlip.value || !backUp.value)
 const renderBack = computed(() => canFlip.value || backUp.value)
-const frontHidden = computed(() => canFlip.value && backUp.value)
+// Face down before the reveal, the front isn't read out either: the hero is a surprise.
+const frontHidden = computed(() => (canFlip.value && backUp.value) || faceDown.value)
 const backHidden = computed(() => canFlip.value && !backUp.value)
 const flip = () => { showBack.value = !showBack.value }
 // Full art flips with a turn icon on each face (see the template); the hidden
@@ -210,22 +210,21 @@ const sideText = computed(() => t(backUp.value ? 'heroCardShowingBack' : 'heroCa
 // to pull the drawn part up into the 14rem figure (Guan Sheng: 43 drawn rows).
 const scale = computed(() => (props.variant === 'compact' ? 2 : props.variant === 'full-art' ? 5 : 4))
 
-// The reveal, hero first: 'ready' (the whole front is hidden behind the sealed
-// doors of the Hall of Subduing Demons, from chapter 1, where the 108 stars
-// were let out; tapping them is the reveal; behind them the plates show "??"
-// and no rank yet), 'unseal' (the lock rattles, then the doors burst apart and
-// the lock drops, with a ray of light in the tier's colour), 'shimmer' (the hero's outline glows white and a
-// gleam sweeps across it, then colour floods in), 'pose' (a still moment to
-// look at the hero), 'battle' (the move, once), then 'idle' while the details
-// fill in: the rank fades in, then each value over its placeholder, the
-// nickname, name and pinyin, then each fact, at one even pace. When the last has settled the
-// reveal is done: the flip button appears and the card behaves as a normal
-// one. Each value's start time, from when the details begin, goes to the CSS
-// as --at.
+// The new-hero reveal: 'ready' (the card lies face down, showing the shared
+// card back; tapping it is the reveal), 'turn' (it lifts and turns over twice:
+// the back shows again on the first pass, so the hero isn't given away),
+// 'land' (face up, a gleam crossing it: the print, two empty text boxes and no
+// hero yet), 'shimmer' (the hero's outline glows white, then color floods in),
+// 'pose' (a still moment to look at the hero), 'battle' (the move, once), then
+// 'idle' while the words fade in: the rank with the whole name, then each fact
+// with its label. When the last has settled the reveal is done: the flip
+// button appears and the card behaves as a normal one. Each value's start
+// time, from when the words begin, goes to the CSS as --at.
 const REVEAL_FIRST = 300
 const REVEAL_STEP = 400
 const REVEAL_FADE = 550 // matches the CSS
-const UNSEAL_MS = 1800 // the lock rattles, then the doors burst apart as the board lifts; matches the CSS
+const TURN_MS = 1500 // the card lifts, turns over and lands; matches the CSS
+const LAND_MS = 750 // a still moment on the landed card before the hero arrives; longer than the CSS gleam
 const SHIMMER_MS = 1600 // matches the CSS
 const POSE_MS = 500
 const revealAt = (i) => REVEAL_FIRST + i * REVEAL_STEP
@@ -241,17 +240,20 @@ const finishReveal = () => { phase.value = 'idle'; telling.value = false; reveal
 const tellDetails = () => {
   phase.value = 'idle'
   telling.value = true
-  const last = 4 + facts.value.length - 1 // rank, nickname, name, pinyin, then the facts
+  const last = facts.value.length // the rank and whole name first, then the facts
   revealTimer = setTimeout(finishReveal, revealAt(last) + REVEAL_FADE)
 }
 onMounted(() => {
   if (revealing.value && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) finishReveal()
 })
-const sealed = computed(() => revealing.value && (phase.value === 'ready' || phase.value === 'unseal'))
-const unseal = () => {
+const faceDown = computed(() => revealing.value && (phase.value === 'ready' || phase.value === 'turn'))
+const turnOver = () => {
   if (phase.value !== 'ready') return
-  phase.value = 'unseal'
-  revealTimer = setTimeout(revealHero, UNSEAL_MS)
+  phase.value = 'turn'
+  revealTimer = setTimeout(() => {
+    phase.value = 'land'
+    revealTimer = setTimeout(revealHero, LAND_MS)
+  }, TURN_MS)
 }
 const revealHero = () => {
   phase.value = 'shimmer'
@@ -295,10 +297,11 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   <article
     ref="root"
     class="card"
-    :class="[`card--${variant}`, `card--${reading}`, heavenly ? 'card--heavenly' : 'card--earthly', { 'card--locked': locked, 'card--flippable': canFlip, 'card--reveal': revealing, 'card--telling': telling, 'card--impact': reveal && phase === 'battle' }]"
+    :class="[`card--${variant}`, `card--${reading}`, heavenly ? 'card--heavenly' : 'card--earthly', { 'card--locked': locked, 'card--flippable': canFlip, 'card--reveal': revealing, 'card--telling': telling, 'card--turning': phase === 'turn', 'card--landed': reveal && phase === 'land', 'card--down': faceDown, 'card--impact': reveal && phase === 'battle' }]"
     :data-reading="reading"
   >
     <div class="flipstage">
+      <i v-if="revealing" class="burst" aria-hidden="true"></i>
       <div class="flip" :class="{ 'flip--3d': canFlip, 'flip--back': canFlip && backUp }">
 
         <!-- FRONT -->
@@ -321,13 +324,13 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               <header class="plate plate--name">
                 <div class="plate__text">
                   <div class="namerow">
-                    <span v-if="!locked" class="nick__zh brush rv" :style="step(1)"><span class="rv__in"><HeroLine :cn="hero.nickname" :tip="hero.nicknamePinyin" :ruby="!immersive" tip-below /></span></span>
-                    <h3 class="name brush rv" :style="step(2)"><span class="rv__in"><template v-if="locked">{{ msg('heroCardLockedName') }}</template><HeroLine v-else :cn="hero.name" :tip="hero.pinyin" :ruby="!immersive" tip-below /></span></h3>
+                    <span v-if="!locked" class="nick__zh brush rv" :style="step(0)"><span class="rv__in"><HeroLine :cn="hero.nickname" :tip="hero.nicknamePinyin" :ruby="!immersive" tip-below /></span></span>
+                    <h3 class="name brush rv" :style="step(0)"><span class="rv__in"><template v-if="locked">{{ msg('heroCardLockedName') }}</template><HeroLine v-else :cn="hero.name" :tip="hero.pinyin" :ruby="!immersive" tip-below /></span></h3>
                   </div>
-                  <p v-if="showSub" class="pinyin rv" :style="step(3)"><span class="rv__in">{{ subline }}</span></p>
+                  <p v-if="showSub" class="pinyin rv" :style="step(0)"><span class="rv__in">{{ subline }}</span></p>
                 </div>
                 <span class="sr-only">{{ rankTierText }}</span>
-                <span class="rank rv rv--bare" :style="step(0)" aria-hidden="true"><span class="rv__in">{{ hero.rank }}</span></span>
+                <span class="rank rv" :style="step(0)" aria-hidden="true"><span class="rv__in">{{ hero.rank }}</span></span>
               </header>
 
               <div class="figure" :class="`figure--${phase}`">
@@ -335,7 +338,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
                 <div
                   :key="phase"
                   class="sprite"
-                  :class="{ 'sprite--still': locked, 'sprite--battle': phase === 'battle', 'sprite--shimmer': phase === 'shimmer', 'sprite--hold': phase === 'pose', 'sprite--tappable': canReplay }"
+                  :class="{ 'sprite--still': locked, 'sprite--battle': phase === 'battle', 'sprite--shimmer': phase === 'shimmer', 'sprite--hold': phase === 'land' || phase === 'pose' || faceDown, 'sprite--tappable': canReplay }"
                   :style="spriteStyle"
                   aria-hidden="true"
                   @animationend="onSpriteEnd"
@@ -358,8 +361,8 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
                 <template v-if="!locked">
                   <dl class="facts">
                     <div v-for="(f, i) in facts" :key="f.key" :data-fact="f.key">
-                      <dt>{{ f.label }}</dt>
-                      <dd class="rv" :style="step(4 + i)"><div class="rv__in"><HeroLine :cn="f.cn" :pinyin="f.pinyin" :en="f.en" :ruby="!immersive" /></div></dd>
+                      <dt :style="step(1 + i)">{{ f.label }}</dt>
+                      <dd class="rv" :style="step(1 + i)"><div class="rv__in"><HeroLine :cn="f.cn" :pinyin="f.pinyin" :en="f.en" :ruby="!immersive" /></div></dd>
                     </div>
                   </dl>
                 </template>
@@ -443,31 +446,20 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               <span class="foot__tier"><i class="tick" aria-hidden="true"></i><span class="brush">{{ hero.tier }}</span> {{ tierGloss }}</span>
             </footer>
           </template>
-          <!-- Before the reveal the front is hidden behind the locked hall doors. -->
-          <button
-            v-if="sealed"
-            type="button"
-            class="doors"
-            :class="{ 'doors--open': phase === 'unseal' }"
-            :aria-label="msg('heroCardReveal')"
-            :disabled="phase === 'unseal'"
-            @click.stop="unseal"
-          >
-            <i class="doors__glow" aria-hidden="true"></i>
-            <i class="doors__leaf doors__leaf--left" aria-hidden="true"></i>
-            <i class="doors__leaf doors__leaf--right" aria-hidden="true"></i>
-            <i class="doors__ray" aria-hidden="true"></i>
-            <i class="doors__board" aria-hidden="true"></i>
-            <i class="doors__lock" aria-hidden="true"></i>
-            <span class="doors__hint" aria-hidden="true">{{ msg('heroCardBreakLock') }}</span>
-          </button>
+          <i v-if="phase === 'land' && revealing" class="sweep" aria-hidden="true"></i>
         </div>
+
+        <!-- Face down, before and during the reveal: the shared card back on both
+             sides, so the first pass of the turn doesn't show the hero. -->
+        <template v-if="faceDown">
+          <i v-for="side in ['front', 'back']" :key="side" class="cardback" :class="`cardback--${side}`" aria-hidden="true"><i class="cardback__field"><i class="cardback__seal"></i></i></i>
+        </template>
 
         <!-- BACK: the print at full strength (no sprite, no fade, no halftone),
              then a solid plate with the name line, the story, the quote and the
              credit. Never rendered for a locked card. -->
         <div
-          v-if="renderBack"
+          v-if="renderBack && !faceDown"
           class="face face--back"
           :inert="backHidden"
           :aria-hidden="backHidden ? 'true' : null"
@@ -482,7 +474,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
             </button>
           </div>
           <div class="plate plate--back">
-            <!-- The same icon in the story box's top right corner turns it back. -->
+            <!-- The same icon, in the same spot on the card, turns it back. -->
             <button
               v-if="flipIcon"
               ref="flipBack"
@@ -500,7 +492,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               </div>
               <p v-if="showSub" class="pinyin">{{ subline }}</p>
             </div>
-            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'">{{ story }}</p>
+            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'"><span class="story__text">{{ story }}</span></p>
             <figure v-if="quote" class="quote">
               <blockquote class="quote__text"><HeroLine :cn="quote.cn" :pinyin="quote.pinyin" :en="immersive ? '' : quote.en" :ruby="!immersive" /></blockquote>
               <figcaption class="quote__src" :lang="zh ? 'zh-Hans' : 'en'">{{ quoteSource }}</figcaption>
@@ -521,6 +513,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
           </dialog>
         </div>
       </div>
+      <button v-if="faceDown" type="button" class="turnbtn" :aria-label="msg('heroCardReveal')" :disabled="phase === 'turn'" @click.stop="turnOver"><span class="turnbtn__hint" aria-hidden="true">{{ msg('heroCardRevealLabel') }}</span></button>
     </div>
 
     <template v-if="canFlip && revealDone">
@@ -612,8 +605,8 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 }
 .flipbtn[aria-pressed='true'] { color: var(--c-ink); background-color: var(--c-panel); }
 /* Full art: a navy U-turn arrow ("see the other side"), no button chrome,
- * in the description box's bottom right corner on the front and the story
- * box's top right corner on the back. After a reveal it fades in once the
+ * in the description box's bottom right corner on the front and the same
+ * spot on the back. After a reveal it fades in once the
  * name and facts have filled in. */
 .card--full-art .plate--info, .card--full-art .plate--back { position: relative; }
 .flipicon {
@@ -632,14 +625,29 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   cursor: pointer;
   -webkit-tap-highlight-color: transparent;
 }
-.flipicon--front { bottom: var(--s-1); }
+.flipicon--front { right: calc(-1 * var(--s-1)); bottom: calc(-1 * var(--s-1)); }
 /* The facts keep clear of it: on any card that can flip, the description
  * box always holds back a strip the icon's width down its right side, so no
  * line reaches the icon and nothing reflows when it arrives after a reveal. */
 .card--full-art.card--flippable .plate--info { padding-right: calc(var(--s-1) + 2rem); }
-/* On the back, centred under the expand button (both 2rem wide, both
- * var(--s-2) in from the right edge), just inside the story box. */
-.flipicon--back { top: var(--s-1); right: var(--s-2); }
+/* On the back it sits in the very same spot on the card, so it doesn't move
+ * when the card turns: the description box's inset from the card's edge, its
+ * border (1.5px, drawn as 1), less the var(--s-1) by which the icon's empty
+ * margin hangs over the corner. The last words of the back run round it: the quote stops short of it, and a story with no quote under it
+ * wraps round it (a float as tall as the text, open only at its foot). */
+.flipicon--back { bottom: calc(var(--plate-inset) + 1px - var(--s-1)); right: calc(var(--plate-inset) + 1px - var(--s-1)); }
+.card--full-art.card--flippable .plate--back .quote { padding-right: 1.875rem; }
+.card--full-art.card--flippable .story:last-child { display: flex; }
+.card--full-art.card--flippable .story:last-child .story__text::before {
+  content: '';
+  float: right;
+  width: 1.875rem;
+  height: 100%;
+  shape-outside: inset(calc(100% - 1.875rem) 0 0);
+}
+/* The browser sizes the box before the text wraps round the float, so hold
+ * back the room the wrap will need, or a last line could fall off the card. */
+.card--full-art.card--flippable .story:last-child .story__text::after { content: ''; display: inline-block; width: 8rem; }
 /* Stays navy when hovered or tapped (a phone keeps hover after a tap). */
 .flipicon:focus-visible { outline: 2px solid var(--c-ink); outline-offset: -2px; }
 .flipbtn:focus-visible { outline: 2px solid var(--c-red); outline-offset: 2px; }
@@ -767,204 +775,109 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   .sprite { animation: none; }
 }
 
-/* Reveal (full art), hero first: a "Reveal hero" button stands where the hero
- * will; pressing it starts the shimmer: the hero shows as a flickering white
- * outline with a gleam sweeping across it, and colour floods in. The hero
- * holds still for a moment; then the card jolts and the hero plays the battle
- * strip once above the plates, so a weapon swung overhead crosses the name
- * plate. Meanwhile each .rv shows "??" (its ::before). Once the move ends
- * (.card--telling), at its start time (--at, set by the script) each
- * placeholder fades out as its value (.rv__in) fades in, in place, so nothing
- * moves. */
-.card--reveal .rv { position: relative; }
-.card--reveal .rv::before {
-  content: '??';
-  position: absolute;
-  inset: 0 auto auto 0;
-  color: var(--c-muted);
-  opacity: 0.6;
+/* Reveal: the card lies face down, then lifts, turns over and lands face up.
+ * The back is the same for every hero: paper with two navy lines (navy with
+ * cream lines in dark mode) and 好 as a stamped red seal (scripts/card-back-seal.py).
+ * The seal is drawn at 540px, for sharp edges on phones with 3x screens. */
+.cardback {
+  grid-area: 1 / 1;
+  aspect-ratio: 63 / 88;
+  display: block;
+  box-sizing: border-box;
+  padding: 8px;
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  box-shadow: var(--shadow-hard);
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
-.card--reveal .rv > .rv__in { display: inline-block; opacity: 0; }
-/* The rank fades in first, with no "??" before it, and stays in its corner. */
-.card--reveal .rank.rv { position: absolute; }
-.card--reveal .rv--bare::before { content: none; }
-.card--telling .rv::before { animation: rv-out 350ms ease-in-out var(--at) both; }
-.card--telling .rv > .rv__in { animation: rv-in 550ms ease-out var(--at) both; }
-.card--reveal dd.rv > .rv__in { display: block; }
-.card--reveal .figure--ready .sprite,
-.card--reveal .figure--ready .shade,
-.card--reveal .figure--unseal .sprite,
-.card--reveal .figure--unseal .shade { visibility: hidden; }
-/* The locked hall doors (tools/sprites/seal_doors.py), over the whole front,
- * in three pieces stacked to the card's 64 x 88: the name board (top 21 rows,
- * 伏魔之殿 in pixel characters), the two leaves (each half of one 64 x 67
- * image) and the padlock (22 x 11, through the rings at row 64).
- * Light glows through the lattice and leaks from the seam in the tier's colour
- * (gold for 天罡, pale blue for 地煞). After two pulses of the glow a
- * "Break the lock" label appears low on the lattice, just above the lock,
- * as a solid red board. Tapped: the lock rattles harder and harder, then the doors burst
- * apart and the lock drops as the light floods out and the board lifts away.
- * The doors are drawn at a whole 5 screen pixels per art pixel (320 x 440,
- * the sprites' full-art scale), centred, with the dark ground spilling past
- * them to the face's edges, so no row of the lattice is ever stretched to 6.
- * The doors slide smoothly (sideways motion cannot stretch a row); the board
- * lifts one whole art pixel per step.
- * Positions inside are percentages of the 64 x 88 grid. */
-.doors {
-  --ray: #FFD36B;
-  --board-h: calc(21 / 88 * 100%);
-  --dk: 5px; /* screen pixels per art pixel */
-  position: absolute;
-  left: calc(50% - 32 * var(--dk));
-  top: calc(50% - 44 * var(--dk));
-  /* On whole pixels: centring on an odd-sized face would land on a half. */
-  left: round(down, 50% - 32 * var(--dk), 1px);
-  top: round(down, 50% - 44 * var(--dk), 1px);
-  width: calc(64 * var(--dk));
-  height: calc(88 * var(--dk));
-  z-index: 6;
-  padding: 0;
-  border: 0;
-  background: var(--c-ink-deeper);
-  box-shadow: 0 0 0 calc(8 * var(--dk)) var(--c-ink-deeper);
-  cursor: pointer;
-  overflow: hidden;
-  animation: doors-in 500ms ease-out both;
+.cardback--front { transform: translateZ(1px); }
+.cardback--back { transform: rotateY(180deg) translateZ(1px); }
+.cardback__field { display: grid; place-items: center; height: 100%; box-sizing: border-box; border: 4px solid var(--ink); }
+/* The seal image is only the red. --stamp fills in behind its middle block, so
+ * the character stays cream in dark mode instead of turning navy. */
+.cardback__seal {
+  width: 180px;
+  height: 180px;
+  background:
+    url('../assets/sprites/card-back-seal.png') center / 100% 100% no-repeat,
+    linear-gradient(var(--stamp), var(--stamp)) center / 77% 77% no-repeat;
 }
-.card--earthly .doors { --ray: #A8D0FF; }
-.doors:focus-visible { outline: 3px solid var(--ray); outline-offset: -3px; }
-.doors__glow {
-  position: absolute;
-  inset: var(--board-h) 0 0;
-  background: radial-gradient(ellipse 60% 45% at 50% 35%, var(--ray), transparent 75%);
-  animation: ray-leak 1.6s ease-in-out infinite;
-}
-.doors__leaf {
-  position: absolute;
-  top: var(--board-h);
-  bottom: 0;
-  width: 50%;
-  background: url('../assets/sprites/hall-doors.png') no-repeat;
-  background-size: 200% 100%;
-  image-rendering: pixelated;
-}
-.doors__leaf--left { left: 0; background-position: left top; }
-.doors__leaf--right { right: 0; background-position: right top; }
-.doors__ray {
-  position: absolute;
-  top: var(--board-h);
-  bottom: 4%;
-  left: 50%;
-  width: 3px;
-  translate: -50% 0;
-  background: var(--ray);
-  box-shadow: 0 0 10px 3px var(--ray);
-  animation: ray-leak 1.6s ease-in-out infinite;
-}
-.doors__board {
-  position: absolute;
-  inset: 0 0 auto;
-  height: var(--board-h);
-  background: url('../assets/sprites/hall-board.png') no-repeat 0 0 / 100% 100%;
-  image-rendering: pixelated;
-}
-.doors__lock {
-  position: absolute;
-  left: calc(21 / 64 * 100%);
-  top: calc(64 / 88 * 100%);
-  width: calc(22 / 64 * 100%);
-  height: calc(11 / 88 * 100%);
-  background: url('../assets/sprites/hall-lock.png') no-repeat 0 0 / 100% 100%;
-  image-rendering: pixelated;
-}
-.doors__hint {
+.turnbtn { position: absolute; inset: 0; z-index: 7; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.turnbtn:focus-visible { outline: 3px solid var(--c-red); outline-offset: 6px; }
+.turnbtn__hint {
   position: absolute;
   left: 50%;
-  top: calc(53 / 88 * 100%); /* low on the lattice, just above the lock */
+  top: 79%;
   translate: -50% -50%;
   padding: var(--s-2) var(--s-4);
   font-family: var(--f-label);
   font-size: var(--t-base);
   font-weight: var(--w-black);
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
   white-space: nowrap;
-  color: #FBE3D6;
-  background: #7A2216;
-  border: 2px solid #4A120C;
-  outline: 2px solid var(--c-ink-deeper);
-  box-shadow: 4px 4px 0 2px var(--c-ink-deeper);
-  /* In after two pulses of the glow, in pixel steps. */
-  animation: hint-in 300ms steps(3) 3.2s both;
+  color: var(--ink);
+  background: var(--paper);
+  border: 4px solid var(--ink);
+  animation: hint-in 300ms steps(3) 2.4s backwards;
 }
-.doors:not(.doors--open):hover .doors__lock { animation: lock-rattle 300ms steps(3) 1; }
-.doors--open { cursor: default; background: transparent; box-shadow: none; transition: background-color 600ms 1000ms; }
-.doors--open .doors__hint { visibility: hidden; }
-.doors--open .doors__lock {
-  transform-origin: 80% 20%;
-  animation: lock-strain 900ms steps(15), lock-fall 650ms ease-in 900ms forwards;
+.card--turning .turnbtn__hint { visibility: hidden; }
+@keyframes hint-in { from { opacity: 0; } }
+.flipstage { position: relative; --paper: var(--c-ground); --ink: var(--c-ink); --stamp: var(--paper); }
+[data-theme='dark'] .flipstage { --paper: var(--c-panel); --stamp: var(--c-ink); }
+.card--down .flip { transform: rotateY(180deg); transition: none; animation: card-wait 3.2s ease-in-out infinite; }
+.card--landed .flip { transition: none; }
+/* Two halves: the first brings the back round again (full turn), the second
+ * lands the front. A front cover hides the hero until it has gone past. */
+.card--turning .flip { animation: card-turn 1500ms both; }
+.card--turning .cardback--front { animation: cover-off 1500ms step-end both; }
+/* Every step lists the same functions, or the browser takes the short way round. */
+@keyframes card-wait {
+  0%, 100% { transform: translateY(0) scale(1) rotateY(174deg); }
+  50% { transform: translateY(-6px) scale(1) rotateY(186deg); }
 }
-.doors--open .doors__leaf--left { animation: door-strain 900ms steps(15), door-burst-left 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 900ms forwards; }
-.doors--open .doors__leaf--right { animation: door-strain 900ms steps(15), door-burst-right 900ms cubic-bezier(0.2, 0.9, 0.3, 1) 900ms forwards; }
-.doors--open .doors__glow { animation: glow-flare 1100ms ease-out 900ms forwards; }
-.doors--open .doors__ray { animation: ray-burst 1100ms ease-out 900ms forwards; }
-.doors--open .doors__board { animation: board-lift 900ms steps(22) 900ms forwards; }
-@keyframes doors-in { from { opacity: 0; } }
-@keyframes ray-leak {
-  0%, 100% { opacity: 0.35; }
-  50% { opacity: 0.9; }
+@keyframes card-turn {
+  0% { transform: translateY(0) scale(1) rotateY(180deg); animation-timing-function: ease-out; }
+  12% { transform: translateY(0) scale(0.94) rotateY(165deg); animation-timing-function: cubic-bezier(0.5, 0, 0.8, 0.7); }
+  50% { transform: translateY(-14px) scale(1.06) rotateY(540deg); animation-timing-function: cubic-bezier(0.15, 0.6, 0.3, 1); }
+  90% { transform: translateY(-4px) scale(1.04) rotateY(726deg); animation-timing-function: ease-in; }
+  100% { transform: translateY(0) scale(1) rotateY(720deg); }
 }
-@keyframes hint-in { from { opacity: 0; transform: translateY(4px); } }
-@keyframes lock-rattle {
-  0%, 100% { transform: none; }
-  25% { transform: translate(-2px, 0) rotate(-4deg); }
-  50% { transform: translate(2px, -1px) rotate(3deg); }
-  75% { transform: translate(-1px, 1px) rotate(-2deg); }
+@keyframes cover-off { 0% { visibility: visible; } 50%, 100% { visibility: hidden; } }
+/* Light behind the card in the tier's color, brightest as the front comes round. */
+.burst {
+  --ray: #FFB03B;
+  position: absolute;
+  inset: 4%;
+  background: var(--ray);
+  box-shadow: 0 0 50px 34px var(--ray);
+  opacity: 0;
 }
-/* The lock strains, harder each jolt, then snaps and drops, tipping as it falls. */
-@keyframes lock-strain {
-  0%, 100% { transform: none; }
-  15% { transform: translateX(-1px) rotate(-2deg); }
-  30% { transform: translateX(1px) rotate(2deg); }
-  45% { transform: translate(-2px, -1px) rotate(-5deg); }
-  60% { transform: translate(2px, 0) rotate(5deg); }
-  75% { transform: translate(-3px, -1px) rotate(-8deg); }
-  90% { transform: translate(3px, -2px) rotate(9deg); }
+.card--earthly .burst { --ray: #7FB4F5; }
+.card--turning .burst { animation: burst 1500ms ease-in both; }
+.card--landed .burst { animation: burst-out 700ms ease-out both; }
+@keyframes burst { 0%, 40% { opacity: 0; transform: scale(0.8); } 100% { opacity: 0.9; transform: none; } }
+@keyframes burst-out { from { opacity: 0.9; } to { opacity: 0; transform: scale(1.12); } }
+.sweep {
+  position: absolute;
+  inset: 0;
+  z-index: 5;
+  pointer-events: none;
+  background: linear-gradient(110deg, transparent 40%, rgb(255 255 255 / 0.75) 50%, transparent 60%) no-repeat 0 0 / 300% 100%;
+  animation: gleam 650ms ease-out both;
 }
-@keyframes lock-fall {
-  0% { transform: none; }
-  15% { transform: translateY(-6%) rotate(-6deg); }
-  100% { transform: translateY(260%) rotate(24deg); opacity: 0; }
-}
-/* The doors strain against the lock with it, then burst apart. */
-@keyframes door-strain {
-  0%, 100% { transform: none; }
-  45% { transform: translateX(-1px); }
-  60% { transform: translateX(1px); }
-  75% { transform: translateX(-2px); }
-  90% { transform: translateX(2px); }
-}
-/* Sliding sideways smoothly is safe: only the vertical scale can stretch a
- * lattice row, and that is a whole 5 px. */
-@keyframes door-burst-left { to { transform: translateX(calc(-33 * var(--dk))); } }
-@keyframes door-burst-right { to { transform: translateX(calc(33 * var(--dk))); } }
-@keyframes glow-flare {
-  0% { opacity: 0.6; transform: none; }
-  35% { opacity: 1; transform: scale(1.6); }
-  100% { opacity: 0; transform: scale(2.2); }
-}
-@keyframes ray-burst {
-  0% { width: 3px; opacity: 0.9; }
-  40% { width: 45%; opacity: 1; }
-  100% { width: 100%; opacity: 0; }
-}
-/* Up one art pixel per step, so the board's rows never land between pixels. */
-@keyframes board-lift { to { transform: translateY(calc(-22 * var(--dk))); } }
+@keyframes gleam { from { background-position: 100% 0; } to { background-position: 0 0; } }
+/* The text boxes are empty until the words come: each value (.rv__in) fades in
+ * at its start time (--at, set by the script), and each fact's label with it.
+ * Everything keeps its place throughout, so nothing moves. */
+.card--reveal :is(.rv > .rv__in, dt) { opacity: 0; }
+.card--telling :is(.rv > .rv__in, dt) { animation: rv-in 550ms ease-out var(--at) both; }
+/* The hero isn't there until the shimmer. */
+.card--reveal :is(.figure--ready, .figure--turn, .figure--land) :is(.sprite, .shade) { visibility: hidden; }
 .sprite--tappable { cursor: pointer; }
 .sprite--battle { z-index: 3 !important; animation-iteration-count: 1; }
 .sprite--hold { animation: none; }
 /* Shimmer: the idle's first frame (the rest pose the battle move starts from),
- * white, flickering brighter, then colour floods in over the last third. The
+ * white, flickering brighter, then color floods in over the last third. The
  * gleam is a bright band masked to the figure's own pixels. */
 .sprite--shimmer {
   position: relative;
@@ -988,16 +901,11 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   65% { opacity: 1; filter: brightness(0) invert(0.9) drop-shadow(0 0 4px rgb(255 255 255 / 0.8)); }
   100% { opacity: 1; filter: brightness(1) invert(0) drop-shadow(0 0 0 rgb(255 255 255 / 0)); }
 }
-@keyframes gleam {
-  from { background-position: 100% 0; }
-  to { background-position: 0 0; }
-}
 .card--impact { animation: rv-jolt 260ms ease-out; }
 @keyframes rv-in {
   from { opacity: 0; transform: translateY(2px); }
   to { opacity: 1; transform: none; }
 }
-@keyframes rv-out { to { opacity: 0; } }
 @keyframes rv-jolt {
   0%, 100% { transform: none; }
   20% { transform: translate(-3px, 2px); }
@@ -1007,7 +915,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 @media (prefers-reduced-motion: reduce) {
   .sprite--shimmer, .sprite--shimmer::after, .flipbtn--new, .doors, .doors * { animation: none; }
   .card--reveal .rv::before { content: none; }
-  .card--reveal .rv > .rv__in { animation: none; }
+  .card--reveal .rv > .rv__in, .card--reveal dt { animation: none; }
 }
 
 /* Art windows ----------------------------------------------------------- */
@@ -1159,7 +1067,8 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .card--framed .foot { flex: none; padding-top: var(--s-1); border-top: var(--bw-rule) solid var(--c-rule); }
 
 /* B: full art ----------------------------------------------------------- */
-.card--full-art { max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
+/* --plate-inset: the strip of print left between the text boxes and the frame. */
+.card--full-art { --plate-inset: var(--s-3); max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
 .card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
@@ -1171,16 +1080,15 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   flex-direction: column;
   gap: var(--s-2);
   min-height: 0;
-  padding: var(--s-3);
+  padding: var(--plate-inset);
 }
 .plate {
   position: relative;
   z-index: 2;
   background-color: var(--c-panel);
   border: var(--bw-rule) solid var(--c-ink);
-  box-shadow: var(--shadow-hard);
 }
-.card--full-art .plate--back { border: 0; border-top: var(--bw-heavy) solid var(--tier); box-shadow: none; }
+.card--full-art .plate--back { border: 0; border-top: var(--bw-heavy) solid var(--tier); }
 .card--full-art .plate--name { position: relative; flex: none; box-sizing: border-box; height: var(--name-h); display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); padding: 6px var(--s-3); }
 .card--full-art .plate__text { display: flex; flex-direction: column; gap: var(--s-1); min-width: 0; }
 .plate--back .plate__text { display: flex; flex-direction: column; gap: var(--s-1); }

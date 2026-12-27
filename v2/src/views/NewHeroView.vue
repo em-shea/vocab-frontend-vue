@@ -11,7 +11,7 @@ import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
 import { arrivals, canReplay } from '../lib/heroes'
 
-// A new hero's reveal: the sealed doors, then the hero, then the card. The
+// A new hero's reveal: the card turns over, then the hero, then the words. The
 // address holds the hero's number in order of arrival, not the name. It counts
 // as opened once the reveal has finished, so leaving midway keeps it waiting.
 // ?replay=1 (staging only) plays it again for a hero already opened, and
