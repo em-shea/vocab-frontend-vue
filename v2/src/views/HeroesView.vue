@@ -12,6 +12,7 @@ import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
 import { arrivals, canReplay } from '../lib/heroes'
+import { wikiUrl } from '../lib/waterMargin'
 
 // The collection: every hero who has joined and been revealed, newest first.
 // A card opens at full size over the page and turns over. The open card is in
@@ -53,6 +54,9 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   <PageShell width="wide" back>
     <header class="heroes__head">
       <h1 class="heroes__title">{{ t('heroesTitle') }}</h1>
+      <i18n-t keypath="heroesIntro" tag="p" scope="global">
+        <template #title><a class="heroes__link" :href="wikiUrl(locale)">{{ t('bandStoryTitle') }}</a></template>
+      </i18n-t>
     </header>
     <LoadingState v-if="heroes.status === 'idle' || heroes.status === 'loading'" :label="t('heroesLoading')" />
     <div v-else-if="heroes.status === 'error'" class="heroes__state" role="alert">
@@ -84,6 +88,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 <style scoped>
 .heroes__head { display: flex; flex-direction: column; gap: var(--s-3); max-width: 40rem; }
 .heroes__title { font-size: var(--t-2xl); }
+.heroes__link { color: inherit; text-decoration: underline; text-underline-offset: 3px; }
 .heroes__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 .heroes__next { max-width: 34rem; }
 .heroes__joined { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-4); }

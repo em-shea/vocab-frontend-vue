@@ -69,7 +69,8 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
 .mini__figure { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
 .mini__shade { position: absolute; left: 50%; bottom: 0; width: calc(24px * var(--k)); height: calc(4px * var(--k)); transform: translateX(-50%); border-radius: 50%; background: rgb(27 33 64 / 0.35); }
 @media (min-width: 720px) {
-  .mini { padding: var(--s-3); }
+  /* Shorter than a real card, which keeps the hero (sized to fit) from looming. */
+  .mini { padding: var(--s-3); aspect-ratio: 63 / 75; }
   .mini__name { font-size: 1.875rem; }
 }
 </style>

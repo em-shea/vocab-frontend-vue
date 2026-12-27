@@ -44,7 +44,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
         <RouterLink v-if="!m.opened" class="msg msg--new" :to="{ name: 'new-hero', params: { n: m.n } }">
           <span class="msg__print" :style="{ backgroundImage: `url(${wavesPrint})` }" aria-hidden="true" />
           <span class="msg__text">
-            <span class="msg__title">{{ t('inboxNewHeroBody') }}</span>
+            <span class="msg__title">{{ t('inboxNewHero') }}</span>
           </span>
           <span class="msg__when">{{ day(m.earnedOn) }}</span>
         </RouterLink>
