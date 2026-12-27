@@ -4,10 +4,15 @@
 .zoom:hover,.zoom:focus-visible{opacity:1}
 .zoom svg{width:14px;height:14px}
 .ref{position:relative}.ref .zoom{bottom:26px;right:8px}
-.zbox{position:fixed;inset:0;z-index:20;background:#E9E1CF;display:grid;grid-template-rows:auto 1fr;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+.zbox{position:fixed;inset:0;z-index:20;background:#E9E1CF;display:grid;grid-template-rows:auto 1fr auto;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 .zbar{display:flex;gap:8px;align-items:center;padding:8px max(12px,env(safe-area-inset-right,0px)) 8px max(12px,env(safe-area-inset-left,0px));background:#FFFDF8;border-bottom:1px solid #DDD2BD;color:#2A2420}
 .zbar b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:600 .95rem system-ui}
 .zbar button{font:700 1.1rem system-ui;min-width:44px;height:40px;border-radius:8px;border:1px solid #DDD2BD;background:#FAF5EA;color:#2A2420;cursor:pointer}
 .zbar .zl{font:600 .85rem system-ui;color:#6B6058;min-width:3.2em;text-align:center}
 .zpan{overflow:auto;display:grid;place-items:center;touch-action:pan-x pan-y}
 .zpan img{image-rendering:pixelated;display:block;max-width:none;margin:16px}
+.znav{display:flex;gap:12px;align-items:center;justify-content:center;padding:8px 12px;background:#FFFDF8;border-top:1px solid #DDD2BD}
+.znav button{font:700 1.6rem/1 system-ui;min-width:72px;height:48px;border-radius:10px;border:1px solid #DDD2BD;background:#FAF5EA;color:#2A2420;cursor:pointer}
+.znav button:disabled{opacity:.35;cursor:default}
+.znav .zc{font:600 .9rem system-ui;color:#6B6058;min-width:5.5em;text-align:center}
+.znav[hidden]{display:none}

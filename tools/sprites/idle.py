@@ -21,6 +21,15 @@ down with head held 80 ms, all down 400 ms, then everything rises together.
 torso wherever they sit, e.g. a weapon blade that hangs below the waist: held
 in the hands, it should move with them, not get cut at a seam.
 
+--head MASK.png marks the head: hair, hat, face and beard. Use it on every
+hero. Only these pixels move as the head; everything else above the waist
+(shoulders, collar, a weapon beside the head) moves with the torso, and the
+neck cut is ignored. Without it the head is a whole band of rows, which drags
+the tops of the shoulders and weapon heads along with the head, and the seam
+stretch repeats the row under the cut, so a mouth there turns two pixels tall
+(Emily, 27 Dec: Qin Ming's shoulders, Liu Tang's mouth). When the head lags the
+body, any pixel touching the head that would open up keeps its original colour.
+
 --still MASK.png marks pixels that never move, drawn behind the figure: a
 banner planted on the ground beside him, gripped in one hand.
 
@@ -58,12 +67,18 @@ def down(part, s):
     return part
 
 
-def frame(a, segs, shifts, rigid=None, seam_legs=(), still=None):
+def frame(a, segs, shifts, rigid=None, seam_legs=(), still=None, head=None):
     body = a.copy()
     if rigid is not None:
         body[rigid] = 0
     if still is not None:
         body[still] = 0
+    if head is not None:
+        if rigid is not None:
+            head = head & ~rigid
+        if still is not None:
+            head = head & ~still
+        body[head] = 0
     out = np.zeros_like(a)
     s_all = list(shifts) + [0]
     for i in reversed(range(len(segs))):
@@ -78,11 +93,28 @@ def frame(a, segs, shifts, rigid=None, seam_legs=(), still=None):
         # neck); shoulders wider than the head leave the gap empty, or their
         # top edge would look pinned in place.
         above = s_all[i - 1] if i else s
+        if head is not None and i == 1:
+            above = s  # the torso reaches the top; the head is painted separately
         joined = body[max(y0 - 1, 0)][..., 3] > 0
         for k in range(max(s - above, 0)):
             part[y0 + above + k][joined] = body[y0][joined]
         m = part[..., 3] > 0
         out[m] = part[m]
+    if head is not None:
+        part = np.zeros_like(a)
+        part[head] = a[head]
+        part = down(part, shifts[0])
+        m = part[..., 3] > 0
+        out[m] = part[m]
+        # A lagging head leaves gaps where the body or a held prop moved down
+        # away from it (below the chin and beard, a weapon passing behind the
+        # hair): repeat the original pixel wherever it touches the head.
+        near = np.zeros_like(head)
+        for dy in (-1, 0, 1):
+            for dx in (-1, 0, 1):
+                near |= np.roll(np.roll(head, dy, 0), dx, 1)
+        gap = near & ~head & (out[..., 3] == 0) & (a[..., 3] > 0)
+        out[gap] = a[gap]
     if rigid is not None:
         part = np.zeros_like(a)
         part[rigid] = a[rigid]
@@ -112,6 +144,7 @@ def main():
     ap.add_argument("--cut-rows", type=int, nargs=3, metavar=("NECK", "WAIST", "KNEE"),
                     help="exact cut rows instead of --lines (e.g. first beard row, row below the hem)")
     ap.add_argument("--rigid", nargs="+", help="mask PNG(s): opaque pixels move with the torso")
+    ap.add_argument("--head", nargs="+", help="mask PNG(s): the head, hat and beard, which alone move as the head")
     ap.add_argument("--still", help="mask PNG: opaque pixels never move, drawn behind the figure")
     ap.add_argument("--ms", type=int, nargs="+", default=[320, 80, 400],
                     help="per-frame durations (one value applies to all)")
@@ -139,8 +172,15 @@ def main():
     still = None
     if a.still:
         still = np.asarray(Image.open(a.still).convert("RGBA"))[..., 3] > 0
+    head = None
+    for path in a.head or []:
+        m = np.asarray(Image.open(path).convert("RGBA"))[..., 3] > 0
+        head = m if head is None else head | m
+    if head is not None:
+        segs[1] = (0, segs[1][1])  # the torso runs to the top; the head is the mask
+        segs[0] = (0, 0)
     seam = [tuple(int(h.lstrip("#")[i:i + 2], 16) for i in (0, 2, 4)) for h in a.seam_legs]
-    frames = [Image.fromarray(frame(img, segs, p, rigid, seam, still)) for p in pats]
+    frames = [Image.fromarray(frame(img, segs, p, rigid, seam, still, head)) for p in pats]
     for i, f in enumerate(frames):
         f.save(d / f"frame-{i}.png")
     strip = Image.new("RGBA", (img.shape[1] * len(frames), img.shape[0]))
@@ -148,7 +188,8 @@ def main():
         strip.paste(f, (i * img.shape[1], 0))
     strip.save(d / "strip.png")
     save_gif(frames, d / "idle-4x.gif", ms)
-    print(f"cuts at rows {cuts} (neck, waist, knee); {len(frames)} frames -> {d}")
+    neck = "head mask" if head is not None else "neck"
+    print(f"cuts at rows {cuts} ({neck}, waist, knee); {len(frames)} frames -> {d}")
 
 
 if __name__ == "__main__":

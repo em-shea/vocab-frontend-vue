@@ -14,7 +14,9 @@
    "rigid": [
     "output/idle/mask-hu-03-sabres.png"
    ],
-   "idle": "output/idle/procedural-hu-03"
+   "idle": "output/idle/procedural-hu-03",
+   "head": "output/idle/mask-hu-sanniang-head.png",
+   "head_args": "--exclude output/idle/mask-hu-03-sabres.png --beard 0"
   },
   "battle": {
    "subject": "a young woman warrior general in dark navy armour holding a curved sabre in each hand",
@@ -49,7 +51,9 @@
    "_note": "the whole robe moves with the body; --seam-legs f1dccb keeps the top blue row of the leg wraps when the hem dips",
    "seam_legs": [
     "f1dccb"
-   ]
+   ],
+   "head": "output/idle/mask-lu-zhishen-head.png",
+   "head_args": "--exclude output/idle/mask-lu-13-staff.png"
   },
   "battle": {
    "subject": "a huge bearded monk in a red robe holding a long iron monk's spade staff",
@@ -80,7 +84,9 @@
    "rigid": [
     "output/idle/mask-wu-v4-24-club.png"
    ],
-   "idle": "output/idle/procedural-wu-v4-24"
+   "idle": "output/idle/procedural-wu-v4-24",
+   "head": "output/idle/mask-wu-song-head.png",
+   "head_args": "--exclude output/idle/mask-wu-v4-24-club.png --beard 3"
   },
   "battle": {
    "subject": "a powerfully built bare-chested man with a wild bushy mane of black hair and a full black beard, a tiger pelt tied round his hips, holding a heavy wooden club",
@@ -119,7 +125,9 @@
    "rigid": [
     "output/idle/mask-li-01-axes.png"
    ],
-   "idle": "output/idle/procedural-li-01"
+   "idle": "output/idle/procedural-li-01",
+   "head": "output/idle/mask-li-kui-head.png",
+   "head_args": "--exclude output/idle/mask-li-01-axes.png --skin 765752"
   },
   "battle": {
    "subject": "a stocky ferocious dark-skinned warrior with wild black hair, holding a broad axe in each hand",
@@ -151,7 +159,9 @@
    "rigid": [
     "output/idle/mask-lin-05-spear.png"
    ],
-   "idle": "output/idle/procedural-lin-05"
+   "idle": "output/idle/procedural-lin-05",
+   "head": "output/idle/mask-lin-chong-head.png",
+   "head_args": "--exclude output/idle/mask-lin-05-spear.png"
   },
   "battle": {
    "subject": "a powerfully built general with a thick black moustache and beard, a dark blue cloth cap, a layered armoured robe in slate blue, brown and orange, holding a long spear with a wavy snake-shaped blade",
@@ -189,7 +199,9 @@
     "run": "output/battle/song-jiang-idle-move-pixminimax-1",
     "cols": 23,
     "ticks": 2
-   }
+   },
+   "head": "output/idle/mask-song-jiang-head.png",
+   "head_args": "--exclude output/song-jiang-4/mask-sj-12-banner.png --skin 613823"
   },
   "battle": {
    "subject": "a short stocky leader, dark brown skin, black beard, black cap, slate-blue robe, long vermilion cloak, sword at hip, tall banner pole with a parchment banner",
@@ -221,6 +233,9 @@
    "battle": "Show of strength",
    "move": "banner lifted and planted with a thump",
    "status": "done"
+  },
+  "card": {
+   "bodyX": 32
   }
  },
  "wu-yong": {
@@ -240,7 +255,9 @@
     "output/idle/mask-wu-03-fan.png"
    ],
    "idle": "output/idle/procedural-wu-03",
-   "sway": "sway.py output/idle/procedural-wu-03 --mask output/idle/mask-wu-03-fan.png --dx 0 -1 1"
+   "sway": "sway.py output/idle/procedural-wu-03 --mask output/idle/mask-wu-03-fan.png --dx 0 -1 1",
+   "head": "output/idle/mask-wu-yong-head.png",
+   "head_args": "--exclude output/idle/mask-wu-03-fan.png"
   },
   "battle": {
    "subject": "a tall slender bearded scholar, tall dark blue hat, long navy robe, both arms in matching long wide draping sleeves with gold cuffs, holding a round white feather fan",
@@ -271,7 +288,9 @@
     30,
     38
    ],
-   "idle": "output/idle/procedural-yan-07"
+   "idle": "output/idle/procedural-yan-07",
+   "head": "output/idle/mask-yan-qing-head.png",
+   "head_args": "--beard 0"
   },
   "battle": {
    "subject": "a lean young fighter with a wild mane of black hair, a bare chest and arms covered in blue tattoos, a vermilion sash and dark trousers",
@@ -301,7 +320,8 @@
    "subject": "a very tall burly man with a bushy black beard and topknot, a rust-brown robe open over a bare chest, a long coral and black skirt, holding a very long spear",
    "pose": "standing facing the viewer, leaning easily on the long spear planted beside him",
    "motion": "he lifts the spear off the ground, steps out wide and bends his knees low, then swings the long spear round in one wide low sweep at knee height, his hips and shoulders turning with it and his robe and skirt flaring out, then straightens up and plants the spear beside him to lean on it again",
-   "_pick_option": "3: wide low sweep (Emily, 11 Dec)"
+   "_pick_option": "3: wide low sweep (Emily, 11 Dec)",
+   "pick": "output/battle/du-qian-pixminimax-1"
   },
   "_idle": "idle.py output/du-qian-1/du-qian-10.png --still output/idle/mask-du-qian-still.png --cut-rows 15 26 40 --name du-qian (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec)",
   "variety": {
@@ -309,6 +329,17 @@
    "battle": "Sideways sweep",
    "move": "long spear swept low at knee height",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    15,
+    26,
+    40
+   ],
+   "still": "output/idle/mask-du-qian-still.png",
+   "idle": "output/idle/procedural-du-qian",
+   "head": "output/idle/mask-du-qian-head.png",
+   "head_args": "--exclude output/idle/mask-du-qian-still.png"
   }
  },
  "song-wan": {
@@ -325,7 +356,8 @@
    "pose": "a temple-guardian stance facing the viewer, feet wide, the halberd planted upright in one hand and the other fist on his hip",
    "motion": "he flings both arms out wide like a temple guardian and stamps one foot hard, his whole body dropping into the stamp, then swings the halberd up and whirls it once in a full circle above his head, his robe swirling, and brings it down to plant it upright beside him again, fist back on his hip",
    "_pick_option": "2: temple-guardian stamp and halberd whirl (Emily, 11 Dec)",
-   "_trail": "11 Dec: Emily wants his tan halberd trail cream. Frames 9, 10, 11 and 13 redrawn from orig-NN.png with the trail's cfae98 pixels (long thin same-colour runs, not his arms) set to f1dccb. Other heroes' trails stay as generated for now"
+   "_trail": "11 Dec: Emily wants his tan halberd trail cream. Frames 9, 10, 11 and 13 redrawn from orig-NN.png with the trail's cfae98 pixels (long thin same-colour runs, not his arms) set to f1dccb. Other heroes' trails stay as generated for now",
+   "pick": "output/battle/song-wan-pixminimax-1"
   },
   "_idle": "idle.py output/song-wan-1/song-wan-13b.png --still output/idle/mask-song-wan-still.png --cut-rows 15 27 42 --name song-wan (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec)",
   "variety": {
@@ -333,6 +365,17 @@
    "battle": "Show of strength",
    "move": "temple-guardian stamp, halberd whirled overhead",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    15,
+    27,
+    42
+   ],
+   "still": "output/idle/mask-song-wan-still.png",
+   "idle": "output/idle/procedural-song-wan",
+   "head": "output/idle/mask-song-wan-head.png",
+   "head_args": "--exclude output/idle/mask-song-wan-still.png"
   }
  },
  "zhu-gui": {
@@ -349,7 +392,8 @@
    "subject": "a wiry man with a black topknot and beard, grey-blue dragon tattoos on his chest and arms, a dark blue robe tied low with a vermilion sash, barefoot, holding a red bow",
    "pose": "standing relaxed facing the viewer, the bow held low at his side, an arrow tucked in his sash",
    "motion": "he pulls the arrow from his sash, nocks it and raises the bow, leaning back with his chest open and his knees bent as he draws the string to full draw aimed high at the sky, then looses the arrow upward with a streak behind it, the bow kicking in his hand, and lowers the bow back to his side, standing relaxed again",
-   "_pick_option": "1: whistling arrow skyward (Emily, 11 Dec)"
+   "_pick_option": "1: whistling arrow skyward (Emily, 11 Dec)",
+   "pick": "output/battle/zhu-gui-pixminimax-1"
   },
   "_arrows": "11 Dec (Emily): a second arrow tucked beside the first, fanned steeper, on idle 14b and battle frames 0-16; output/zhu-gui-2/zhu_arrow.py (backups 14b-onearrow, battle orig-NN)",
   "_idle": "idle.py output/zhu-gui-2/zhu-gui-14b.png --rigid output/idle/mask-zhu-gui-rigid.png --cut-rows 15 26 43 --seam-legs 514f55 --name zhu-gui (masks: output/idle/batch03_masks.py) ; knee cut moved below the hem so the whole robe/trousers dip (Emily, 11 Dec); --seam-legs keeps the grey leggings off his ankles on the dip (Emily, 11 Dec)",
@@ -358,6 +402,22 @@
    "battle": "Ranged shot",
    "move": "whistling arrow loosed skyward",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    15,
+    26,
+    43
+   ],
+   "rigid": [
+    "output/idle/mask-zhu-gui-rigid.png"
+   ],
+   "seam_legs": [
+    "514f55"
+   ],
+   "idle": "output/idle/procedural-zhu-gui",
+   "head": "output/idle/mask-zhu-gui-head.png",
+   "head_args": "--exclude output/idle/mask-zhu-gui-rigid.png"
   }
  },
  "ruan-xiaoer": {
@@ -373,7 +433,8 @@
    "subject": "a stocky fisherman with wild black hair, a knee-length orange tunic with a checked sash, dark navy trousers, straw sandals, an iron hoe with two small fish hanging from it",
    "pose": "standing facing the viewer, the hoe resting over one shoulder, the other arm relaxed at his side",
    "motion": "he swings the hoe off his shoulder and lifts it high overhead in both hands, rising onto his toes, then brings it down in a big chop with his whole body bending forward and his knees bending, the fish swinging, then straightens up and lifts the hoe back onto his shoulder",
-   "_pick_option": "1: overhead hoe chop (Emily, 11 Dec)"
+   "_pick_option": "1: overhead hoe chop (Emily, 11 Dec)",
+   "pick": "output/battle/ruan-xiaoer-pixminimax-1"
   },
   "_idle": "idle.py output/ruan-xiaoer-2/ruan-xiaoer-01.png --rigid output/idle/mask-ruan-xiaoer-rigid.png --name ruan-xiaoer (masks: output/idle/batch03_masks.py)",
   "variety": {
@@ -381,6 +442,19 @@
    "battle": "Overhead chop",
    "move": "hoe lifted overhead and chopped down",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    15,
+    26,
+    36
+   ],
+   "rigid": [
+    "output/idle/mask-ruan-xiaoer-rigid.png"
+   ],
+   "idle": "output/idle/procedural-ruan-xiaoer",
+   "head": "output/idle/mask-ruan-xiaoer-head.png",
+   "head_args": "--exclude output/idle/mask-ruan-xiaoer-rigid.png --beard 0"
   }
  },
  "ruan-xiaowu": {
@@ -399,7 +473,8 @@
    "motion": "he swings the oar off his shoulder and sweeps it in a big sideways arc like a club, stepping into the swing with his hips and shoulders turning all the way round and his hair flying, then turns back and rests the oar on his shoulder again",
    "_pick_option": "1: sideways oar swing (Emily, 11 Dec)",
    "_fish": "11 Dec, at Emily's notes (a flopping fish tail like Ruan Xiaoqi's; too tall and kept moving; then hard to see, drape it over the front): a light silver V of a tail (a2b4ba, f1dccb, stem 6e7f86) hanging over the front of the basket, flicked up and out in frames 2, 3, 6, 7 and 11 while he swings, still otherwise; left out in 8-10, where the basket is behind him. Frames redrawn from orig-NN.png by output/ruan-xiaowu-2/xiaowu_fix.py, which also rebuilds the idle 11b with all its hand fixes",
-   "_skin": "11 Dec: f5c28d skin set to cfae98 in every frame, to match Ruan Xiaoer (xiaowu_fix.py)"
+   "_skin": "11 Dec: f5c28d skin set to cfae98 in every frame, to match Ruan Xiaoer (xiaowu_fix.py)",
+   "pick": "output/battle/ruan-xiaowu-pixminimax-1"
   },
   "_skin": "; battle skin shadows above the belt d99d73 -> b0927f too (Emily, 11 Dec)",
   "_idle": "idle.py output/ruan-xiaowu-2/ruan-xiaowu-11b.png --rigid output/idle/mask-ruan-xiaowu-rigid.png --name ruan-xiaowu (masks: output/idle/batch03_masks.py)",
@@ -408,6 +483,19 @@
    "battle": "Sideways sweep",
    "move": "oar swung sideways like a club",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    15,
+    27,
+    36
+   ],
+   "rigid": [
+    "output/idle/mask-ruan-xiaowu-rigid.png"
+   ],
+   "idle": "output/idle/procedural-ruan-xiaowu",
+   "head": "output/idle/mask-ruan-xiaowu-head.png",
+   "head_args": "--exclude output/idle/mask-ruan-xiaowu-rigid.png --beard 0"
   }
  },
  "ruan-xiaoqi": {
@@ -425,7 +513,8 @@
    "pose": "standing facing the viewer, the spear laid across his shoulders with both arms hooked over it, the fish basket hanging from one end",
    "motion": "he flicks the spear up off his shoulders so the fish basket flies up into the air above him, grips the spear in both hands and stabs it forward in one quick thrust, his knees bending into the lunge, then reaches up and catches the falling basket on the end of the spear and swings the spear back across his shoulders",
    "_pick_option": "Emily's own move (11 Dec note): throws up the basket with the spear, stabs, catches the basket before it falls, spear back on his shoulders",
-   "_specks": "11 Dec (Emily): stray 1-3 px specks on the left removed from frames 3, 9, 11, 13 (originals in orig-NN.png)"
+   "_specks": "11 Dec (Emily): stray 1-3 px specks on the left removed from frames 3, 9, 11, 13 (originals in orig-NN.png)",
+   "pick": "output/battle/ruan-xiaoqi-pixminimax-1"
   },
   "_skin": "11 Dec: already Ruan Xiaoer's cfae98; left as is",
   "_idle": "idle.py output/ruan-xiaoqi-2/ruan-xiaoqi-01b.png --rigid output/idle/mask-ruan-xiaoqi-rigid.png --name ruan-xiaoqi (masks: output/idle/batch03_masks.py)",
@@ -434,6 +523,19 @@
    "battle": "Thrust",
    "move": "basket tossed up, spear stab, basket caught",
    "status": "done"
+  },
+  "parts": {
+   "cut_rows": [
+    16,
+    26,
+    35
+   ],
+   "rigid": [
+    "output/idle/mask-ruan-xiaoqi-rigid.png"
+   ],
+   "idle": "output/idle/procedural-ruan-xiaoqi",
+   "head": "output/idle/mask-ruan-xiaoqi-head.png",
+   "head_args": "--exclude output/idle/mask-ruan-xiaoqi-rigid.png --beard 0"
   }
  },
  "hong-xin": {
@@ -468,11 +570,11 @@
    "idle": "Held in front",
    "battle": "Magic",
    "move": "sword pointed skyward, lightning strikes",
-   "status": "recommended"
+   "status": "done"
   },
   "set": "standard",
-  "description": "Taoist priest with a thick black beard and moustache, black hair in a topknot under a small dark Taoist cap, a long pale yellow Taoist robe with wide sleeves over a red and gold under-robe, a teal and blue sash, holding a long straight sword; costume details vary between versions; blank face in the same skin colour, no black outline",
-  "pose": "full body, facing the viewer, standing calm and upright, the long straight sword held upright before his face in one hand, a paper talisman pinched between two fingers of the other hand, both feet on the ground, never turned away or in mid-air",
+  "description": "Taoist priest with a thick black beard and moustache, black hair in a topknot under a small dark Taoist cap, a long pale yellow Taoist robe with wide sleeves over a red and gold under-robe, a teal and blue sash, holding a long straight sword with a plain steel blade, the sword is his only prop, no paper or talisman; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "pose": "full body, facing the viewer, standing relaxed and at ease, weight on one leg, the long straight sword hanging loosely in one hand at his side, the blade angled down and slightly out toward the ground, not held upright, the blade clear of his body, face and beard, his other hand hidden inside its wide sleeve, both feet on the ground, never turned away or in mid-air",
   "_pick": "pose 1: sword upright before his face, talisman in the other hand (Emily, 21 Dec)",
   "palette": "print_palette.py input/gongsun-sheng.png --shared (print S2-26)",
   "sprite": "output/gongsun-sheng-1/gongsun-sheng-11b.png",
@@ -481,9 +583,26 @@
    "pose": "standing calm and upright facing the viewer, one hand raised beside his chest with two fingers pointing up in a Taoist spell gesture, a paper talisman pinched in the other raised hand",
    "motion": "he opens his fingers and the paper talisman floats up out of his hand, drifting slowly just above his hand and fluttering side to side like a falling leaf, turning over several times as it rises a little, then it dissolves into glowing sparks just above his hand; he sweeps both arms up and his sleeves blow, then a jagged teal-green bolt of lightning strikes down onto the ground in front of him with a bright flash and crackling sparks along the ground, then his arms settle and a fresh talisman is back in his hand",
    "_pick_option": "option 1 (Emily, 22 Dec): points the sword at the sky; lightning strikes in front of him",
-   "_note": "23 Dec (Emily) run 4: no sword; talisman leaps from his hand as in run 2; lightning strikes the ground in front as in run 1; 23 Dec (Emily) run 5: talisman flutters slowly like run 2, teal bolt; empty hand now makes the sword-finger spell sign (11b redrawn)"
+   "_note": "23 Dec (Emily) run 4: no sword; talisman leaps from his hand as in run 2; lightning strikes the ground in front as in run 1; 23 Dec (Emily) run 5: talisman flutters slowly like run 2, teal bolt; empty hand now makes the sword-finger spell sign (11b redrawn)",
+   "pick": "output/battle/gongsun-sheng-pixminimax-1"
   },
-  "_nosword": "23 Dec (Emily): sword removed from the sprite base (11b) for the battle move; blade, guard and pommel cleared, hand and sleeve kept; 23 Dec: the empty hand looked odd, redrawn as the sword-finger spell sign (two fingers up); previous 11b kept as orig-11b-emptyhand.png"
+  "_nosword": "23 Dec (Emily): sword removed from the sprite base (11b) for the battle move; blade, guard and pommel cleared, hand and sleeve kept; 23 Dec: the empty hand looked odd, redrawn as the sword-finger spell sign (two fingers up); previous 11b kept as orig-11b-emptyhand.png",
+  "_round2": "26 Dec (Emily): regenerate sprite and move: sword only (the talisman wasn't clear), sword at his side; then he uses the sword to summon lightning",
+  "_round3": "26 Dec (Emily) on round 2: don't hold the sword straight up, too formal; round 3: sword hanging loosely, angled down at his side",
+  "_kept": "27 Dec (Emily): back to round 1's 11 with sword and talisman and battle run 1; face mark and beard mouth fixed in 11b and every run 1 frame (orig-NN.png backups). battle{} below holds the later talisman-only recipe, not run 1's; rounds 2-3 pose left in 'pose'",
+  "_idle": "27 Dec: idle.py output/gongsun-sheng-1/gongsun-sheng-11b.png --cut-rows 16 25 42 --rigid output/idle/mask-gongsun-sheng-rigid.png --head output/idle/mask-gongsun-sheng-head.png --name gongsun-sheng (masks: output/idle/batch04_masks.py)",
+  "parts": {
+   "cut_rows": [
+    16,
+    25,
+    42
+   ],
+   "rigid": [
+    "output/idle/mask-gongsun-sheng-rigid.png"
+   ],
+   "head": "output/idle/mask-gongsun-sheng-head.png",
+   "idle": "output/idle/procedural-gongsun-sheng"
+  }
  },
  "liu-tang": {
   "name": "Liu Tang",
@@ -491,7 +610,7 @@
    "idle": "Fighting stance",
    "battle": "Diagonal cut",
    "move": "springs up and cuts down and across his body",
-   "status": "recommended"
+   "status": "done"
   },
   "set": "standard",
   "description": "fierce rough man with wild shaggy red hair and a short red beard, an orange-red jacket under a blue and gold scale armour vest, a black panel skirt with gold patterns, grey trousers and boots, holding a long-handled broadsword (podao); costume details vary between versions; blank face in the same skin colour, no black outline",
@@ -505,32 +624,81 @@
    "motion": "he springs up out of the crouch, lifting the broadsword high over his right shoulder, then cuts it down and across his body in one big diagonal slash from high right to low left, his torso twisting and knees bending into the blow, then settles back into the low crouch with the blade held low",
    "_pick_option": "option 1 (Emily, 22 Dec): rising diagonal slash out of the crouch, spins back down",
    "_note": "23 Dec (Emily): the upward swing looked odd; now a downward diagonal cut across the body",
-   "_kept": "run 2: output/battle/liu-tang-pixminimax-2 (Emily, 23 Dec: looks good, proceed)"
+   "_kept": "run 2: output/battle/liu-tang-pixminimax-2 (Emily, 23 Dec: looks good, proceed)",
+   "pick": "output/battle/liu-tang-pixminimax-2"
   },
-  "_idle": "idle.py output/liu-tang-1/liu-tang-03b.png --rigid output/idle/mask-liu-tang-rigid.png --cut-rows 15 25 37 --name liu-tang (masks: output/idle/batch04_masks.py)"
+  "_idle": "27 Dec: idle.py output/liu-tang-1/liu-tang-03b.png --cut-rows 15 25 37 --rigid output/idle/mask-liu-tang-rigid.png --head output/idle/mask-liu-tang-head.png --name liu-tang (masks: output/idle/batch04_masks.py)",
+  "parts": {
+   "cut_rows": [
+    15,
+    25,
+    37
+   ],
+   "rigid": [
+    "output/idle/mask-liu-tang-rigid.png"
+   ],
+   "head": "output/idle/mask-liu-tang-head.png",
+   "idle": "output/idle/procedural-liu-tang"
+  }
  },
  "hua-rong": {
   "name": "Hua Rong",
   "variety": {
    "idle": "Held low at sides",
    "battle": "Ranged shot",
-   "move": "kneeling, three fast arrows straight ahead",
-   "status": "recommended"
+   "move": "turns aside, kneels and looses two arrows",
+   "status": "done"
   },
   "set": "lean",
-  "description": "young handsome archer officer, slim and upright, black hair in a topknot with a red and green cap, a long green robe with red and gold patterns, a layered black and coral hem, a pale yellow sash, blue boots, holding a curved bow, a quiver of arrows at his hip, no other weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
+  "description": "young handsome archer officer, slim and upright, black hair in a topknot with loose strands framing his face, a short black beard and moustache, a simple small cap, a long green robe with red and gold patterns, a layered black and coral hem, a pale yellow sash, blue boots, holding a curved bow, a quiver of arrows at his hip, no other weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
   "pose": "full body, facing the viewer, standing relaxed, the bow held low in one hand with an arrow nocked on the string, the other hand resting loosely on the arrow, both feet on the ground, never turned away or in mid-air",
   "_pick": "pose 2: bow held low with an arrow nocked; bow and arrows only, no spear (Emily, 21 Dec)",
   "palette": "print_palette.py input/hua-rong.png --shared --hues 140 50 215 81 (print S2-64 alt1; green robe, blue boots)",
-  "sprite": "output/hua-rong-1/hua-rong-20b.png",
+  "sprite": "output/hua-rong-3/hua-rong-13b.png",
   "battle": {
-   "subject": "a slim young archer officer with a black topknot and a red and green cap, a long green robe with red and gold patterns, a pale yellow sash, blue boots, a curved bow and a quiver of arrows",
-   "pose": "standing relaxed facing the viewer, the bow held low in one hand with an arrow nocked",
-   "motion": "he drops to one knee, raises the bow, draws the string back to his cheek and looses a single arrow that flies straight ahead, holds the follow-through for a moment, then rises back to standing with the bow held low",
+   "subject": "a slim young archer officer with a black topknot and loose strands of hair, a thin black moustache and a small beard, a long plain green robe, a pale yellow sash, a black and coral hem, blue boots, a curved bow, a quiver of tan arrows with green feathers",
+   "pose": "standing relaxed facing the viewer, the bow held low across his body in one hand",
+   "motion": "he slowly turns to his right, toward the left of the picture, taking his time over the turn, and stays turned that way for the rest of the move: he drops to one knee and raises the bow, with the single tan arrow already resting on the string, draws it back to his cheek, holds the full draw for a moment, and looses it straight ahead to the left so it flies off the left edge; he shoots only once, never reaches for the quiver and takes no other arrow; nothing moves or flies toward the right; then he rises back to standing with the bow held low",
    "_pick_option": "option 1 (Emily, 22 Dec): drops to one knee and looses three arrows in quick succession",
-   "_note": "23 Dec (Emily): one arrow, not three",
+   "_note": "27 Dec (Emily): turn to the viewer's left (his right), a single arrow; run 5's seed. Arrow already on the string so he doesn't swing one round from the quiver",
    "_arrow": "23 Dec (Emily): run 2's arrow shaft recoloured from green 4d5c46 to the quiver arrows' tan af9e6e in frames 2-9, two green fletching pixels kept at the nock (originals in orig-NN.png)",
-   "_hands": "23 Dec (Emily): pale f1dccb hands recoloured to skin cfae98 in the base (20b) and every battle frame; arrowhead navy to 76673f, fletching to 71826b"
+   "_hands": "23 Dec (Emily): pale f1dccb hands recoloured to skin cfae98 in the base (20b) and every battle frame; arrowhead navy to 76673f, fletching to 71826b",
+   "_run2_recipe": {
+    "subject": "a slim young archer officer with a black topknot and a red and green cap, a long green robe with red and gold patterns, a pale yellow sash, blue boots, a curved bow and a quiver of arrows",
+    "pose": "standing relaxed facing the viewer, the bow held low in one hand with an arrow nocked",
+    "motion": "he drops to one knee, raises the bow, draws the string back to his cheek and looses a single arrow that flies straight ahead, holds the follow-through for a moment, then rises back to standing with the bow held low"
+   },
+   "_run3_motion": "he drops to one knee, raises the bow, draws a tan arrow back to his cheek and looses it straight ahead, quickly draws a second arrow from the quiver at his hip and looses it straight ahead too, holds the follow-through for a moment, then rises back to standing with the bow held low",
+   "_run4_motion": "he turns to his left, toward the right of the picture, and stays turned that way for the whole move: he drops to one knee, draws a tan arrow back to his cheek and looses it straight ahead to the right, then without turning back takes a second arrow from the quiver at his hip and looses it to the right as well; both arrows fly off the right edge; nothing moves or flies toward the left; then he rises back to standing with the bow held low",
+   "_kept": "27 Dec (Emily): run 7 kept (one arrow, turned to the viewer's left); stray arrow removed and arrow recoloured by hand (orig-NN.png backups)",
+   "_run5_motion": "he turns to his right, toward the left of the picture, and stays turned that way for the whole move: he drops to one knee, draws a tan arrow back to his cheek and looses it straight ahead to the left, then without turning back takes a second arrow from the quiver at his hip and looses it to the left as well; both arrows fly off the left edge; nothing moves or flies toward the right; then he rises back to standing with the bow held low",
+   "_run6_motion": "he slowly turns to his left, toward the right of the picture, taking his time over the turn, and stays turned that way for the rest of the move: he drops to one knee, draws a single tan arrow back to his cheek, holds the full draw for a moment, and looses it straight ahead to the right so it flies off the right edge; he shoots only once and takes no other arrow; nothing moves or flies toward the left; then he rises back to standing with the bow held low",
+   "pick": "output/battle/hua-rong-pixminimax-7"
+  },
+  "_idle": "27 Dec: idle.py output/hua-rong-3/hua-rong-13b.png --cut-rows 15 26 41 --rigid output/idle/mask-hua-rong-rigid.png --head output/idle/mask-hua-rong-head.png --name hua-rong (masks: output/idle/batch04_masks.py); battle run still from the round 1 base",
+  "_round1_recipe": {
+   "description": "young handsome archer officer, slim and upright, black hair in a topknot with a red and green cap, a long green robe with red and gold patterns, a layered black and coral hem, a pale yellow sash, blue boots, holding a curved bow, a quiver of arrows at his hip, no other weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
+   "set": "lean"
+  },
+  "_round2": "27 Dec (Emily): one more generation; his hat and head looked tiny next to the big flowing presence in the print. Standard body set (was lean), large headdress, billowing sleeves and sash",
+  "_round2_recipe": {
+   "description": "dashing archer officer with a big commanding presence, broad shoulders, black hair under a large red and coral warrior's headdress with tall side flaps and a coral crest, as wide as his shoulders, a white ruffled collar, a long flowing green robe with wide billowing sleeves and coral cuffs, red and gold patterns on the chest, a full flared hem layered in black and coral, a long pale yellow sash with trailing ends, blue boots, holding a curved bow, a quiver of arrows at his hip, no other weapon; costume details vary between versions; blank face in the same skin colour, no black outline",
+   "set": "standard"
+  },
+  "_round3": "27 Dec (Emily) on round 2: way too much (a female butterfly); round 1's robe was decent; simple hat, a little more hair and a beard. Round 1 recipe and lean set, plus hair strands and a short beard",
+  "_round1_sprite": "output/hua-rong-1/hua-rong-20b.png",
+  "_pick3": "27 Dec (Emily): 3-13 (outside my suggestions 6, 11, 20); 13b fills the skin gap under the moustache and joins a hair strand",
+  "parts": {
+   "cut_rows": [
+    15,
+    26,
+    41
+   ],
+   "rigid": [
+    "output/idle/mask-hua-rong-rigid.png"
+   ],
+   "head": "output/idle/mask-hua-rong-head.png",
+   "idle": "output/idle/procedural-hua-rong"
   }
  },
  "qin-ming": {
@@ -538,8 +706,8 @@
   "variety": {
    "idle": "Planted beside",
    "battle": "Charge",
-   "move": "two charging steps and a rising mace upswing",
-   "status": "recommended"
+   "move": "two charging steps, a rising mace swing, then a slam with a dust burst",
+   "status": "done"
   },
   "set": "bulky",
   "description": "burly hot-tempered general with a thick black beard and moustache, a gold helmet band, wearing a long loose olive-green robe covered in red and gold flame and cloud patterns, wide sleeves, a white collar and a gold sash, no armour, holding a wolf-fang mace: a long red shaft topped with a spiked iron club head; costume details vary between versions; blank face in the same skin colour, no black outline",
@@ -554,9 +722,23 @@
    "motion": "he charges two heavy steps forward, swings the mace up high in a great rising arc in front of him, his robe flaring, then steps back and slams the butt of the mace down upright at his side, a burst of dust and cracked earth bursting up and a shockwave ring spreading along the ground where it hits, his knees bending with the weight",
    "_pick_option": "option 1 (Emily, 22 Dec): charges two steps and swings the mace up in a rising arc",
    "_note": "23 Dec (Emily) run 3: run 1's charge and rising swing, with an impact burst when he plants the mace at his side",
-   "_burst": "23 Dec (Emily): run 3's red burst pixels (994827 away from his hem) recoloured to dust tan b49669 in frames 9-16 (originals orig-NN)"
+   "_burst": "23 Dec (Emily): run 3's red burst pixels (994827 away from his hem) recoloured to dust tan b49669 in frames 9-16 (originals orig-NN)",
+   "pick": "output/battle/qin-ming-pixminimax-3"
   },
-  "_face": "3-23: mouth pixels inside the beard blanked (22 Dec), 23b"
+  "_face": "3-23: mouth pixels inside the beard blanked (22 Dec), 23b",
+  "_idle": "27 Dec: idle.py output/qin-ming-3/qin-ming-23b.png --cut-rows 18 28 42 --rigid output/idle/mask-qin-ming-rigid.png --head output/idle/mask-qin-ming-head.png --name qin-ming (masks: output/idle/batch04_masks.py)",
+  "parts": {
+   "cut_rows": [
+    18,
+    28,
+    42
+   ],
+   "rigid": [
+    "output/idle/mask-qin-ming-rigid.png"
+   ],
+   "head": "output/idle/mask-qin-ming-head.png",
+   "idle": "output/idle/procedural-qin-ming"
+  }
  },
  "escort-officials": {
   "name": "Hong's escort officials",

@@ -7,7 +7,9 @@ For each hero, from heroes.json:
   v2/src/assets/sprites/<hero>-battle.png      the picked battle run, one strip
   v2/src/assets/prints/heroes/<hero>.jpg       the print, 640px wide
 and prints the HeroCard placement fields (frames, frameMs, bodyX, headroom,
-feetRow) to paste into the hero object.
+feetRow) to paste into the hero object. They are also merged into
+v2/src/assets/sprites/placement.json, which the collection page reads; a hero's
+"card" entry in heroes.json overrides any of them (Song Jiang: bodyX 32).
 
 The card steps through a strip at one fixed rate, so the idle's uneven timing
 (320 / 80 / 400 ms) is written out as repeated frames at 80 ms (4 + 1 + 5).
@@ -88,8 +90,13 @@ def export(slug, h):
 
 def main():
     heroes = json.loads((HERE / "heroes.json").read_text())
+    pf = V2 / "sprites" / "placement.json"
+    place = json.loads(pf.read_text()) if pf.exists() else {"heroes": {}}
     for slug in sys.argv[1:]:
-        print(slug, json.dumps(export(slug, heroes[slug])))
+        fields = {**export(slug, heroes[slug]), **heroes[slug].get("card", {})}
+        place["heroes"][slug] = fields
+        print(slug, json.dumps(fields))
+    pf.write_text(json.dumps(place, indent=1, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":

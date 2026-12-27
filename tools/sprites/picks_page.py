@@ -10,6 +10,7 @@ hero gets one or more sections:
            Saved as {picks: [...]}; round 1 tiles are plain numbers, later
            rounds are "<prefix><n>" ("2-11"). A "<name>b.png" next to a
            candidate replaces it on the page and is labelled "fixed".
+           "item" names a tile in its zoom label (default "candidate"; "frame" for stills).
   runs     animated candidates, one tile per run folder (its battle-4x.gif, or
            "file", e.g. idle-4x.gif for the idle state from idle.py),
            picked like tiles: {"runs": [{"dir": "output/battle/<run>", "key": "1"}]}.
@@ -94,7 +95,7 @@ def tiles_section(hero, sec):
             label = key + (" fixed" if src == fixed else "")
             tiles.append(
                 f'<div class="tw"><button type="button" class="tile{sug}" data-v="{esc(key)}" aria-pressed="false">'
-                f'<img src="{data_uri(big)}" alt="{esc(hero["name"])} candidate {esc(key)}">'
+                f'<img src="{data_uri(big)}" alt="{esc(hero["name"])} {esc(sec.get("item", "candidate"))} {esc(key)}">'
                 f'<span class="cap"><b>{esc(label)}</b><span>{hgt}px</span></span></button>{zoom_btn(im.width)}</div>')
         grid = f'<div class="grid">{"".join(tiles)}</div>'
         if rnd.get("folded"):
