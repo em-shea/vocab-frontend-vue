@@ -5,7 +5,7 @@ import { heroIds, heroById, arrivals, nextHero } from '../../src/lib/heroes'
 const body = (heroes, next = {}, extra = {}) => ({
   enabled: true,
   heroes: heroes.map(([hero, opened]) => ({ hero, earned_on: '2026-12-26', opened })),
-  next: { days: 0, days_needed: 4, days_left: 4, first: !heroes.length, ...next },
+  next: { days: 0, days_needed: 3, days_left: 3, first: !heroes.length, ...next },
   ...extra
 })
 
@@ -49,14 +49,14 @@ describe('arrivals', () => {
 
 describe('the next-hero bar', () => {
   it('counts the practice days done', () => {
-    expect(nextHero(body([['lin-chong', true]], { days: 1, days_left: 3 }))).toMatchObject({ filled: 1, needed: 4, left: 3, waiting: false })
+    expect(nextHero(body([['lin-chong', true]], { days: 1, days_left: 2 }))).toMatchObject({ filled: 1, needed: 3, left: 2, waiting: false })
   })
   it('is full on the day a hero arrives, until it is opened', () => {
-    expect(nextHero(body([['lin-chong', false]]))).toMatchObject({ filled: 4, waiting: true })
+    expect(nextHero(body([['lin-chong', false]]))).toMatchObject({ filled: 3, waiting: true })
     expect(nextHero(body([['lin-chong', true]]))).toMatchObject({ filled: 0, waiting: false })
   })
   it('counts on toward the next one while an earlier hero still waits', () => {
-    expect(nextHero(body([['lin-chong', false]], { days: 2, days_left: 2 }))).toMatchObject({ filled: 2, waiting: true })
+    expect(nextHero(body([['lin-chong', false]], { days: 2, days_left: 1 }))).toMatchObject({ filled: 2, waiting: true })
   })
 })
 

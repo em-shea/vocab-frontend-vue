@@ -50,7 +50,7 @@ export function arrivals (body) {
 
 /** What the "Your next hero" bar shows. */
 export function nextHero (body) {
-  const needed = body?.next?.days_needed ?? 4
+  const needed = body?.next?.days_needed ?? 3
   const days = body?.next?.days ?? 0
   const waiting = arrivals(body).some((h) => !h.opened)
   // The day a hero arrives the count is already back at 0: show the bar full

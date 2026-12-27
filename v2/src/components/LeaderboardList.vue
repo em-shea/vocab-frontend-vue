@@ -11,6 +11,8 @@ import { useAuthStore } from '../stores/auth'
 // /leaderboard and the home page (top few). Emily, 2026-11-25:
 // - Columns line up: rank, avatar, name (fixed width), badges, metrics.
 // - Up to 5 badges, rarest first; none on phones.
+// - Heroes gathered, after the badges, once the backend sends the number
+//   (heroes on for everyone; Emily, 2026-12-27). Shown on phones too.
 // - Columns: days this week (ranks), tasks this week (breaks ties), days in
 //   streak (faded: for interest only). A ? in the header explains the order.
 // - Gold, silver and bronze on the top three's rank and avatar frame.
@@ -39,14 +41,16 @@ const pinned = computed(() => {
   const i = props.entries.findIndex((e) => e.handle === myHandle.value)
   return i >= props.limit ? props.entries[i] : null
 })
+const heroes = computed(() => props.entries.some((e) => Number.isInteger(e.heroes)))
 const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
 </script>
 
 <template>
-  <ol class="board__list">
+  <ol class="board__list" :class="{ 'board__list--heroes': heroes }">
     <li class="board__row board__row--head">
       <span class="board__h-user" aria-hidden="true">{{ t('leaderboardColUser') }}</span>
       <span class="board__h-badges" aria-hidden="true">{{ t('leaderboardColBadges') }}</span>
+      <span v-if="heroes" class="board__h-heroes" aria-hidden="true">{{ t('heroesHeading') }}</span>
       <span class="board__h-week" aria-hidden="true">{{ t(col('leaderboardColWeek')) }}</span>
       <span class="board__h-days" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColDays')) }}</span><span class="board__short">{{ t('leaderboardColDaysShort') }}</span></span>
       <span class="board__h-acts" aria-hidden="true"><span class="board__long">{{ t(col('leaderboardColActs')) }}</span><span class="board__short">{{ t('leaderboardColActsShort') }}</span></span>
@@ -64,6 +68,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
         <span class="board__badges">
           <BadgeSeal v-for="id in rarestBadges(entry.badges, MAX_BADGES)" :id="id" :key="id" small />
         </span>
+        <span v-if="heroes" class="board__n board__heroes"><span class="sr-only">{{ t('heroesHeading') }}: </span>{{ entry.heroes ?? 0 }}</span>
         <span class="board__n board__days"><span class="sr-only">{{ t(col('leaderboardColDays')) }}: </span>{{ entry.week.active_days }}</span>
         <span class="board__n board__acts"><span class="sr-only">{{ t(col('leaderboardColActs')) }}: </span>{{ entry.week.actions }}</span>
         <span class="board__n board__streak"><span class="sr-only">{{ t('leaderboardColStreak') }}: </span>{{ entry.streak.current }}</span>
@@ -85,6 +90,10 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   padding: var(--s-3) 0;
   border-bottom: var(--bw-hair) solid var(--c-rule);
 }
+.board__list--heroes .board__row {
+  grid-template-columns: 2rem 2rem 10rem minmax(0, 1fr) 4rem 4.5rem 4.5rem 4.5rem;
+  grid-template-areas: "rank avatar name badges heroes days acts streak";
+}
 .board__row--head {
   padding: 0 0 var(--s-2);
   border-bottom: var(--bw-rule) solid var(--c-ink);
@@ -96,8 +105,8 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   color: var(--c-muted);
   line-height: 1.2;
 }
-.board__h-days { grid-area: days; } .board__h-acts { grid-area: acts; } .board__h-streak { grid-area: streak; }
-.board__h-days, .board__h-acts, .board__h-streak { text-align: right; align-self: end; }
+.board__h-heroes { grid-area: heroes; } .board__h-days { grid-area: days; } .board__h-acts { grid-area: acts; } .board__h-streak { grid-area: streak; }
+.board__h-heroes, .board__h-days, .board__h-acts, .board__h-streak { text-align: right; align-self: end; }
 .board__h-week { display: none; }
 /* "User" over the avatar and name, "Badges" over the badges (Emily, 2026-12-01). */
 .board__h-user { grid-column: avatar-start / name-end; align-self: end; }
@@ -117,7 +126,7 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   min-width: 0;
 }
 .board__n { text-align: right; font-family: var(--f-display); font-weight: var(--w-heavy); font-size: var(--t-base); color: var(--c-ink); font-variant-numeric: tabular-nums; }
-.board__days { grid-area: days; } .board__acts { grid-area: acts; color: var(--c-muted); font-weight: var(--w-semi); } .board__streak { grid-area: streak; color: var(--c-muted); font-weight: var(--w-body); opacity: 0.7; }
+.board__heroes { grid-area: heroes; } .board__days { grid-area: days; } .board__acts { grid-area: acts; color: var(--c-muted); font-weight: var(--w-semi); } .board__streak { grid-area: streak; color: var(--c-muted); font-weight: var(--w-body); opacity: 0.7; }
 
 /* Gold, silver, bronze for the top three: rank number and avatar frame. */
 .board__row--gold { --medal: #C9962E; }
@@ -164,6 +173,15 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
     font-size: var(--t-2xs);
     letter-spacing: 0.03em;
   }
+  .board__list--heroes .board__row {
+    grid-template-columns: 1.25rem 2rem minmax(0, 1fr) 2.5rem 2rem 2.25rem 3.25rem;
+    grid-template-areas: "rank avatar name heroes days acts streak";
+  }
+  .board__list--heroes .board__row--head {
+    grid-template-areas:
+      "rank avatar name heroes week week streak"
+      "rank avatar name heroes days acts streak";
+  }
   .board__h-week {
     display: block;
     grid-area: week;
@@ -181,5 +199,19 @@ const medal = (rank) => ({ 1: 'gold', 2: 'silver', 3: 'bronze' })[rank] ?? null
   .board__short { display: inline; }
   .board__rank { font-size: var(--t-base); }
   .board__name > span:first-child { font-size: var(--t-base); }
+  /* Your row is already marked by its color, and the name needs the room. */
+  .board__list--heroes .board__you { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+/* Most phones: the name goes where the picture was (the same placeholder for
+   everyone for now). */
+@container (max-width: 20.5rem) {
+  .board__list--heroes .board__row { grid-template-areas: "rank name name heroes days acts streak"; }
+  .board__list--heroes .board__row--head {
+    grid-template-areas:
+      "rank name name heroes week week streak"
+      "rank name name heroes days acts streak";
+  }
+  .board__list--heroes .board__h-user { grid-column: name-start / name-end; }
+  .board__list--heroes .board__avatar { display: none; }
 }
 </style>
