@@ -218,8 +218,10 @@ test('on staging a reveal can be replayed without touching the account', async (
 })
 
 test('profile settings links to the heroes gallery', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 1 }) })
   await page.goto('/profile-settings')
+  // Only the revealed ones count, like the gallery.
+  await expect(page.getByText('2 of 108 gathered')).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page).toHaveURL(/\/heroes/)
 })
