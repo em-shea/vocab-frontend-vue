@@ -220,6 +220,7 @@ export async function mockBackend (page, options = {}) {
     saveWritingFails: options.saveWritingFails ?? false,
     progressFails: options.progressFails ?? false,
     saveSentenceFails: options.saveSentenceFails ?? false,
+    signupToken: options.signupToken === undefined ? 'signup-token' : options.signupToken, // null: the API gives none
     cognito: [],   // X-Amz-Target action names, in order
     api: [],       // { method, path, headers, body }
     unexpected: [] // anything else that tried to leave the page
@@ -270,6 +271,7 @@ export async function mockBackend (page, options = {}) {
       })
     }
     if (action === 'SignUp') {
+      if (body.ClientMetadata?.signupToken !== 'signup-token') return fail('UserLambdaValidationException', 'PreSignUp failed with error Sign-up check failed..')
       if (state.existingUser) return fail('UsernameExistsException', 'User already exists')
       return json({ UserConfirmed: true, UserSub: 'sub-new' })
     }
@@ -325,6 +327,9 @@ export async function mockBackend (page, options = {}) {
     if (method === 'GET' && path === '/user') return json(USER)
     if (method === 'POST' && path === '/update_login') return json({ success: true })
     if (method === 'POST' && path === '/update_user') return json({ success: true })
+    if (method === 'GET' && path === '/signup_token') {
+      return state.signupToken ? json({ success: true, data: { token: state.signupToken } }) : json({ success: false }, 403)
+    }
     if (method === 'POST' && path === '/set_subs') return json({ success: true })
     if (method === 'POST' && path === '/quizzes') {
       if (state.saveQuizFails) return json({ message: 'Failed to put quiz results record.' }, 502)
