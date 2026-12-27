@@ -503,7 +503,6 @@ export default {
   "heroesLink": "Heroes gallery",
   "heroesTitle": "Your heroes",
   "heroesIntro": "The heroes of Liangshan are assembling. In the classic Chinese novel {title}, Liangshan is a mountain stronghold deep in the marshes, where 108 outlaws stand together against a corrupt society. Practice daily and gather them all.",
-  "heroCardLiangshan": "The outlaws' mountain stronghold, deep in the marshes",
   "heroesLoading": "Loading your heroes…",
   "heroesError": "We couldn't load your heroes. Try again in a moment.",
   "heroesCount": "{n} of {total} heroes gathered",
