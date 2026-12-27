@@ -1,5 +1,5 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppPanel from '../AppPanel.vue'
 import SubscribeForm from '../SubscribeForm.vue'
@@ -19,6 +19,14 @@ const wiki = computed(() => locale.value === 'cn'
   : 'https://en.wikipedia.org/wiki/Water_Margin')
 // Signed in: no second subscribe form (Emily, 2026-12-11), and no "Sign up".
 const auth = useAuthStore()
+
+// "Sign up" leads to the form right below, ready to type in.
+const form = ref(null)
+function toForm () {
+  const smooth = !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  form.value.querySelector('input[type="email"]')?.focus({ preventScroll: true })
+  form.value.scrollIntoView({ behavior: smooth ? 'smooth' : 'instant', block: 'center' })
+}
 </script>
 
 <template>
@@ -32,11 +40,11 @@ const auth = useAuthStore()
         <i18n-t keypath="bandStory" tag="p" class="oath__body" scope="global">
           <template #title><a class="oath__link" :href="wiki">{{ t('bandStoryTitle') }}</a></template>
         </i18n-t>
-        <p class="oath__body">{{ t('bandPractice') }}<template v-if="!auth.signedIn">{{ locale === 'cn' ? '' : ' ' }}{{ t('bandSignUp') }}</template></p>
+        <p class="oath__body">{{ t('bandPractice') }}<template v-if="!auth.signedIn">{{ locale === 'cn' ? '' : ' ' }}<i18n-t keypath="bandSignUp" tag="span" scope="global"><template #link><a class="oath__link" href="#sign-up" @click.prevent="toForm">{{ t('bandSignUpLink') }}</a></template></i18n-t></template></p>
       </template>
       <h2 v-else class="oath__headline">{{ t('previewHeadline') }}</h2>
     </AppPanel>
-    <div v-if="!auth.signedIn" class="signup">
+    <div v-if="!auth.signedIn" id="sign-up" ref="form" class="signup">
       <SectionHead :title="t('closingSubscribeHeadline')" />
       <SubscribeForm variant="light" id-prefix="closing" />
     </div>

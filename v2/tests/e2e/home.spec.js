@@ -144,7 +144,9 @@ test('launch: leads with the daily word, has no launching-soon notes, previews t
   await expect(page.getByText('Launching soon')).toHaveCount(0)
   await expect(page.getByRole('heading', { level: 2, name: 'Practice daily to unlock the 108 heroes of Water Margin' })).toBeVisible()
   await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
-  await expect(page.getByText('Sign up and meet the first one today.')).toBeVisible()
+  await page.getByRole('link', { name: 'Sign up and meet the first one' }).click()
+  await expect(page.locator('#sign-up input[type="email"]')).toBeFocused()
+  await expect(page.locator('#sign-up input[type="email"]')).toBeInViewport()
   // Study is only what exists: quizzes, sentences and stroke order. No links for now.
   // Review is not on the home page (Emily, 2026-11-24).
   await expect(page.getByRole('heading', { level: 3, name: 'Take quizzes' })).toBeVisible()
