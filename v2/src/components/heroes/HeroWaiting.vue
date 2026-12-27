@@ -3,14 +3,14 @@ import { useI18n } from 'vue-i18n'
 
 // A hero who has joined but hasn't been met: the back of the card, face down in
 // the gallery, the same size as the cards around it. Opening it starts the
-// reveal. The same for every hero, so it gives nothing away. The full-size back
+// reveal, and the card turns over without a second tap (?turn=1). The same for every hero, so it gives nothing away. The full-size back
 // is in HeroCard.vue (.cardback).
 defineProps({ n: { type: Number, required: true } })
 const { t } = useI18n()
 </script>
 
 <template>
-  <RouterLink class="waiting" :to="{ name: 'new-hero', params: { n } }" :aria-label="t('heroCardReveal')">
+  <RouterLink class="waiting" :to="{ name: 'new-hero', params: { n }, query: { turn: 1 } }" :aria-label="t('heroCardReveal')">
     <span class="waiting__field"><i class="waiting__seal" /></span>
     <span class="waiting__hint" aria-hidden="true">{{ t('heroCardRevealLabel') }}</span>
   </RouterLink>

@@ -81,6 +81,14 @@ test('turning the card over plays the reveal through to the card', async ({ page
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(true)
 })
 
+test('Reveal in the gallery turns the card over without a second tap', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
+  await page.goto('/heroes')
+  await page.getByRole('link', { name: 'Reveal hero' }).click()
+  await expect(page.locator('.card--turning')).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 15000 })
+})
+
 test('a card opens from the collection, turns over, and Back closes it', async ({ page }) => {
   await calm(page)
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'] }) })
