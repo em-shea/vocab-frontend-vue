@@ -3,6 +3,7 @@ import { useI18n } from 'vue-i18n'
 import { useRoute } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
+import BrandMark from './BrandMark.vue'
 import LanguageMenu from './LanguageMenu.vue'
 import { useAuthStore } from '../stores/auth'
 
@@ -20,7 +21,7 @@ const route = useRoute()
   <header class="nav">
     <!-- Signed in, the logo goes to the profile (Emily, 2026-12-11). -->
     <RouterLink class="nav__brand" :to="auth.signedIn ? { name: 'profile' } : '/'">
-      <span class="brush nav__mark" lang="zh-Hans">好</span>
+      <BrandMark />
       <span class="nav__wordmark">
         <span class="nav__name">Haohaotiantian</span>
       </span>
@@ -69,23 +70,6 @@ const route = useRoute()
   text-decoration: none;
   color: inherit;
   margin-right: auto;
-}
-
-.nav__mark {
-  display: grid;
-  place-items: center;
-  width: 38px;
-  height: 38px;
-  background-color: var(--c-red-solid);
-  color: var(--c-on-red);
-  border-radius: var(--r-sm);
-  font-size: var(--t-lg);
-  /* The 好 is always set as Chinese (lang="zh-Hans" in the template), so it
-     sits in the same place in English and 中文 mode: under a Chinese page lang,
-     Chrome used Chinese line metrics and dropped it about 2px (Emily,
-     2026-11-28). The padding lifts it back to where it sat in English. */
-  line-height: 1;
-  padding-bottom: 4px;
 }
 
 .nav__wordmark { display: flex; flex-direction: column; }
