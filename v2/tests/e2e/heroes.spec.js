@@ -170,7 +170,7 @@ test('the leaderboard has a Heroes column only once the backend counts them', as
 test('the gallery says who the heroes are, with a link to the novel', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
   await page.goto('/heroes')
-  await expect(page.getByText('gather the heroes of Liangshan, the outlaw stronghold in the marshes')).toBeVisible()
+  await expect(page.getByText('Liangshan is a mountain stronghold deep in the marshes')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
 })
 

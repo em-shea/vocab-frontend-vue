@@ -501,7 +501,7 @@ export default {
   "heroesHeading": "Heroes",
   "heroesLink": "Heroes gallery",
   "heroesTitle": "Your heroes",
-  "heroesIntro": "Practice daily and gather the heroes of Liangshan, the outlaw stronghold in the marshes from {title}.",
+  "heroesIntro": "Practice daily and gather the heroes of Liangshan. In the novel {title}, Liangshan is a mountain stronghold deep in the marshes, where 108 outlaws band together against a corrupt society.",
   "heroCardLiangshan": "The outlaws' mountain stronghold, hidden in the marshes",
   "heroesLoading": "Loading your heroes…",
   "heroesError": "We couldn't load your heroes. Try again in a moment.",
