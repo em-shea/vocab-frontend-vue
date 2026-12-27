@@ -253,7 +253,7 @@ export default {
   "heroCardViewPrint": "查看全图",
   "heroCardClose": "关闭",
   "heroCardReveal": "揭晓好汉",
-  "heroCardBreakLock": "砸开大锁",
+  "heroCardRevealLabel": "揭晓",
   "quizTitle": "{list} 测验",
   "quizChange": "更改测验",
   "quizSummary": "最近{days}天的词 · {n}道题",

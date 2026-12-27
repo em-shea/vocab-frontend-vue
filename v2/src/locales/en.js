@@ -254,7 +254,7 @@ export default {
   "heroCardViewPrint": "View full print",
   "heroCardClose": "Close",
   "heroCardReveal": "Reveal hero",
-  "heroCardBreakLock": "Break the lock",
+  "heroCardRevealLabel": "Reveal",
   "quizTitle": "{list} quiz",
   "quizChange": "Change quiz",
   "quizSummary": "Words from the past {days} days · {n} questions",
