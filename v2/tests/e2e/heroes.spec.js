@@ -38,7 +38,7 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   // The name stays secret until the reveal, in the page and in the address.
   await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
   await expect(page.locator('main')).not.toContainText('Du Qian')
-  await page.getByRole('link', { name: /Click to open your new hero/ }).click()
+  await page.getByRole('link', { name: /A new hero arrives/ }).click()
   await expect(page).toHaveURL(/\/new-hero\/2/)
   await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
