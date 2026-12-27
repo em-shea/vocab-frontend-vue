@@ -28,3 +28,8 @@ export const WRITING_ENABLED = true
 // Last week's top 3 on the leaderboard on Mondays. Built 2026-11-25; on
 // (Emily, 2026-12-14): Mondays otherwise showed a board of zeros.
 export const LAST_WEEK_TOP3 = true
+
+// The navy band at the foot of the home page invites people to sign up and
+// meet their first hero (Emily, 2026-12-27). The live site keeps "Coming soon"
+// until heroes are on there; staging and local show the invitation now.
+export const HEROES_INVITE = HEROES_LAUNCHED || import.meta.env?.MODE !== 'production'

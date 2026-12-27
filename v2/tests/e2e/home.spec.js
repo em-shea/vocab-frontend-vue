@@ -142,7 +142,9 @@ test('launch: leads with the daily word, has no launching-soon notes, previews t
   await expect(page.getByText('Climb the mountain')).toHaveCount(0)
   await expect(page.getByText('替天行道')).toHaveCount(0)
   await expect(page.getByText('Launching soon')).toHaveCount(0)
-  await expect(page.getByRole('heading', { level: 2, name: 'Coming soon: practice daily to unlock the 108 heroes of the Water Margin' })).toBeVisible()
+  await expect(page.getByRole('heading', { level: 2, name: 'Practice daily to unlock the 108 heroes of Water Margin' })).toBeVisible()
+  await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
+  await expect(page.getByText('Sign up and meet the first one today.')).toBeVisible()
   // Study is only what exists: quizzes, sentences and stroke order. No links for now.
   // Review is not on the home page (Emily, 2026-11-24).
   await expect(page.getByRole('heading', { level: 3, name: 'Take quizzes' })).toBeVisible()
@@ -150,14 +152,14 @@ test('launch: leads with the daily word, has no launching-soon notes, previews t
   await expect(page.getByRole('heading', { name: /catalog/i })).toHaveCount(0)
 })
 
-test('heroes: the full page, with three launching-soon notes', async ({ page }) => {
+test('heroes: the full page, with two launching-soon notes', async ({ page }) => {
   await mockBackend(page)
   await page.goto('/?home=heroes')
 
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Climb the mountain')
   await expect(page.getByRole('heading', { level: 1 })).toContainText('Unite the 108')
-  // Catalogue, upload and quests. Sentences and handwriting are live.
-  await expect(page.getByText('Launching soon', { exact: true })).toHaveCount(3)
+  // Catalogue and upload. Sentences and handwriting are live.
+  await expect(page.getByText('Launching soon', { exact: true })).toHaveCount(2)
   await expect(page.getByRole('heading', { name: 'Learn stroke order' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Choose from a catalog' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Upload your own list' })).toBeVisible()
