@@ -37,6 +37,7 @@ const label = computed(() => (heroes.unopened ? t('inboxLinkNew', { n: heroes.un
 <style scoped>
 .inbox { position: relative; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin-block: calc(-1 * var(--s-2)); color: var(--c-ink); }
 .inbox svg { display: block; overflow: visible; }
-.inbox__scroll { fill: var(--c-raised); stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+.inbox__scroll { fill: var(--c-sunk); stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+[data-theme='dark'] .inbox__scroll { fill: var(--c-raised); }
 .inbox__dot { fill: var(--c-red-solid); stroke: var(--c-ground); stroke-width: 1.4; }
 </style>

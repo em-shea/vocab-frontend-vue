@@ -96,13 +96,13 @@
    "en": "painted bow and whistling arrow"
   },
   "background": {
-   "cn": "梁山泊酒店掌柜",
-   "pinyin": "Liáng shān pō / jiǔ diàn / zhǎng guì",
+   "cn": "梁山泊酒馆掌柜",
+   "pinyin": "Liáng shān pō / jiǔ guǎn / zhǎng guì",
    "en": "keeper of Liangshan's lookout tavern"
   },
   "story": {
-   "en": "Zhu Gui ran a tavern by the marsh, but he was really Liangshan's lookout. When someone worth recruiting came by, he shot a whistling arrow into the reeds to call a boat.",
-   "cn": "朱贵在水泊边开了一家酒店，其实是替梁山打探消息。遇到值得结交的好汉，他就向芦苇丛里射一支响箭，叫船来接。"
+   "en": "Zhu Gui ran a tavern by the marsh, and he was also Liangshan's lookout. When someone worth recruiting came by, he shot a whistling arrow into the reeds to call a boat. The boat would then ferry the new recruit to Liangshan.",
+   "cn": "朱贵在水泊边开了一家酒馆，同时也替梁山打探消息。遇到值得结交的好汉，他就向芦苇丛里射一支响箭，叫船来接，把新来的好汉送上梁山。"
   },
   "art": {
    "frames": 10,
@@ -139,8 +139,8 @@
    "en": "arms instructor to the 800,000-strong Imperial Guards"
   },
   "story": {
-   "en": "A corrupt official's son wanted Lin Chong's wife for himself, so Lin Chong was framed and sent into exile. When his enemies tried to burn him alive in the depot he was guarding, he slew them in the snow. With nowhere left to go, he joined the outlaws at Liangshan.",
-   "cn": "贪官的儿子看上了林冲的妻子，林冲因此遭人陷害，被发配到外地。仇人想把他烧死在他看守的草料场，林冲在大雪中杀了他们。他走投无路，上了梁山。"
+   "en": "A corrupt official's son wanted Lin Chong's wife for himself, so Lin Chong was framed and sent into exile. When his enemies tried to burn him alive, he slew them in the snow. With nowhere left to go, he fled to Liangshan, a mountain stronghold deep in the marshes, and joined the outlaws there.",
+   "cn": "贪官的儿子看上了林冲的妻子，林冲因此遭人陷害，被发配到外地。仇人想把他烧死在他看守的草料场，林冲在大雪中杀了他们。他走投无路，只好投奔梁山。梁山是水泊中的一座山寨，好汉们在那里聚义。"
   },
   "quote": {
    "cn": "仗义是林冲，为人最朴忠。",
@@ -184,8 +184,8 @@
    "en": "village schoolteacher"
   },
   "story": {
-   "en": "Wu Yong was a village schoolteacher with a gift for clever plans. He and his friends stole a fortune in birthday gifts meant for a corrupt official, just by drugging the guards' wine. When they were found out, they fled to Liangshan.",
-   "cn": "吴用是村里的教书先生，很会出主意。有人要给一个贪官送一大批贵重的生日礼物，吴用和朋友们只在押送士兵的酒里下了药，就把礼物全劫走了。事情败露后，他们逃上了梁山。"
+   "en": "Wu Yong was a village schoolteacher with a gift for clever plans. He and his friends stole a fortune in birthday gifts meant for a corrupt official by drugging the guards' wine. When they were found out, they fled to Liangshan.",
+   "cn": "吴用是村里的教书先生，很会出主意。有人要给一个贪官送一大批贵重的生日礼物，吴用和朋友们在押送礼物的士兵喝的酒里下了药，把礼物全劫走了。事情败露后，他们逃上了梁山。"
   },
   "quote": {
    "cn": "略施小计鬼神惊。",
@@ -275,8 +275,8 @@
    "en": "drifter of the rivers and lakes"
   },
   "story": {
-   "en": "Liu Tang was a drifter with a red birthmark on the side of his face. He heard that a corrupt official's treasure was on the move, and told a man bold enough to steal it. They pulled off the robbery with a few friends and fled to Liangshan.",
-   "cn": "刘唐四处漂泊，脸的一侧有一块红色胎记。他听说有人要给贪官运送一批财宝，就把消息告诉了一位敢下手的好汉。他们和几个朋友一起劫走财宝，逃上了梁山。"
+   "en": "Liu Tang was a drifter who heard that a corrupt official's treasure was on the move. He took the news to a man bold enough to steal it. Together with a few friends, they pulled off the robbery and fled to Liangshan.",
+   "cn": "刘唐四处漂泊，听说有人要给贪官运送一批财宝，就把消息告诉了一位敢下手的好汉。他们和几个朋友一起劫走财宝，逃上了梁山。"
   },
   "art": {
    "frames": 10,
@@ -403,13 +403,13 @@
    "en": "fisherman of Shijie Village"
   },
   "story": {
-   "en": "Ruan Xiaoqi was the youngest of three fishermen brothers, hot-tempered and determined to live life to the full. They helped steal a corrupt official's treasure and wiped out the soldiers sent after them. They let the commander go, but Xiaoqi cut off his ears first. Then the brothers joined Liangshan.",
-   "cn": "阮小七是渔家三兄弟里最小的，脾气火爆，一心要活得痛快。兄弟三人一起劫了贪官的财宝，又消灭了来追捕的官兵。他们放走了带队的军官，不过阮小七先割下了他的两只耳朵。后来三兄弟一起上了梁山。"
+   "en": "Ruan Xiaoqi was the youngest of three fishermen brothers, hot-tempered and determined to live life to the full. They helped steal a corrupt official's treasure and wiped out the soldiers sent after them. Then the brothers joined Liangshan.",
+   "cn": "阮小七是渔家三兄弟里最小的，脾气火爆，一心要活得痛快。兄弟三人和别人一起劫了贪官的财宝，又消灭了来追捕的官兵。后来三兄弟一起上了梁山。"
   },
   "quote": {
-   "cn": "人生一世，草生一秋。我们只管打鱼营生，学得他们过一日也好。",
-   "pinyin": "rén shēng / yī shì / cǎo shēng / yī qiū / wǒ men / zhǐ guǎn / dǎ yú / yíng shēng / xué de / tā men / guò / yī rì / yě / hǎo",
-   "en": "A man lives one life, as the grass lives one autumn. We just fish for a living; to live like them for even one day would be fine.",
+   "cn": "人生一世，草生一秋。",
+   "pinyin": "rén shēng / yī shì / cǎo shēng / yī qiū",
+   "en": "A man lives one life, as the grass lives one autumn.",
    "sourceEn": "Water Margin, chapter 15",
    "sourceCn": "《水浒传》第十五回"
   },
@@ -461,7 +461,7 @@
   "art": {
    "frames": 10,
    "battleFrames": 17,
-   "bodyX": 32,
+   "bodyX": 33,
    "headroom": 20,
    "feetRow": 61,
    "teaserSide": "right"
@@ -493,8 +493,8 @@
    "en": "military commander of Qingzhou"
   },
   "story": {
-   "en": "Qin Ming was a hot-tempered general sent to wipe out a band of outlaws. They captured him, then framed him by sending a man in his armor to attack a village. The governor had his family killed. With no home to return to, he joined the outlaws and followed them to Liangshan.",
-   "cn": "秦明是个脾气火爆的将军，奉命去剿灭一伙强盗，反而被抓。强盗派人穿上他的盔甲去攻打村庄，嫁祸给他，知府就杀了他全家。秦明无家可归，只好入伙，后来跟着他们上了梁山。"
+   "en": "Qin Ming was a hot-tempered general sent to wipe out a band of mountain outlaws. They captured him and framed him for attacking a village, so his own side killed his family. With nowhere left to go, he joined the outlaws, and later they all moved to Liangshan.",
+   "cn": "秦明是个脾气火爆的将军，奉命去剿灭一伙山里的强盗，反而被抓。强盗冒充他攻打村庄，嫁祸给他，官府就杀了他全家。他走投无路，只好入伙，后来和他们一起上了梁山。"
   },
   "art": {
    "frames": 10,
@@ -576,8 +576,8 @@
    "en": "junior jailer in Jiangzhou"
   },
   "story": {
-   "en": "Li Kui was a wild-tempered jailer who took a liking to one of his prisoners. When that prisoner was about to be executed, Li Kui leapt in swinging two axes and helped save him. Then he followed his new friend to Liangshan.",
-   "cn": "李逵是个脾气暴躁的狱卒，和牢里的一个犯人成了朋友。那人就要被处死的时候，李逵抡着两把斧头跳了出来，帮忙把他救下，然后跟着这位新朋友上了梁山。"
+   "en": "Li Kui was a wild-tempered jailer who took a liking to one of his prisoners. When that prisoner was about to be executed, Li Kui leapt in swinging two axes to save him. Then he followed his new friend to Liangshan.",
+   "cn": "李逵是个脾气暴躁的狱卒，和牢里的一个犯人成了朋友。那人就要被处死的时候，李逵抡着两把斧头跳出来救他，然后跟着这位新朋友上了梁山。"
   },
   "art": {
    "frames": 10,
@@ -614,8 +614,8 @@
    "en": "daughter of Squire Hu of the Hu Family Village"
   },
   "story": {
-   "en": "Hu Sanniang was a squire's daughter who fought with two sabers. When Liangshan attacked her family's allies, she rode out and captured one of its fighters in single combat. She was later captured herself. With her home destroyed, she joined the outlaws.",
-   "cn": "扈三娘是庄主的女儿，擅长使双刀。梁山攻打她家的盟友时，她骑马出战，活捉了梁山的一名头领。后来她自己也被抓住，家园被毁，她便加入了梁山。"
+   "en": "Hu Sanniang was a squire's daughter who fought with two sabers. When her family's allies were attacked, she rode out and captured one of the attackers in single combat. With her home destroyed, she joined the outlaws.",
+   "cn": "扈三娘是庄主的女儿，擅长使双刀。她家的盟友遭到攻打时，她骑马出战，在单挑中活捉了对方的一名头领。后来她家园被毁，便加入了梁山。"
   },
   "quote": {
    "cn": "惟有一个女儿最英雄，名唤一丈青扈三娘，使两口日月双刀，马上如法了得。",
@@ -659,8 +659,8 @@
    "en": "garrison major in the Weizhou Military Commission"
   },
   "story": {
-   "en": "Lu Zhishen was an army officer who killed a cruel butcher with three punches. He became a monk to escape the law, but he was too fond of drinking and fighting for temple life. After saving a friend from murder he turned outlaw, and later joined Liangshan.",
-   "cn": "鲁智深原是军官，三拳打死了一个欺负人的屠户。为了躲避官府，他当了和尚，可是他爱喝酒，爱打架，过不惯寺里的日子。他救下一个差点被人害死的朋友，从此当了强盗，后来上了梁山。"
+   "en": "Lu Zhishen was an army officer who killed a cruel butcher with three punches. He became a monk to escape the law, but he was too fond of drinking and fighting for temple life. After saving a friend from murder, he turned outlaw.",
+   "cn": "鲁智深原是军官，三拳打死了一个欺负人的屠户。为了躲避官府，他当了和尚，可是他爱喝酒，爱打架，过不惯寺里的日子。他救下一个差点被人害死的朋友，从此当了强盗。"
   },
   "quote": {
    "cn": "钱塘江上潮信来，今日方知我是我。",
@@ -704,8 +704,8 @@
    "en": "infantry constable of Yanggu County"
   },
   "story": {
-   "en": "Wu Song killed a man-eating tiger with his bare hands. When his brother was murdered and the court did nothing, he took revenge himself and was sent into exile. After more killings he fled, disguised as a monk, and in the end joined Liangshan.",
-   "cn": "武松赤手空拳打死了一只吃人的老虎。他哥哥被人害死，官府却不管，他就自己报了仇，因此被发配。后来他又杀了很多人，扮成和尚逃走，最后上了梁山。"
+   "en": "Wu Song killed a man-eating tiger with his bare hands. When his brother was murdered and the court did nothing, he took revenge himself and was sent into exile. He fled, disguised as a monk, and joined Liangshan.",
+   "cn": "武松赤手空拳打死了一只吃人的老虎。他哥哥被人害死，官府却不管，他就自己报了仇，因此被发配。后来他扮成和尚逃走，上了梁山。"
   },
   "quote": {
    "cn": "杀人者，打虎武松也！",

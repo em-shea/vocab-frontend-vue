@@ -78,14 +78,14 @@ for (const L of LAYOUTS) {
     // The subline: the curly-quoted nickname first, then the pinyin.
     await expect(c.locator('.pinyin')).toHaveText('“Great Blade” Guān Shèng')
     expect(await c.locator('.pinyin').textContent()).toMatch(/^\u201CGreat Blade\u201D Guān Shèng$/)
-    // Star, weapon and background are on every front, in that order, and the quote is not.
+    // Weapon, background and star are on every front, in that order, and the quote is not.
     await expect(c).toContainText('天勇星')
     await expect(c).toContainText('青龙偃月刀')
     await expect(c).toContainText('蒲东巡检')
     if (L !== 'C') {
       await expect(c.locator('dl.facts > div')).toHaveCount(3)
-      await expect(c.locator('dl.facts > div').evaluateAll((els) => els.map((e) => e.dataset.fact))).resolves.toEqual(['star', 'weapon', 'background'])
-      await expect(c.locator('dl.facts dt')).toHaveText(['Star', 'Weapon', 'Background'])
+      await expect(c.locator('dl.facts > div').evaluateAll((els) => els.map((e) => e.dataset.fact))).resolves.toEqual(['weapon', 'background', 'star'])
+      await expect(c.locator('dl.facts dt')).toHaveText(['Weapon', 'Background', 'Star'])
       await expect(c.locator('dl.facts')).toContainText('the Brave Star')
       await expect(c.locator('dl.facts')).toContainText('Green Dragon Crescent Blade')
       await expect(c.locator('dl.facts')).toContainText('Patrol officer of Pudong')
@@ -264,9 +264,9 @@ test('the background row: present on every revealed front, guided and immersive,
       await expect(row.locator('.sr-only[lang="zh-Hans"], .hl__zh').first(), `${lang} ${id}`).toHaveText(zh)
     }
     // Label: the locale's when guided, always Chinese when immersive.
-    await expect(card(page, 'B-front').locator('dl.facts dt').nth(2)).toHaveText(lang === 'en' ? 'Background' : '出身')
-    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
-    await expect(card(page, 'A-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
+    await expect(card(page, 'B-front').locator('dl.facts dt').nth(1)).toHaveText(lang === 'en' ? 'Background' : '出身')
+    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
+    await expect(card(page, 'A-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
   }
 })
 
@@ -336,8 +336,8 @@ for (const lang of ['en', 'cn']) {
     // The name line is nickname then name, with no subline under it.
     await expect(card(page, 'B-front-imm').getByRole('heading', { name: '关胜' })).toBeVisible()
     // Labels are Chinese whatever the locale.
-    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
-    await expect(card(page, 'B-front-imm').locator('dl.facts dd')).toHaveText(['天勇星', '青龙偃月刀', '蒲东巡检'])
+    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
+    await expect(card(page, 'B-front-imm').locator('dl.facts dd')).toHaveText(['青龙偃月刀', '蒲东巡检', '天勇星'])
     // Story and credit in Chinese on the immersive back, in the English locale too.
     await expect(card(page, 'B-back-imm').locator('.story')).toContainText(STORY_CN)
     await expect(card(page, 'B-back-imm').locator('.viewer__credit')).toContainText('歌川国芳')
@@ -424,7 +424,7 @@ test('guided cards: each line is split into word buttons, each with its own join
 test('the label sits beside the first line of the Chinese, with no gap above it', async ({ page }) => {
   await open(page)
   for (const id of ['A-front', 'B-front']) {
-    for (const key of ['star', 'weapon', 'background']) {
+    for (const key of ['weapon', 'background', 'star']) {
       const row = card(page, id).locator(`[data-fact="${key}"]`)
       const dt = await row.locator('dt').boundingBox()
       const zh = await row.locator('.hl__zh').boundingBox()
@@ -437,7 +437,7 @@ test('guided cn: English glosses and the curly-quoted subline are still there; l
   await open(page, 'cn')
   const c = card(page, 'B-front')
   await expect(c.locator('.pinyin')).toHaveText('“Great Blade” Guān Shèng')
-  await expect(c.locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
+  await expect(c.locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
   await expect(c.locator('dl.facts')).toContainText('the Brave Star')
   await expect(c.locator('dl.facts')).toContainText('Patrol officer of Pudong')
   await expect(c.locator('[data-fact="star"] .hl__tip')).toHaveText(['tiānyǒng', 'xīng'])

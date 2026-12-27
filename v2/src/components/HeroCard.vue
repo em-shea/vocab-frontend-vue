@@ -2,6 +2,7 @@
 import { computed, nextTick, onBeforeUnmount, onMounted, provide, ref, watch } from 'vue'
 import { useI18n } from 'vue-i18n'
 import HeroLine from './HeroLine.vue'
+import HeroStory from './heroes/HeroStory.vue'
 
 // The collectible hero card. One component, three layouts:
 //
@@ -71,9 +72,9 @@ import HeroLine from './HeroLine.vue'
 //              whatever the locale. The flip button stays in the locale: it is
 //              interface, not card content.
 //
-// Front faces carry three facts, in this order: star, weapon, and background
-// (framed and full art as a three-row list, compact as its meta line). There is
-// no quote on the front. The back is the print band, the name line, the story,
+// Front faces carry three facts, in this order: weapon, background, and star
+// (last, as the least interesting; Emily, 2026-12-27). Framed and full art show
+// them as a three-row list, compact as its meta line. There is no quote on the front. The back is the print band, the name line, the story,
 // the quote (Chinese, English when guided, source). A small expand button in the
 // corner of the print band opens the whole print in a native modal dialog, with
 // its credit beneath (UI locale when guided, Chinese when immersive).
@@ -163,9 +164,9 @@ const artLabel = computed(() =>
 
 // The three facts, in front-face order.
 const facts = computed(() => [
-  ['star', 'heroCardStar', props.hero.star],
   ['weapon', 'heroCardWeapon', props.hero.weapon],
-  ['background', 'heroCardBackground', props.hero.background]
+  ['background', 'heroCardBackground', props.hero.background],
+  ['star', 'heroCardStar', props.hero.star]
 ].filter(([, , f]) => f).map(([key, label, f]) => ({ key, label: msg(label), cn: f.cn, pinyin: f.pinyin, en: immersive.value ? '' : f.en })))
 
 const story = computed(() => (props.hero.story ? (zh.value ? props.hero.story.cn : props.hero.story.en) : ''))
@@ -201,7 +202,7 @@ const root = ref(null)
 provide('heroPinyin', { openId })
 watch(showBack, () => { openId.value = null })
 const onKey = (e) => { if (e.key === 'Escape') openId.value = null }
-const onPointer = (e) => { if (openId.value && !(e.target instanceof Element && root.value?.contains(e.target) && e.target.closest('.hl__btn'))) openId.value = null }
+const onPointer = (e) => { if (openId.value && !(e.target instanceof Element && root.value?.contains(e.target) && e.target.closest('.hl__btn, .gl__btn'))) openId.value = null }
 onMounted(() => { document.addEventListener('keydown', onKey); document.addEventListener('pointerdown', onPointer) })
 onBeforeUnmount(() => { document.removeEventListener('keydown', onKey); document.removeEventListener('pointerdown', onPointer) })
 // The print viewer: a native modal dialog on the back face.
@@ -501,7 +502,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
               </div>
               <p v-if="showSub" class="pinyin">{{ subline }}</p>
             </div>
-            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'"><span class="story__text">{{ story }}</span></p>
+            <p class="story" :class="{ hanzi: zh }" :lang="zh ? 'zh-Hans' : 'en'"><HeroStory class="story__text" :text="story" :zh="zh" /></p>
             <figure v-if="quote" class="quote">
               <blockquote class="quote__text"><HeroLine :cn="quote.cn" :pinyin="quote.pinyin" :en="immersive ? '' : quote.en" :ruby="!immersive" /></blockquote>
               <figcaption class="quote__src" :lang="zh ? 'zh-Hans' : 'en'">{{ quoteSource }}</figcaption>
