@@ -5,6 +5,7 @@ import AppPanel from '../AppPanel.vue'
 import SubscribeForm from '../SubscribeForm.vue'
 import { useAuthStore } from '../../stores/auth'
 import SectionHead from '../SectionHead.vue'
+import { wikiUrl } from '../../lib/waterMargin'
 import { HEROES_INVITE } from '../../featureFlags'
 import printSingle from '../../assets/prints/heroes-band.jpg'
 
@@ -14,9 +15,7 @@ import printSingle from '../../assets/prints/heroes-band.jpg'
 // the heroes are coming, until they are on there (HEROES_INVITE).
 defineProps({ heroes: { type: Boolean, default: false } })
 const { t, locale } = useI18n()
-const wiki = computed(() => locale.value === 'cn'
-  ? 'https://zh.wikipedia.org/wiki/%E6%B0%B4%E6%BB%B8%E4%BC%A0'
-  : 'https://en.wikipedia.org/wiki/Water_Margin')
+const wiki = computed(() => wikiUrl(locale.value))
 // Signed in: no second subscribe form (Emily, 2026-12-11), and no "Sign up".
 const auth = useAuthStore()
 

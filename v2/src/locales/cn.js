@@ -501,6 +501,8 @@ export default {
   "heroesHeading": "好汉",
   "heroesLink": "好汉图鉴",
   "heroesTitle": "我的好汉",
+  "heroesIntro": "梁山好汉正在集结。在中国古典小说{title}中，梁山是水泊深处的一座山寨，一百零八位好汉在那里并肩反抗黑暗的世道。每天练习，把他们全部集齐吧。",
+  "heroCardLiangshan": "好汉们聚义的山寨，四面都是水泊",
   "heroesLoading": "正在加载你的好汉…",
   "heroesError": "无法加载你的好汉，请稍后再试。",
   "heroesCount": "好汉集结 {n}/{total}",
