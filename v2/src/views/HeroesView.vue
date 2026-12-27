@@ -53,7 +53,6 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   <PageShell width="wide" back>
     <header class="heroes__head">
       <h1 class="heroes__title">{{ t('heroesTitle') }}</h1>
-      <RouterLink class="heroes__story" :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink>
     </header>
     <LoadingState v-if="heroes.status === 'idle' || heroes.status === 'loading'" :label="t('heroesLoading')" />
     <div v-else-if="heroes.status === 'error'" class="heroes__state" role="alert">
@@ -85,7 +84,6 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 <style scoped>
 .heroes__head { display: flex; flex-direction: column; gap: var(--s-3); max-width: 40rem; }
 .heroes__title { font-size: var(--t-2xl); }
-.heroes__story { align-self: flex-start; font-size: var(--t-body-lg); }
 .heroes__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 .heroes__next { max-width: 34rem; }
 .heroes__joined { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-4); }

@@ -504,7 +504,6 @@ export default {
   "heroesOpenCard": "打开{name}的卡片",
   "firstStepsIntroHero": "完成全部三项，迎来你的第一位好汉。",
   "firstStepsDoneHero": "你已获得徽章，第一位好汉正在收件箱里等你。",
-  "wmLink": "阅读水浒好汉的故事",
   "wmTitle": "水浒故事",
   "wmIntro": "《水浒传》是中国四大名著之一，讲的是一百零八位好汉聚到梁山泊、同甘共苦的故事。他们当中，很多人是被贪官污吏逼得走投无路的。你在这里收集的，就是这些好汉。",
   "wmBannerAlt": "两幅《水浒传》人物的浮世绘：一人满身刺青，蹲伏着身子；一人正跃过瓦屋顶",

@@ -85,15 +85,6 @@ test('Getting started promises the first hero', async ({ page }) => {
   await expect(page.getByRole('heading', { name: 'Your first hero arrives in 4 practice days' })).toBeVisible()
 })
 
-test('the collection leads to the Water Margin story and back', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
-  await page.goto('/heroes')
-  await page.getByRole('link', { name: 'Read the story of the Water Margin heroes' }).click()
-  await expect(page.getByRole('heading', { name: 'The story of Water Margin' })).toBeVisible()
-  await page.getByRole('link', { name: 'Your heroes' }).click()
-  await expect(page).toHaveURL(/\/heroes/)
-})
-
 test('the Water Margin story opens signed out, with no hero talk while heroes are off', async ({ browser, baseURL }) => {
   const context = await browser.newContext({ baseURL })
   const page = await context.newPage()
@@ -124,4 +115,11 @@ test('on staging a reveal can be replayed without touching the account', async (
   await page.getByRole('button', { name: 'Replay again (staging)' }).click()
   await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(false)
+})
+
+test('profile settings links to the heroes gallery', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/profile-settings')
+  await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await expect(page).toHaveURL(/\/heroes/)
 })

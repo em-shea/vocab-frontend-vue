@@ -505,7 +505,6 @@ export default {
   "heroesOpenCard": "Open {name}'s card",
   "firstStepsIntroHero": "Finish all three to meet your first hero.",
   "firstStepsDoneHero": "You earned your badges, and your first hero is waiting in your inbox.",
-  "wmLink": "Read the story of the Water Margin heroes",
   "wmTitle": "The story of Water Margin",
   "wmIntro": "Water Margin is one of China's four great classical novels. In it, 108 outlaws, many of them driven from their old lives by corrupt officials, gather in a marsh and stand together. They're the heroes you collect here.",
   "wmBannerAlt": "Two woodblock prints of fighters from the novel: one tattooed and crouching, one leaping over a tiled roof",
