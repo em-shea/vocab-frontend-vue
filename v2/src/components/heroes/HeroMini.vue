@@ -2,8 +2,8 @@
 import { useI18n } from 'vue-i18n'
 import HeroSprite from './HeroSprite.vue'
 
-// A small card in the collection. Textured paper behind the hero, no print; the
-// print shows when the card is opened. Name only: a nickname here had no
+// A small card in the collection. Textured paper behind the hero, no print; the print
+// shows when the card is opened. Name only: a nickname here had no
 // translation beside it, so it waits for the full card. The hero stands still:
 // a whole page of idle loops is too much (Emily, 2026-12-26).
 const props = defineProps({ hero: { type: Object, required: true } })

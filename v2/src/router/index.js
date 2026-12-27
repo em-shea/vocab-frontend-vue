@@ -68,7 +68,7 @@ export const routes = [
   { path: '/inbox', name: 'inbox', component: () => import('../views/InboxView.vue') },
   { path: '/new-hero/:n', name: 'new-hero', component: () => import('../views/NewHeroView.vue') },
   { path: '/heroes', name: 'heroes', component: () => import('../views/HeroesView.vue') },
-  // Open to everyone, but linked only from the hero screens for now.
+  // Not linked from anywhere: Emily is deciding how to explain the story (2026-12-27).
   { path: '/water-margin', name: 'water-margin', component: () => import('../views/WaterMarginView.vue') },
   {
     // Internal preview of the collectible hero card in its three layouts.

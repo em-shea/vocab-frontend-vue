@@ -68,7 +68,6 @@ const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.
         <AppButton as="RouterLink" shape="sm" :variant="waiting.length ? 'quiet' : 'primary'" :to="{ name: 'heroes' }">{{ t('newHeroCollection') }}</AppButton>
         <AppButton v-if="waiting.length" as="RouterLink" shape="sm" variant="solid" :to="{ name: 'new-hero', params: { n: waiting[0].n } }">{{ t('newHeroNext') }}</AppButton>
         <AppButton v-if="replay" shape="sm" variant="solid" @click="again">Replay again (staging)</AppButton>
-        <RouterLink class="new__about" :to="{ name: 'water-margin' }">{{ t('wmLink') }}</RouterLink>
       </div>
     </div>
     <template v-else-if="heroes.status === 'error'">
@@ -84,6 +83,5 @@ const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.
 .new__title { font-size: var(--t-2xl); text-align: center; }
 .new__card { width: 100%; max-width: 320px; }
 .new__go { display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-4); visibility: hidden; opacity: 0; transition: opacity 300ms; }
-.new__about { flex-basis: 100%; text-align: center; font-size: var(--t-body); }
 .new__go--ready { visibility: visible; opacity: 1; }
 </style>

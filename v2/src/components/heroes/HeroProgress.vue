@@ -52,6 +52,7 @@ const width = computed(() => `${seen.value ? (100 * next.value.filled) / next.va
     <component :is="heading" id="next-hero-title" class="next__title" aria-live="polite">{{ title }}</component>
     <div v-if="!next.done || next.waiting" ref="bar" class="next__bar" role="img" :aria-label="t('heroNextBar', { n: next.filled, max: next.needed })">
       <span class="next__fill" :style="{ width }" />
+      <span v-for="i in next.needed - 1" :key="i" class="next__mark" :style="{ left: `${(100 * i) / next.needed}%` }" />
     </div>
     <AppButton v-if="next.waiting" as="RouterLink" variant="solid" shape="sm" class="next__open" :to="{ name: 'inbox' }">{{ t('heroOpenInbox') }}</AppButton>
     <RouterLink v-if="collection && joined" class="next__all" :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
@@ -71,8 +72,10 @@ const width = computed(() => `${seen.value ? (100 * next.value.filled) / next.va
 }
 .next__title { margin: 0; font-size: 1.25rem; line-height: 1.2; text-wrap: balance; }
 .next__all { align-self: flex-start; font-size: var(--t-base); }
-.next__bar { height: 1.125rem; overflow: hidden; background-color: var(--c-sunk); border: var(--bw-rule) solid var(--c-ink); }
+.next__bar { position: relative; height: 1.125rem; overflow: hidden; background-color: var(--c-sunk); border: var(--bw-rule) solid var(--c-ink); }
 .next__fill { display: block; height: 100%; background-color: var(--c-red-solid); transition: width 1.2s cubic-bezier(0.3, 0.7, 0.2, 1) 0.3s; }
+/* A line at each practice day. */
+.next__mark { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background-color: var(--c-ink); }
 @media (prefers-reduced-motion: reduce) { .next__fill { transition: none; } }
 .next__open { align-self: flex-start; }
 @media (max-width: 719px) { .next__open { align-self: stretch; } }

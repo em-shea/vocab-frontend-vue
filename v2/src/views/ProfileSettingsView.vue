@@ -13,6 +13,7 @@ import { allBadges } from '../lib/badges'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
+import { useHeroesStore } from '../stores/heroes'
 import { nameOptions, namePayload, profileName, NOT_SET } from '../lib/profile'
 import { pushState, isSubscribed, subscribe, unsubscribe } from '../lib/push'
 
@@ -31,6 +32,7 @@ const optionLabel = (option) => locale.value === 'cn' ? option.character : `${op
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const heroes = useHeroesStore()
 
 const user = ref(null)
 const status = ref('loading') // loading | ready | error
@@ -213,6 +215,13 @@ async function saveName () {
         <ul class="settings__badges" aria-labelledby="settings-badges">
           <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
         </ul>
+      </div>
+
+      <div v-if="status === 'ready' && heroes.enabled" class="settings__field settings__push">
+        <h2 class="label">{{ t('heroesHeading') }}</h2>
+        <p class="settings__links">
+          <RouterLink :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
+        </p>
       </div>
 
       <!-- One section for how the daily words arrive: email and this device's

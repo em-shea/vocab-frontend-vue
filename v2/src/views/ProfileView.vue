@@ -187,17 +187,18 @@ function rawListName (id) {
             <StreakCard :streak="progressBody.streak" />
             <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
           </div>
-          <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
-            <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
-            <HeroProgress collection heading="h3" />
-          </section>
           <InstallPrompt :ready="finishedSomething" />
           <PushPrompt />
         </div>
         <!-- Getting started: under the streak on a phone, beside today's word on
-             a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
+             a wide screen (Emily, 2026-11-30), then the heroes (Emily, 2026-12-26).
+             Empty when hidden or done and heroes are off. -->
         <div class="profile__steps">
           <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
+          <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
+            <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
+            <HeroProgress collection heading="h3" />
+          </section>
         </div>
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
@@ -223,11 +224,11 @@ function rawListName (id) {
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
 .profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
-.profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; margin-top: var(--s-4); }
+.profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__lists { grid-area: lists; min-width: 0; align-self: start; }
-.profile__steps { grid-area: steps; min-width: 0; align-self: start; }
+.profile__steps { grid-area: steps; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; align-self: start; }
 /* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */
 .profile__steps:empty { display: none; }
 .profile:has(> .profile__steps:empty) { grid-template-areas: 'head' 'words' 'lists'; }
@@ -236,6 +237,7 @@ function rawListName (id) {
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
 
 @media (min-width: 860px) {
+  .profile__steps { gap: var(--s-8); }
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     /* Your lists beside today's words; Getting started tops that narrow column
