@@ -461,7 +461,7 @@
   "art": {
    "frames": 10,
    "battleFrames": 17,
-   "bodyX": 32,
+   "bodyX": 33,
    "headroom": 20,
    "feetRow": 61,
    "teaserSide": "right"
