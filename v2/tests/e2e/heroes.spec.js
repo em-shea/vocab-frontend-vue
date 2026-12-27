@@ -43,7 +43,7 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
   await expect(page.getByRole('link', { name: 'Inbox', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Go to your heroes' }).click()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
   await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
 })
 
@@ -57,7 +57,7 @@ test('heroes not met yet wait face down in the gallery', async ({ page }) => {
   await expect(page.locator('main')).not.toContainText(/Du Qian|Song Wan/)
   await backs.first().click()
   await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
-  await page.getByRole('link', { name: 'Go to your heroes' }).click()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
   await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
   await expect(backs).toHaveCount(1)
 })
@@ -79,6 +79,16 @@ test('turning the card over plays the reveal through to the card', async ({ page
   await page.getByRole('button', { name: 'Reveal hero' }).click()
   await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 15000 })
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(true)
+})
+
+test('the next-hero button counts the heroes left, but not a single one', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
+  await page.goto('/new-hero/1')
+  await page.getByRole('link', { name: 'Reveal next hero (2)', exact: true }).click()
+  await page.getByRole('link', { name: 'Reveal next hero', exact: true }).click()
+  await expect(page.getByRole('link', { name: 'Return to gallery' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Reveal next hero/ })).toHaveCount(0)
 })
 
 test('Reveal in the gallery turns the card over without a second tap', async ({ page }) => {
