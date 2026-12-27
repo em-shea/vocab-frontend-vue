@@ -178,7 +178,7 @@ test('tapping Liangshan in a hero story says what it is', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
   await page.goto('/heroes?hero=lin-chong')
   await page.locator('.flipicon').first().click()
-  const tip = page.getByText("The outlaws' mountain stronghold, hidden in the marshes")
+  const tip = page.getByText("The outlaws' mountain stronghold, deep in the marshes")
   await expect(tip).toBeHidden()
   await page.getByRole('button', { name: 'Liangshan', exact: true }).click()
   await expect(tip).toBeVisible()
