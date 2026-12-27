@@ -88,11 +88,12 @@ const pwa = (iconDir, stagingName) => VitePWA({
 })
 
 // Staging builds are called "HHTT Staging" and use a pale red icon set
-// (Emily, 2026-12-26; public/icons/staging-pale, made by
+// (Emily, 2026-12-26; public/icons/pale-2, made by
 // scripts/build-icons.mjs) so a staging install is easy to tell apart from
 // the red production one on a phone. Production and local dev keep the red
 // set. iOS caches Home Screen icons: remove and re-add the app to see a change.
-const iconDirFor = (mode) => (mode === 'staging' ? '/icons/staging-pale' : '/icons')
+const RED = '/icons/red-2' // what index.html and push-sw.js are written with
+const iconDirFor = (mode) => (mode === 'staging' ? '/icons/pale-2' : RED)
 const stagingNameFor = (mode) => (mode === 'staging' ? 'HHTT Staging' : '')
 
 // index.html links the red favicon and apple-touch-icon, and public/push-sw.js
@@ -106,7 +107,7 @@ const stageIcons = (iconDir, stagingName) => {
     name: 'stage-icons',
     configResolved: (config) => { outDir = resolve(config.root, config.build.outDir) },
     transformIndexHtml: (html) => {
-      const out = html.replaceAll('href="/icons/', `href="${iconDir}/`)
+      const out = html.replaceAll(`href="${RED}/`, `href="${iconDir}/`)
       // The tab title, and the name iOS suggests for the Home Screen.
       return stagingName
         ? out.replace('<title>Haohaotiantian</title>', `<title>${stagingName}</title>\n    <meta name="apple-mobile-web-app-title" content="${stagingName}" />`)
@@ -115,10 +116,10 @@ const stageIcons = (iconDir, stagingName) => {
     closeBundle: {
       order: 'pre',
       handler() {
-        if (iconDir === '/icons') return
+        if (iconDir === RED) return
         const file = resolve(outDir, 'push-sw.js')
         const src = readFileSync(file, 'utf8')
-        const out = src.replaceAll("'/icons/", `'${iconDir}/`)
+        const out = src.replaceAll(`'${RED}/`, `'${iconDir}/`)
         if (out === src) throw new Error('stage-icons: no icon paths found in push-sw.js')
         writeFileSync(file, out)
       }
