@@ -54,6 +54,15 @@ function again () {
   revealed.value = false
   plays.value++
 }
+// Back skips the reveals already seen (Emily, 2026-12-27). The next hero takes
+// this one's place in the history, and Return to gallery steps back when the
+// gallery is where they came from, so the gallery isn't there twice.
+function toGallery (event) {
+  if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  if (window.history.state?.back !== router.resolve({ name: 'heroes' }).fullPath) return
+  event.preventDefault()
+  router.back()
+}
 const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.hero.name : shown.value.hero.nameEn) : ''))
 </script>
 
@@ -67,8 +76,8 @@ const name = computed(() => (shown.value ? (locale.value === 'cn' ? shown.value.
       </div>
       <!-- Held open while the reveal plays, so the page doesn't jump. -->
       <div class="new__go" :class="{ 'new__go--ready': revealed }" :inert="!revealed">
-        <AppButton as="RouterLink" shape="sm" :variant="waiting.length ? 'quiet' : 'primary'" :to="{ name: 'heroes' }">{{ t('newHeroCollection') }}</AppButton>
-        <AppButton v-if="waiting.length" as="RouterLink" shape="sm" variant="solid" :to="{ name: 'new-hero', params: { n: waiting[0].n }, query: { turn: 1 } }">{{ waiting.length > 1 ? t('newHeroNextCount', { n: waiting.length }) : t('newHeroNext') }}</AppButton>
+        <AppButton as="RouterLink" shape="sm" :variant="waiting.length ? 'quiet' : 'primary'" :to="{ name: 'heroes' }" replace @click.capture="toGallery">{{ t('newHeroCollection') }}</AppButton>
+        <AppButton v-if="waiting.length" as="RouterLink" shape="sm" variant="solid" :to="{ name: 'new-hero', params: { n: waiting[0].n }, query: { turn: 1 } }" replace>{{ waiting.length > 1 ? t('newHeroNextCount', { n: waiting.length }) : t('newHeroNext') }}</AppButton>
         <AppButton v-if="replay" shape="sm" variant="solid" @click="again">Replay again (staging)</AppButton>
       </div>
     </div>
