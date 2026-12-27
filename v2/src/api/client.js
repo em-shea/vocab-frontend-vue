@@ -44,6 +44,7 @@ export const api = {
   sampleVocab: () => client.get('/sample_vocab', { auth: false }),
   reviewWords: ({ listId, dateRange } = {}) =>
     client.get('/review', { auth: false, params: { list_id: listId, date_range: dateRange } }),
+  signupToken: () => client.get('/signup_token', { auth: false }),
   signUp: (payload) => client.post('/set_subs', payload, { auth: false }),
   unsubscribe: (payload) => client.post('/unsub', payload, { auth: false }),
   leaderboard: () => client.get('/leaderboard', { auth: false }),

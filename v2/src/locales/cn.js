@@ -345,6 +345,7 @@ export default {
   "menuAppearance": "外观",
   "subExists": "这个邮箱已经订阅过了。{link}后可以更改词表。",
   "subExistsLink": "登录",
+  "subRefused": "无法在此浏览器中订阅。请重试、更新浏览器或换一个浏览器。",
   "subError": "暂时无法订阅，请稍后重试。",
   "pushInstall": "在iPhone上接收通知，请先将好好天天添加到主屏幕：点“分享”，再点“添加到主屏幕”，然后从主屏幕打开。",
   "pushBlocked": "此网站的通知已被屏蔽。请在浏览器设置中允许通知，然后回到这里。",
