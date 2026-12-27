@@ -43,6 +43,19 @@ test('an address that is already subscribed is pointed at sign-in, not told it w
   expect(backend.api.some((c) => c.path === '/set_subs')).toBe(false)
 })
 
+test('a sign-up the bot check refuses says so and creates nothing', async ({ page }) => {
+  const backend = await mockBackend(page, { signupToken: null })
+  await page.goto('/')
+
+  const form = page.locator('form').first()
+  await form.getByRole('textbox').fill('new@example.com')
+  await form.getByRole('button').click()
+
+  await expect(form.getByRole('alert')).toContainText('Could not subscribe from this browser')
+  expect(backend.cognito).toEqual(['SignUp'])
+  expect(backend.api.some((c) => c.path === '/set_subs')).toBe(false)
+})
+
 test('switching to traditional characters changes the study content', async ({ page }) => {
   await mockBackend(page)
   await page.goto('/?char=traditional')
