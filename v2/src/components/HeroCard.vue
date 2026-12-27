@@ -68,9 +68,9 @@ import HeroStory from './heroes/HeroStory.vue'
 //              whatever the locale. The flip button stays in the locale: it is
 //              interface, not card content.
 //
-// Front faces carry three facts, in this order: star, weapon, and background
-// (framed and full art as a three-row list, compact as its meta line). There is
-// no quote on the front. The back is the print band, the name line, the story,
+// Front faces carry three facts, in this order: weapon, background, and star
+// (last, as the least interesting; Emily, 2026-12-27). Framed and full art show
+// them as a three-row list, compact as its meta line. There is no quote on the front. The back is the print band, the name line, the story,
 // the quote (Chinese, English when guided, source). A small expand button in the
 // corner of the print band opens the whole print in a native modal dialog, with
 // its credit beneath (UI locale when guided, Chinese when immersive).
@@ -160,9 +160,9 @@ const artLabel = computed(() =>
 
 // The three facts, in front-face order.
 const facts = computed(() => [
-  ['star', 'heroCardStar', props.hero.star],
   ['weapon', 'heroCardWeapon', props.hero.weapon],
-  ['background', 'heroCardBackground', props.hero.background]
+  ['background', 'heroCardBackground', props.hero.background],
+  ['star', 'heroCardStar', props.hero.star]
 ].filter(([, , f]) => f).map(([key, label, f]) => ({ key, label: msg(label), cn: f.cn, pinyin: f.pinyin, en: immersive.value ? '' : f.en })))
 
 const story = computed(() => (props.hero.story ? (zh.value ? props.hero.story.cn : props.hero.story.en) : ''))
