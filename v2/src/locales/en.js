@@ -496,7 +496,6 @@ export default {
   "heroNextBar": "{n} of {max} practice days",
   "heroNextDays": "Your next hero arrives in {n} practice days | Your next hero arrives in {n} practice day | Your next hero arrives in {n} practice days",
   "heroNextFirst": "Your first hero arrives in {n} practice days | Your first hero arrives in {n} practice day | Your first hero arrives in {n} practice days",
-  "heroNextWaiting": "New heroes are waiting in your inbox | A new hero is waiting in your inbox | {n} new heroes are waiting in your inbox",
   "heroNextDone": "Every hero so far has joined you. More are on the way.",
   "heroOpenInbox": "Open your inbox",
   "heroesHeading": "Heroes",

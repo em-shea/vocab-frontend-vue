@@ -7,6 +7,7 @@ import LoadingState from '../components/LoadingState.vue'
 import AppButton from '../components/AppButton.vue'
 import HeroCard from '../components/HeroCard.vue'
 import HeroMini from '../components/heroes/HeroMini.vue'
+import HeroWaiting from '../components/heroes/HeroWaiting.vue'
 import HeroProgress from '../components/heroes/HeroProgress.vue'
 import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
@@ -14,7 +15,8 @@ import { signInRoute } from '../lib/signInReturn'
 import { arrivals, canReplay } from '../lib/heroes'
 import { wikiUrl } from '../lib/waterMargin'
 
-// The collection: every hero who has joined and been revealed, newest first.
+// The collection: every hero who has joined and been revealed, newest first,
+// after any still waiting to be met, face down in the order they arrived.
 // A card opens at full size over the page and turns over. The open card is in
 // the address (?hero=lin-chong), so Back closes it and the inbox can link to it.
 const { t, locale } = useI18n()
@@ -28,6 +30,7 @@ onMounted(async () => {
 })
 
 const joined = computed(() => arrivals(heroes.body).filter((h) => h.opened).reverse())
+const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened))
 const current = computed(() => joined.value.find((h) => h.id === route.query.hero) ?? null)
 
 const dialog = ref(null)
@@ -67,7 +70,8 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
       <HeroProgress class="heroes__next" />
       <section v-if="heroes.enabled" class="heroes__joined" aria-labelledby="joined-title">
         <h2 id="joined-title" class="heroes__count">{{ t('heroesCount', { n: joined.length, total: heroes.body?.total ?? joined.length }) }}</h2>
-        <ul v-if="joined.length" class="heroes__grid">
+        <ul v-if="joined.length || waiting.length" class="heroes__grid">
+          <li v-for="h in waiting" :key="h.id"><HeroWaiting :n="h.n" /></li>
           <li v-for="h in joined" :key="h.id"><HeroMini :hero="h.hero" @open="open(h.id)" /></li>
         </ul>
       </section>

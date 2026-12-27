@@ -3,7 +3,6 @@ import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
-import HeroProgress from '../components/heroes/HeroProgress.vue'
 import { useHeroesStore } from '../stores/heroes'
 import { signInRoute } from '../lib/signInReturn'
 
@@ -166,8 +165,6 @@ const dayLabel = (date) => {
 <template>
   <PageShell>
     <h1 ref="heading" class="sentences__title" tabindex="-1">{{ t('sentencesTitle') }}</h1>
-    <!-- Only once a hero is waiting. -->
-    <HeroProgress v-if="status === 'ready'" only-waiting />
     <ListPicker v-if="status === 'ready'" class="sentences__picker" :lists="pickerLists" :model-value="listId" @update:model-value="pickList" />
 
     <LoadingState v-if="status === 'loading'" :label="t('sentencesLoading')" />

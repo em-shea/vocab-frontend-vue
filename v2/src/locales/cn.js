@@ -495,7 +495,6 @@ export default {
   "heroNextBar": "已练习 {n} 天，共需 {max} 天",
   "heroNextDays": "再练习 {n} 天，迎来下一位好汉 | 再练习 {n} 天，迎来下一位好汉 | 再练习 {n} 天，迎来下一位好汉",
   "heroNextFirst": "再练习 {n} 天，迎来第一位好汉 | 再练习 {n} 天，迎来第一位好汉 | 再练习 {n} 天，迎来第一位好汉",
-  "heroNextWaiting": "有新好汉在收件箱里等你 | 有位新好汉在收件箱里等你 | {n} 位新好汉在收件箱里等你",
   "heroNextDone": "目前的好汉都已入伙，更多好汉即将到来。",
   "heroOpenInbox": "打开收件箱",
   "heroesHeading": "好汉",

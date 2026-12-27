@@ -49,14 +49,13 @@ describe('arrivals', () => {
 
 describe('the next-hero bar', () => {
   it('counts the practice days done', () => {
-    expect(nextHero(body([['lin-chong', true]], { days: 1, days_left: 2 }))).toMatchObject({ filled: 1, needed: 3, left: 2, waiting: false })
+    expect(nextHero(body([['lin-chong', true]], { days: 1, days_left: 2 }))).toMatchObject({ filled: 1, needed: 3, left: 2 })
   })
-  it('is full on the day a hero arrives, until it is opened', () => {
-    expect(nextHero(body([['lin-chong', false]]))).toMatchObject({ filled: 3, waiting: true })
-    expect(nextHero(body([['lin-chong', true]]))).toMatchObject({ filled: 0, waiting: false })
-  })
-  it('counts on toward the next one while an earlier hero still waits', () => {
-    expect(nextHero(body([['lin-chong', false]], { days: 2, days_left: 1 }))).toMatchObject({ filled: 2, waiting: true })
+  it('counts toward the next hero whether or not the last one is opened', () => {
+    for (const opened of [true, false]) {
+      expect(nextHero(body([['lin-chong', opened]]))).toMatchObject({ filled: 0, left: 3 })
+      expect(nextHero(body([['lin-chong', opened]], { days: 2, days_left: 1 }))).toMatchObject({ filled: 2, left: 1 })
+    }
   })
 })
 
