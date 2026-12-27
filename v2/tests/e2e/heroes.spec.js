@@ -26,7 +26,7 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(67)
   await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
-  await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
 })
 
 test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
@@ -44,21 +44,21 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
   await expect(page.getByRole('link', { name: 'Inbox', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Return to gallery' }).click()
-  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
 })
 
 test('heroes not met yet wait face down in the gallery', async ({ page }) => {
   await calm(page)
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 2 }) })
   await page.goto('/heroes')
-  await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
   const backs = page.getByRole('link', { name: 'Reveal hero' })
   await expect(backs).toHaveCount(2)
   await expect(page.locator('main')).not.toContainText(/Du Qian|Song Wan/)
   await backs.first().click()
   await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
   await page.getByRole('link', { name: 'Return to gallery' }).click()
-  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
   await expect(backs).toHaveCount(1)
 })
 
@@ -69,7 +69,7 @@ test('leaving before the card is turned over keeps the hero waiting', async ({ p
   // Face down, the hero isn't given away to a screen reader either.
   await expect(page.getByRole('heading', { name: /Lin Chong|林冲/ })).toHaveCount(0)
   await page.goto('/heroes')
-  await expect(page.getByRole('heading', { name: '0 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '0 of 108 heroes gathered' })).toBeVisible()
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes')).toEqual([])
 })
 
@@ -101,12 +101,12 @@ test('Back after several reveals leads to the gallery, not the hero before', asy
   await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
   await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(/\/heroes$/)
-  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
   await expect(page.getByRole('dialog')).toHaveCount(0)
   // Return to gallery leaves no reveal behind it either.
   await page.getByRole('link', { name: 'Reveal hero' }).click()
   await page.getByRole('link', { name: 'Return to gallery' }).click()
-  await expect(page.getByRole('heading', { name: '3 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '3 of 108 heroes gathered' })).toBeVisible()
   await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(/\/profile/)
 })
@@ -121,7 +121,7 @@ test('from the inbox, Back returns to the inbox and Return to gallery still work
   await expect(page).toHaveURL(/\/inbox/)
   await page.getByRole('link', { name: /A new hero arrived/ }).click()
   await page.getByRole('link', { name: 'Return to gallery' }).click()
-  await expect(page.getByRole('heading', { name: '3 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '3 of 108 heroes gathered' })).toBeVisible()
   await page.getByRole('link', { name: 'Back', exact: true }).click()
   await expect(page).toHaveURL(/\/inbox/)
 })
