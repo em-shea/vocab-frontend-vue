@@ -26,7 +26,7 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(67)
   await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
-  await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
 })
 
 test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
@@ -38,27 +38,27 @@ test('a new hero goes from the inbox, through the reveal, to the collection', as
   // The name stays secret until the reveal, in the page and in the address.
   await expect(page.getByRole('heading', { name: 'Inbox' })).toBeVisible()
   await expect(page.locator('main')).not.toContainText('Du Qian')
-  await page.getByRole('link', { name: /A new hero arrives/ }).click()
+  await page.getByRole('link', { name: /A new hero arrived/ }).click()
   await expect(page).toHaveURL(/\/new-hero\/2/)
-  await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
   await expect.poll(() => backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes').map((c) => c.body)).toEqual([{ hero: 'du-qian' }])
   await expect(page.getByRole('link', { name: 'Inbox', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Go to your heroes' }).click()
-  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
 })
 
 test('heroes not met yet wait face down in the gallery', async ({ page }) => {
   await calm(page)
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 2 }) })
   await page.goto('/heroes')
-  await expect(page.getByRole('heading', { name: '1 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
   const backs = page.getByRole('link', { name: 'Reveal hero' })
   await expect(backs).toHaveCount(2)
   await expect(page.locator('main')).not.toContainText(/Du Qian|Song Wan/)
   await backs.first().click()
-  await expect(page.getByRole('heading', { name: 'Du Qian joins you' })).toBeVisible()
-  await page.getByRole('link', { name: 'Go to your heroes' }).click()
-  await expect(page.getByRole('heading', { name: '2 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
   await expect(backs).toHaveCount(1)
 })
 
@@ -69,7 +69,7 @@ test('leaving before the card is turned over keeps the hero waiting', async ({ p
   // Face down, the hero isn't given away to a screen reader either.
   await expect(page.getByRole('heading', { name: /Lin Chong|林冲/ })).toHaveCount(0)
   await page.goto('/heroes')
-  await expect(page.getByRole('heading', { name: '0 of 18 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('heading', { name: '0 of 108 heroes gathered' })).toBeVisible()
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/heroes')).toEqual([])
 })
 
@@ -77,8 +77,53 @@ test('turning the card over plays the reveal through to the card', async ({ page
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
   await page.goto('/new-hero/1')
   await page.getByRole('button', { name: 'Reveal hero' }).click()
-  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 15000 })
+  await expect(page.getByRole('heading', { name: 'Lin Chong joined you' })).toBeVisible({ timeout: 15000 })
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(true)
+})
+
+test('the next-hero button counts the heroes left, but not a single one', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
+  await page.goto('/new-hero/1')
+  await page.getByRole('link', { name: 'Reveal next hero (2)', exact: true }).click()
+  await page.getByRole('link', { name: 'Reveal next hero', exact: true }).click()
+  await expect(page.getByRole('link', { name: 'Return to gallery' })).toBeVisible()
+  await expect(page.getByRole('link', { name: /Reveal next hero/ })).toHaveCount(0)
+})
+
+test('Back after several reveals leads to the gallery, not the hero before', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
+  await page.goto('/profile')
+  await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await page.getByRole('link', { name: 'Reveal hero' }).first().click()
+  await page.getByRole('link', { name: 'Reveal next hero (2)' }).click()
+  await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(page).toHaveURL(/\/heroes$/)
+  await expect(page.getByRole('heading', { name: '2 of 108 heroes gathered' })).toBeVisible()
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  // Return to gallery leaves no reveal behind it either.
+  await page.getByRole('link', { name: 'Reveal hero' }).click()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  await expect(page.getByRole('heading', { name: '3 of 108 heroes gathered' })).toBeVisible()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(page).toHaveURL(/\/profile/)
+})
+
+test('from the inbox, Back returns to the inbox and Return to gallery still works', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
+  await page.goto('/inbox')
+  await page.getByRole('link', { name: /A new hero arrived/ }).last().click()
+  await page.getByRole('link', { name: 'Reveal next hero (2)' }).click()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(page).toHaveURL(/\/inbox/)
+  await page.getByRole('link', { name: /A new hero arrived/ }).click()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  await expect(page.getByRole('heading', { name: '3 of 108 heroes gathered' })).toBeVisible()
+  await page.getByRole('link', { name: 'Back', exact: true }).click()
+  await expect(page).toHaveURL(/\/inbox/)
 })
 
 test('Reveal in the gallery turns the card over without a second tap', async ({ page }) => {
@@ -86,7 +131,7 @@ test('Reveal in the gallery turns the card over without a second tap', async ({ 
   await page.goto('/heroes')
   await page.getByRole('link', { name: 'Reveal hero' }).click()
   await expect(page.locator('.card--turning')).toBeVisible()
-  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 15000 })
+  await expect(page.getByRole('heading', { name: 'Lin Chong joined you' })).toBeVisible({ timeout: 15000 })
 })
 
 test('a card opens from the collection, turns over, and Back closes it', async ({ page }) => {
@@ -166,15 +211,17 @@ test('on staging a reveal can be replayed without touching the account', async (
   await page.goto('/heroes?hero=lin-chong')
   await page.getByRole('link', { name: 'Replay reveal (staging)' }).click()
   await page.getByRole('button', { name: 'Reveal hero' }).click()
-  await expect(page.getByRole('heading', { name: 'Lin Chong joins you' })).toBeVisible({ timeout: 20000 })
+  await expect(page.getByRole('heading', { name: 'Lin Chong joined you' })).toBeVisible({ timeout: 20000 })
   await page.getByRole('button', { name: 'Replay again (staging)' }).click()
   await expect(page.getByRole('button', { name: 'Reveal hero' })).toBeVisible()
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(false)
 })
 
 test('profile settings links to the heroes gallery', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 1 }) })
   await page.goto('/profile-settings')
+  // Only the revealed ones count, like the gallery.
+  await expect(page.getByText('2 of 108 gathered')).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page).toHaveURL(/\/heroes/)
 })
