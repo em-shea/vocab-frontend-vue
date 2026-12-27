@@ -1075,6 +1075,10 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
+/* Dark mode keeps the art on light paper, like the collection's small cards: the
+ * sprites are drawn for it, and navy ones vanish on navy (Emily, 2026-12-27). */
+[data-theme='dark'] .card--full-art .stage { background-color: #FAF5EA; }
+[data-theme='dark'] .card--full-art .stage__halftone { background-image: radial-gradient(circle, rgb(27 33 64 / 0.12) 0.9px, transparent 1px); }
 .card--full-art .flow {
   position: relative;
   z-index: 1;
