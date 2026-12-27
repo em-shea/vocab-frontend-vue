@@ -68,7 +68,6 @@ export const routes = [
   { path: '/inbox', name: 'inbox', component: () => import('../views/InboxView.vue') },
   { path: '/new-hero/:n', name: 'new-hero', component: () => import('../views/NewHeroView.vue') },
   { path: '/heroes', name: 'heroes', component: () => import('../views/HeroesView.vue') },
-  // Not linked from anywhere: Emily is deciding how to explain the story (2026-12-27).
   // The old story page; the home page's navy box says it now (Emily, 2026-12-27).
   { path: '/water-margin', redirect: { name: 'home' } },
   {
