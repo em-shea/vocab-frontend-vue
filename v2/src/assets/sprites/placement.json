@@ -1,0 +1,167 @@
+{
+ "_doc": "Card placement for each finished hero's art in this folder (<slug>-idle-card.png: idle strip of 64px frames; <slug>-battle.png: battle strip), written by tools/sprites/export_card.py. frames/frameMs: idle strip length and rate; battleFrames/battleMs: the battle strip; bodyX: the column to centre on the card; headroom: first row of the figure; feetRow: the row the feet stand on. Song Jiang's bodyX is 32, the frame centre, not his body (Emily, 9 Dec 2026). Prints are in ../prints/heroes/<slug>.jpg.",
+ "heroes": {
+  "song-jiang": {
+   "frames": 80,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 21,
+   "feetRow": 61
+  },
+  "wu-yong": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 22,
+   "feetRow": 61
+  },
+  "lin-chong": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 33,
+   "headroom": 22,
+   "feetRow": 61
+  },
+  "lu-zhishen": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 34,
+   "headroom": 23,
+   "feetRow": 61
+  },
+  "wu-song": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 23,
+   "feetRow": 61
+  },
+  "li-kui": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 22,
+   "feetRow": 61
+  },
+  "yan-qing": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 19,
+   "feetRow": 61
+  },
+  "hu-sanniang": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 22,
+   "feetRow": 61
+  },
+  "du-qian": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 30,
+   "headroom": 22,
+   "feetRow": 61
+  },
+  "song-wan": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 21,
+   "feetRow": 61
+  },
+  "zhu-gui": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 31,
+   "headroom": 20,
+   "feetRow": 61
+  },
+  "ruan-xiaoer": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 34,
+   "headroom": 20,
+   "feetRow": 61
+  },
+  "ruan-xiaowu": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 33,
+   "headroom": 21,
+   "feetRow": 61
+  },
+  "ruan-xiaoqi": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 33,
+   "headroom": 23,
+   "feetRow": 61
+  },
+  "gongsun-sheng": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 34,
+   "headroom": 21,
+   "feetRow": 61
+  },
+  "liu-tang": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 34,
+   "headroom": 25,
+   "feetRow": 61
+  },
+  "hua-rong": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 33,
+   "headroom": 20,
+   "feetRow": 61
+  },
+  "qin-ming": {
+   "frames": 10,
+   "frameMs": 80,
+   "battleFrames": 17,
+   "battleMs": 70,
+   "bodyX": 32,
+   "headroom": 21,
+   "feetRow": 61
+  }
+ }
+}
