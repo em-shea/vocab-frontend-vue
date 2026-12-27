@@ -346,6 +346,7 @@ export default {
   "menuAppearance": "Appearance",
   "subExists": "That address is already subscribed. {link} to change your lists.",
   "subExistsLink": "Sign in",
+  "subRefused": "Could not subscribe from this browser. Please try again, update it or use another one.",
   "subError": "Could not subscribe just now. Please try again.",
   "pushInstall": "To get notifications on iPhone, add Haohaotiantian to your home screen first: tap Share, then Add to Home Screen, and open it from there.",
   "pushBlocked": "Notifications are blocked for this site. Allow them in your browser settings, then come back here.",
