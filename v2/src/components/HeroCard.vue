@@ -776,12 +776,10 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 }
 
 /* Reveal: the card lies face down, then lifts, turns over and lands face up.
- * The back is the same for every hero and stays paper-colored in dark mode:
- * two navy lines and 好 as a stamped red seal (scripts/card-back-seal.py).
+ * The back is the same for every hero: paper with two navy lines (navy with
+ * cream lines in dark mode) and 好 as a stamped red seal (scripts/card-back-seal.py).
  * The seal is drawn at 540px, for sharp edges on phones with 3x screens. */
 .cardback {
-  --paper: #FAF5EA;
-  --ink: #1B2140;
   grid-area: 1 / 1;
   aspect-ratio: 63 / 88;
   display: block;
@@ -796,7 +794,15 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .cardback--front { transform: translateZ(1px); }
 .cardback--back { transform: rotateY(180deg) translateZ(1px); }
 .cardback__field { display: grid; place-items: center; height: 100%; box-sizing: border-box; border: 4px solid var(--ink); }
-.cardback__seal { width: 180px; height: 180px; background: url('../assets/sprites/card-back-seal.png') center / 100% 100% no-repeat; }
+/* The seal image is only the red. --stamp fills in behind its middle block, so
+ * the character stays cream in dark mode instead of turning navy. */
+.cardback__seal {
+  width: 180px;
+  height: 180px;
+  background:
+    url('../assets/sprites/card-back-seal.png') center / 100% 100% no-repeat,
+    linear-gradient(var(--stamp), var(--stamp)) center / 77% 77% no-repeat;
+}
 .turnbtn { position: absolute; inset: 0; z-index: 7; padding: 0; background: none; border: 0; cursor: pointer; -webkit-tap-highlight-color: transparent; }
 .turnbtn:focus-visible { outline: 3px solid var(--c-red); outline-offset: 6px; }
 .turnbtn__hint {
@@ -809,14 +815,15 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   font-size: var(--t-base);
   font-weight: var(--w-black);
   white-space: nowrap;
-  color: #1B2140;
-  background: #FAF5EA;
-  border: 4px solid #1B2140;
+  color: var(--ink);
+  background: var(--paper);
+  border: 4px solid var(--ink);
   animation: hint-in 300ms steps(3) 2.4s backwards;
 }
 .card--turning .turnbtn__hint { visibility: hidden; }
 @keyframes hint-in { from { opacity: 0; } }
-.flipstage { position: relative; }
+.flipstage { position: relative; --paper: var(--c-ground); --ink: var(--c-ink); --stamp: var(--paper); }
+[data-theme='dark'] .flipstage { --paper: var(--c-panel); --stamp: var(--c-ink); }
 .card--down .flip { transform: rotateY(180deg); transition: none; animation: card-wait 3.2s ease-in-out infinite; }
 .card--landed .flip { transition: none; }
 /* Two halves: the first brings the back round again (full turn), the second

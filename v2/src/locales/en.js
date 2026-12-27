@@ -487,7 +487,7 @@ export default {
   "inboxLoading": "Loading your inbox…",
   "inboxError": "We couldn't load your heroes. Try again in a moment.",
   "inboxEmpty": "Nothing here yet. New heroes arrive here as you practice.",
-  "inboxNewHero": "A new hero is here",
+  "inboxNewHero": "A new hero arrives",
   "inboxNewHeroBody": "Click to open your new hero",
   "inboxJoined": "{name} joined you",
   "newHeroJoined": "{name} joins you",
