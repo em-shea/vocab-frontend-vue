@@ -5,8 +5,8 @@ self.addEventListener('push', (event) => {
   try { data = event.data ? event.data.json() : {} } catch { data = { body: event.data?.text() } }
   event.waitUntil(self.registration.showNotification(data.title || 'Haohaotiantian', {
     body: data.body || '',
-    icon: '/icons/icon-192.png',
-    badge: '/icons/icon-192.png',
+    icon: '/icons/red-2/icon-192.png',
+    badge: '/icons/red-2/icon-192.png',
     tag: data.tag || 'daily-word',
     data: { url: data.url || '/profile#today' }
   }))

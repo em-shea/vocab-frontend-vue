@@ -15,16 +15,16 @@ test('has a manifest an app can be installed from', async ({ page, request }) =>
   expect(manifest.icons.some((i) => i.purpose === 'maskable')).toBe(true)
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok(), icon.src).toBe(true)
   // This suite builds in staging mode, which uses the pale red icon set and its own name.
-  for (const icon of manifest.icons) expect(icon.src).toMatch(/^\/icons\/staging-pale\//)
+  for (const icon of manifest.icons) expect(icon.src).toMatch(/^\/icons\/pale-2\//)
   await expect(page).toHaveTitle('HHTT Staging')
   await expect(page.locator('meta[name="apple-mobile-web-app-title"]')).toHaveAttribute('content', 'HHTT Staging')
   const touch = page.locator('link[rel="apple-touch-icon"]')
-  await expect(touch).toHaveAttribute('href', '/icons/staging-pale/apple-touch-icon.png')
-  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/staging-pale/favicon-32.png')
+  await expect(touch).toHaveAttribute('href', '/icons/pale-2/apple-touch-icon.png')
+  await expect(page.locator('link[rel="icon"]')).toHaveAttribute('href', '/icons/pale-2/favicon-32.png')
   expect((await request.get(await touch.getAttribute('href'))).ok()).toBe(true)
   // Daily-word notifications use the same set.
   const pushSw = await (await request.get('/push-sw.js')).text()
-  expect(pushSw).toContain("icon: '/icons/staging-pale/icon-192.png'")
+  expect(pushSw).toContain("icon: '/icons/pale-2/icon-192.png'")
   expect(pushSw).not.toMatch(/'\/icons\/icon-/)
 })
 
