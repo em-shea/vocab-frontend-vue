@@ -61,7 +61,7 @@ test('a whole quiz, signed out: four options a question, a score at the end', as
   await expect(banner.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', /\/signin\?next=/)
   await expect(page.getByRole('link', { name: 'Review these words' })).toHaveAttribute('href', new RegExp(`/review\\?list_id=${HSK1}`))
 
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '30' })
   expect(backend.api.some((c) => c.path === '/quizzes'), 'signed-out results must not be sent').toBe(false)
   expect(problems).toEqual([])
 })
@@ -162,14 +162,14 @@ test('a link from an old email opens the quiz it describes', async ({ page }) =>
   await page.goto(`/quiz?list_id=${HSK1}&date_range=7&ques=20&char=simplified`)
   await expect(page.getByText('Question 1 of 20')).toBeVisible()
   expect(backend.api.filter((c) => c.path === '/review')).toHaveLength(1)
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '7' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '7' })
 })
 
 test('a link with nonsense in it falls back to the defaults', async ({ page }) => {
   const backend = await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz?list_id=nope&date_range=9999&ques=3')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '30' })
   await expect(page).toHaveURL(/ques=10/)
 })
 
@@ -188,7 +188,7 @@ test('changing the quiz keeps the link shareable', async ({ page }) => {
 
   await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}.*date_range=14.*ques=20`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '14' })
+    .toMatchObject({ list_id: HSK2, date_range: '14' })
 })
 
 const TWO_LISTS = [
@@ -209,7 +209,7 @@ test('signed in with several lists, the settings offer only the subscribed ones'
   await page.getByRole('button', { name: 'Start quiz' }).click()
   await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '30' })
+    .toMatchObject({ list_id: HSK2, date_range: '30' })
   // HSK 2 has one word in the stand-in data: too few to quiz on.
   await expect(page.getByText('There are not enough words in that time for a quiz.')).toBeVisible()
 })

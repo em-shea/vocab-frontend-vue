@@ -79,7 +79,7 @@ const shownDays = computed(() => (status.value === 'signed-out'
   : days.value.map((day) => ({ ...day, words: day.words.filter((e) => e.list_id === listId.value) })))
   .filter((day) => day.words.length))
 const dayDone = (day) => day.words.every((e) => saved[keyOf(e)] === 'saved')
-// The newest word is today's until the next one is sent, at 20:00 UTC (Emily, 2026-12-29).
+// The newest word is today's: a new one shows at midnight (Emily, 2026-12-29).
 const dayLabel = (date) => (date === days.value[0]?.date ? t('sentencesToday') : dayName(date, locale.value))
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`

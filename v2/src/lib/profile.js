@@ -119,19 +119,13 @@ export const scorePercent = ({ correct_answers: correct = 0, question_quantity: 
 
 const wordId = (entry) => entry?.word?.word_id ?? entry?.word?.simplified
 
-// Words go out at 20:00 UTC (vocab: template.yaml, SetTodaysWords' schedule).
-const WORD_SENT_AT = 'T20:00:00Z'
-
-/** Was this quiz saved after the word was sent? By the day alone if it has no time. */
-const quizIsAfter = (quiz, dateSent) => (quiz.created_at
-  ? quiz.created_at >= `${dateSent}${WORD_SENT_AT}`
-  : String(quiz.date_created) >= String(dateSent))
+/** The learner's own date for a quiz; older ones have only a UTC date. */
+const quizDay = (quiz) => String(quiz.practice_day || quiz.date_created)
 
 /**
  * Each of today's words comes with two things to do: a quiz on its list and a
- * sentence with the word. A quiz counts if one was saved for that list after the
- * word was sent, so one taken earlier that day belongs to the word before it
- * (Emily, 2026-12-29); a sentence counts if one is filed with the
+ * sentence with the word. A quiz counts if one was saved for that list on or
+ * after the word's date, both being the learner's own dates; a sentence counts if one is filed with the
  * word on that day (either character-set copy).
  */
 export function wordProgress (words = [], quizzes = [], activity = {}) {
@@ -139,7 +133,7 @@ export function wordProgress (words = [], quizzes = [], activity = {}) {
     entry,
     // The newest quiz for the word's list since it was sent (truthy), or null.
     quiz: [...(quizzes ?? [])]
-      .filter((q) => q?.list_id === entry.list_id && quizIsAfter(q, entry.date_sent))
+      .filter((q) => q?.list_id === entry.list_id && quizDay(q) >= String(entry.date_sent))
       .sort((a, b) => String(b.date_created).localeCompare(String(a.date_created)))[0] ?? null,
     // Handwriting practice done for this word (the backend's "written" flag).
     written: (activity?.[entry.date_sent]?.review_words ?? []).some((e) =>

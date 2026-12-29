@@ -11,7 +11,7 @@ test('the account learns a new time zone once, and each request says where we ar
   await page.goto('/profile')
   await expect(page.locator('.next')).toBeVisible()
   await expect.poll(() => backend.api.filter((c) => c.path === '/update_user').map((c) => c.body)).toEqual([{ time_zone: 'Asia/Tokyo' }])
-  for (const path of ['/progress', '/heroes']) {
+  for (const path of ['/user_activity', '/progress', '/heroes']) {
     expect(backend.api.find((c) => c.path === path).query).toEqual({ tz: 'Asia/Tokyo' })
   }
 })
@@ -25,10 +25,10 @@ test('nothing is sent when the account already has the time zone', async ({ page
   expect(backend.api.filter((c) => c.path === '/update_user')).toHaveLength(0)
 })
 
-test("the newest word stays under Today's words until the next one arrives", async ({ page }) => {
+test("the newest word is headed Today's words", async ({ page }) => {
   await signedIn(page)
   const record = userActivity()
-  record.activity[daysAgo(0)].review_words = [] // after midnight UTC, before 20:00
+  record.activity[daysAgo(0)].review_words = [] // the word for the date is late
   await mockBackend(page, { userActivity: record })
   for (const path of ['/write', '/sentences']) {
     await page.goto(path)
