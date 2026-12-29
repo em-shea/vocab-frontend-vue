@@ -25,6 +25,7 @@ const joined = computed(() => arrivals(heroes.body).length)
 const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened))
 const title = computed(() => {
   if (next.value.done) return t('heroNextDone')
+  if (next.value.today) return t('heroNextToday')
   if (next.value.first) return t('heroNextFirst', { n: next.value.left }, next.value.left)
   return t('heroNextDays', { n: next.value.left }, next.value.left)
 })

@@ -16,8 +16,15 @@ test('nothing about heroes shows while they are off, or when they fail to load',
   }
 })
 
-test('the profile bar says how many practice days are left', async ({ page }) => {
+test('on the last day the banner says to practice today, until today is done', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 2 }) })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: 'Practice today to reveal a new hero' })).toBeVisible()
+})
+
+test('the profile bar says how many practice days are left', async ({ page }) => {
+  // Practiced today already, so the last day is tomorrow at the earliest.
+  await mockBackend(page, { heroes: { ...heroesBody({ joined: ['lin-chong'], days: 2 }), practiced_today: true } })
   await page.goto('/profile')
   await expect(page.getByRole('img', { name: '2 of 3 practice days' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Your next hero arrives in 1 practice day', exact: true })).toBeVisible()
@@ -35,13 +42,13 @@ test('the banner says how many heroes are waiting to be revealed', async ({ page
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 2 }) })
   await page.goto('/profile')
   const banner = page.locator('.next')
-  await expect(banner.getByText('You have 2 new heroes to reveal')).toBeVisible()
+  await expect(banner.getByText('2 new heroes arrived')).toBeVisible()
   await expect(banner.getByRole('heading', { name: 'Your next hero arrives in 3 practice days' })).toBeVisible()
   await banner.getByRole('link', { name: 'Reveal hero' }).click()
   await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
   await page.getByRole('link', { name: 'Return to gallery' }).click()
   // In the gallery the cards to turn over are right below, so no button.
-  await expect(banner.getByText('You have 1 new hero to reveal', { exact: true })).toBeVisible()
+  await expect(banner.getByText('1 new hero arrived', { exact: true })).toBeVisible()
   await expect(banner.getByRole('link')).toHaveCount(0)
 })
 
