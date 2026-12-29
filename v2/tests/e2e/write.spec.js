@@ -222,3 +222,16 @@ test('Test has no outline but keeps the dashed guides (Emily, 2026-12-11)', asyn
   await expect(word.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
   await expect(word.locator('.practice__grid').first()).toBeVisible()
 })
+
+test('Write it again waits for the first stroke (Emily, 2026-12-29)', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  await expect(page.getByRole('button', { name: 'Show stroke order' }).first()).toBeEnabled()
+  const again = page.getByRole('button', { name: 'Write it again' })
+  await expect(again).toHaveCount(0)
+  await write(page, '爱', { only: 0 })
+  await expect(again).toHaveCount(1) // only the character begun
+  await again.click()
+  await expect(again).toHaveCount(0)
+})

@@ -19,7 +19,7 @@ defineProps({
   setFor: { type: Function, default: () => '' }
 })
 const { t } = useI18n()
-const quizRoute = (entry) => ({ name: 'quiz', query: { list_id: entry.list_id, date_range: '14', ques: '10' } })
+const quizRoute = (entry) => ({ name: 'quiz', query: { list_id: entry.list_id } })
 </script>
 
 <template>

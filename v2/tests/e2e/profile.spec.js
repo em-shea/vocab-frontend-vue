@@ -42,7 +42,7 @@ test.describe('profile', () => {
     await expect(cards.nth(1)).toContainText('幫助') // HSK 2 is taken in traditional
     // Not done yet: each task is a button (Emily, 2026-11-22).
     await expect(cards.nth(0).getByRole('link', { name: /^Take the HSK Level 1( 简)? quiz$/ }))
-      .toHaveAttribute('href', `/quiz?list_id=${HSK1}&date_range=14&ques=10`)
+      .toHaveAttribute('href', `/quiz?list_id=${HSK1}`)
     await expect(cards.nth(0).getByRole('link', { name: 'Write a sentence' })).toHaveAttribute('href', `/sentences?list_id=${HSK1}`)
     await expect(cards.nth(0).locator('.taskbox')).toHaveCount(0)
     await expect(cards.nth(0).getByRole('link', { name: 'Review' })).toHaveCount(0)
