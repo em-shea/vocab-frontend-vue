@@ -378,7 +378,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
 .word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
 .word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }
-.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-brush); font-size: var(--t-xl); font-weight: var(--w-body); line-height: var(--lh-tight); color: var(--c-red); }
+.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-hanzi); font-size: var(--t-lg); font-weight: var(--w-semi); line-height: var(--lh-tight); color: var(--c-red); }
 .grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
 .word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }
