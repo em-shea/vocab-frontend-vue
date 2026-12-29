@@ -470,7 +470,7 @@ export default {
   "leaderboardColActsShort": "任务",
   "leaderboardColStreakShort": "连续",
   "leaderboardHow": "排名规则",
-  "leaderboardRule": "按本周练习天数排名（周一到周日，UTC），天数相同时按本周完成的任务数排名。任务指一次测验、一个句子或一次笔顺练习。连续天数不影响每周排行榜。",
+  "leaderboardRule": "按本周练习天数排名（周一到周日），天数相同时按本周完成的任务数排名。任务指一次测验、一个句子或一次笔顺练习。连续天数不影响每周排行榜。",
   "leaderboardColWeek": "本周",
   "leaderboardWeekly": "每周排行榜",
   "leaderboardLastTop": "上周前三名",

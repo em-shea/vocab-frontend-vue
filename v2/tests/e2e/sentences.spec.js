@@ -96,6 +96,7 @@ test.describe('switched on', () => {
       sentence: '他是我的好朋友。',
       list_id: HSK1,
       character_set: 'simplified',
+      time_zone: expect.stringMatching(/\S/),
       word: {
         'Word id': 'w-friend',
         Simplified: '朋友',

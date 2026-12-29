@@ -15,7 +15,7 @@ import { subscribedLists, chooseList, storedList, storeList } from '../lib/activ
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { usePreferencesStore } from '../stores/preferences'
-import { activityFrom, recentDays, todayKey, dayName } from '../lib/sentences'
+import { activityFrom, recentDays, dayName } from '../lib/sentences'
 import { charactersOf, writingPayload, combineResults, gradeOf, testUnlocked, unlockTest } from '../lib/writing'
 import { useListLabel } from '../lib/listLabel'
 import { isTraditionalFor, withSetMarks } from '../lib/listSets'
@@ -47,7 +47,6 @@ const definitionOf = useDefinition()
 
 const status = ref('loading') // loading | signed-out | error | ready
 const days = ref([]) // [{ date, words }], newest first
-const today = ref(null)
 const subscriptions = ref([])
 const written = reactive({}) // key -> Set of characters written this visit
 const saved = reactive({}) // key -> idle | saving | saved | failed
@@ -80,7 +79,8 @@ const shownDays = computed(() => (status.value === 'signed-out'
   : days.value.map((day) => ({ ...day, words: day.words.filter((e) => e.list_id === listId.value) })))
   .filter((day) => day.words.length))
 const dayDone = (day) => day.words.every((e) => saved[keyOf(e)] === 'saved')
-const dayLabel = (date) => (date === today.value ? t('sentencesToday') : dayName(date, locale.value))
+// The newest word is today's until the next one is sent, at 20:00 UTC (Emily, 2026-12-29).
+const dayLabel = (date) => (date === days.value[0]?.date ? t('sentencesToday') : dayName(date, locale.value))
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
 
@@ -112,9 +112,7 @@ async function load () {
     const res = await api.userActivity()
     const body = res.data?.activity ? res.data : (res.data?.data ?? {})
     subscriptions.value = body.subscriptions ?? []
-    const activity = activityFrom(res.data)
-    today.value = todayKey(activity)
-    days.value = recentDays(activity)
+    days.value = recentDays(activityFrom(res.data))
     listId.value = chooseList(subscribedLists(subscriptions.value), { wanted: route.query.list_id, stored: storedList() })
     if (listId.value) storeList(listId.value)
     for (const entry of days.value.flatMap((day) => day.words)) {

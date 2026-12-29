@@ -10,7 +10,7 @@ vi.mock('../../src/api/session', () => ({
   signOut: vi.fn()
 }))
 vi.mock('../../src/api/client', () => ({
-  api: { user: vi.fn(), updateLastLogin: vi.fn() }
+  api: { user: vi.fn(), updateLastLogin: vi.fn(), updateUser: vi.fn() }
 }))
 
 import * as session from '../../src/api/session'
@@ -49,6 +49,19 @@ describe('auth store', () => {
     const auth = useAuthStore()
     await expect(auth.completeSignIn('code-1')).resolves.toBeUndefined()
     expect(auth.signedIn).toBe(true)
+  })
+
+  it('tells the account its time zone only when that changed, and never fails over it', async () => {
+    const here = Intl.DateTimeFormat().resolvedOptions().timeZone
+    api.updateUser.mockRejectedValue(new Error('500'))
+    api.user.mockResolvedValue({ data: { ...USER, time_zone: 'Pacific/Apia' } })
+    const auth = useAuthStore()
+    await auth.loadUser()
+    expect(auth.email).toBe('a@example.com')
+    expect(api.updateUser).toHaveBeenCalledWith({ time_zone: here })
+    api.user.mockResolvedValue({ data: { ...USER, time_zone: here } })
+    await auth.loadUser()
+    expect(api.updateUser).toHaveBeenCalledTimes(1)
   })
 
   it('stays signed out when the code is wrong', async () => {
