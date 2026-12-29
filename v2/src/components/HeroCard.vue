@@ -120,7 +120,7 @@ import HeroLine from './HeroLine.vue'
 // (天罡), a SQUARE navy seal for the 72 Earthly Fiends (地煞), the rank number
 // centred on top. Circles are otherwise not used; this is the one exception to
 // the square-corners rule. Full art drops the seal for a plain rank number in
-// the tier colour (vermilion or navy), so there the tiers differ by colour only.
+// the frame's color, the same for both tiers for now (Emily, 2026-12-29).
 const props = defineProps({
   hero: { type: Object, required: true },
   variant: { type: String, default: 'framed', validator: (v) => ['framed', 'full-art', 'compact'].includes(v) },
@@ -696,8 +696,7 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 }
 .card--heavenly .seal { border-radius: 50%; }
 /* Full art shows the rank as a small plain number in the name plate's top
- * right corner, in the tier colour (vermilion for a Heavenly Spirit, navy for
- * an Earthly Fiend), not a seal. */
+ * right corner, in the frame's color, not a seal. */
 .rank {
   position: absolute;
   top: 5px;
@@ -1083,7 +1082,9 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 
 /* B: full art ----------------------------------------------------------- */
 /* --plate-inset: the strip of print left between the text boxes and the frame. */
-.card--full-art { --plate-inset: var(--s-3); max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
+/* One color for every hero for now, not red for Heavenly and navy for Earthly
+ * (Emily, 2026-12-29): remove --tier here to bring the tiers back. */
+.card--full-art { --tier: var(--c-ink); --plate-inset: var(--s-3); max-width: 320px; --name-size: var(--t-lg); --name-h: 4rem; --art-h: 14rem; }
 .card--full-art .face { overflow: hidden; background-color: var(--c-band); border-width: var(--bw-frame); }
 .card--full-art .face--back { background-color: var(--c-panel); }
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }

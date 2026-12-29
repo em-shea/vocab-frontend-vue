@@ -16,8 +16,15 @@ test('nothing about heroes shows while they are off, or when they fail to load',
   }
 })
 
-test('the profile bar says how many practice days are left', async ({ page }) => {
+test('on the last day the banner says to practice today, until today is done', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], days: 2 }) })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: 'Practice today to reveal a new hero' })).toBeVisible()
+})
+
+test('the profile bar says how many practice days are left', async ({ page }) => {
+  // Practiced today already, so the last day is tomorrow at the earliest.
+  await mockBackend(page, { heroes: { ...heroesBody({ joined: ['lin-chong'], days: 2 }), practiced_today: true } })
   await page.goto('/profile')
   await expect(page.getByRole('img', { name: '2 of 3 practice days' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Your next hero arrives in 1 practice day', exact: true })).toBeVisible()
@@ -27,6 +34,22 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
   await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
+})
+
+// Without this, a hero arriving looks like the count jumping from 1 back to 3.
+test('the banner says how many heroes are waiting to be revealed', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 2 }) })
+  await page.goto('/profile')
+  const banner = page.locator('.next')
+  await expect(banner.getByText('2 new heroes arrived')).toBeVisible()
+  await expect(banner.getByRole('heading', { name: 'Your next hero arrives in 3 practice days' })).toBeVisible()
+  await banner.getByRole('link', { name: 'Reveal hero' }).click()
+  await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  // In the gallery the cards to turn over are right below, so no button.
+  await expect(banner.getByText('1 new hero arrived', { exact: true })).toBeVisible()
+  await expect(banner.getByRole('link')).toHaveCount(0)
 })
 
 test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
@@ -96,6 +119,7 @@ test('Back after several reveals leads to the gallery, not the hero before', asy
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
   await page.goto('/profile')
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await expect(page).toHaveURL(/\/heroes$/) // the profile has a Reveal hero button too
   await page.getByRole('link', { name: 'Reveal hero' }).first().click()
   await page.getByRole('link', { name: 'Reveal next hero (2)' }).click()
   await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()

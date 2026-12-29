@@ -1,6 +1,6 @@
 import { describe, it, expect } from 'vitest'
 import {
-  todayKey, todaysWords, wordsBySentenceId, sentencesFrom, activityFrom, newestFirst, upsert, recentDays,
+  todayKey, wordsBySentenceId, sentencesFrom, activityFrom, newestFirst, upsert, recentDays,
   clean, newSentenceId, storedWord, savePayload
 } from '../../src/lib/sentences'
 
@@ -33,7 +33,9 @@ describe('todayKey', () => {
   })
 })
 
-describe('todaysWords', () => {
+describe('the newest day in recentDays', () => {
+  const todaysWords = (activity) => recentDays(activity)[0]?.words ?? []
+
   it('gives each of today\'s words once per list, keeping the copy with a sentence', () => {
     const words = todaysWords(ACTIVITY)
     expect(words.map((e) => `${e.list_id}:${e.word.word_id}`)).toEqual(['L1:a', 'L1:b', 'L2:a'])

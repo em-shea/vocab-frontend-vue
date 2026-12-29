@@ -57,6 +57,8 @@ export function nextHero (body) {
     filled: days,
     left: body?.next?.days_left ?? needed,
     first: Boolean(body?.next?.first),
+    // One day to go and today's practice not done yet: today brings the hero.
+    today: (body?.next?.days_left ?? needed) === 1 && !body?.practiced_today,
     done: Boolean(body?.all_joined)
   }
 }

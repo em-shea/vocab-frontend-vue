@@ -4,7 +4,9 @@ import { useRoute } from 'vue-router'
 import { useAuthStore } from '../stores/auth'
 
 // The foot of every page: quiet, small text under a hairline, linking to the
-// feedback form (signed in only) and the credits page. (The AI line was dropped 2026-11-27; the credits page still
+// home page ("About": signed in, the logo and the installed app open the
+// profile instead; Emily, 2026-12-29), the feedback form (signed in only) and the
+// credits page. (The AI line was dropped 2026-11-27; the credits page still
 // says where AI is used and where to report mistakes.)
 const { t } = useI18n()
 const route = useRoute()
@@ -19,6 +21,7 @@ const auth = useAuthStore()
     <!-- The same line as the emails' footers (Emily, 2026-12-11). -->
     <p class="site-footer__tagline">{{ t('footerTagline') }}</p>
     <p class="site-footer__links">
+      <RouterLink v-if="route.name !== 'home'" :to="{ name: 'home' }">{{ t('footerAbout') }}</RouterLink>
       <RouterLink v-if="auth.signedIn" :to="{ name: 'feedback', query: { from: route.path } }">{{ t('footerFeedback') }}</RouterLink>
       <RouterLink :to="{ name: 'credits' }">{{ t('footerCredits') }}</RouterLink>
     </p>

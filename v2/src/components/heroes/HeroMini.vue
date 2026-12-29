@@ -28,7 +28,7 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
 </script>
 
 <template>
-  <button type="button" class="mini" :class="hero.tier === '天罡' ? 'mini--heavenly' : 'mini--earthly'" :style="{ backgroundPosition: paperAt }"
+  <button type="button" class="mini" :style="{ backgroundPosition: paperAt }"
     :aria-label="t('heroesOpenCard', { name: locale === 'cn' ? hero.name : hero.nameEn })" @click="$emit('open')">
     <span class="mini__plate">
       <span class="mini__name brush" lang="zh-Hans">{{ hero.name }}</span>
@@ -41,7 +41,8 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
 
 <style scoped>
 .mini {
-  --tier: var(--c-red-solid);
+  /* One color for every hero for now, not red or navy by tier (Emily, 2026-12-29). */
+  --tier: var(--c-ink);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -58,9 +59,6 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
   box-shadow: var(--shadow-hard);
   cursor: pointer;
 }
-.mini--earthly { --tier: #1B2140; }
-/* The plate goes dark in dark mode, so its number can't stay navy. */
-.mini--earthly .mini__rank { color: var(--c-ink); }
 .mini:focus-visible { outline: 3px solid var(--c-red); outline-offset: 3px; }
 .mini__plate { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px; background-color: var(--c-panel); border: var(--bw-rule) solid var(--c-ink); }
 .mini__name { font-size: 1.5rem; line-height: 1.1; white-space: nowrap; }

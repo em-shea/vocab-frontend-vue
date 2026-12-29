@@ -45,6 +45,17 @@ test('signed in, the website in a browser still opens to home', async ({ page })
   await expect(page).toHaveURL(at('/'))
 })
 
+test('About in the footer opens the home page, signed in and in the app', async ({ page }) => {
+  await inApp(page)
+  await signedIn(page)
+  await page.goto('/profile')
+  const about = page.locator('footer.site-footer').getByRole('link', { name: 'About' })
+  await about.click()
+  await expect(page).toHaveURL(at('/'))
+  await expect(page.getByRole('heading', { name: 'Learn stroke order' })).toBeVisible()
+  await expect(about).toHaveCount(0)
+})
+
 test('signing out in the app leads to the home page', async ({ page }) => {
   await inApp(page)
   await signedIn(page)

@@ -14,7 +14,8 @@ test('stroke order marks each list 简 or 繁', async ({ page }) => {
   await mockBackend(page, { user: { ...USER, subscriptions: MIXED }, userActivity: userActivity({ subscriptions: MIXED }) })
   await page.goto('/write')
   await expect(page.getByLabel('Vocab list').locator('option')).toHaveText(['HSK Level 1 简', 'HSK Level 2 繁'])
-  await expect(page.locator('.word .label', { hasText: 'HSK Level 1 简' })).toBeVisible()
+  // Today's word and an earlier one, both from the list picked.
+  await expect(page.locator('.word .label')).toHaveText(['HSK Level 1 简', 'HSK Level 1 简'])
 })
 
 test('sentences show a traditional list in traditional characters', async ({ page }) => {
