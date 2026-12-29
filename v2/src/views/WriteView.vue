@@ -163,7 +163,8 @@ function learnScoreFor (entry) {
 }
 
 // Praise for doing well in a Test (80% or more, the quiz's pass mark); below
-// that the score stands alone (Emily, 2026-12-29).
+// that the score stands alone (Emily, 2026-12-29). In Chinese in
+// both languages, for fun (Emily, 2026-12-29).
 const praiseFor = (entry) => {
   const { passed, grade } = gradeFor(entry) ?? {}
   return passed ? t(`writePraise_${grade}`) : ''
@@ -310,7 +311,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                 <p v-if="section === 'learn' && learnScoreFor(entry)" class="grade__detail" role="status">
                   {{ t('quizWriteScore', { percent: learnScoreFor(entry).percent, clean: learnScoreFor(entry).clean, strokes: learnScoreFor(entry).strokes }) }}
                 </p>
-                <p v-if="section === 'test' && praiseFor(entry)" class="grade__praise" role="status">{{ praiseFor(entry) }}</p>
+                <p v-if="section === 'test' && praiseFor(entry)" class="grade__praise" lang="zh-CN" role="status">{{ praiseFor(entry) }}</p>
                 <p v-if="section === 'test' && gradeFor(entry)" class="grade__detail" role="status">
                   <!-- Same words as the quiz's stroke questions (Emily, 2026-11-30). -->
                   {{ t('quizWriteScore', { percent: gradeFor(entry).percent, clean: gradeFor(entry).clean, strokes: gradeFor(entry).strokes }) }}
@@ -377,7 +378,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
 .word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
 .word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }
-.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-display); font-size: var(--t-md); font-weight: var(--w-heavy); line-height: var(--lh-tight); color: var(--c-red); }
+.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-brush); font-size: var(--t-xl); font-weight: var(--w-body); line-height: var(--lh-tight); color: var(--c-red); }
 .grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
 .word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }

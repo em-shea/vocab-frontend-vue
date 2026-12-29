@@ -39,6 +39,8 @@ const UI_CHARS =
   '选择等电子邮箱简体繁体' +
   // Brush-script line above the home headline (Ma Shan Zheng ships the ui tier only).
   '替行道' +
+  // Praise after a stroke order test (writePraise_* in both locales) is set in brush script.
+  '太棒了写得很好' +
   // The hero card on the home page names its hero in brush script.
   '花和尚' +
   // The hero card (HeroCard.vue) sets names and nicknames in brush script. 扈三娘 and

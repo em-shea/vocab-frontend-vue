@@ -86,7 +86,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await expect(result).not.toContainText('Done')
   await expect(result).toContainText('100% (17 of 17 strokes)')
   // Praise for doing well (Emily, 2026-12-29).
-  await expect(result).toContainText('Perfect!')
+  await expect(result).toContainText('太棒了！')
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
 
   // Try again with a hint on the first stroke of 爱: 9 of its 10 strokes and
@@ -97,7 +97,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await write(page, '爱')
   await write(page, '护')
   await expect(page.locator('.word__result').first()).toContainText('94% (16 of 17 strokes)')
-  await expect(page.locator('.word__result').first()).toContainText('Great job!')
+  await expect(page.locator('.word__result').first()).toContainText('写得很好！')
 
   // Under 80% there is only the score.
   await page.getByRole('button', { name: 'Try again' }).click()

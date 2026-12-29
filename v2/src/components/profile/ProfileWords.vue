@@ -8,8 +8,8 @@ import AppButton from '../AppButton.vue'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../../featureFlags'
 
 // The newest word from each list the learner takes, with the way to quiz on
-// or review that list. The links keep the old screen's settings: a 14-day,
-// ten-question quiz and the past 30 days of words.
+// or review that list. The quiz link names only the
+// list, so the learner's own quiz settings apply.
 
 defineProps({
   progress: { type: Array, required: true }, // lib/profile wordProgress: { entry, quiz, sentence }
