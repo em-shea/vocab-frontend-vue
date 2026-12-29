@@ -1,6 +1,6 @@
 <script setup>
 import LoadingState from '../components/LoadingState.vue'
-import { ref, reactive, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useHeroesStore } from '../stores/heroes'
@@ -161,12 +161,6 @@ function learnScoreFor (entry) {
   return { ...gradeOf(total), ...total }
 }
 
-/** An earlier day's word, opened: keyboard and screen reader users land in it. */
-function openWord (entry) {
-  setMode(entry, 'learn')
-  nextTick(() => document.getElementById(`toggle-learn-${keyOf(entry)}`)?.focus({ preventScroll: true }))
-}
-
 // Praise for doing well in a Test (80% or more, the quiz's pass mark); below
 // that the score stands alone (Emily, 2026-12-29).
 const praiseFor = (entry) => {
@@ -255,23 +249,24 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
           <!-- Practice and Test share one set of boxes: a switch above them, the
                square stays put, and Test drops the outline but keeps the dashed guides
                (Emily, 2026-12-11; it was two Learn/Test dropdowns). -->
-          <div v-if="!openFor(entry)" class="word__closed">
-            <AppButton variant="primary" shape="sm" :aria-describedby="`word-${keyOf(entry)}`" @click="openWord(entry)">{{ t('writeLearn') }}</AppButton>
-            <p v-if="saved[keyOf(entry)] === 'saved'" class="word__status"><TaskBox done /> {{ t('writeWordDone') }}</p>
-          </div>
-          <template v-for="section in [openFor(entry)].filter(Boolean)" :key="section">
-            <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')">
+          <!-- An earlier word starts with neither picked: Practice or Test opens it
+               (Emily, 2026-12-29). -->
+          <div class="word__modes" :class="{ 'word__modes--closed': !openFor(entry) }">
+            <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')" :aria-describedby="`word-${keyOf(entry)}`">
               <button
                 v-for="m in ['learn', 'test']"
                 :key="m"
                 type="button"
                 class="mode__option"
-                :class="{ 'is-on': section === m }"
-                :aria-pressed="section === m"
+                :class="{ 'is-on': openFor(entry) === m }"
+                :aria-pressed="openFor(entry) === m"
                 :id="`toggle-${m}-${keyOf(entry)}`"
                 @click="setMode(entry, m)"
               >{{ m === 'learn' ? t('writeLearn') : t('writeTest') }}</button>
             </div>
+            <p v-if="!openFor(entry) && saved[keyOf(entry)] === 'saved'" class="word__status"><TaskBox done /> {{ t('writeWordDone') }}</p>
+          </div>
+          <template v-for="section in [openFor(entry)].filter(Boolean)" :key="section">
             <div :id="`${section}-${keyOf(entry)}`" class="mode__body">
               <p v-if="section === 'test'" class="mode__intro">{{ t('writeTestIntro') }}</p>
               <div class="word__chars">
@@ -336,7 +331,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 /* Practice | Test: a two-part switch above the boxes (Emily, 2026-12-11). */
 .mode__switch {
   display: inline-flex;
-  margin-bottom: var(--s-4);
   border: var(--bw-rule) solid var(--c-ink);
 }
 .mode__option {
@@ -369,8 +363,9 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .word + .word { margin-top: var(--s-8); }
 .day + .day { margin-top: var(--s-12); }
 .day__title { margin: 0 0 var(--s-4); font-size: var(--t-lg); }
-/* An earlier word, not opened yet: its name, whether it's done, and a button. */
-.word__closed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); padding-bottom: var(--s-4); }
+/* An earlier word not opened yet says beside the switch whether it's done. */
+.word__modes { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); margin-bottom: var(--s-4); }
+.word__modes--closed { margin-bottom: 0; padding-bottom: var(--s-4); }
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
 .word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
 .word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }

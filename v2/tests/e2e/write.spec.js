@@ -121,6 +121,7 @@ test('earlier words are there too, closed until opened, and saved under their ow
   const earlier = page.locator('.day').nth(1).locator('.word')
   await expect(earlier.getByRole('heading', { name: 'xué xí' })).toBeVisible()
   await expect(earlier.getByRole('img')).toHaveCount(0)
+  for (const name of ['Practice', 'Test']) await expect(earlier.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'false')
   await earlier.getByRole('button', { name: 'Practice', exact: true }).click()
   await expect(earlier.getByRole('button', { name: 'Practice', exact: true })).toBeFocused()
   await expect(earlier.getByRole('img', { name: 'Writing box for 学' })).toBeVisible()
@@ -130,6 +131,17 @@ test('earlier words are there too, closed until opened, and saved under their ow
   await expect(earlier.locator('.word__status')).toContainText('Done')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ characters: '学习', date: daysAgo(1) })
+})
+
+test('an earlier word can go straight to Test', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  const earlier = page.locator('.day').nth(1).locator('.word')
+  await earlier.getByRole('button', { name: 'Test', exact: true }).click()
+  await expect(earlier.getByRole('button', { name: 'Test', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(earlier.getByText('Write each character from memory.')).toBeVisible()
+  await expect(earlier.getByRole('button', { name: 'Hint' })).toHaveCount(2)
 })
 
 test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {
