@@ -111,12 +111,11 @@ describe('wordProgress', () => {
     expect(progressCount(p, 'quiz')).toEqual({ done: 1, total: 2 })
   })
 
-  it('leaves out a quiz taken earlier on the day the word was sent', () => {
-    const at = (created_at) => wordProgress([words[0]], [{ list_id: 'L1', date_created: created_at.slice(0, 10), created_at }], {})[0].quiz
-    expect(at('2026-11-20T09:15:00Z')).toBeNull()
-    expect(at('2026-11-20T19:59:59Z')).toBeNull()
-    expect(at('2026-11-20T20:05:00Z')).toBeTruthy()
-    expect(at('2026-11-21T08:00:00Z')).toBeTruthy() // the next morning, same word
+  it("goes by the learner's own date for a quiz, not the UTC one", () => {
+    const at = (practice_day) => wordProgress([words[0]], [{ list_id: 'L1', date_created: '2026-11-20', practice_day }], {})[0].quiz
+    expect(at('2026-11-19')).toBeNull() // still the 19th in California
+    expect(at('2026-11-20')).toBeTruthy()
+    expect(at('2026-11-21')).toBeTruthy()
   })
 
   it('counts a sentence filed with the word on its day, in either character set', () => {

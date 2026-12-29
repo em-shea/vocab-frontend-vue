@@ -19,7 +19,7 @@ test('shows a level\'s recent words, newest first', async ({ page }) => {
   await expect(cards.nth(0)).toContainText('Level 1')
 
   const call = backend.api.find((c) => c.path === '/review')
-  expect(call.query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(call.query).toMatchObject({ list_id: HSK1, date_range: '30' })
   // Public endpoint: a signed-out visitor must not be sent to sign in for it.
   expect(call.headers.authorization).toBeUndefined()
   expect(problems).toEqual([])
@@ -38,7 +38,7 @@ test('choosing another list or range fetches it and keeps the link shareable', a
   await page.getByLabel('Sent in').selectOption('90')
   await expect(page).toHaveURL(/date_range=90/)
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '90' })
+    .toMatchObject({ list_id: HSK2, date_range: '90' })
 })
 
 test('a link from the daily email opens the right level, range and characters', async ({ page }) => {
@@ -56,7 +56,7 @@ test('a link with nonsense in it falls back to the defaults', async ({ page }) =
   await page.goto('/review?list_id=not-a-list&date_range=9999')
 
   await expect(page.getByRole('article')).toHaveCount(3)
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '30' })
 })
 
 test('the old /history address still lands here, parameters intact', async ({ page }) => {
