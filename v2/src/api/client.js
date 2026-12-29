@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { getIdToken } from './session'
+import { timeZone } from '../lib/timeZone'
 
 // The single place the app talks to the API.
 //
@@ -39,6 +40,10 @@ const noteActivity = (request) => request.then((response) => {
   return response
 })
 
+// Practice counts on the learner's own calendar day, so each save says where
+// they are, as do the two that answer "what about today?" (Emily, 2026-12-29).
+const here = (payload) => ({ ...payload, time_zone: timeZone() })
+
 export const api = {
   // --- public ---
   sampleVocab: () => client.get('/sample_vocab', { auth: false }),
@@ -57,13 +62,13 @@ export const api = {
   updateLastLogin: (payload) => client.post('/update_login', payload),
   updateSubscriptions: (subscriptions) => client.post('/subscriptions', { subscriptions }),
   quizzes: (dateRange) => client.get('/quizzes', { params: { date_range: dateRange } }),
-  saveQuiz: (payload) => noteActivity(client.post('/quizzes', payload)),
+  saveQuiz: (payload) => noteActivity(client.post('/quizzes', here(payload))),
   sentences: () => client.get('/sentences'),
-  saveSentence: (payload) => noteActivity(client.post('/sentences', payload)),
-  saveWriting: (payload) => noteActivity(client.post('/writing', payload)),
-  progress: () => client.get('/progress'),
-  heroes: () => client.get('/heroes'),
-  openHero: (hero) => client.post('/heroes', { hero }),
+  saveSentence: (payload) => noteActivity(client.post('/sentences', here(payload))),
+  saveWriting: (payload) => noteActivity(client.post('/writing', here(payload))),
+  progress: () => client.get('/progress', { params: { tz: timeZone() } }),
+  heroes: () => client.get('/heroes', { params: { tz: timeZone() } }),
+  openHero: (hero) => client.post('/heroes', { hero }, { params: { tz: timeZone() } }),
   sendFeedback: (message, page) => client.post('/feedback', { message, page })
 }
 

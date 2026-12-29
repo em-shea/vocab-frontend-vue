@@ -153,8 +153,9 @@ onMounted(load)
 
 const hasWords = computed(() => shownDays.value.length > 0)
 
-// "Today", then each earlier day by its date, in the reader's language.
-const dayLabel = (date) => (date === today.value ? t('sentencesToday') : dayName(date, locale.value))
+// "Today's words", then each earlier day by its date, in the reader's language.
+// The newest word is today's until the next one is sent, at 20:00 UTC (Emily, 2026-12-29).
+const dayLabel = (date) => (date === days.value[0]?.date ? t('sentencesToday') : dayName(date, locale.value))
 </script>
 
 <template>

@@ -1,5 +1,6 @@
 import { defineStore } from 'pinia'
 import { api } from '../api/client'
+import { timeZone } from '../lib/timeZone'
 import {
   getSession,
   startSignIn,
@@ -45,12 +46,24 @@ export const useAuthStore = defineStore('auth', {
         const { data } = await api.user()
         // The API wraps payloads as { success, message, data }.
         this.user = data?.data ?? data
+        this.keepTimeZone()
       } catch (err) {
         this.error = err
         this.user = null
       } finally {
         this.loading = false
       }
+    },
+
+    /**
+     * Tells the account where they are when that has changed, for the daily
+     * email's streak and the leaderboard. Bookkeeping: a failure changes nothing.
+     */
+    async keepTimeZone () {
+      const zone = timeZone()
+      if (!this.user || !zone || this.user.time_zone === zone) return
+      this.user.time_zone = zone
+      try { await api.updateUser({ time_zone: zone }) } catch { /* tried again next time */ }
     },
 
     /** Emails a one-time sign-in link to this address. */

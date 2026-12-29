@@ -116,6 +116,8 @@ export const USER = {
   email_address: EMAIL,
   character_set_preference: 'simplified',
   language_preference: 'en',
+  // The test browser's own, so opening the app has nothing to update.
+  time_zone: Intl.DateTimeFormat().resolvedOptions().timeZone,
   subscriptions: [{ list_id: HSK1, list_name: 'HSK Level 1', character_set: 'simplified', status: 'subscribed' }]
 }
 

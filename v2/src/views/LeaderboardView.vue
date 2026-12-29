@@ -14,7 +14,7 @@ import { showThisWeek as atLeast, showLastWeek as lastAtLeast, MIN_ON_PAGE } fro
 import { getSession } from '../api/session'
 
 // This week's leaderboard (vocab GET /leaderboard): public profiles only,
-// ranked by days practiced since Monday (UTC), then activities, then streak.
+// ranked by days practiced since Monday (each learner's own days), then activities, then streak.
 const { t, locale } = useI18n()
 const route = useRoute()
 

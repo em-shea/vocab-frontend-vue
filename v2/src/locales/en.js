@@ -471,7 +471,7 @@ export default {
   "leaderboardColActsShort": "Tasks",
   "leaderboardColStreakShort": "Streak",
   "leaderboardHow": "How the leaderboard is ranked",
-  "leaderboardRule": "Ranked by days practiced this week (Monday to Sunday, UTC), then by tasks done this week. A task is a quiz, a sentence or a stroke order practice. Days in streak does not impact the weekly leaderboard.",
+  "leaderboardRule": "Ranked by days practiced this week (Monday to Sunday), then by tasks done this week. A task is a quiz, a sentence or a stroke order practice. Days in streak does not impact the weekly leaderboard.",
   "leaderboardColWeek": "This week",
   "leaderboardWeekly": "Weekly leaderboard",
   "leaderboardLastTop": "Last week's top 3",
