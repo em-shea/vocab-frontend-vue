@@ -51,7 +51,7 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   expect(backend.api.filter((c) => c.path === '/writing')).toHaveLength(0) // not until the word is done
 
   await write(page, '护')
-  await expect(page.locator('.day__done').first()).toContainText('Done')
+  await expect(page.locator('.day__done').first()).toHaveText('done')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ list_id: HSK1, characters: '爱护', character_set: 'simplified' })
   expect(call.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
@@ -128,8 +128,8 @@ test('earlier words are there too, closed until opened, and saved under their ow
   await earlier.getByRole('img', { name: 'Writing box for 习' }).scrollIntoViewIfNeeded()
   await write(page, '学')
   await write(page, '习')
-  await expect(page.locator('.day__done').nth(1)).toContainText('Done')
-  await expect(page.locator('.day__done').first()).not.toContainText('Done')
+  await expect(page.locator('.day__done').nth(1)).toHaveText('done')
+  await expect(page.locator('.day__done').first()).toHaveText('not done yet')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ characters: '学习', date: daysAgo(1) })
 })
@@ -165,7 +165,7 @@ test('a word already practised shows as done', async ({ page }) => {
   activity[today].review_words[0].written = true
   await mockBackend(page, { userActivity: ua })
   await page.goto('/write')
-  await expect(page.locator('.day__done').first()).toContainText('Done')
+  await expect(page.locator('.day__done').first()).toHaveText('done')
 })
 
 test('stroke data that will not load says so', async ({ page }) => {

@@ -235,10 +235,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
     <template v-if="status === 'ready' || (status === 'signed-out' && guest.status.value === 'ready')">
       <p v-if="!shownDays.length" class="write__state">{{ t('sentencesNoWords') }}</p>
       <section v-for="day in shownDays" :key="day.date" class="day" :aria-labelledby="day.date ? `day-${day.date}` : null">
-        <!-- Done sits by the day (Emily, 2026-12-29): a list sends one word a day. -->
+        <!-- A box by each day, ticked once done, with no word beside it (Emily,
+             2026-12-29). By the day, as a list sends one word a day. -->
         <div v-if="day.date" class="day__head">
           <h2 :id="`day-${day.date}`" class="day__title">{{ dayLabel(day.date) }}</h2>
-          <p class="day__done" role="status"><template v-if="dayDone(day)"><TaskBox done /> {{ t('writeWordDone') }}</template></p>
+          <p class="day__done" role="status"><TaskBox :done="dayDone(day)" /></p>
         </div>
         <article v-for="entry in day.words" :key="keyOf(entry)" class="word" :aria-labelledby="`word-${keyOf(entry)}`">
           <header class="word__head">
@@ -369,7 +370,8 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 .day + .day { margin-top: var(--s-12); }
 .day__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-4); }
 .day__title { margin: 0; font-size: var(--t-lg); }
-.day__done { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
+.day__done { display: flex; margin: 0; }
+.day__done :deep(svg) { width: 1.25rem; height: 1.25rem; }
 .word__modes { margin-bottom: var(--s-4); }
 .word__modes--closed { margin-bottom: 0; padding-bottom: var(--s-4); }
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
