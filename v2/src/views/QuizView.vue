@@ -20,7 +20,7 @@ import { withSetMarks } from '../lib/listSets'
 import { useVocabListsStore } from '../stores/vocabLists'
 import { usePreferencesStore } from '../stores/preferences'
 import { useAuthStore } from '../stores/auth'
-import { RANGES, LENGTHS, DEFAULTS, uniqueWords, canQuiz, makeQuestion, resultsPayload } from '../lib/quiz'
+import { RANGES, LENGTHS, DEFAULTS, uniqueWords, canQuiz, makeQuestion, resultsPayload, savedSettings, settingsPayload } from '../lib/quiz'
 import { quizWritingOn, setQuizWriting } from '../lib/writing'
 
 // A multiple-choice quiz on the words a list was sent recently.
@@ -28,6 +28,8 @@ import { quizWritingOn, setQuizWriting } from '../lib/writing'
 // The settings live in the URL with the Vue 2 app's parameter names
 // (?list_id=…&date_range=…&ques=…), because the daily email links here and
 // people bookmark a favourite quiz. ?char= is handled site-wide in App.vue.
+// Signed in, the last settings chosen are kept on the account and used when the
+// link doesn't say otherwise (Emily, 2026-12-29).
 //
 // The question rules are in lib/quiz.js; this file only runs the session.
 //
@@ -51,7 +53,8 @@ const HSK1 = '1ebcad3f-5dfd-6bfe-bda4-acde48001122'
 const listId = ref(HSK1)
 const range = ref(DEFAULTS.range)
 const length = ref(DEFAULTS.length)
-// Writing questions, on unless turned off in settings (saved on this device).
+// Writing questions, on unless turned off in settings (saved on this device,
+// and on the account when signed in).
 const writing = ref(quizWritingOn())
 
 // Signed in: the learner's subscriptions (null when signed out).
@@ -140,6 +143,18 @@ function syncUrl () {
   router.replace({ query })
 }
 
+// Signed in: onto the account. If that fails the quiz still starts as chosen.
+async function keepSettings (choice) {
+  if (!auth.signedIn) return
+  const payload = settingsPayload(choice)
+  if (auth.user) auth.user = { ...auth.user, ...payload }
+  try {
+    await api.updateUser(payload)
+  } catch (err) {
+    console.warn('Could not save your quiz settings to your account.', err)
+  }
+}
+
 function applySettings (choice) {
   settingsOpen.value = false
   const sameWords = choice.listId === listId.value && choice.range === range.value
@@ -149,6 +164,7 @@ function applySettings (choice) {
   length.value = choice.length
   writing.value = choice.writing
   setQuizWriting(choice.writing)
+  keepSettings(choice)
   syncUrl()
   if (sameWords && words.value.length) start()
   else load()
@@ -163,20 +179,29 @@ onMounted(async () => {
   if (LENGTHS.includes(wantedLength)) length.value = wantedLength
 
   const wantedList = typeof route.query.list_id === 'string' ? route.query.list_id : null
+  let saved = {}
   const [, session] = await Promise.all([lists.load(), getSession()])
   if (session) {
     try {
       // App.vue may still be loading the user, so don't wait on the store.
-      const user = auth.user ?? (await api.user()).data
-      subscriptions.value = (user?.data ?? user)?.subscriptions ?? []
+      const res = auth.user ?? (await api.user()).data
+      const user = res?.data ?? res
+      subscriptions.value = user?.subscriptions ?? []
+      saved = savedSettings(user)
     } catch {
       status.value = 'error'
       return
     }
   }
 
+  if (!RANGES.includes(wantedRange)) range.value = saved.range ?? range.value
+  if (!LENGTHS.includes(wantedLength)) length.value = saved.length ?? length.value
+  if (saved.writing !== undefined) writing.value = saved.writing
+
   if (subscriptions.value) {
-    const chosen = chooseList(myLists.value, { wanted: wantedList, stored: storedList() })
+    // The list last used on this device comes before the account's: Sentences and
+    // Stroke order share it.
+    const chosen = chooseList(myLists.value, { wanted: wantedList, stored: storedList() ?? saved.listId })
     if (!chosen) {
       status.value = 'no-lists'
       return

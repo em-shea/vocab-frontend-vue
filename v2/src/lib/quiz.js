@@ -13,6 +13,25 @@ export const LENGTHS = [5, 10, 20]
 export const DEFAULTS = { range: 30, length: 10 }
 export const OPTIONS_PER_QUESTION = 4
 
+// The settings from "Change quiz", kept on the account so they are there next
+// time and on another device (Emily, 2026-12-29). Saved together when a quiz is
+// started from the settings (vocab: set_user_data/app.py, quiz_settings).
+
+/** What POST /update_user expects. */
+export const settingsPayload = ({ listId, range, length, writing }) =>
+  ({ quiz_settings: { list_id: listId, date_range: range, question_quantity: length, writing } })
+
+/** The account's settings, with anything missing or unknown left out. */
+export function savedSettings (user) {
+  const saved = user?.quiz_settings ?? {}
+  return {
+    ...(typeof saved.list_id === 'string' && saved.list_id ? { listId: saved.list_id } : {}),
+    ...(RANGES.includes(saved.date_range) ? { range: saved.date_range } : {}),
+    ...(LENGTHS.includes(saved.question_quantity) ? { length: saved.question_quantity } : {}),
+    ...(typeof saved.writing === 'boolean' ? { writing: saved.writing } : {})
+  }
+}
+
 // The fields a question can ask about. 'characters' resolves to simplified or
 // traditional at render time, so switching character set needs no rebuild.
 // Saved results record the concrete field, as the old app did.

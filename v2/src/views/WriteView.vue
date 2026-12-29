@@ -1,6 +1,6 @@
 <script setup>
 import LoadingState from '../components/LoadingState.vue'
-import { ref, reactive, computed, nextTick, onMounted, onBeforeUnmount } from 'vue'
+import { ref, reactive, computed, onMounted, onBeforeUnmount } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
 import { useHeroesStore } from '../stores/heroes'
@@ -79,6 +79,7 @@ const shownDays = computed(() => (status.value === 'signed-out'
   ? [{ date: '', words: guest.words.value }]
   : days.value.map((day) => ({ ...day, words: day.words.filter((e) => e.list_id === listId.value) })))
   .filter((day) => day.words.length))
+const dayDone = (day) => day.words.every((e) => saved[keyOf(e)] === 'saved')
 const dayLabel = (date) => (date === today.value ? t('sentencesToday') : dayName(date, locale.value))
 
 const keyOf = (entry) => `${entry.date_sent}|${entry.list_id}|${entry.word.word_id ?? entry.word.simplified}`
@@ -161,14 +162,9 @@ function learnScoreFor (entry) {
   return { ...gradeOf(total), ...total }
 }
 
-/** An earlier day's word, opened: keyboard and screen reader users land in it. */
-function openWord (entry) {
-  setMode(entry, 'learn')
-  nextTick(() => document.getElementById(`toggle-learn-${keyOf(entry)}`)?.focus({ preventScroll: true }))
-}
-
 // Praise for doing well in a Test (80% or more, the quiz's pass mark); below
-// that the score stands alone (Emily, 2026-12-29).
+// that the score stands alone (Emily, 2026-12-29). In Chinese in
+// both languages, for fun (Emily, 2026-12-29).
 const praiseFor = (entry) => {
   const { passed, grade } = gradeFor(entry) ?? {}
   return passed ? t(`writePraise_${grade}`) : ''
@@ -240,7 +236,12 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
     <template v-if="status === 'ready' || (status === 'signed-out' && guest.status.value === 'ready')">
       <p v-if="!shownDays.length" class="write__state">{{ t('sentencesNoWords') }}</p>
       <section v-for="day in shownDays" :key="day.date" class="day" :aria-labelledby="day.date ? `day-${day.date}` : null">
-        <h2 v-if="day.date" :id="`day-${day.date}`" class="day__title">{{ dayLabel(day.date) }}</h2>
+        <!-- A box by each day, ticked once done, with no word beside it (Emily,
+             2026-12-29). By the day, as a list sends one word a day. -->
+        <div v-if="day.date" class="day__head">
+          <h2 :id="`day-${day.date}`" class="day__title">{{ dayLabel(day.date) }}</h2>
+          <p class="day__done" role="status"><TaskBox :done="dayDone(day)" /></p>
+        </div>
         <article v-for="entry in day.words" :key="keyOf(entry)" class="word" :aria-labelledby="`word-${keyOf(entry)}`">
           <header class="word__head">
             <div>
@@ -255,23 +256,23 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
           <!-- Practice and Test share one set of boxes: a switch above them, the
                square stays put, and Test drops the outline but keeps the dashed guides
                (Emily, 2026-12-11; it was two Learn/Test dropdowns). -->
-          <div v-if="!openFor(entry)" class="word__closed">
-            <AppButton variant="primary" shape="sm" :aria-describedby="`word-${keyOf(entry)}`" @click="openWord(entry)">{{ t('writeLearn') }}</AppButton>
-            <p v-if="saved[keyOf(entry)] === 'saved'" class="word__status"><TaskBox done /> {{ t('writeWordDone') }}</p>
-          </div>
-          <template v-for="section in [openFor(entry)].filter(Boolean)" :key="section">
-            <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')">
+          <!-- An earlier word starts with neither picked: Practice or Test opens it
+               (Emily, 2026-12-29). -->
+          <div class="word__modes" :class="{ 'word__modes--closed': !openFor(entry) }">
+            <div class="mode__switch" role="group" :aria-label="t('writeModeLabel')" :aria-describedby="`word-${keyOf(entry)}`">
               <button
                 v-for="m in ['learn', 'test']"
                 :key="m"
                 type="button"
                 class="mode__option"
-                :class="{ 'is-on': section === m }"
-                :aria-pressed="section === m"
+                :class="{ 'is-on': openFor(entry) === m }"
+                :aria-pressed="openFor(entry) === m"
                 :id="`toggle-${m}-${keyOf(entry)}`"
                 @click="setMode(entry, m)"
               >{{ m === 'learn' ? t('writeLearn') : t('writeTest') }}</button>
             </div>
+          </div>
+          <template v-for="section in [openFor(entry)].filter(Boolean)" :key="section">
             <div :id="`${section}-${keyOf(entry)}`" class="mode__body">
               <p v-if="section === 'test'" class="mode__intro">{{ t('writeTestIntro') }}</p>
               <div class="word__chars">
@@ -296,10 +297,11 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                 </template>
               </div>
               <!-- Done and the score sit under the boxes (Emily, 2026-11-30); no
-                   grade word. Done belongs to Practice (2026-12-11). -->
+                   grade word. Done belongs to Practice (2026-12-11), and shows here only
+                   signed out, where there is no day heading for it. -->
               <div class="word__result">
                 <p v-if="section === 'learn'" class="word__status" role="status">
-                  <template v-if="saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
+                  <template v-if="!day.date && saved[keyOf(entry)] === 'saved'"><TaskBox done /> {{ t('writeWordDone') }}</template>
                   <template v-else-if="saved[keyOf(entry)] === 'saving'">{{ t('profileSaving') }}</template>
                   <template v-else-if="saved[keyOf(entry)] === 'failed'">
                     {{ t('writeSaveFailed') }}
@@ -309,7 +311,7 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
                 <p v-if="section === 'learn' && learnScoreFor(entry)" class="grade__detail" role="status">
                   {{ t('quizWriteScore', { percent: learnScoreFor(entry).percent, clean: learnScoreFor(entry).clean, strokes: learnScoreFor(entry).strokes }) }}
                 </p>
-                <p v-if="section === 'test' && praiseFor(entry)" class="grade__praise" role="status">{{ praiseFor(entry) }}</p>
+                <p v-if="section === 'test' && praiseFor(entry)" class="grade__praise" lang="zh-CN" role="status">{{ praiseFor(entry) }}</p>
                 <p v-if="section === 'test' && gradeFor(entry)" class="grade__detail" role="status">
                   <!-- Same words as the quiz's stroke questions (Emily, 2026-11-30). -->
                   {{ t('quizWriteScore', { percent: gradeFor(entry).percent, clean: gradeFor(entry).clean, strokes: gradeFor(entry).strokes }) }}
@@ -336,7 +338,6 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 /* Practice | Test: a two-part switch above the boxes (Emily, 2026-12-11). */
 .mode__switch {
   display: inline-flex;
-  margin-bottom: var(--s-4);
   border: var(--bw-rule) solid var(--c-ink);
 }
 .mode__option {
@@ -368,13 +369,16 @@ onBeforeUnmount(() => window.removeEventListener('resize', onResize))
 }
 .word + .word { margin-top: var(--s-8); }
 .day + .day { margin-top: var(--s-12); }
-.day__title { margin: 0 0 var(--s-4); font-size: var(--t-lg); }
-/* An earlier word, not opened yet: its name, whether it's done, and a button. */
-.word__closed { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-4); padding-bottom: var(--s-4); }
+.day__head { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-bottom: var(--s-4); }
+.day__title { margin: 0; font-size: var(--t-lg); }
+.day__done { display: flex; margin: 0; }
+.day__done :deep(svg) { width: 1.25rem; height: 1.25rem; }
+.word__modes { margin-bottom: var(--s-4); }
+.word__modes--closed { margin-bottom: 0; padding-bottom: var(--s-4); }
 @media (max-width: 479px) { .word { padding: var(--s-4) var(--s-4) var(--s-1); } }
 .word__result { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); margin-top: var(--s-4); }
 .word__result:has(.word__status:empty):not(:has(.grade__detail)) { display: none; }
-.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-display); font-size: var(--t-md); font-weight: var(--w-heavy); line-height: var(--lh-tight); color: var(--c-red); }
+.grade__praise { flex-basis: 100%; margin: 0; font-family: var(--f-hanzi); font-size: var(--t-lg); font-weight: var(--w-semi); line-height: var(--lh-tight); color: var(--c-red); }
 .grade__detail { margin: 0; font-size: var(--t-sm); color: var(--c-muted); }
 .word__head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: var(--s-4); margin-bottom: var(--s-4); }
 .word__pinyin { margin: var(--s-2) 0 0; font-size: var(--t-xl); font-weight: var(--w-regular, 400); }

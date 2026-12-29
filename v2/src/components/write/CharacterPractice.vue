@@ -40,6 +40,9 @@ const state = ref('loading') // loading | writing | watching | watched | done | 
 const route = useRoute()
 watch(() => route.fullPath, () => repointClips(target.value), { flush: 'post' })
 let writer = null
+// Whether anything is on the paper: "Write it again" waits for the first stroke
+// (Emily, 2026-12-29).
+const started = ref(false)
 
 const css = (name, fallback) =>
   getComputedStyle(document.documentElement).getPropertyValue(name).trim() || fallback
@@ -59,6 +62,7 @@ function hint () {
 
 function startQuiz () {
   state.value = 'writing'
+  started.value = false
   current = 0
   missed = new Set()
   hinted = new Set()
@@ -76,7 +80,7 @@ function startQuiz () {
       missed.add(data.strokeNum)
       if (testing && data.mistakesOnStroke === AUTO_HINT_AFTER) hint()
     },
-    onCorrectStroke: (data) => { current = data.strokeNum + 1 },
+    onCorrectStroke: (data) => { current = data.strokeNum + 1; started.value = true },
     onComplete: () => {
       state.value = 'done'
       const notClean = new Set([...missed, ...hinted])
@@ -154,7 +158,7 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
       <button type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="showMe">
         {{ t('writeShowMe') }}
       </button>
-      <button v-if="state !== 'watched'" type="button" class="practice__btn" :disabled="state === 'loading' || state === 'error' || state === 'watching'" @click="again">
+      <button v-if="state === 'done' || (state === 'writing' && started)" type="button" class="practice__btn" @click="again">
         {{ t('writeAgain') }}
       </button>
       <button v-if="state === 'watched'" type="button" class="practice__btn practice__btn--test" @click="startQuiz">

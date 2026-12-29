@@ -51,7 +51,7 @@ test('writing every character of a word saves it and marks it done', async ({ pa
   expect(backend.api.filter((c) => c.path === '/writing')).toHaveLength(0) // not until the word is done
 
   await write(page, '护')
-  await expect(page.locator('.word__status').first()).toContainText('Done')
+  await expect(page.locator('.day__done').first()).toHaveText('done')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ list_id: HSK1, characters: '爱护', character_set: 'simplified' })
   expect(call.body.date).toMatch(/^\d{4}-\d{2}-\d{2}$/)
@@ -86,7 +86,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await expect(result).not.toContainText('Done')
   await expect(result).toContainText('100% (17 of 17 strokes)')
   // Praise for doing well (Emily, 2026-12-29).
-  await expect(result).toContainText('Perfect!')
+  await expect(result).toContainText('太棒了！')
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
 
   // Try again with a hint on the first stroke of 爱: 9 of its 10 strokes and
@@ -97,7 +97,7 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await write(page, '爱')
   await write(page, '护')
   await expect(page.locator('.word__result').first()).toContainText('94% (16 of 17 strokes)')
-  await expect(page.locator('.word__result').first()).toContainText('Great job!')
+  await expect(page.locator('.word__result').first()).toContainText('写得很好！')
 
   // Under 80% there is only the score.
   await page.getByRole('button', { name: 'Try again' }).click()
@@ -121,15 +121,28 @@ test('earlier words are there too, closed until opened, and saved under their ow
   const earlier = page.locator('.day').nth(1).locator('.word')
   await expect(earlier.getByRole('heading', { name: 'xué xí' })).toBeVisible()
   await expect(earlier.getByRole('img')).toHaveCount(0)
+  for (const name of ['Practice', 'Test']) await expect(earlier.getByRole('button', { name, exact: true })).toHaveAttribute('aria-pressed', 'false')
   await earlier.getByRole('button', { name: 'Practice', exact: true }).click()
   await expect(earlier.getByRole('button', { name: 'Practice', exact: true })).toBeFocused()
   await expect(earlier.getByRole('img', { name: 'Writing box for 学' })).toBeVisible()
   await earlier.getByRole('img', { name: 'Writing box for 习' }).scrollIntoViewIfNeeded()
   await write(page, '学')
   await write(page, '习')
-  await expect(earlier.locator('.word__status')).toContainText('Done')
+  await expect(page.locator('.day__done').nth(1)).toHaveText('done')
+  await expect(page.locator('.day__done').first()).toHaveText('not done yet')
   const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
   expect(call.body).toMatchObject({ characters: '学习', date: daysAgo(1) })
+})
+
+test('an earlier word can go straight to Test', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  const earlier = page.locator('.day').nth(1).locator('.word')
+  await earlier.getByRole('button', { name: 'Test', exact: true }).click()
+  await expect(earlier.getByRole('button', { name: 'Test', exact: true })).toHaveAttribute('aria-pressed', 'true')
+  await expect(earlier.getByText('Write each character from memory.')).toBeVisible()
+  await expect(earlier.getByRole('button', { name: 'Hint' })).toHaveCount(2)
 })
 
 test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {
@@ -152,7 +165,7 @@ test('a word already practised shows as done', async ({ page }) => {
   activity[today].review_words[0].written = true
   await mockBackend(page, { userActivity: ua })
   await page.goto('/write')
-  await expect(page.locator('.word__status').first()).toContainText('Done')
+  await expect(page.locator('.day__done').first()).toHaveText('done')
 })
 
 test('stroke data that will not load says so', async ({ page }) => {
@@ -208,4 +221,17 @@ test('Test has no outline but keeps the dashed guides (Emily, 2026-12-11)', asyn
   await word.getByRole('button', { name: 'Test', exact: true }).click()
   await expect(word.getByRole('img', { name: 'Writing box for 爱' })).toBeVisible()
   await expect(word.locator('.practice__grid').first()).toBeVisible()
+})
+
+test('Write it again waits for the first stroke (Emily, 2026-12-29)', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  await expect(page.getByRole('button', { name: 'Show stroke order' }).first()).toBeEnabled()
+  const again = page.getByRole('button', { name: 'Write it again' })
+  await expect(again).toHaveCount(0)
+  await write(page, '爱', { only: 0 })
+  await expect(again).toHaveCount(1) // only the character begun
+  await again.click()
+  await expect(again).toHaveCount(0)
 })

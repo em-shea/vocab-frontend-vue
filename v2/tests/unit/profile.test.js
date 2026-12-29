@@ -111,6 +111,14 @@ describe('wordProgress', () => {
     expect(progressCount(p, 'quiz')).toEqual({ done: 1, total: 2 })
   })
 
+  it('leaves out a quiz taken earlier on the day the word was sent', () => {
+    const at = (created_at) => wordProgress([words[0]], [{ list_id: 'L1', date_created: created_at.slice(0, 10), created_at }], {})[0].quiz
+    expect(at('2026-11-20T09:15:00Z')).toBeNull()
+    expect(at('2026-11-20T19:59:59Z')).toBeNull()
+    expect(at('2026-11-20T20:05:00Z')).toBeTruthy()
+    expect(at('2026-11-21T08:00:00Z')).toBeTruthy() // the next morning, same word
+  })
+
   it('counts a sentence filed with the word on its day, in either character set', () => {
     const activity = {
       '2026-11-20': {
