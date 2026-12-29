@@ -702,13 +702,15 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   position: absolute;
   top: 5px;
   right: 7px;
-  color: var(--tier);
+  /* The text red, not the frame's: it lightens in dark mode, where the plate is navy. */
+  color: var(--c-red);
   font-family: var(--f-display);
   font-size: var(--t-sm);
   font-weight: var(--w-black);
   font-variant-numeric: tabular-nums;
   line-height: 1;
 }
+.card--earthly .rank { color: var(--tier); }
 .seal--small { width: 2rem; height: 2rem; font-size: var(--t-body); }
 
 /* Nickname then name, one title (大刀关胜): same size, colour and font, a small

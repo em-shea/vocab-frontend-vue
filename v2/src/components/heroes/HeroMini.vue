@@ -59,13 +59,15 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
   cursor: pointer;
 }
 .mini--earthly { --tier: #1B2140; }
-/* The plate goes dark in dark mode, so its number can't stay navy. */
+/* The plate goes dark in dark mode, so its number takes the text colors, which
+   lighten there: the frame's red and navy are too dark on it. */
+.mini--heavenly .mini__rank { color: var(--c-red); }
 .mini--earthly .mini__rank { color: var(--c-ink); }
 .mini:focus-visible { outline: 3px solid var(--c-red); outline-offset: 3px; }
 .mini__plate { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px; background-color: var(--c-panel); border: var(--bw-rule) solid var(--c-ink); }
 .mini__name { font-size: 1.5rem; line-height: 1.1; white-space: nowrap; }
 .mini__pinyin { font-size: 0.8125rem; line-height: 1.25; color: var(--c-pinyin); }
-.mini__rank { position: absolute; top: 4px; right: 5px; font-family: var(--f-display); font-size: 0.6875rem; font-weight: var(--w-black); line-height: 1; color: var(--tier); }
+.mini__rank { position: absolute; top: 4px; right: 5px; font-family: var(--f-display); font-size: 0.6875rem; font-weight: var(--w-black); line-height: 1; }
 .mini__figure { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
 .mini__shade { position: absolute; left: 50%; bottom: 0; width: calc(24px * var(--k)); height: calc(4px * var(--k)); transform: translateX(-50%); border-radius: 50%; background: rgb(27 33 64 / 0.35); }
 @media (min-width: 720px) {

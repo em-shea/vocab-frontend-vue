@@ -70,7 +70,8 @@ test('API answers are never served from the cache', async ({ page }) => {
 
 // A new version used to download and then wait until every window was closed,
 // which an installed app on a phone may not do for days (Emily, 2026-12-26).
-test('an open app moves to a new version by itself', async ({ page }) => {
+// It loads at the next change of screen, not under the reader's finger (2026-12-29).
+test('an open app moves to a new version at the next screen', async ({ page }) => {
   await mockBackend(page)
   await page.goto('/')
   await page.evaluate(async () => { await navigator.serviceWorker.ready })
@@ -82,7 +83,17 @@ test('an open app moves to a new version by itself', async ({ page }) => {
   try {
     writeFileSync(file, `${built}\n// a new deploy`)
     await page.evaluate(async () => { await (await navigator.serviceWorker.getRegistration()).update() })
+    // The new version takes over, and the page in use stays put.
+    await page.evaluate(async () => {
+      const reg = await navigator.serviceWorker.getRegistration()
+      while (reg.installing || reg.waiting || reg.active.state !== 'activated') await new Promise((resolve) => setTimeout(resolve, 100))
+    })
+    await page.waitForTimeout(1500)
+    expect(await page.evaluate(() => window.oldVersion === true)).toBe(true)
+    await page.locator('footer.site-footer').getByRole('link', { name: 'Credits' }).click()
     await expect.poll(() => page.evaluate(() => window.oldVersion === true).catch(() => true), { timeout: 15000 }).toBe(false)
+    await expect(page).toHaveURL(/\/credits/)
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     const waiting = await page.evaluate(async () => Boolean((await navigator.serviceWorker.getRegistration()).waiting))
     expect(waiting).toBe(false)
   } finally {

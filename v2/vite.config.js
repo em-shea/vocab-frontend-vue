@@ -17,8 +17,8 @@ import { VitePWA } from 'vite-plugin-pwa'
 // profile are never stale. Offline, screens show their usual load errors and
 // App.vue says the reader is offline.
 //
-// New versions install in the background, take over at once and reload the
-// page (registerType 'autoUpdate', see src/lib/appUpdate.js). Deploys must serve sw.js and index.html
+// New versions install in the background, take over at once, and the page
+// reloads at the next change of screen (registerType 'autoUpdate', see src/lib/appUpdate.js). Deploys must serve sw.js and index.html
 // uncached so browsers notice them (see deploy notes in the project status).
 const pwa = (iconDir, stagingName) => VitePWA({
   registerType: 'autoUpdate',

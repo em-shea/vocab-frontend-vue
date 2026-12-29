@@ -19,7 +19,7 @@ import { isTraditionalFor, withSetMarks } from '../lib/listSets'
 import { useListLabel } from '../lib/listLabel'
 import {
   recentDays, wordsBySentenceId, activityFrom, sentencesFrom, newestFirst, upsert,
-  clean, newSentenceId, savePayload, todayKey
+  clean, newSentenceId, savePayload, todayKey, dayName
 } from '../lib/sentences'
 import { useGuestWords } from '../lib/guestWords'
 
@@ -154,12 +154,7 @@ onMounted(load)
 const hasWords = computed(() => shownDays.value.length > 0)
 
 // "Today", then each earlier day by its date, in the reader's language.
-const dayLabel = (date) => {
-  if (date === today.value) return t('sentencesToday')
-  const [y, m, d] = date.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale.value === 'cn' ? 'zh-CN' : 'en-GB',
-    { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
-}
+const dayLabel = (date) => (date === today.value ? t('sentencesToday') : dayName(date, locale.value))
 </script>
 
 <template>

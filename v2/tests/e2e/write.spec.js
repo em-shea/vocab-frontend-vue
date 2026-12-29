@@ -1,7 +1,7 @@
 import { test, expect } from '@playwright/test'
 import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
-import { mockBackend, signedIn, userActivity, HSK1, HSK2 } from './support/backend.js'
+import { mockBackend, signedIn, userActivity, daysAgo, HSK1, HSK2 } from './support/backend.js'
 
 // Handwriting practice: each character of today's words is written stroke by
 // stroke in Hanzi Writer. The stroke data is served from the installed
@@ -12,13 +12,14 @@ const strokesOf = (char) => JSON.parse(readFileSync(
 
 // Draw a character by tracing each stroke's centre line. Hanzi Writer's data
 // is in a 1024 box with y pointing up from a baseline of 900.
-// `shift` moves one stroke ([index, dx, dy] in the data's 1024 units).
-async function write (page, char, { shift = null } = {}) {
+// `only` draws just that stroke; `shift` moves one stroke ([index, dx, dy] in the data's 1024 units).
+async function write (page, char, { shift = null, only = null } = {}) {
   const box = await page.getByRole('img', { name: `Writing box for ${char}` }).boundingBox()
   const padding = Math.round(box.width * 0.06)
   const scale = (box.width - 2 * padding) / 1024
   const at = (dx, dy) => ([x, y]) => [box.x + padding + (x + dx) * scale, box.y + padding + (900 - y - dy) * scale]
   for (const [i, median] of strokesOf(char).medians.entries()) {
+    if (only !== null && only !== i) continue
     const [dx, dy] = shift && shift[0] === i ? [shift[1], shift[2]] : [0, 0]
     const [first, ...rest] = median.map(at(dx, dy))
     await page.mouse.move(...first)
@@ -79,12 +80,13 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
 
   await write(page, '爱')
   await write(page, '护')
-  // The score sits under the boxes, with no grade word (Emily, 2026-11-30);
+  // The score sits under the boxes (Emily, 2026-11-30);
   // Done shows only in Learn (2026-12-11).
   const result = page.locator('.word__result').first()
   await expect(result).not.toContainText('Done')
   await expect(result).toContainText('100% (17 of 17 strokes)')
-  await expect(page.getByText('Perfect')).toHaveCount(0)
+  // Praise for doing well (Emily, 2026-12-29).
+  await expect(result).toContainText('Perfect!')
   expect(backend.api.filter((c) => c.method === 'POST' && c.path === '/writing')).toHaveLength(1)
 
   // Try again with a hint on the first stroke of 爱: 9 of its 10 strokes and
@@ -95,6 +97,39 @@ test('a test is graded: every stroke right with no hints is perfect, a hint cost
   await write(page, '爱')
   await write(page, '护')
   await expect(page.locator('.word__result').first()).toContainText('94% (16 of 17 strokes)')
+  await expect(page.locator('.word__result').first()).toContainText('Great job!')
+
+  // Under 80% there is only the score.
+  await page.getByRole('button', { name: 'Try again' }).click()
+  const strokes = { 爱: strokesOf('爱').medians.length }
+  for (let i = 0; i < 5; i++) {
+    await page.getByRole('button', { name: 'Hint' }).first().click()
+    await write(page, '爱', { only: i })
+  }
+  for (let i = 5; i < strokes['爱']; i++) await write(page, '爱', { only: i })
+  await write(page, '护')
+  await expect(page.locator('.word__result').first()).toContainText('71% (12 of 17 strokes)')
+  await expect(page.locator('.grade__praise')).toHaveCount(0)
+})
+
+test('earlier words are there too, closed until opened, and saved under their own day', async ({ page }) => {
+  await signedIn(page)
+  const backend = await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  await expect(page.getByRole('heading', { level: 2, name: "Today's words" })).toBeVisible()
+  await expect(page.locator('.day')).toHaveCount(2)
+  const earlier = page.locator('.day').nth(1).locator('.word')
+  await expect(earlier.getByRole('heading', { name: 'xué xí' })).toBeVisible()
+  await expect(earlier.getByRole('img')).toHaveCount(0)
+  await earlier.getByRole('button', { name: 'Practice', exact: true }).click()
+  await expect(earlier.getByRole('button', { name: 'Practice', exact: true })).toBeFocused()
+  await expect(earlier.getByRole('img', { name: 'Writing box for 学' })).toBeVisible()
+  await earlier.getByRole('img', { name: 'Writing box for 习' }).scrollIntoViewIfNeeded()
+  await write(page, '学')
+  await write(page, '习')
+  await expect(earlier.locator('.word__status')).toContainText('Done')
+  const call = backend.api.find((c) => c.method === 'POST' && c.path === '/writing')
+  expect(call.body).toMatchObject({ characters: '学习', date: daysAgo(1) })
 })
 
 test('opening Learn closes Test, so the outlines are never beside a test', async ({ page }) => {

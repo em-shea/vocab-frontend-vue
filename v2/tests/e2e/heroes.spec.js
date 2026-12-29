@@ -29,6 +29,22 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
 })
 
+// Without this, a hero arriving looks like the count jumping from 1 back to 3.
+test('the banner says how many heroes are waiting to be revealed', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 2 }) })
+  await page.goto('/profile')
+  const banner = page.locator('.next')
+  await expect(banner.getByText('You have 2 new heroes to reveal')).toBeVisible()
+  await expect(banner.getByRole('heading', { name: 'Your next hero arrives in 3 practice days' })).toBeVisible()
+  await banner.getByRole('link', { name: 'Reveal hero' }).click()
+  await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
+  await page.getByRole('link', { name: 'Return to gallery' }).click()
+  // In the gallery the cards to turn over are right below, so no button.
+  await expect(banner.getByText('You have 1 new hero to reveal', { exact: true })).toBeVisible()
+  await expect(banner.getByRole('link')).toHaveCount(0)
+})
+
 test('a new hero goes from the inbox, through the reveal, to the collection', async ({ page }) => {
   await calm(page)
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened: 1 }) })
@@ -96,6 +112,7 @@ test('Back after several reveals leads to the gallery, not the hero before', asy
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
   await page.goto('/profile')
   await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await expect(page).toHaveURL(/\/heroes$/) // the profile has a Reveal hero button too
   await page.getByRole('link', { name: 'Reveal hero' }).first().click()
   await page.getByRole('link', { name: 'Reveal next hero (2)' }).click()
   await expect(page.getByRole('heading', { name: 'Du Qian joined you' })).toBeVisible()
