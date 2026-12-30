@@ -25,7 +25,8 @@ export function listenForInstall () {
   })
 }
 
-function standalone () {
+// Running as the installed app rather than in a browser tab.
+export function standalone () {
   return window.matchMedia?.('(display-mode: standalone)').matches || navigator.standalone === true
 }
 

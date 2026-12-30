@@ -50,6 +50,8 @@ const UI_CHARS =
   '神行太保公孙' +
   // Hero card, second pass: story, quote, facts (star, weapon, background) and card copy, in the
   // lab data and the heroCard* strings, so the card never falls back to a system font.
+  // The Water Margin page: its title and word list are set in brush script.
+  '水浒传江湖好汉结义替天行道逼上梁山' +
   '勇星龙偃月蒲东巡检幼读兵书通艺有万夫不当之宣赞荐相是羽后代奉命征讨呼延灼诈降诱他夜袭劫寨将擒获宋江以礼待归顺列马军虎歌川国芳俗个约年领域慧双家庄主女第宿器出身未木刻版的像素小褪黑剪影翻转卡片显示正背查看全图拼音关闭'
 // Punctuation that appears in Chinese copy and definitions.
 const PUNCT = '，。、；：？！「」『』（）《》〈〉—…·　'
@@ -69,7 +71,12 @@ function addTier (name, chars) {
   if (unique.length) tiers.push({ name, chars: unique.join('') })
 }
 
-addTier('ui', [...UI_CHARS, ...PUNCT].filter((c) => isHan(c) || PUNCT.includes(c)))
+// Hero cards (src/data/heroes.json): names and nicknames are set in brush script,
+// which carries the ui tier only; the rest of the card text gets its own chunk below.
+const HEROES = JSON.parse(readFileSync(join(HERE, '..', 'src', 'data', 'heroes.json'), 'utf8'))
+const HERO_NAMES = HEROES.map((h) => h.name + h.nickname).join('')
+
+addTier('ui', [...UI_CHARS, ...HERO_NAMES, ...PUNCT].filter((c) => isHan(c) || PUNCT.includes(c)))
 for (const level of [...byLevel.keys()].sort()) addTier(`hsk${level}`, [...byLevel.get(level)])
 
 // Chinese definitions shown in 中文 mode (src/data/cn-definitions.json, both
@@ -93,6 +100,8 @@ try {
 } catch (err) {
   if (err.code !== 'ENOENT') throw err
 }
+
+addTier('heroes', [...HEROES.map((h) => [h.star, h.weapon, h.background, h.story, h.quote].filter(Boolean).map((x) => x.cn).join('') + (h.quote?.sourceCn || '')).join('')].filter(isHan))
 
 const total = tiers.reduce((n, t) => n + [...t.chars].length, 0)
 writeFileSync(OUT, JSON.stringify({ generated: new Date().toISOString().slice(0, 10), tiers }, null, 2))

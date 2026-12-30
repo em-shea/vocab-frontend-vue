@@ -15,6 +15,8 @@ Three example sentences for each of the 5,003 HSK words, shown under "Example se
 
 6. **Second full review (2026-12-25):** Emily found "If the puppy does something wrong, don't hit it" under 揍, so Claude Sonnet reread all 15,009 sentences in 20 batches looking first for strange meanings (cruel, bleak, illogical, empty), then collocation, sense, translation and near-duplicates. A separate Sonnet pass checked every replacement. With British spellings and a few pinyin slips, 1,101 sentences changed, 762 of them with new Chinese (`review-2-findings.jsonl`, old and new side by side). `…分之…` now has real fractions, so `check.py` ignores the dots in a pattern headword. Fixes avoid drinking, smoking, politics, religion and famous people unless the word needs them.
 
+The second review also turned up 42 entries that were wrong or missed the main meaning (井 "warn", 粉色 "white; erotic", 熨 as yù). Corrected 2026-12-26 the same way (`scripts/word-fixes.json`). 对 and 等 are each listed twice with the same reading, and both entries share one set of sentences, so that set now covers both senses.
+
 The first full review also found four wrong dictionary entries: 尽量 (HSK 5) as jìn liàng "to the full", 扛 as gāng, 馋 glossed "slander" (that is 谗), 兴隆 as the county. Corrected 2026-11-29 in `scripts/word-fixes.json`, applied to `examples.jsonl` and `cn-definitions/definitions.jsonl`; both builds also list these words under their old pinyin, so words already sent with the old entry still find their sentences and Chinese definition. The word records themselves are fixed by `scripts/fix_word_entries.py` in the backend repo.
 
 Fix any sentence by editing `examples.jsonl` and running:

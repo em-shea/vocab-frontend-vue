@@ -9,12 +9,15 @@ import { useI18n } from 'vue-i18n'
 
 import PageShell from '../components/PageShell.vue'
 import AppButton from '../components/AppButton.vue'
+import SectionHead from '../components/SectionHead.vue'
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
 import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
 import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import PushPrompt from '../components/profile/PushPrompt.vue'
+import HeroProgress from '../components/heroes/HeroProgress.vue'
+import { useHeroesStore } from '../stores/heroes'
 import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
 import { firstSteps } from '../lib/firstSteps'
@@ -45,6 +48,7 @@ const router = useRouter()
 const auth = useAuthStore()
 const prefs = usePreferencesStore()
 const lists = useVocabListsStore()
+const heroes = useHeroesStore()
 
 const user = ref(null)
 const status = ref('loading') // loading | ready | error
@@ -101,6 +105,8 @@ onMounted(async () => {
   }
   lists.load()
   loadProgress()
+  // A new day or practice on another device may have moved the bar.
+  heroes.load()
   await Promise.all([load(), loadQuizzes()])
   scrollToHash()
 })
@@ -185,9 +191,14 @@ function rawListName (id) {
           <PushPrompt />
         </div>
         <!-- Getting started: under the streak on a phone, beside today's word on
-             a wide screen (Emily, 2026-11-30). Empty when hidden or done. -->
+             a wide screen (Emily, 2026-11-30), then the heroes (Emily, 2026-12-26).
+             Empty when hidden or done and heroes are off. -->
         <div class="profile__steps">
           <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
+          <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
+            <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
+            <HeroProgress collection heading="h3" />
+          </section>
         </div>
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
@@ -213,10 +224,11 @@ function rawListName (id) {
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
 .profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
+.profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
 .profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__lists { grid-area: lists; min-width: 0; align-self: start; }
-.profile__steps { grid-area: steps; min-width: 0; align-self: start; }
+.profile__steps { grid-area: steps; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; align-self: start; }
 /* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */
 .profile__steps:empty { display: none; }
 .profile:has(> .profile__steps:empty) { grid-template-areas: 'head' 'words' 'lists'; }
@@ -225,6 +237,7 @@ function rawListName (id) {
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
 
 @media (min-width: 860px) {
+  .profile__steps { gap: var(--s-8); }
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
     /* Your lists beside today's words; Getting started tops that narrow column

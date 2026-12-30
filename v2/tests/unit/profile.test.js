@@ -111,6 +111,13 @@ describe('wordProgress', () => {
     expect(progressCount(p, 'quiz')).toEqual({ done: 1, total: 2 })
   })
 
+  it("goes by the learner's own date for a quiz, not the UTC one", () => {
+    const at = (practice_day) => wordProgress([words[0]], [{ list_id: 'L1', date_created: '2026-11-20', practice_day }], {})[0].quiz
+    expect(at('2026-11-19')).toBeNull() // still the 19th in California
+    expect(at('2026-11-20')).toBeTruthy()
+    expect(at('2026-11-21')).toBeTruthy()
+  })
+
   it('counts a sentence filed with the word on its day, in either character set', () => {
     const activity = {
       '2026-11-20': {

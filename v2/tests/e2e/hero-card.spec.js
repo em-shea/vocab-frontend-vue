@@ -65,23 +65,27 @@ test('every lab id is present once', async ({ page }) => {
   }
 })
 
+// The nickname is a HeroLine: its Chinese is the first zh-Hans span (the
+// screen-reader copy in guided mode, the plain line in immersive).
+const nickText = (c) => c.locator('.nick__zh [lang="zh-Hans"]').first().textContent()
+
 for (const L of LAYOUTS) {
   test(`${L}: a revealed card shows nickname then name, the subline, star, weapon and background, and no quote`, async ({ page }) => {
     await open(page)
     const c = card(page, `${L}-front`)
     await expect(c.getByRole('heading', { name: '关胜' })).toBeVisible()
-    expect(await c.locator('.nick__zh').textContent()).toBe('大刀')
+    expect(await nickText(c)).toBe('大刀')
     // The subline: the curly-quoted nickname first, then the pinyin.
     await expect(c.locator('.pinyin')).toHaveText('“Great Blade” Guān Shèng')
     expect(await c.locator('.pinyin').textContent()).toMatch(/^\u201CGreat Blade\u201D Guān Shèng$/)
-    // Star, weapon and background are on every front, in that order, and the quote is not.
+    // Weapon, background and star are on every front, in that order, and the quote is not.
     await expect(c).toContainText('天勇星')
     await expect(c).toContainText('青龙偃月刀')
     await expect(c).toContainText('蒲东巡检')
     if (L !== 'C') {
       await expect(c.locator('dl.facts > div')).toHaveCount(3)
-      await expect(c.locator('dl.facts > div').evaluateAll((els) => els.map((e) => e.dataset.fact))).resolves.toEqual(['star', 'weapon', 'background'])
-      await expect(c.locator('dl.facts dt')).toHaveText(['Star', 'Weapon', 'Background'])
+      await expect(c.locator('dl.facts > div').evaluateAll((els) => els.map((e) => e.dataset.fact))).resolves.toEqual(['weapon', 'background', 'star'])
+      await expect(c.locator('dl.facts dt')).toHaveText(['Weapon', 'Background', 'Star'])
       await expect(c.locator('dl.facts')).toContainText('the Brave Star')
       await expect(c.locator('dl.facts')).toContainText('Green Dragon Crescent Blade')
       await expect(c.locator('dl.facts')).toContainText('Patrol officer of Pudong')
@@ -101,7 +105,7 @@ for (const L of LAYOUTS) {
       const row = c.locator('.namerow')
       const h = c.getByRole('heading', { name })
       const n = c.locator('.nick__zh')
-      expect(await n.textContent()).toBe(nick)
+      expect(await nickText(c)).toBe(nick)
       expect(await row.evaluate((el) => getComputedStyle(el).whiteSpace)).toBe('nowrap')
       const rowBox = await row.boundingBox()
       const hBox = await h.boundingBox()
@@ -110,11 +114,12 @@ for (const L of LAYOUTS) {
       expect(rowBox.height).toBeLessThan(hBox.height * 1.5)
       expect(nBox.x + nBox.width).toBeLessThanOrEqual(hBox.x + 1)
       expect(Math.abs((nBox.y + nBox.height / 2) - (hBox.y + hBox.height / 2))).toBeLessThan(hBox.height / 2)
-      // Nothing spills: the row fits its container, the name ends before the seal.
+      // Nothing spills: the row fits its container, the name ends before the
+      // rank (a seal, or in full art a plain number in the corner).
       expect(await row.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
       const parent = await row.evaluate((el) => el.parentElement.getBoundingClientRect().right)
       expect(hBox.x + hBox.width).toBeLessThanOrEqual(parent + 1)
-      const seal = await c.locator('.seal').first().boundingBox()
+      const seal = await c.locator('.seal, .rank').first().boundingBox()
       expect(hBox.x + hBox.width).toBeLessThanOrEqual(seal.x)
     })
   }
@@ -193,7 +198,7 @@ test('full art has no visible footer, and keeps rank and tier for screen readers
     expect(text).not.toContain('Heavenly Spirit')
     expect(text).not.toContain('天罡')
     await expect(c.locator('footer')).toHaveCount(0)
-    await expect(c.locator('.plate--name .sr-only')).toHaveText('Rank 5 of 108, Heavenly Spirit')
+    await expect(c.locator('.plate--name > .sr-only')).toHaveText('Rank 5 of 108, Heavenly Spirit')
   }
 })
 
@@ -259,9 +264,9 @@ test('the background row: present on every revealed front, guided and immersive,
       await expect(row.locator('.sr-only[lang="zh-Hans"], .hl__zh').first(), `${lang} ${id}`).toHaveText(zh)
     }
     // Label: the locale's when guided, always Chinese when immersive.
-    await expect(card(page, 'B-front').locator('dl.facts dt').nth(2)).toHaveText(lang === 'en' ? 'Background' : '出身')
-    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
-    await expect(card(page, 'A-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
+    await expect(card(page, 'B-front').locator('dl.facts dt').nth(1)).toHaveText(lang === 'en' ? 'Background' : '出身')
+    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
+    await expect(card(page, 'A-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
   }
 })
 
@@ -331,8 +336,8 @@ for (const lang of ['en', 'cn']) {
     // The name line is nickname then name, with no subline under it.
     await expect(card(page, 'B-front-imm').getByRole('heading', { name: '关胜' })).toBeVisible()
     // Labels are Chinese whatever the locale.
-    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
-    await expect(card(page, 'B-front-imm').locator('dl.facts dd')).toHaveText(['天勇星', '青龙偃月刀', '蒲东巡检'])
+    await expect(card(page, 'B-front-imm').locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
+    await expect(card(page, 'B-front-imm').locator('dl.facts dd')).toHaveText(['青龙偃月刀', '蒲东巡检', '天勇星'])
     // Story and credit in Chinese on the immersive back, in the English locale too.
     await expect(card(page, 'B-back-imm').locator('.story')).toContainText(STORY_CN)
     await expect(card(page, 'B-back-imm').locator('.viewer__credit')).toContainText('歌川国芳')
@@ -419,7 +424,7 @@ test('guided cards: each line is split into word buttons, each with its own join
 test('the label sits beside the first line of the Chinese, with no gap above it', async ({ page }) => {
   await open(page)
   for (const id of ['A-front', 'B-front']) {
-    for (const key of ['star', 'weapon', 'background']) {
+    for (const key of ['weapon', 'background', 'star']) {
       const row = card(page, id).locator(`[data-fact="${key}"]`)
       const dt = await row.locator('dt').boundingBox()
       const zh = await row.locator('.hl__zh').boundingBox()
@@ -432,7 +437,7 @@ test('guided cn: English glosses and the curly-quoted subline are still there; l
   await open(page, 'cn')
   const c = card(page, 'B-front')
   await expect(c.locator('.pinyin')).toHaveText('“Great Blade” Guān Shèng')
-  await expect(c.locator('dl.facts dt')).toHaveText(['星宿', '兵器', '出身'])
+  await expect(c.locator('dl.facts dt')).toHaveText(['兵器', '出身', '星宿'])
   await expect(c.locator('dl.facts')).toContainText('the Brave Star')
   await expect(c.locator('dl.facts')).toContainText('Patrol officer of Pudong')
   await expect(c.locator('[data-fact="star"] .hl__tip')).toHaveText(['tiānyǒng', 'xīng'])
@@ -443,6 +448,18 @@ test('guided cn: English glosses and the curly-quoted subline are still there; l
   await expect(b.locator('.viewer__credit')).toContainText('歌川国芳')
 })
 
+test('full art shows the rank as a plain number in the frame\'s color, not a seal', async ({ page }) => {
+  await open(page)
+  for (const id of ['B-front', 'B-front-imm', 'B-locked', 'B-stress']) {
+    const c = card(page, id)
+    await expect(c.locator('.seal'), id).toHaveCount(0)
+    const st = await c.locator('.rank').evaluate((el) => ({ color: getComputedStyle(el).color, text: el.textContent.trim() }))
+    // One color for every hero for now, whatever the tier (Emily, 2026-12-29).
+    expect(st.color, id).toBe('rgb(27, 33, 64)')
+    expect(st.text, id).toMatch(/^(5|6)$/)
+  }
+})
+
 test('the rank seal is round and vermilion for Heavenly Spirits, square and navy for Earthly Fiends', async ({ page }) => {
   await open(page)
   const style = (id) => card(page, id).locator('.seal').first().evaluate((el) => {
@@ -450,7 +467,7 @@ test('the rank seal is round and vermilion for Heavenly Spirits, square and navy
     const b = el.getBoundingClientRect()
     return { radius: cs.borderTopLeftRadius, bg: cs.backgroundColor, w: b.width, h: b.height, text: el.textContent.trim() }
   })
-  for (const id of ['A-front', 'B-front', 'C-front', 'A-front-imm', 'B-front-imm', 'C-front-imm', 'A-locked', 'B-locked', 'C-locked', 'B-stress']) {
+  for (const id of ['A-front', 'C-front', 'A-front-imm', 'C-front-imm', 'A-locked', 'C-locked']) {
     const st = await style(id)
     expect(st.radius, id).toBe('50%')
     expect(st.bg, id).toBe('rgb(201, 63, 31)')
@@ -627,7 +644,7 @@ test('the back shows the print at full strength, the name line and the story, an
   await expect(c.locator('.viewer__credit')).toHaveText(CREDIT_EN)
   await expect(c.locator('.viewer__credit')).toBeHidden()
   await expect(c.getByRole('heading', { name: '关胜' })).toBeVisible()
-  expect(await c.locator('.nick__zh').textContent()).toBe('大刀')
+  expect(await nickText(c)).toBe('大刀')
   await expect(c.locator('.pinyin')).toHaveText('“Great Blade” Guān Shèng')
   // No opacity reduction on the print or anything above it.
   const ops = await c.locator('.backprint__img').evaluate((el) => {
@@ -856,6 +873,7 @@ test('only one pop-up is open per card, and flipping closes it', async ({ page }
 })
 
 test('every word pop-up stays inside the face, on every guided lab card, in en and cn, and moves nothing', async ({ page }) => {
+  test.slow() // taps every word on eight cards, twice; names and nicknames count too
   for (const lang of ['en', 'cn']) {
     await open(page, lang)
     for (const id of ['A-front', 'A-earthly', 'A-stress', 'B-front', 'B-stress', 'B-back', 'C-front', 'C-earthly']) {
@@ -930,8 +948,10 @@ test('the hidden face of a flippable card has inert pinyin buttons', async ({ pa
   await open(page)
   const fl = card(page, 'B-flip')
   expect(await fl.locator('.face--back').evaluate((el) => el.inert)).toBe(true)
-  await expect(fl.locator('.face--back .hl__btn')).toHaveCount(QUOTE_WORDS.length)
-  await expect(fl.getByRole('button', { name: /^Pinyin for / })).toHaveCount(6)
+  // The quote's words, plus the back's nickname and name (one word each).
+  await expect(fl.locator('.face--back .hl__btn')).toHaveCount(QUOTE_WORDS.length + 2)
+  // The front's six fact words, plus its nickname and name.
+  await expect(fl.getByRole('button', { name: /^Pinyin for / })).toHaveCount(8)
 })
 
 // Same text-box height in every state ----------------------------------------------

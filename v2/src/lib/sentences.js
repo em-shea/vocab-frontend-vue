@@ -52,14 +52,6 @@ export function wordsOn (activity = {}, date) {
 }
 
 /**
- * The newest day's words, once each: the words on the profile's "Today's
- * words" card. The backend adds an empty entry for its (UTC) today before
- * that day's word is sent, so the newest date can have no words yet; this
- * skips to the newest day that has some, as the word card does.
- */
-export const todaysWords = (activity = {}) => recentDays(activity)[0]?.words ?? []
-
-/**
  * Every day in the activity (the last 10) that has words, newest first, each
  * with its words. Sentences can be written for any of them: set_sentence files
  * a sentence under the date sent with it (savePayload), so it pairs with its
@@ -69,6 +61,13 @@ export function recentDays (activity = {}) {
   return Object.keys(activity ?? {}).sort().reverse()
     .map((date) => ({ date, words: wordsOn(activity, date) }))
     .filter((day) => day.words.length > 0)
+}
+
+/** An earlier day's heading ("Monday 28 December"), in the reader's language. */
+export function dayName (date, language) {
+  const [y, m, d] = date.split('-').map(Number)
+  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(language === 'cn' ? 'zh-CN' : 'en-GB',
+    { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
 }
 
 /** For each sentence written in the activity's 10 days, the word it was for. */

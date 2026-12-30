@@ -61,7 +61,7 @@ test('a whole quiz, signed out: four options a question, a score at the end', as
   await expect(banner.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', /\/signin\?next=/)
   await expect(page.getByRole('link', { name: 'Review these words' })).toHaveAttribute('href', new RegExp(`/review\\?list_id=${HSK1}`))
 
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '30' })
   expect(backend.api.some((c) => c.path === '/quizzes'), 'signed-out results must not be sent').toBe(false)
   expect(problems).toEqual([])
 })
@@ -162,14 +162,14 @@ test('a link from an old email opens the quiz it describes', async ({ page }) =>
   await page.goto(`/quiz?list_id=${HSK1}&date_range=7&ques=20&char=simplified`)
   await expect(page.getByText('Question 1 of 20')).toBeVisible()
   expect(backend.api.filter((c) => c.path === '/review')).toHaveLength(1)
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '7' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '7' })
 })
 
 test('a link with nonsense in it falls back to the defaults', async ({ page }) => {
   const backend = await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz?list_id=nope&date_range=9999&ques=3')
   await expect(page.getByText('Question 1 of 10')).toBeVisible()
-  expect(backend.api.find((c) => c.path === '/review').query).toEqual({ list_id: HSK1, date_range: '30' })
+  expect(backend.api.find((c) => c.path === '/review').query).toMatchObject({ list_id: HSK1, date_range: '30' })
   await expect(page).toHaveURL(/ques=10/)
 })
 
@@ -188,7 +188,7 @@ test('changing the quiz keeps the link shareable', async ({ page }) => {
 
   await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}.*date_range=14.*ques=20`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '14' })
+    .toMatchObject({ list_id: HSK2, date_range: '14' })
 })
 
 const TWO_LISTS = [
@@ -209,7 +209,7 @@ test('signed in with several lists, the settings offer only the subscribed ones'
   await page.getByRole('button', { name: 'Start quiz' }).click()
   await expect(page).toHaveURL(new RegExp(`list_id=${HSK2}`))
   await expect.poll(() => backend.api.filter((c) => c.path === '/review').at(-1).query)
-    .toEqual({ list_id: HSK2, date_range: '30' })
+    .toMatchObject({ list_id: HSK2, date_range: '30' })
   // HSK 2 has one word in the stand-in data: too few to quiz on.
   await expect(page.getByText('There are not enough words in that time for a quiz.')).toBeVisible()
 })
@@ -231,6 +231,49 @@ test('signed in with no lists, it points to Manage lists', async ({ page }) => {
   await page.goto('/quiz')
   await expect(page.getByText('You are not subscribed to any lists.')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/manage-lists')
+})
+
+// Emily, 2026-12-29: the settings are kept on the account.
+test('signed in, the settings are saved to the account and used next time', async ({ page }) => {
+  await signedIn(page)
+  const backend = await mockBackend(page, { review: QUIZ_REVIEW })
+  await page.goto('/quiz')
+  await page.getByRole('button', { name: 'Change quiz' }).click()
+  await page.getByRole('radio', { name: 'Past 7 days' }).check()
+  await page.getByRole('radio', { name: '20', exact: true }).check()
+  await page.getByRole('button', { name: 'Start quiz' }).click()
+  await expect(page.getByText('Question 1 of 20')).toBeVisible()
+  await expect.poll(() => backend.api.find((c) => c.path === '/update_user')?.body).toEqual({
+    quiz_settings: { list_id: HSK1, date_range: 7, question_quantity: 20, writing: false }
+  })
+  // Leaving and coming back, without the settings in the link.
+  await page.getByRole('link', { name: 'Profile' }).first().click()
+  await expect(page).toHaveURL(/\/profile/)
+  await page.getByRole('link', { name: 'Quiz', exact: true }).first().click()
+  await expect(page.getByText('Question 1 of 20')).toBeVisible()
+})
+
+test('the account settings apply on a new device, and a link still wins', async ({ page }) => {
+  await page.addInitScript(() => window.localStorage.removeItem('hhtt.quizWriting'))
+  await signedIn(page)
+  const saved = { list_id: HSK1, date_range: 7, question_quantity: 5, writing: false }
+  await mockBackend(page, { review: QUIZ_REVIEW, user: { ...USER, subscriptions: TWO_LISTS.toReversed(), quiz_settings: saved } })
+  await page.goto('/quiz')
+  await expect(page.getByText('Words from the past 7 days · 5 questions')).toBeVisible()
+  await expect(page).toHaveURL(new RegExp(`list_id=${HSK1}`))
+  await page.getByRole('button', { name: 'Change quiz' }).click()
+  await expect(page.getByLabel('Include writing questions')).not.toBeChecked()
+  await page.goto('/quiz?date_range=14&ques=20')
+  await expect(page.getByText('Words from the past 14 days · 20 questions')).toBeVisible()
+})
+
+test('signed out, nothing is sent to an account', async ({ page }) => {
+  const backend = await mockBackend(page, { review: QUIZ_REVIEW })
+  await page.goto('/quiz')
+  await page.getByRole('button', { name: 'Change quiz' }).click()
+  await page.getByRole('button', { name: 'Start quiz' }).click()
+  await expect(page.getByText('Question 1 of 10')).toBeVisible()
+  expect(backend.api.filter((c) => c.path === '/update_user')).toHaveLength(0)
 })
 
 test('cancelling the settings leaves the quiz in progress alone', async ({ page }) => {

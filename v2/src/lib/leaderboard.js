@@ -9,6 +9,8 @@ export const MIN_ON_BOARD = 3
 export const MIN_ON_PAGE = 1
 
 // Last week's top 3 are shown on Mondays (UTC), when the new week is empty.
+// Sunday lasts until 12:00 UTC on Monday in the last time zones, so until then
+// their practice can still move it.
 // Behind LAST_WEEK_TOP3 (on since 2026-12-14).
 export const isMonday = (board) => Boolean(board && board.today === board.week_start)
 

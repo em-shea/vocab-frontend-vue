@@ -119,10 +119,13 @@ export const scorePercent = ({ correct_answers: correct = 0, question_quantity: 
 
 const wordId = (entry) => entry?.word?.word_id ?? entry?.word?.simplified
 
+/** The learner's own date for a quiz; older ones have only a UTC date. */
+const quizDay = (quiz) => String(quiz.practice_day || quiz.date_created)
+
 /**
  * Each of today's words comes with two things to do: a quiz on its list and a
  * sentence with the word. A quiz counts if one was saved for that list on or
- * after the day the word was sent; a sentence counts if one is filed with the
+ * after the word's date, both being the learner's own dates; a sentence counts if one is filed with the
  * word on that day (either character-set copy).
  */
 export function wordProgress (words = [], quizzes = [], activity = {}) {
@@ -130,7 +133,7 @@ export function wordProgress (words = [], quizzes = [], activity = {}) {
     entry,
     // The newest quiz for the word's list since it was sent (truthy), or null.
     quiz: [...(quizzes ?? [])]
-      .filter((q) => q?.list_id === entry.list_id && String(q.date_created) >= String(entry.date_sent))
+      .filter((q) => q?.list_id === entry.list_id && quizDay(q) >= String(entry.date_sent))
       .sort((a, b) => String(b.date_created).localeCompare(String(a.date_created)))[0] ?? null,
     // Handwriting practice done for this word (the backend's "written" flag).
     written: (activity?.[entry.date_sent]?.review_words ?? []).some((e) =>

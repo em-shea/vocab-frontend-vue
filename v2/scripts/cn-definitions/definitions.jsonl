@@ -47,7 +47,7 @@
 {"word": "把握", "pinyin": "bǎ wò", "level": 5, "english": "to grasp (also fig.); to seize; to hold; assurance; certainty; sure (of the outcome)", "cn": "抓住；对事情有信心"}
 {"word": "把戏", "pinyin": "bǎ xì", "level": 6, "english": "acrobatics; jugglery; cheap trick; game", "cn": "杂技、魔术等表演；花样手段"}
 {"word": "爸爸", "pinyin": "bà ba", "level": 1, "english": "(informal) father; CL:個|个[ge4],位[wei4]", "cn": "父亲，对父亲的称呼"}
-{"word": "霸道", "pinyin": "bà dào", "level": 6, "english": "the Way of the Hegemon, abbr. of 霸王之道; despotic rule; rule by might; evil as opposed to the Way of the King 王道; overbearing; tyranny; (of liquor, medicine etc) strong; potent", "cn": "专横，不讲道理；药酒等味道烈"}
+{"word": "霸道", "pinyin": "bà dào", "level": 6, "english": "overbearing; domineering; bossy; (of liquor, medicine) strong", "cn": "专横，不讲道理；酒性、药性猛烈"}
 {"word": "罢工", "pinyin": "bà gōng", "level": 6, "english": "a strike; to go on strike", "cn": "工人集体停止工作以表示抗议"}
 {"word": "吧", "pinyin": "ba", "level": 2, "english": "(modal particle indicating polite suggestion); ...right?; ...OK?", "cn": "助词，用在句末，表示建议或商量"}
 {"word": "掰", "pinyin": "bāi", "level": 6, "english": "to break with both hands", "cn": "用手把东西分开或弄断"}
@@ -263,7 +263,7 @@
 {"word": "播放", "pinyin": "bō fàng", "level": 6, "english": "to broadcast; to transmit", "cn": "放送音像节目"}
 {"word": "波浪", "pinyin": "bō làng", "level": 6, "english": "wave", "cn": "水面起伏的水"}
 {"word": "玻璃", "pinyin": "bō li", "level": 5, "english": "glass; nylon; plastic; CL:張|张[zhang1],塊|块[kuai4]", "cn": "透明的硬质材料，可用来做窗户"}
-{"word": "波涛汹涌", "pinyin": "bō tāo xiōng yǒng", "level": 6, "english": "tumultuous situations", "cn": "水浪翻滚，形势动荡"}
+{"word": "波涛汹涌", "pinyin": "bō tāo xiōng yǒng", "level": 6, "english": "(of the sea) rough; with surging waves; (fig.) turbulent", "cn": "波浪又大又急；比喻情绪或局势动荡"}
 {"word": "剥削", "pinyin": "bō xuē", "level": 6, "english": "to exploit; exploitation", "cn": "无偿占有别人劳动所得"}
 {"word": "播种", "pinyin": "bō zhòng", "level": 6, "english": "to sow seeds; sowing; seed", "cn": "把种子撒到土里"}
 {"word": "博大精深", "pinyin": "bó dà jīng shēn", "level": 6, "english": "wide-ranging and profound; broad and deep", "cn": "内容丰富，深刻"}
@@ -420,7 +420,7 @@
 {"word": "尝试", "pinyin": "cháng shì", "level": 6, "english": "to try; to attempt; CL:次[ci4]", "cn": "试着做，试一试"}
 {"word": "长途", "pinyin": "cháng tú", "level": 5, "english": "long distance", "cn": "距离远的路程"}
 {"word": "常务", "pinyin": "cháng wù", "level": 6, "english": "routine; everyday business; daily operation (of a company)", "cn": "日常的业务工作"}
-{"word": "场", "pinyin": "chǎng", "level": 6, "english": "threshing floor; classifier for events and happenings: spell, episode, bout", "cn": "场地；量词，用于一次活动或一段情节"}
+{"word": "场", "pinyin": "chǎng", "level": 6, "english": "classifier for shows, matches, games, etc.; place; field; stage", "cn": "场地；量词，用于一次活动或一段情节"}
 {"word": "场合", "pinyin": "chǎng hé", "level": 6, "english": "situation; occasion", "cn": "特定的情况或地点"}
 {"word": "敞开", "pinyin": "chǎng kāi", "level": 6, "english": "wide open; to open up", "cn": "打开，不关闭；毫无保留"}
 {"word": "场面", "pinyin": "chǎng miàn", "level": 6, "english": "scene; occasion", "cn": "情景，局面"}
@@ -545,7 +545,7 @@
 {"word": "筹备", "pinyin": "chóu bèi", "level": 6, "english": "preparations; to get ready for sth", "cn": "事先做准备，计划安排"}
 {"word": "踌躇", "pinyin": "chóu chú", "level": 6, "english": "to hesitate", "cn": "犹豫不决，来回考虑"}
 {"word": "稠密", "pinyin": "chóu mì", "level": 6, "english": "dense", "cn": "密集，数量多，分布紧密"}
-{"word": "丑", "pinyin": "chǒu", "level": 5, "english": "clown; surname Chou; 2nd earthly branch: 1-3 a.m., 12th solar month (6th January to 3rd February), year of the Ox", "cn": "相貌或形状难看；喜剧中的滑稽角色"}
+{"word": "丑", "pinyin": "chǒu", "level": 5, "english": "ugly; unsightly; shameful; clown (in Chinese opera)", "cn": "相貌或样子难看；戏曲中的滑稽角色"}
 {"word": "丑恶", "pinyin": "chǒu è", "level": 6, "english": "ugly; repulsive", "cn": "丑陋恶劣，令人厌恶"}
 {"word": "臭", "pinyin": "chòu", "level": 5, "english": "stench; stink; smelly; to smell (bad)", "cn": "有难闻的气味，令人厌恶"}
 {"word": "出", "pinyin": "chū", "level": 2, "english": "to go out; to come out; to occur; to produce; to go beyond; to rise; to put forth; to happen; classifier for dramas, plays, operas etc", "cn": "从里面到外面；发生；超过"}
@@ -559,7 +559,7 @@
 {"word": "出卖", "pinyin": "chū mài", "level": 6, "english": "to offer for sale; to sell; to sell out or betray", "cn": "卖掉；为谋利而背弃别人"}
 {"word": "出色", "pinyin": "chū sè", "level": 5, "english": "remarkable; outstanding", "cn": "特别好，超出一般水平"}
 {"word": "出身", "pinyin": "chū shēn", "level": 6, "english": "family background; class origin", "cn": "早年的家庭环境或社会地位"}
-{"word": "出神", "pinyin": "chū shén", "level": 6, "english": "entranced; Trance (music genre)", "cn": "注意力非常集中，专注到忘我"}
+{"word": "出神", "pinyin": "chū shén", "level": 6, "english": "lost in thought; absorbed; spellbound", "cn": "注意力非常集中，专注到忘我"}
 {"word": "出生", "pinyin": "chū shēng", "level": 4, "english": "to be born", "cn": "婴儿从母体中诞生"}
 {"word": "出席", "pinyin": "chū xí", "level": 5, "english": "to attend; to participate; present", "cn": "参加会议或活动"}
 {"word": "出息", "pinyin": "chū xi", "level": 6, "english": "promise; prospects; future", "cn": "发展前途；取得成就的能力"}
@@ -660,7 +660,7 @@
 {"word": "搭配", "pinyin": "dā pèi", "level": 6, "english": "to pair up; to match; to arrange in pairs; to add sth into a group", "cn": "把几种事物合在一起，互相配合"}
 {"word": "答应", "pinyin": "dā ying", "level": 5, "english": "to promise; to agree; to reply; to respond", "cn": "同意，允许；回答别人的呼唤"}
 {"word": "答案", "pinyin": "dá àn", "level": 4, "english": "answer; solution; CL:個|个[ge4]", "cn": "对问题作出的解答或结论"}
-{"word": "答辩", "pinyin": "dá biàn", "level": 6, "english": "to reply (to an accusation)", "cn": "对指控或批评作出回应和辩解"}
+{"word": "答辩", "pinyin": "dá biàn", "level": 6, "english": "to defend (a thesis); to reply (to questions or an accusation)", "cn": "回答别人的提问或批评，说明自己的观点"}
 {"word": "达成", "pinyin": "dá chéng", "level": 6, "english": "to reach (an agreement); to accomplish", "cn": "通过协商取得一致，实现目标"}
 {"word": "达到", "pinyin": "dá dào", "level": 5, "english": "to reach; to achieve; to attain", "cn": "到达，实现某个目标或程度"}
 {"word": "答复", "pinyin": "dá fù", "level": 6, "english": "to answer; to reply; Reply to: (in email header)", "cn": "对询问或请求作出的回应"}
@@ -688,7 +688,7 @@
 {"word": "大", "pinyin": "dà", "level": 1, "english": "big; huge; large; major; great; wide; deep; oldest; eldest", "cn": "体积、数量或程度超过一般"}
 {"word": "大不了", "pinyin": "dà bù liǎo", "level": 6, "english": "at worst; if worst comes to worst; serious; alarming", "cn": "充其量，最坏的情况不过如此"}
 {"word": "大臣", "pinyin": "dà chén", "level": 6, "english": "minister (of a monarchy)", "cn": "君主制国家中的高级官员"}
-{"word": "大方", "pinyin": "dà fāng", "level": 5, "english": "expert; scholar; mother earth; a type of green tea", "cn": "慷慨，不吝啬；举止自然，不拘束"}
+{"word": "大方", "pinyin": "dà fang", "level": 5, "english": "generous; natural and at ease; in good taste", "cn": "慷慨，不吝啬；举止自然，不拘束"}
 {"word": "大概", "pinyin": "dà gài", "level": 4, "english": "roughly; probably; rough; approximate; about", "cn": "大体上，大致；估计"}
 {"word": "大伙儿", "pinyin": "dà huǒ r5", "level": 6, "english": "everybody; everyone; we all", "cn": "全体人员，大家一起"}
 {"word": "大家", "pinyin": "dà jiā", "level": 2, "english": "authority; everyone", "cn": "所有的人，众人"}
@@ -703,7 +703,7 @@
 {"word": "大致", "pinyin": "dà zhì", "level": 6, "english": "more or less; roughly; approximately", "cn": "大体上，差不多"}
 {"word": "呆", "pinyin": "dāi", "level": 5, "english": "foolish; stupid; expressionless; blank; to stay", "cn": "头脑迟钝；神情发愣"}
 {"word": "歹徒", "pinyin": "dǎi tú", "level": 6, "english": "evil-doer; malefactor; gangster; hoodlum", "cn": "做坏事的人，恶人"}
-{"word": "带", "pinyin": "dài", "level": 3, "english": "band; belt; girdle; ribbon; tire; area; zone; region; CL:條|条[tiao2]; to wear; to carry; to lead; to bring; to look after; to raise", "cn": "随身携带；领着；带子"}
+{"word": "带", "pinyin": "dài", "level": 3, "english": "to bring; to carry; to take along; to lead; to look after; to wear; belt; band; area; zone", "cn": "随身携带；领着；带子"}
 {"word": "戴", "pinyin": "dài", "level": 4, "english": "to put on or wear (glasses, hat, gloves etc); to respect; to bear; to support", "cn": "把东西披、套或别在身上"}
 {"word": "代表", "pinyin": "dài biǎo", "level": 4, "english": "representative; delegate; CL:位[wei4],個|个[ge4],名[ming2]; to represent; to stand for; on behalf of; in the name of", "cn": "替别人行事的人；象征某种事物"}
 {"word": "逮捕", "pinyin": "dài bǔ", "level": 6, "english": "to arrest; to apprehend; an arrest", "cn": "依法把犯罪嫌疑人抓起来"}
@@ -777,7 +777,7 @@
 {"word": "得力", "pinyin": "dé lì", "level": 6, "english": "able; capable; competent; efficient", "cn": "能干，办事有效率"}
 {"word": "得天独厚", "pinyin": "dé tiān dú hòu", "level": 6, "english": "(of an area) rich in resources; (of a person) gifted or able (idiom)", "cn": "在自然或条件方面具有优越的有利因素"}
 {"word": "得意", "pinyin": "dé yì", "level": 4, "english": "proud of oneself; pleased with oneself; complacent", "cn": "因成功而感到骄傲，满意"}
-{"word": "得罪", "pinyin": "dé zuì", "level": 6, "english": "to commit an offense; to violate the law; excuse me! (formal); see also 得罪|得罪[de2 zui5]", "cn": "冒犯，使别人不高兴"}
+{"word": "得罪", "pinyin": "dé zuì", "level": 6, "english": "to offend (someone); to displease", "cn": "冒犯，使别人不高兴"}
 {"word": "的", "pinyin": "de", "level": 1, "english": "of; structural particle: used before a noun, linking it to preceding possessive or descriptive attributive", "cn": "助词，用在定语后，表示修饰或所属"}
 {"word": "得", "pinyin": "de", "level": 2, "english": "structural particle: used after a verb (or adjective as main verb), linking it to following phrase indicating effect, degree, possibility etc", "cn": "助词，用在动词后，连接补语，表示结果或程度"}
 {"word": "地", "pinyin": "de", "level": 3, "english": "-ly; structural particle: used before a verb or adjective, linking it to preceding modifying adverbial adjunct", "cn": "助词，用在状语后，修饰后面的动词或形容词"}
@@ -793,7 +793,7 @@
 {"word": "等", "pinyin": "děng", "level": 4, "english": "et cetera; and so on; et al. (and other authors); after; as soon as; once", "cn": "助词，用在列举之后，表示还有其他"}
 {"word": "等待", "pinyin": "děng dài", "level": 5, "english": "wait for; await", "cn": "停下来，希望某事或某人到来"}
 {"word": "等候", "pinyin": "děng hòu", "level": 5, "english": "waiting", "cn": "耐心地等待某人或某事的到来"}
-{"word": "等级", "pinyin": "děng jí", "level": 6, "english": "degree; rate", "cn": "按高低、优劣划分的级别"}
+{"word": "等级", "pinyin": "děng jí", "level": 6, "english": "grade; rank; level; class", "cn": "按高低、优劣划分的级别"}
 {"word": "等于", "pinyin": "děng yú", "level": 5, "english": "to equal; to be tantamount to", "cn": "数量或意义上相同；相当于"}
 {"word": "瞪", "pinyin": "dèng", "level": 6, "english": "to open (one's eyes) wide; to stare at; to glare at", "cn": "睁大眼睛注视，表示生气或惊奇"}
 {"word": "低", "pinyin": "dī", "level": 3, "english": "low; beneath; to lower (one's head); to let droop; to hang down; to incline", "cn": "离地面或基准近；位置、程度不高"}
@@ -805,7 +805,7 @@
 {"word": "底", "pinyin": "dǐ", "level": 4, "english": "background; bottom; base; the end of a period of time; towards the end of (last month)", "cn": "器物最下面的部分；末尾"}
 {"word": "抵达", "pinyin": "dǐ dá", "level": 6, "english": "arrive; reach (a destination)", "cn": "到达某地，多用于书面语"}
 {"word": "抵抗", "pinyin": "dǐ kàng", "level": 6, "english": "to resist; resistance", "cn": "用力阻挡对方的进攻或压力"}
-{"word": "抵制", "pinyin": "dǐ zhì", "level": 6, "english": "to resit; to boycott; to refuse (to cooperate); to reject; resistance; refusal", "cn": "拒绝接受或不予配合，以示反对"}
+{"word": "抵制", "pinyin": "dǐ zhì", "level": 6, "english": "to resist; to boycott; to reject", "cn": "拒绝接受或不予配合，以示反对"}
 {"word": "递", "pinyin": "dì", "level": 5, "english": "to hand over; to pass on sth; to gradually increase or decrease; progressively", "cn": "把东西送到别人手中；依次增加或减少"}
 {"word": "地步", "pinyin": "dì bù", "level": 6, "english": "condition; situation; plight; extent; room for action", "cn": "达到的程度或状况，多指不好的"}
 {"word": "地道", "pinyin": "dì dao", "level": 6, "english": "real; pure; genuine; typical; well-done; thorough", "cn": "纯正，标准；真正的"}
@@ -873,7 +873,7 @@
 {"word": "洞", "pinyin": "dòng", "level": 5, "english": "cave; hole; zero (unambiguous spoken form when spelling out numbers); CL:個|个[ge4]", "cn": "物体上的深孔或空隙"}
 {"word": "动荡", "pinyin": "dòng dàng", "level": 6, "english": "unrest (social or political); turmoil; upheaval; commotion", "cn": "社会或局势不安定，不平静"}
 {"word": "动画片", "pinyin": "dòng huà piān", "level": 5, "english": "cartoon; animation", "cn": "用一幅幅画面连续拍摄成的影片"}
-{"word": "动机", "pinyin": "dòng jī", "level": 6, "english": "motor; locomotive; motive; motivation; intention", "cn": "促使人做某事的内在原因"}
+{"word": "动机", "pinyin": "dòng jī", "level": 6, "english": "motive; motivation; intention", "cn": "促使人做某事的内在原因"}
 {"word": "冻结", "pinyin": "dòng jié", "level": 6, "english": "to freeze (loan, wage, price etc)", "cn": "使资金、工资或价格暂停变动"}
 {"word": "动静", "pinyin": "dòng jìng", "level": 6, "english": "sound of activity or people talking; news of activity", "cn": "活动的声响；事情发展的情况"}
 {"word": "动力", "pinyin": "dòng lì", "level": 6, "english": "power; motion; propulsion; force", "cn": "推动机器或事物运动的力量"}
@@ -1099,7 +1099,7 @@
 {"word": "分钟", "pinyin": "fēn zhōng", "level": 1, "english": "minute", "cn": "时间单位，等于六十秒"}
 {"word": "坟墓", "pinyin": "fén mù", "level": 6, "english": "sepulcher; tomb", "cn": "埋葬死人的地方"}
 {"word": "粉末", "pinyin": "fěn mò", "level": 6, "english": "fine powder; dust", "cn": "很细的粉状物"}
-{"word": "粉色", "pinyin": "fěn sè", "level": 6, "english": "white; light pink; erotic; beautiful woman; powdered (with make-up)", "cn": "浅红色"}
+{"word": "粉色", "pinyin": "fěn sè", "level": 6, "english": "pink", "cn": "浅红色"}
 {"word": "粉碎", "pinyin": "fěn suì", "level": 6, "english": "crash; break up", "cn": "打碎；彻底消灭"}
 {"word": "份", "pinyin": "fèn", "level": 4, "english": "part; share; portion; copy; classifier for gifts, newspaper, magazine, papers, reports, contracts etc", "cn": "一部分；量词，用于文件、报刊等"}
 {"word": "奋斗", "pinyin": "fèn dòu", "level": 5, "english": "to strive; to struggle", "cn": "为达到目标而努力"}
@@ -1134,7 +1134,7 @@
 {"word": "否则", "pinyin": "fǒu zé", "level": 4, "english": "if not; otherwise; else; or else", "cn": "连词，表示不这样就会怎样"}
 {"word": "夫妇", "pinyin": "fū fù", "level": 6, "english": "a (married) couple; husband and wife; CL:對|对[dui4]", "cn": "结了婚的男女双方"}
 {"word": "夫人", "pinyin": "fū ren", "level": 6, "english": "lady; madam; Mrs.; CL:位[wei4]", "cn": "对已婚女子的尊称；妻子"}
-{"word": "敷衍", "pinyin": "fū yǎn", "level": 6, "english": "to elaborate (on a theme); to expound (the classics); perfunctory; to skimp; to botch; to do sth half-heartedly or just for show; barely enough to get by", "cn": "做事不认真，只求应付过去"}
+{"word": "敷衍", "pinyin": "fū yǎn", "level": 6, "english": "to do something half-heartedly; to go through the motions; to brush (someone) off; perfunctory", "cn": "做事不认真，只求应付过去"}
 {"word": "幅", "pinyin": "fú", "level": 5, "english": "width; roll; classifier for textiles or pictures", "cn": "量词，用于布、字画等；宽度"}
 {"word": "扶", "pinyin": "fú", "level": 5, "english": "to support with hand; to help sb up; to help", "cn": "用手支撑着使不倒下；帮助"}
 {"word": "服从", "pinyin": "fú cóng", "level": 5, "english": "to obey (an order); to comply; to defer", "cn": "听从，按照命令或规定去做"}
@@ -1142,7 +1142,7 @@
 {"word": "符号", "pinyin": "fú hào", "level": 6, "english": "symbol; mark; sign", "cn": "代表某种事物或意义的标记"}
 {"word": "符合", "pinyin": "fú hé", "level": 4, "english": "in keeping with; in accordance with; tallying with; in line with; to agree with; to accord with; to conform to; to correspond with; to manage; to handle", "cn": "与……相合，一致"}
 {"word": "福利", "pinyin": "fú lì", "level": 6, "english": "(material) welfare; well-being", "cn": "为员工或居民提供的生活利益"}
-{"word": "俘虏", "pinyin": "fú lǔ", "level": 6, "english": "captive", "cn": "被敌人抓获的人"}
+{"word": "俘虏", "pinyin": "fú lǔ", "level": 6, "english": "to capture; to take prisoner; captive; prisoner of war; (fig.) to captivate", "cn": "打仗时捉住敌人；被捉住的敌人；比喻深深吸引"}
 {"word": "服气", "pinyin": "fú qì", "level": 6, "english": "to be convinced; to accept", "cn": "心里认为对方确实有道理，佩服"}
 {"word": "福气", "pinyin": "fú qi", "level": 6, "english": "good fortune; to enjoy good fortune", "cn": "好运气，幸福"}
 {"word": "辐射", "pinyin": "fú shè", "level": 6, "english": "radiation", "cn": "能量以放射线形式向外散发"}
@@ -1160,7 +1160,7 @@
 {"word": "副", "pinyin": "fù", "level": 6, "english": "secondary; auxiliary; deputy; assistant; vice-; abbr. for 副詞|副词 adverb; classifier for pairs", "cn": "次要的，辅助的；量词，用于成对的东西"}
 {"word": "负担", "pinyin": "fù dān", "level": 6, "english": "burden; to bear a burden", "cn": "承受的压力或责任；担负"}
 {"word": "覆盖", "pinyin": "fù gài", "level": 6, "english": "to cover", "cn": "盖在上面，遮蔽"}
-{"word": "附和", "pinyin": "fù hè", "level": 6, "english": "to parrot; to crib; to copy sb's action or words; to trail sb's footsteps; copy-cat", "cn": "没有主见地跟着别人说"}
+{"word": "附和", "pinyin": "fù hè", "level": 6, "english": "to go along with (others' opinions); to echo; to chime in", "cn": "没有主见地跟着别人说"}
 {"word": "复活", "pinyin": "fù huó", "level": 6, "english": "to bring back to life; to revive; resurrection", "cn": "死后重新活过来；恢复生机"}
 {"word": "附件", "pinyin": "fù jiàn", "level": 6, "english": "enclosure; attachment (email); appendix", "cn": "附在文件或邮件后面的材料"}
 {"word": "附近", "pinyin": "fù jìn", "level": 3, "english": "(in the) vicinity; nearby; neighboring; next to", "cn": "靠近某个地方的地区"}
@@ -1298,7 +1298,7 @@
 {"word": "工具", "pinyin": "gōng jù", "level": 4, "english": "tool; instrument; utensil; means (to achieve a goal etc)", "cn": "用来做事的器具"}
 {"word": "公开", "pinyin": "gōng kāi", "level": 5, "english": "public; to publish; to make public", "cn": "不隐瞒，让大众知道"}
 {"word": "功课", "pinyin": "gōng kè", "level": 6, "english": "homework; assignment; task; classwork; lesson; study; CL:門|门[men2]", "cn": "学生的学习任务"}
-{"word": "攻克", "pinyin": "gōng kè", "level": 6, "english": "to capture; to take", "cn": "攻下，占领"}
+{"word": "攻克", "pinyin": "gōng kè", "level": 6, "english": "to capture (a stronghold); to overcome; to solve (a hard problem)", "cn": "攻下敌人的据点；解决很难的问题"}
 {"word": "功劳", "pinyin": "gōng láo", "level": 6, "english": "contribution; meritorious service; credit", "cn": "对事业做出的贡献"}
 {"word": "公里", "pinyin": "gōng lǐ", "level": 4, "english": "kilometer", "cn": "长度单位，等于一千米"}
 {"word": "公民", "pinyin": "gōng mín", "level": 6, "english": "citizen", "cn": "具有一国国籍、依法享有权利的人"}
@@ -1350,7 +1350,7 @@
 {"word": "古董", "pinyin": "gǔ dǒng", "level": 6, "english": "curio; antique", "cn": "有历史价值的旧器物"}
 {"word": "鼓动", "pinyin": "gǔ dòng", "level": 6, "english": "to agitate; to arouse; to instigate; to encite", "cn": "发动，煽动"}
 {"word": "股份", "pinyin": "gǔ fèn", "level": 6, "english": "a share (in a company); stock", "cn": "股东投资在公司中所占的份额"}
-{"word": "骨干", "pinyin": "gǔ gàn", "level": 6, "english": "diaphysis (long segment of a bone); fig. backbone", "cn": "起主要作用的中坚人员；骨骼的主干"}
+{"word": "骨干", "pinyin": "gǔ gàn", "level": 6, "english": "backbone; core member; mainstay", "cn": "起主要作用的中坚人员；骨骼的主干"}
 {"word": "古怪", "pinyin": "gǔ guài", "level": 6, "english": "eccentric; grotesque; oddly; queer", "cn": "奇怪，不寻常"}
 {"word": "古老", "pinyin": "gǔ lǎo", "level": 5, "english": "ancient; old; age-old", "cn": "历史悠久的"}
 {"word": "鼓励", "pinyin": "gǔ lì", "level": 4, "english": "to encourage", "cn": "使人增强信心和勇气"}
@@ -1505,7 +1505,7 @@
 {"word": "好奇", "pinyin": "hào qí", "level": 5, "english": "inquisitive; curious", "cn": "遇到不了解的事物想要知道"}
 {"word": "号召", "pinyin": "hào zhào", "level": 6, "english": "to call; to appeal", "cn": "发出呼吁，要求大家行动起来"}
 {"word": "喝", "pinyin": "hē", "level": 1, "english": "to drink; to shout (a command); My goodness!", "cn": "把液体咽下去；大声呵斥"}
-{"word": "呵", "pinyin": "hē", "level": 6, "english": "to scold in a loud voice; to yawn", "cn": "大声斥责；吐出热气"}
+{"word": "呵", "pinyin": "hē", "level": 6, "english": "to breathe out (warm air); to scold; oh!; ah!", "cn": "张嘴吐气；大声斥责；表示惊讶的叹词"}
 {"word": "和", "pinyin": "hé", "level": 1, "english": "and; together with; with; sum; union; peace; harmony; surname He; Japanese related; Taiwan pr. han4", "cn": "连接并列的名词或代词，表示和、跟"}
 {"word": "河", "pinyin": "hé", "level": 3, "english": "river; CL:條|条[tiao2],道[dao4]", "cn": "陆地上较大的天然水道"}
 {"word": "和蔼", "pinyin": "hé ǎi", "level": 6, "english": "kindly; nice; amiable", "cn": "态度温和，待人亲切"}
@@ -1841,7 +1841,7 @@
 {"word": "鉴于", "pinyin": "jiàn yú", "level": 6, "english": "in view of; seeing that; considering; whereas", "cn": "考虑到，由于某种情况"}
 {"word": "建筑", "pinyin": "jiàn zhù", "level": 5, "english": "building; to construct; Taiwan pr. jian4 zhu2; CL:個|个[ge4]", "cn": "修建房屋、桥梁等工程；建成的房屋"}
 {"word": "将近", "pinyin": "jiāng jìn", "level": 6, "english": "almost; nearly; close to", "cn": "接近某个数量或时间"}
-{"word": "将军", "pinyin": "jiāng jūn", "level": 6, "english": "(Military) admiral; (chess) to check; to embarrass", "cn": "军队中的高级军官，多指将官"}
+{"word": "将军", "pinyin": "jiāng jūn", "level": 6, "english": "general (high-ranking military officer); (chess) to check", "cn": "高级军官；下象棋时攻击对方的将或帅"}
 {"word": "将来", "pinyin": "jiāng lái", "level": 4, "english": "in the future; future; the future; CL:個|个[ge4]", "cn": "以后的时间，未来"}
 {"word": "僵硬", "pinyin": "jiāng yìng", "level": 6, "english": "stark; stiff", "cn": "硬得不能活动或变通"}
 {"word": "桨", "pinyin": "jiǎng", "level": 6, "english": "oar; paddle", "cn": "划船时用来推水使船前进的工具"}
@@ -2004,7 +2004,7 @@
 {"word": "精益求精", "pinyin": "jīng yì qiú jīng", "level": 6, "english": "to perfect sth that is already outstanding (idiom); constantly improving", "cn": "已经很好，还要不断改进"}
 {"word": "经营", "pinyin": "jīng yíng", "level": 5, "english": "to engage in (business etc); to run; to operate", "cn": "管理和运作企业或生意"}
 {"word": "精致", "pinyin": "jīng zhì", "level": 6, "english": "delicate; fine; exquisite; refined", "cn": "精巧细致；讲究，精美"}
-{"word": "井", "pinyin": "jǐng", "level": 6, "english": "warn; well; surname Jing; CL:口[kou3]", "cn": "挖得很深用来取水的坑"}
+{"word": "井", "pinyin": "jǐng", "level": 6, "english": "well (for water); neat; orderly", "cn": "挖得很深用来取水的坑"}
 {"word": "警察", "pinyin": "jǐng chá", "level": 4, "english": "police; policeman; policewoman; CL:個|个[ge4]", "cn": "负责维护社会治安、执行法律的人员"}
 {"word": "警告", "pinyin": "jǐng gào", "level": 6, "english": "to warn; to admonish", "cn": "提醒对方注意，指出错误并告诫"}
 {"word": "景色", "pinyin": "jǐng sè", "level": 5, "english": "scenery; scene; landscape; view", "cn": "自然或城市的风景，风光"}
@@ -2406,14 +2406,14 @@
 {"word": "陆续", "pinyin": "lù xù", "level": 5, "english": "in turn; successively; one after the other; bit by bit", "cn": "一个接一个地，不断地"}
 {"word": "录音", "pinyin": "lù yīn", "level": 5, "english": "to record (sound); sound-recording; CL:個|个[ge4]", "cn": "把声音记录下来"}
 {"word": "乱", "pinyin": "luàn", "level": 4, "english": "in confusion or disorder; in a confused state of mind; disorder; upheaval; riot; illicit sexual relations; to throw into disorder; to mix up; indiscriminate; random; arbitrary", "cn": "没有秩序，混乱；随便，胡乱"}
-{"word": "轮船", "pinyin": "lún chuán", "level": 6, "english": "steamship; CL:艘[sou1]", "cn": "能在水上运载人或货物的大型船只"}
+{"word": "轮船", "pinyin": "lún chuán", "level": 6, "english": "ship; steamship; CL:艘[sou1]", "cn": "能在水上运载人或货物的大型船只"}
 {"word": "轮廓", "pinyin": "lún kuò", "level": 6, "english": "an outline; silhouette", "cn": "物体的外形线条"}
 {"word": "轮流", "pinyin": "lún liú", "level": 5, "english": "to alternate; to take turns", "cn": "一个接一个地按次序来"}
 {"word": "轮胎", "pinyin": "lún tāi", "level": 6, "english": "tire; pneumatic tire", "cn": "装在车轮外面的橡胶圈"}
 {"word": "论坛", "pinyin": "lùn tán", "level": 6, "english": "forum (for discussion)", "cn": "公开讨论问题的场所或平台"}
 {"word": "论文", "pinyin": "lùn wén", "level": 5, "english": "paper; treatise; thesis; CL:篇[pian1]; to discuss a paper or thesis (old)", "cn": "对学术问题进行研究后写出的文章"}
 {"word": "论证", "pinyin": "lùn zhèng", "level": 6, "english": "to prove a point; proof; to expound on; demonstrate or prove (through argument)", "cn": "用道理和材料证明观点正确"}
-{"word": "啰唆", "pinyin": "luō suo", "level": 6, "english": "to grumble", "cn": "说话、做事繁琐，重复"}
+{"word": "啰唆", "pinyin": "luō suo", "level": 6, "english": "long-winded; wordy; to go on and on; fussy; troublesome", "cn": "说话、做事繁琐，重复"}
 {"word": "逻辑", "pinyin": "luó ji", "level": 5, "english": "logic (loanword)", "cn": "思维的规律和推理的方法；有条理性"}
 {"word": "螺丝钉", "pinyin": "luó sī dīng", "level": 6, "english": "screw", "cn": "一端有螺纹、用来固定的金属零件"}
 {"word": "落成", "pinyin": "luò chéng", "level": 6, "english": "to complete a construction project", "cn": "建筑工程完工，建成"}
@@ -2455,7 +2455,7 @@
 {"word": "慢", "pinyin": "màn", "level": 2, "english": "slow", "cn": "速度低，不快"}
 {"word": "漫长", "pinyin": "màn cháng", "level": 6, "english": "very long; endless", "cn": "时间或距离长，没有尽头"}
 {"word": "漫画", "pinyin": "màn huà", "level": 6, "english": "caricature; cartoon; Japanese manga", "cn": "用简单夸张的线条画出的图画"}
-{"word": "慢性", "pinyin": "màn xìng", "level": 6, "english": "slow and patient; chronic (disease); slow to take effect (e.g. a slow poison)", "cn": "发病缓慢，病程长的"}
+{"word": "慢性", "pinyin": "màn xìng", "level": 6, "english": "chronic; slow to take effect", "cn": "发病缓慢，病程长的"}
 {"word": "蔓延", "pinyin": "màn yán", "level": 6, "english": "to extend; to spread", "cn": "逐渐向四周扩展开来"}
 {"word": "忙", "pinyin": "máng", "level": 2, "english": "busy; hurriedly", "cn": "有很多事要做，没有空闲"}
 {"word": "忙碌", "pinyin": "máng lù", "level": 6, "english": "busy; bustling", "cn": "忙于工作，忙个不停"}
@@ -2490,11 +2490,11 @@
 {"word": "妹妹", "pinyin": "mèi mei", "level": 2, "english": "younger sister; fig. younger woman (esp. girl friend or rival); CL:個|个[ge4]", "cn": "同父母所生、年纪比自己小的女孩"}
 {"word": "门", "pinyin": "mén", "level": 2, "english": "gate; door; CL:扇[shan4]; gateway; doorway; CL:個|个[ge4]; opening; valve; switch; way to do something; knack; family; house; (religious) sect; school (of thought); class; category; phylum or division (taxonomy); classifier for large guns; classifier for lessons, subjects, branches of technology", "cn": "出入的通道或装置；门类，学科"}
 {"word": "门诊", "pinyin": "mén zhěn", "level": 6, "english": "outpatient service", "cn": "医院中不住院的病人就诊的服务"}
-{"word": "蒙", "pinyin": "méng", "level": 6, "english": "drizzle; mist", "cn": "覆盖；欺骗；小雨或薄雾"}
+{"word": "蒙", "pinyin": "méng", "level": 6, "english": "to cover; misty; drizzly; to receive (a favor)", "cn": "遮盖；叠用时形容细雨或薄雾迷茫"}
 {"word": "萌芽", "pinyin": "méng yá", "level": 6, "english": "sprout; germ of a plant", "cn": "植物刚长出的芽；事物开始产生"}
 {"word": "猛烈", "pinyin": "měng liè", "level": 6, "english": "fierce; violent (criticism etc)", "cn": "力量大，程度强"}
 {"word": "梦", "pinyin": "mèng", "level": 4, "english": "dream; CL:場|场[chang2],個|个[ge4]", "cn": "睡觉时头脑里出现的景象和感受"}
-{"word": "梦想", "pinyin": "mèng xiǎng", "level": 6, "english": "to dream of; to hope in vain", "cn": "美好的愿望，理想"}
+{"word": "梦想", "pinyin": "mèng xiǎng", "level": 6, "english": "dream; aspiration; to dream of", "cn": "美好的愿望，理想"}
 {"word": "眯", "pinyin": "mī", "level": 6, "english": "to narrow one's eyes; (Dialect) to nap; to take a nap", "cn": "眼睛微微合上；打盹"}
 {"word": "弥补", "pinyin": "mí bǔ", "level": 6, "english": "to complement; to make up for a deficiency", "cn": "把缺欠或不足补上"}
 {"word": "迷惑", "pinyin": "mí huo", "level": 6, "english": "to puzzle; to confuse; to baffle", "cn": "不明白，困惑；被迷住使糊涂"}
@@ -2627,7 +2627,7 @@
 {"word": "能力", "pinyin": "néng lì", "level": 4, "english": "capability; capable; able; ability; CL:個|个[ge4]", "cn": "做事的本领和力量"}
 {"word": "能量", "pinyin": "néng liàng", "level": 6, "english": "energy; capabilities", "cn": "物体做功的本领；力量"}
 {"word": "能源", "pinyin": "néng yuán", "level": 5, "english": "energy; power source; CL:個|个[ge4]", "cn": "可以提供动力或热量的资源"}
-{"word": "嗯", "pinyin": "ńg", "level": 6, "english": "(a groaning sound)", "cn": "叹词，表示同意、应答或疑问"}
+{"word": "嗯", "pinyin": "ǹg", "level": 6, "english": "mm; uh-huh; yes (showing agreement)", "cn": "叹词，表示答应或同意"}
 {"word": "你", "pinyin": "nǐ", "level": 1, "english": "you (informal, as opposed to polite 您[nin2])", "cn": "代词，指称与自己说话的人"}
 {"word": "拟定", "pinyin": "nǐ dìng", "level": 6, "english": "to draw up; to draft; to formulate", "cn": "起草，制定（计划或方案）"}
 {"word": "年", "pinyin": "nián", "level": 1, "english": "year; CL:個|个[ge4]", "cn": "时间单位，十二个月为一年"}
@@ -3100,7 +3100,7 @@
 {"word": "若干", "pinyin": "ruò gān", "level": 6, "english": "a certain number or amount; how many?; how much?", "cn": "一些，几个，不确定的数量"}
 {"word": "撒谎", "pinyin": "sā huǎng", "level": 6, "english": "to tell lies", "cn": "故意说假话"}
 {"word": "洒", "pinyin": "sǎ", "level": 5, "english": "to sprinkle; to spray; to spill; to shed", "cn": "使液体或细粒向四处落下"}
-{"word": "腮", "pinyin": "sāi", "level": 6, "english": "cheek (esp. lower cheek); jaw; gills (of fish)", "cn": "面颊的两侧；鱼用来呼吸的器官"}
+{"word": "腮", "pinyin": "sāi", "level": 6, "english": "cheek; lower part of the face", "cn": "脸的两边靠下的部分"}
 {"word": "三", "pinyin": "sān", "level": 1, "english": "three; 3", "cn": "二加一的和"}
 {"word": "三角", "pinyin": "sān jiǎo", "level": 6, "english": "triangle", "cn": "由三条线段围成的图形"}
 {"word": "伞", "pinyin": "sǎn", "level": 3, "english": "umbrella; parasol; CL:把[ba3]", "cn": "遮雨或遮阳的器具"}
@@ -3370,7 +3370,7 @@
 {"word": "舒服", "pinyin": "shū fu", "level": 3, "english": "comfortable; feeling well", "cn": "身体或心理感觉好，不难受"}
 {"word": "疏忽", "pinyin": "shū hu", "level": 6, "english": "to neglect; to overlook; negligence; carelessness", "cn": "不够细心，忽略"}
 {"word": "书籍", "pinyin": "shū jí", "level": 6, "english": "books; works", "cn": "书，书本的总称"}
-{"word": "书记", "pinyin": "shū ji", "level": 6, "english": "secretary; clerk; CL:個|个[ge4]", "cn": "负责文书工作的人；某些党组织的负责人"}
+{"word": "书记", "pinyin": "shū ji", "level": 6, "english": "secretary (of a Party or Youth League branch); clerk", "cn": "党、团组织的主要负责人；负责文书工作的人"}
 {"word": "书架", "pinyin": "shū jià", "level": 5, "english": "bookshelf; CL:個|个[ge4]", "cn": "放书的架子"}
 {"word": "书面", "pinyin": "shū miàn", "level": 6, "english": "in writing; written (guarantee etc)", "cn": "用文字写出来的"}
 {"word": "输入", "pinyin": "shū rù", "level": 5, "english": "to import; to input", "cn": "把数据或信息送入计算机等"}
@@ -3458,7 +3458,7 @@
 {"word": "素食主义", "pinyin": "sù shí zhǔ yì", "level": 6, "english": "vegetarianism", "cn": "不吃肉，只吃蔬菜、谷物等的饮食主张"}
 {"word": "诉讼", "pinyin": "sù sòng", "level": 6, "english": "lawsuit", "cn": "向法院起诉，请求解决纠纷"}
 {"word": "塑造", "pinyin": "sù zào", "level": 6, "english": "to model; to mould; plastic (arts); flexible; to portray (in sculpture or in words)", "cn": "用文学或艺术手法创造出形象"}
-{"word": "素质", "pinyin": "sù zhì", "level": 6, "english": "inner quality; basic essence; change over time", "cn": "人本身具有的基础条件；品质修养"}
+{"word": "素质", "pinyin": "sù zhì", "level": 6, "english": "personal quality; character; caliber", "cn": "人本身具有的基础条件；品质修养"}
 {"word": "酸", "pinyin": "suān", "level": 4, "english": "sour; sore; ache; acid", "cn": "像醋的味道；疼痛，疲软"}
 {"word": "算", "pinyin": "suàn", "level": 4, "english": "regard as; to figure; to calculate; to compute", "cn": "计算数目；认为，看作"}
 {"word": "算了", "pinyin": "suàn le", "level": 6, "english": "let it be; let it pass; forget about it", "cn": "不再计较，作罢"}
@@ -3658,7 +3658,7 @@
 {"word": "吐", "pinyin": "tù", "level": 5, "english": "to vomit; to throw up", "cn": "把嘴里的东西排出；呕吐"}
 {"word": "兔子", "pinyin": "tù zi", "level": 5, "english": "hare; rabbit; CL:隻|只[zhi1]", "cn": "耳朵长、尾巴短、跑得快的动物"}
 {"word": "团", "pinyin": "tuán", "level": 5, "english": "regiment; round; circular; group; society", "cn": "聚成的圆球状东西；集体的组织"}
-{"word": "团结", "pinyin": "tuán jié", "level": 6, "english": "a rally; to hold a rally; to join forces", "cn": "为了共同目标联合起来"}
+{"word": "团结", "pinyin": "tuán jié", "level": 6, "english": "to unite; to join forces; united; unity", "cn": "为了共同目标联合起来"}
 {"word": "团体", "pinyin": "tuán tǐ", "level": 6, "english": "group; organization; team; CL:個|个[ge4]", "cn": "由许多人组成的有共同目标的组织"}
 {"word": "团员", "pinyin": "tuán yuán", "level": 6, "english": "member; group member", "cn": "参加某个团体的人，尤指共青团的成员"}
 {"word": "推", "pinyin": "tuī", "level": 4, "english": "to push; to cut; to refuse; to reject; to decline; to shirk (responsibility); to put off; to delay; to push forward; to nominate; to elect", "cn": "用力使物体向前移动；推辞，拒绝"}
@@ -3877,7 +3877,7 @@
 {"word": "洗衣机", "pinyin": "xǐ yī jī", "level": 4, "english": "washer; washing machine; CL:臺|台[tai2]", "cn": "用来洗衣服的电器"}
 {"word": "喜悦", "pinyin": "xǐ yuè", "level": 6, "english": "happy; joyous", "cn": "高兴，欢喜"}
 {"word": "洗澡", "pinyin": "xǐ zǎo", "level": 3, "english": "to bathe; to take a shower", "cn": "用水洗身体"}
-{"word": "系", "pinyin": "xì", "level": 5, "english": "to connect; to relate to; to tie up; to bind; to be (literary)", "cn": "连接，捆扎；联系"}
+{"word": "系", "pinyin": "xì", "level": 5, "english": "(university) department; faculty; system; series; to relate to", "cn": "大学里按学科分的教学单位；联系"}
 {"word": "细胞", "pinyin": "xì bāo", "level": 6, "english": "cell (biology)", "cn": "构成生物体的基本单位"}
 {"word": "细节", "pinyin": "xì jié", "level": 5, "english": "details; particulars", "cn": "细微的部分"}
 {"word": "戏剧", "pinyin": "xì jù", "level": 5, "english": "drama; play; theater", "cn": "以舞台表演反映生活的艺术"}
@@ -3910,7 +3910,7 @@
 {"word": "嫌", "pinyin": "xián", "level": 6, "english": "to dislike; suspicion; resentment; enmity; abbr. for 嫌犯|嫌犯[xian2 fan4], criminal suspect", "cn": "不喜欢，不满意；怀疑"}
 {"word": "咸", "pinyin": "xián", "level": 4, "english": "salty", "cn": "有盐的味道"}
 {"word": "闲话", "pinyin": "xián huà", "level": 6, "english": "digression; gossip; complaint; scandal; CL:段[duan4]", "cn": "闲谈的话；背后议论"}
-{"word": "贤惠", "pinyin": "xián huì", "level": 6, "english": "chaste; virtuous", "cn": "善良温和，贤淑能干"}
+{"word": "贤惠", "pinyin": "xián huì", "level": 6, "english": "(of a wife or mother) kind, capable and good at running a home", "cn": "善良温和，贤淑能干"}
 {"word": "衔接", "pinyin": "xián jiē", "level": 6, "english": "to join together; to combine", "cn": "前后连接，互相配合"}
 {"word": "嫌疑", "pinyin": "xián yí", "level": 6, "english": "suspicion; (be) suspected (of)", "cn": "被怀疑与坏事有关的可能"}
 {"word": "显得", "pinyin": "xiǎn de", "level": 5, "english": "to seem; to look; to appear", "cn": "表现出，看上去"}
@@ -3962,7 +3962,7 @@
 {"word": "像", "pinyin": "xiàng", "level": 5, "english": "(look) like; similar (to); appearance; to appear; to seem; image; portrait; resemble; seem", "cn": "相似；好像"}
 {"word": "向", "pinyin": "xiàng", "level": 3, "english": "direction; orientation; to face; to turn toward; to; towards; shortly before; formerly; to side with; to be partial to; all along (previously); surname Xiang", "cn": "朝某个方向；对，向着"}
 {"word": "巷", "pinyin": "xiàng", "level": 6, "english": "lane; alley", "cn": "城镇中的小路，胡同"}
-{"word": "项", "pinyin": "xiàng", "level": 6, "english": "neck; sum; funds", "cn": "脖子的后部；款项"}
+{"word": "项", "pinyin": "xiàng", "level": 6, "english": "item; classifier for tasks, projects, rules, etc.; sum (of money); nape (of the neck)", "cn": "量词，用于任务、规定、比赛等"}
 {"word": "向导", "pinyin": "xiàng dǎo", "level": 6, "english": "guide", "cn": "带领他人前行、指引方向的人"}
 {"word": "向来", "pinyin": "xiàng lái", "level": 6, "english": "always; all along", "cn": "从过去到现在一直如此"}
 {"word": "项链", "pinyin": "xiàng liàn", "level": 5, "english": "necklace", "cn": "戴在颈上的饰物"}
@@ -4115,7 +4115,7 @@
 {"word": "需要", "pinyin": "xū yào", "level": 3, "english": "to need; to want; to demand; needs; to require", "cn": "一定要有，缺少就不行；所需的东西"}
 {"word": "须知", "pinyin": "xū zhī", "level": 6, "english": "prerequisites; rules that must be known before starting sth", "cn": "必须事先知道的事项"}
 {"word": "许多", "pinyin": "xǔ duō", "level": 4, "english": "many; a lot of; much", "cn": "数量很多"}
-{"word": "许可", "pinyin": "xǔ kě", "level": 6, "english": "to allow; to permit", "cn": "同意，允许"}
+{"word": "许可", "pinyin": "xǔ kě", "level": 6, "english": "to allow; to permit; permission; permit", "cn": "同意，允许"}
 {"word": "酗酒", "pinyin": "xù jiǔ", "level": 6, "english": "heavy drinking; to get drunk; to drink to excess", "cn": "无节制地大量喝酒"}
 {"word": "畜牧", "pinyin": "xù mù", "level": 6, "english": "to raise animals", "cn": "饲养牲畜"}
 {"word": "叙述", "pinyin": "xù shù", "level": 5, "english": "to relate (a story or information); to tell or talk about; to recount; narration; telling; narrative; account", "cn": "把事情或经过讲述出来"}
@@ -4328,7 +4328,7 @@
 {"word": "意外", "pinyin": "yì wài", "level": 5, "english": "unexpected; accident; mishap; CL:個|个[ge4]", "cn": "没有料到的；突然发生的不幸事件"}
 {"word": "意味着", "pinyin": "yì wèi zhe", "level": 6, "english": "to signify; to mean; to imply", "cn": "表示，预示着"}
 {"word": "义务", "pinyin": "yì wù", "level": 5, "english": "duty; obligation; commitment; volunteer duty; CL:項|项[xiang4]; mandatory; voluntary", "cn": "应该承担的责任；无偿的"}
-{"word": "意向", "pinyin": "yì xiàng", "level": 6, "english": "disposition", "cn": "想要做某事的倾向或打算"}
+{"word": "意向", "pinyin": "yì xiàng", "level": 6, "english": "intention; interest (in doing something)", "cn": "想要做某事的倾向或打算"}
 {"word": "意义", "pinyin": "yì yì", "level": 5, "english": "meaning; significance; CL:個|个[ge4]", "cn": "事物的价值或含义；重要性"}
 {"word": "意志", "pinyin": "yì zhì", "level": 6, "english": "will; willpower; determination; CL:個|个[ge4]", "cn": "为达到目标坚持下去的心理力量"}
 {"word": "抑制", "pinyin": "yì zhì", "level": 6, "english": "to inhibit; to keep down; to suppress", "cn": "压制，控制住使不发作"}
@@ -4449,7 +4449,7 @@
 {"word": "予以", "pinyin": "yǔ yǐ", "level": 6, "english": "to give; to impose; to apply", "cn": "给予，加以"}
 {"word": "宇宙", "pinyin": "yǔ zhòu", "level": 5, "english": "universe; cosmos", "cn": "天地间的一切，包括所有星球和空间"}
 {"word": "愈", "pinyin": "yù", "level": 6, "english": "heal; the more...the more; to recover; better", "cn": "病好了；越，更加"}
-{"word": "熨", "pinyin": "yù", "level": 6, "english": "reconciled; smooth", "cn": "用熨斗烫平衣物"}
+{"word": "熨", "pinyin": "yùn", "level": 6, "english": "to iron; to press (clothes)", "cn": "用熨斗烫平衣物"}
 {"word": "预报", "pinyin": "yù bào", "level": 5, "english": "forecast", "cn": "事先报告将要发生的情况"}
 {"word": "遇到", "pinyin": "yù dào", "level": 3, "english": "to meet; to run into; to come across", "cn": "碰见，与人或事相逢"}
 {"word": "预订", "pinyin": "yù dìng", "level": 5, "english": "to place an order; to book ahead", "cn": "事先约定购买或定下"}
@@ -4465,9 +4465,9 @@
 {"word": "预言", "pinyin": "yù yán", "level": 6, "english": "to predict; prophecy", "cn": "预先说出将要发生的事"}
 {"word": "寓言", "pinyin": "yù yán", "level": 6, "english": "fable; CL:則|则[ze2]", "cn": "通过故事讲道理的文学作品"}
 {"word": "预兆", "pinyin": "yù zhào", "level": 6, "english": "omen; prognosis (in medicine)", "cn": "事情发生前出现的迹象"}
-{"word": "冤枉", "pinyin": "yuān wang", "level": 6, "english": "hatred; injustice; bad luck; unjust treatment; wronged; not worthwhile", "cn": "无辜被错误地责怪或处罚；白白花费"}
+{"word": "冤枉", "pinyin": "yuān wang", "level": 6, "english": "to accuse wrongly; to treat unjustly; wronged; not worthwhile", "cn": "无辜被错误地责怪或处罚；白白花费"}
 {"word": "圆", "pinyin": "yuán", "level": 2, "english": "circle; round; circular; spherical; (of the moon) full; unit of Chinese currency (Yuan); tactful; to justify", "cn": "圆形的；满的；元，货币单位"}
-{"word": "元", "pinyin": "yuán", "level": 4, "english": "first; primary; basic", "cn": "第一的，基本的"}
+{"word": "元", "pinyin": "yuán", "level": 4, "english": "yuan (unit of Chinese currency); first; primary", "cn": "中国的货币单位；第一的，开始的"}
 {"word": "元旦", "pinyin": "yuán dàn", "level": 5, "english": "New Year's Day", "cn": "新年的第一天，一月一日"}
 {"word": "原告", "pinyin": "yuán gào", "level": 6, "english": "complainant; plaintiff", "cn": "向法院提起诉讼的一方"}
 {"word": "缘故", "pinyin": "yuán gù", "level": 5, "english": "reason; cause", "cn": "原因，缘由"}
@@ -4500,7 +4500,7 @@
 {"word": "云", "pinyin": "yún", "level": 3, "english": "cloud; CL:朵[duo3]", "cn": "天空中由水汽凝结成的白色或灰色的物体"}
 {"word": "允许", "pinyin": "yǔn xǔ", "level": 4, "english": "to permit; to allow", "cn": "同意，准许"}
 {"word": "蕴藏", "pinyin": "yùn cáng", "level": 6, "english": "to hold in store; to contain (untapped reserves etc)", "cn": "包含着，积存着（资源等）"}
-{"word": "运动", "pinyin": "yùn dòng", "level": 2, "english": "movement; campaign; CL: 場|场[chang3]; sports", "cn": "物体位置的变动；体育活动"}
+{"word": "运动", "pinyin": "yùn dòng", "level": 2, "english": "sports; exercise; to exercise; movement; campaign", "cn": "体育锻炼；有组织的群众性活动"}
 {"word": "酝酿", "pinyin": "yùn niàng", "level": 6, "english": "(of alcohol) to ferment; (of a crisis) to be brewing; to mull over (an issue); to hold exploratory discussions", "cn": "事情在逐步形成；反复商讨，做准备"}
 {"word": "运气", "pinyin": "yùn qi", "level": 5, "english": "luck (good or bad)", "cn": "命运中的好坏际遇"}
 {"word": "运输", "pinyin": "yùn shū", "level": 5, "english": "transport; haulage; transit; CL:個|个[ge4]", "cn": "用车、船等把人或货物运送到别处"}
@@ -4543,7 +4543,7 @@
 {"word": "早上", "pinyin": "zǎo shang", "level": 2, "english": "early morning; CL:個|个[ge4]; Good morning!", "cn": "早晨，清晨"}
 {"word": "造成", "pinyin": "zào chéng", "level": 5, "english": "to bring about; to create; to cause", "cn": "引起，导致（不好的结果）"}
 {"word": "造反", "pinyin": "zào fǎn", "level": 6, "english": "rebel; revolt", "cn": "起来反抗统治者"}
-{"word": "造型", "pinyin": "zào xíng", "level": 6, "english": "modeling; mold-making; model or mold; molding", "cn": "设计出的形状，样子"}
+{"word": "造型", "pinyin": "zào xíng", "level": 6, "english": "shape; design; look; style; to model; modeling", "cn": "设计出的形状，样子"}
 {"word": "噪音", "pinyin": "zào yīn", "level": 6, "english": "rumble; noise; static", "cn": "嘈杂刺耳，令人烦扰的声音"}
 {"word": "则", "pinyin": "zé", "level": 5, "english": "conjunction used to express contrast with a previous sentence or clause; standard; norm; rule; to imitate; to follow; then; principle; classifier for written items (such as an official statement)", "cn": "连词，表示对比或转折；法则，标准"}
 {"word": "责备", "pinyin": "zé bèi", "level": 5, "english": "to blame; to criticize sb", "cn": "指出错误而加以批评"}
@@ -4985,7 +4985,7 @@
 {"word": "左右", "pinyin": "zuǒ yòu", "level": 6, "english": "about; approximately; left and right; around; attendant", "cn": "大约；一左一右的两边"}
 {"word": "做", "pinyin": "zuò", "level": 1, "english": "to do; to make; to produce; to write; to compose; to act as; to engage in; to hold (a party); to be; to become; to function (in some capacity); to serve as; to be used for; to form (a bond or relationship); to pretend; to feign; to act a part; to put on appearance", "cn": "动手制作或从事某种活动"}
 {"word": "坐", "pinyin": "zuò", "level": 1, "english": "to sit; to take a seat; to take (a bus, airplane etc); to bear fruit; surname Zuo", "cn": "臀部着地，身体支撑在某物上"}
-{"word": "座", "pinyin": "zuò", "level": 4, "english": "seat; base; stand; CL:個|个[ge4]; classifier for buildings, mountains and similar immovable objects", "cn": "量词，用于山、建筑等大型物体"}
+{"word": "座", "pinyin": "zuò", "level": 4, "english": "classifier for buildings, mountains, bridges and similar; seat; base; stand", "cn": "量词，用于山、建筑等大型物体"}
 {"word": "作弊", "pinyin": "zuò bì", "level": 6, "english": "to practice fraud; to cheat; to engage in corrupt practices", "cn": "用不正当手段欺骗他人"}
 {"word": "做东", "pinyin": "zuò dōng", "level": 6, "english": "to act as host", "cn": "请客，充当东道主"}
 {"word": "作废", "pinyin": "zuò fèi", "level": 6, "english": "to become invalid; to cancel; to delete; to nullify", "cn": "失去效力，不再使用"}

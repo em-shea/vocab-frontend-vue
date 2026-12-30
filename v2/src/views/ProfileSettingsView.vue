@@ -10,9 +10,11 @@ import AppPanel from '../components/AppPanel.vue'
 import AppButton from '../components/AppButton.vue'
 import BadgeSeal from '../components/BadgeSeal.vue'
 import { allBadges } from '../lib/badges'
+import { arrivals } from '../lib/heroes'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
+import { useHeroesStore } from '../stores/heroes'
 import { nameOptions, namePayload, profileName, NOT_SET } from '../lib/profile'
 import { pushState, isSubscribed, subscribe, unsubscribe } from '../lib/push'
 
@@ -31,6 +33,8 @@ const optionLabel = (option) => locale.value === 'cn' ? option.character : `${op
 const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
+const heroes = useHeroesStore()
+const gathered = computed(() => arrivals(heroes.body).filter((h) => h.opened).length)
 
 const user = ref(null)
 const status = ref('loading') // loading | ready | error
@@ -215,6 +219,14 @@ async function saveName () {
         </ul>
       </div>
 
+      <div v-if="status === 'ready' && heroes.enabled" class="settings__field settings__push">
+        <h2 class="label">{{ t('heroesHeading') }}</h2>
+        <p class="settings__gathered">{{ t('heroesOf108', { n: gathered }) }}</p>
+        <p class="settings__links">
+          <RouterLink :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
+        </p>
+      </div>
+
       <!-- One section for how the daily words arrive: email and this device's
            notifications side by side (Emily, 2026-12-11). -->
       <div v-if="status === 'ready'" id="daily-words" class="settings__field settings__push">
@@ -267,6 +279,7 @@ async function saveName () {
 .settings__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 
 .settings__field:is(dl) { margin: 0; }
+.settings__gathered { margin: 0; color: var(--c-ink); }
 .settings__email { margin: 0; color: var(--c-ink); overflow-wrap: anywhere; }
 
 .settings__select {

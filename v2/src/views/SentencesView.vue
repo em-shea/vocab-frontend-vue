@@ -3,6 +3,7 @@ import LoadingState from '../components/LoadingState.vue'
 import { ref, reactive, computed, onMounted, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 import { useRoute, useRouter } from 'vue-router'
+import { useHeroesStore } from '../stores/heroes'
 import { signInRoute } from '../lib/signInReturn'
 
 import PageShell from '../components/PageShell.vue'
@@ -18,7 +19,7 @@ import { isTraditionalFor, withSetMarks } from '../lib/listSets'
 import { useListLabel } from '../lib/listLabel'
 import {
   recentDays, wordsBySentenceId, activityFrom, sentencesFrom, newestFirst, upsert,
-  clean, newSentenceId, savePayload, todayKey
+  clean, newSentenceId, savePayload, todayKey, dayName
 } from '../lib/sentences'
 import { useGuestWords } from '../lib/guestWords'
 
@@ -34,6 +35,8 @@ import { useGuestWords } from '../lib/guestWords'
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
+// Practice can bring a new hero, so the hero bar is refreshed after each save.
+const heroes = useHeroesStore()
 const prefs = usePreferencesStore()
 
 const status = ref('loading') // loading | signed-out | error | ready
@@ -140,6 +143,7 @@ async function save (entry, text) {
     })
     sentenceWords.value = { ...sentenceWords.value, [id]: entry.word }
     saving[key] = 'saved'
+    if (heroes.enabled) heroes.load()
   } catch {
     saving[key] = 'failed'
   }
@@ -149,13 +153,9 @@ onMounted(load)
 
 const hasWords = computed(() => shownDays.value.length > 0)
 
-// "Today", then each earlier day by its date, in the reader's language.
-const dayLabel = (date) => {
-  if (date === today.value) return t('sentencesToday')
-  const [y, m, d] = date.split('-').map(Number)
-  return new Date(Date.UTC(y, m - 1, d)).toLocaleDateString(locale.value === 'cn' ? 'zh-CN' : 'en-GB',
-    { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' })
-}
+// "Today's words", then each earlier day by its date, in the reader's language.
+// The newest word is today's: a new one shows at midnight (Emily, 2026-12-29).
+const dayLabel = (date) => (date === days.value[0]?.date ? t('sentencesToday') : dayName(date, locale.value))
 </script>
 
 <template>

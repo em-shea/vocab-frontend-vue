@@ -1,5 +1,6 @@
 import axios from 'axios'
 import { getIdToken } from './session'
+import { timeZone } from '../lib/timeZone'
 
 // The single place the app talks to the API.
 //
@@ -39,29 +40,36 @@ const noteActivity = (request) => request.then((response) => {
   return response
 })
 
+// Practice counts on the learner's own calendar day, so each save says where
+// they are, as does anything about today: a new word shows at midnight there
+// (Emily, 2026-12-29).
+const here = (payload) => ({ ...payload, time_zone: timeZone() })
+
 export const api = {
   // --- public ---
   sampleVocab: () => client.get('/sample_vocab', { auth: false }),
   reviewWords: ({ listId, dateRange } = {}) =>
-    client.get('/review', { auth: false, params: { list_id: listId, date_range: dateRange } }),
+    client.get('/review', { auth: false, params: { list_id: listId, date_range: dateRange, tz: timeZone() } }),
   signupToken: () => client.get('/signup_token', { auth: false }),
-  signUp: (payload) => client.post('/set_subs', payload, { auth: false }),
+  signUp: (payload) => client.post('/set_subs', here(payload), { auth: false }),
   unsubscribe: (payload) => client.post('/unsub', payload, { auth: false }),
   leaderboard: () => client.get('/leaderboard', { auth: false }),
 
   // --- signed in ---
   user: () => client.get('/user'),
-  userActivity: () => client.get('/user_activity'),
+  userActivity: () => client.get('/user_activity', { params: { tz: timeZone() } }),
   updateUser: (payload) => client.post('/update_user', payload),
   setPush: (action, subscription) => client.post('/push', { action, subscription }),
   updateLastLogin: (payload) => client.post('/update_login', payload),
   updateSubscriptions: (subscriptions) => client.post('/subscriptions', { subscriptions }),
   quizzes: (dateRange) => client.get('/quizzes', { params: { date_range: dateRange } }),
-  saveQuiz: (payload) => noteActivity(client.post('/quizzes', payload)),
+  saveQuiz: (payload) => noteActivity(client.post('/quizzes', here(payload))),
   sentences: () => client.get('/sentences'),
-  saveSentence: (payload) => noteActivity(client.post('/sentences', payload)),
-  saveWriting: (payload) => noteActivity(client.post('/writing', payload)),
-  progress: () => client.get('/progress'),
+  saveSentence: (payload) => noteActivity(client.post('/sentences', here(payload))),
+  saveWriting: (payload) => noteActivity(client.post('/writing', here(payload))),
+  progress: () => client.get('/progress', { params: { tz: timeZone() } }),
+  heroes: () => client.get('/heroes', { params: { tz: timeZone() } }),
+  openHero: (hero) => client.post('/heroes', { hero }, { params: { tz: timeZone() } }),
   sendFeedback: (message, page) => client.post('/feedback', { message, page })
 }
 
