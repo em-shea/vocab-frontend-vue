@@ -109,6 +109,10 @@ import HeroLine from './HeroLine.vue'
 // everything is shown at once. Remount the card (a new `key`) to replay it.
 // `frameMs` is the idle's time per frame (default 160).
 //
+// `entrance` (full art only): on mount the hero holds still for a moment, then
+// plays the battle move once and settles into the idle, as at the end of the
+// reveal (Emily, 2026-12-31). Not under prefers-reduced-motion.
+//
 // `flippable`: renders both faces and a real button that turns the card over
 // (3D rotateY, or a plain swap under prefers-reduced-motion). The hidden face
 // is `inert` and `aria-hidden`, so it is neither focusable nor read out. A hero
@@ -131,6 +135,8 @@ const props = defineProps({
   reveal: { type: Boolean, default: false },
   // Turn over by itself after a moment, for someone who already tapped Reveal.
   autoTurn: { type: Boolean, default: false },
+  // Play the battle move once on mount (full art only).
+  entrance: { type: Boolean, default: false },
   // How much help the card gives: pinyin and English, or Chinese only. Independent of the locale.
   reading: { type: String, default: 'guided', validator: (v) => ['guided', 'immersive'].includes(v) }
 })
@@ -240,7 +246,9 @@ const POSE_MS = 500
 const revealAt = (i) => REVEAL_FIRST + i * REVEAL_STEP
 const revealDone = ref(false)
 const revealing = computed(() => props.reveal && props.variant === 'full-art' && !locked.value && !backUp.value && !revealDone.value)
-const phase = ref(revealing.value ? 'ready' : 'idle')
+const calm = () => Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+const entering = props.entrance && !revealing.value && props.variant === 'full-art' && !locked.value && !backUp.value && Boolean(props.hero.battle) && !calm()
+const phase = ref(revealing.value ? 'ready' : entering ? 'pose' : 'idle')
 const telling = ref(false) // the details are filling in
 if (!revealing.value) revealDone.value = true
 // The full-art card's turn icons (one per face) show once the reveal is done.
@@ -254,9 +262,20 @@ const tellDetails = () => {
   revealTimer = setTimeout(finishReveal, revealAt(last) + REVEAL_FADE)
 }
 onMounted(() => {
-  if (revealing.value && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) finishReveal()
+  if (revealing.value && calm()) finishReveal()
   else if (revealing.value && props.autoTurn) revealTimer = setTimeout(turnOver, AUTO_TURN_MS)
+  else if (entering) enter()
 })
+// The strip is loaded first, or a slow connection would play the move unseen.
+let gone = false
+async function enter () {
+  const strip = new Image()
+  strip.src = props.hero.battle
+  const wait = new Promise((resolve) => { revealTimer = setTimeout(resolve, POSE_MS) })
+  const loaded = await strip.decode().then(() => true, () => false)
+  await wait
+  if (!gone) phase.value = loaded ? 'battle' : 'idle'
+}
 const faceDown = computed(() => revealing.value && (phase.value === 'ready' || phase.value === 'turn'))
 const turnOver = () => {
   if (phase.value !== 'ready') return
@@ -274,7 +293,7 @@ const revealHero = () => {
     revealTimer = setTimeout(() => { if (props.hero.battle) phase.value = 'battle'; else tellDetails() }, POSE_MS)
   }, SHIMMER_MS)
 }
-onBeforeUnmount(() => clearTimeout(revealTimer))
+onBeforeUnmount(() => { gone = true; clearTimeout(revealTimer) })
 // The battle strip plays once; when it ends, switch to the idle. (Scoped CSS
 // renames the keyframes, so match the element, not the animation's name.)
 const onSpriteEnd = (e) => {

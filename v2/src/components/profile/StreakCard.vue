@@ -45,12 +45,6 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
     <div class="streak__side">
       <p class="streak__spare">
         <span class="streak__label">{{ t('streakSpare') }}</span>
-      </p>
-      <p class="streak__pips" :aria-label="t('streakSpareOf', { n: streak.buffer ?? 0, max: streak.buffer_max ?? 3 })">
-        <span v-for="(full, i) in spare" :key="i" class="streak__pip" :class="{ 'streak__pip--full': full }" aria-hidden="true" />
-      </p>
-      <p class="streak__best">
-        {{ t('streakBest', { n: streak.best ?? 0 }, streak.best ?? 0) }}
         <!-- One explanation for streaks and buffer days (Emily, 2026-11-24). -->
         <span class="tip">
           <button type="button" class="tip__button" aria-describedby="streak-how" :aria-expanded="open"
@@ -60,8 +54,12 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
           </span>
         </span>
       </p>
+      <p class="streak__pips" :aria-label="t('streakSpareOf', { n: streak.buffer ?? 0, max: streak.buffer_max ?? 3 })">
+        <span v-for="(full, i) in spare" :key="i" class="streak__pip" :class="{ 'streak__pip--full': full }" aria-hidden="true" />
+      </p>
+      <!-- In place of the best streak (Emily, 2026-12-31). -->
+      <RouterLink class="streak__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
     </div>
-
   </section>
 </template>
 
@@ -114,15 +112,17 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
 }
 .streak__weekday { font-size: var(--t-sm); }
 
-/* On a phone the buffer days and best sit on one line to keep the card short. */
+/* On a phone the buffer days and leaderboard link sit on one line to keep the card short. */
 .streak__side { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-2) var(--s-4); }
-.streak__best { margin-left: auto !important; }
+/* The space goes after the squares, so the link sits at the right end of their
+   line, or at the left when a very narrow phone wraps it (Emily, 2026-12-31). */
+.streak__side .streak__pips { margin-right: auto; }
+.streak__board { font-size: var(--t-base); }
 .streak__spare { display: flex; align-items: center; gap: var(--s-2); margin: 0; }
 .streak__label { font-family: var(--f-label); font-size: var(--t-sm); font-weight: var(--w-semi); }
 .streak__pips { display: flex; gap: var(--s-2); margin: 0; }
 .streak__pip { width: 1.25rem; height: 1.25rem; border: var(--bw-rule) solid var(--c-ink); background-color: transparent; }
 .streak__pip--full { background-color: var(--c-fill); }
-.streak__best { display: flex; align-items: center; gap: var(--s-2); margin: 0; font-size: var(--t-sm); }
 .tip { display: inline-flex; }
 
 .tip__button {
@@ -143,6 +143,5 @@ const spare = computed(() => Array.from({ length: props.streak.buffer_max ?? 3 }
   .streak { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: var(--s-8); }
   .streak__week { justify-content: center; }
   .streak__side { flex-direction: column; flex-wrap: nowrap; align-items: flex-start; gap: var(--s-2); }
-  .streak__best { margin-left: 0 !important; }
 }
 </style>

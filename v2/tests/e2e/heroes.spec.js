@@ -229,6 +229,26 @@ test('heroes stand still in the collection and move on the open card', async ({ 
   await expect.poll(() => moving(page.getByRole('dialog', { name: 'Lin Chong' }))).toBeGreaterThan(0)
 })
 
+test('opening a hero from the gallery plays their battle move once, each time', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes')
+  const sprite = page.getByRole('dialog').locator('.sprite')
+  for (let i = 0; i < 2; i++) {
+    await page.getByRole('button', { name: /Lin Chong/ }).click()
+    await expect(sprite).toHaveClass(/sprite--battle/)
+    await expect(sprite).not.toHaveClass(/sprite--battle/, { timeout: 10000 })
+    await expect(sprite).toHaveClass(/sprite--tappable/)
+    await page.getByRole('button', { name: 'Close' }).click()
+  }
+})
+
+test('with reduced motion a hero opens without the battle move', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/heroes?hero=lin-chong')
+  await expect(page.getByRole('dialog').locator('.sprite')).toHaveClass(/sprite--tappable/)
+})
+
 test('on staging a reveal can be replayed without touching the account', async ({ page }) => {
   test.slow() // the reveal takes about ten seconds
   const backend = await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })

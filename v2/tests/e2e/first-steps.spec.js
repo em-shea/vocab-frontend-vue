@@ -85,33 +85,33 @@ test('on a phone, the badges never make the page scroll sideways', async ({ page
   }
 })
 
-test('on a wide screen it sits in the narrow column, above Your lists', async ({ page }) => {
+test('on a wide screen it sits in the narrow column, beside today\'s word', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
   const card = await page.getByRole('region', { name: /Getting started/ }).boundingBox()
   const word = await page.getByRole('heading', { name: /^Today's words?$/ }).boundingBox()
-  const lists = await page.getByRole('heading', { name: 'Your lists' }).boundingBox()
   expect(card.x).toBeGreaterThan(word.x + word.width)
   expect(card.width).toBeLessThan(1280 / 2)
-  expect(card.y).toBeLessThan(lists.y)
 })
 
-test('hidden on a wide screen, Your lists lines up with today\'s word', async ({ page }) => {
+test('hidden on a wide screen, today\'s word takes the full width', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 })
   await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsHidden', '1'))
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
-  const lists = page.getByRole('heading', { name: 'Your lists' })
-  await expect(lists).toBeVisible()
-  const word = await page.getByRole('heading', { name: /^Today's words?$/ }).boundingBox()
-  expect(Math.abs((await lists.boundingBox()).y - word.y)).toBeLessThan(2)
+  await expect(page.locator('.streak')).toBeVisible()
+  await expect(page.getByRole('region', { name: /Getting started/ })).toHaveCount(0)
+  const width = (selector) => page.locator(selector).evaluate((el) => Math.round(el.getBoundingClientRect().width))
+  expect(await width('.profile__words')).toBe(await width('.profile__head'))
+  // The line above the definition runs as wide as the rest of the card.
+  expect(await width('.profile__words .word__definition')).toBeGreaterThan(900)
 })
 
 test('unfinished, it hides itself two weeks after it first appeared', async ({ page }) => {
   await page.addInitScript(() => localStorage.setItem('hhtt.firstStepsSeen', String(Date.now() - 14 * 24 * 60 * 60 * 1000 - 1000)))
   await mockBackend(page, { userActivity: userActivity(), quizzes: [], progress: progress(['new_user']) })
   await page.goto('/profile')
-  await expect(page.getByRole('heading', { name: 'Your lists' })).toBeVisible()
+  await expect(page.locator('.streak')).toBeVisible()
   await expect(page.getByRole('region', { name: /Getting started/ })).toHaveCount(0)
 })
