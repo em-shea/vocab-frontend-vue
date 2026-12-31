@@ -17,7 +17,8 @@ import { wikiUrl } from '../lib/waterMargin'
 
 // The collection: every hero who has joined and been revealed, newest first,
 // after any still waiting to be met, face down in the order they arrived.
-// A card opens at full size over the page and turns over. The open card is in
+// A card opens at full size over the page, the hero plays their battle move once
+// (Emily, 2026-12-31), and it turns over. The open card is in
 // the address (?hero=lin-chong), so Back closes it and the inbox can link to it.
 const { t, locale } = useI18n()
 const route = useRoute()
@@ -81,7 +82,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
     <dialog ref="dialog" class="big" :aria-label="current ? name(current.hero) : t('heroesTitle')" @close="close" @click="(e) => e.target === dialog && dialog.close()">
       <!-- Focus starts on the card as a whole, not its first underlined word. -->
       <div v-if="current" class="big__body" tabindex="-1" autofocus>
-        <HeroCard :key="current.id" :hero="current.hero" variant="full-art" flippable :reading="locale === 'cn' ? 'immersive' : 'guided'" />
+        <HeroCard :key="current.id" :hero="current.hero" variant="full-art" entrance flippable :reading="locale === 'cn' ? 'immersive' : 'guided'" />
         <AppButton shape="sm" variant="primary" @click="dialog.close()">{{ t('heroCardClose') }}</AppButton>
         <AppButton v-if="canReplay" as="RouterLink" shape="sm" variant="quiet" class="big__replay" :to="{ name: 'new-hero', params: { n: current.n }, query: { replay: 1 } }">Replay reveal (staging)</AppButton>
       </div>

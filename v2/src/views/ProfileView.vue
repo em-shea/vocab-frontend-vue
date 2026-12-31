@@ -13,7 +13,6 @@ import SectionHead from '../components/SectionHead.vue'
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
 import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
-import ProfileLists from '../components/profile/ProfileLists.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import PushPrompt from '../components/profile/PushPrompt.vue'
 import HeroProgress from '../components/heroes/HeroProgress.vue'
@@ -22,7 +21,6 @@ import StreakCard from '../components/profile/StreakCard.vue'
 import FirstSteps from '../components/profile/FirstSteps.vue'
 import { firstSteps } from '../lib/firstSteps'
 import { hasFinishedTask } from '../lib/install'
-import { progressRows, proficientRule } from '../lib/progress'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
@@ -66,7 +64,7 @@ async function load () {
   }
 }
 
-// "Your lists": seen and proficient per list (GET /progress). Loaded on its
+// The streak and badges (GET /progress). Loaded on its
 // own so a slow or failed answer never holds up the rest of the page.
 const progressBody = ref(null)
 const progressStatus = ref('loading')
@@ -80,8 +78,6 @@ async function loadProgress () {
     progressStatus.value = 'error'
   }
 }
-const progressList = computed(() => progressRows(progressBody.value, subscriptions.value))
-const rule = computed(() => proficientRule(progressBody.value))
 
 async function loadQuizzes () {
   quizStatus.value = 'loading'
@@ -183,10 +179,7 @@ function rawListName (id) {
             <ProfileActions @sign-out="signOut" />
           </ProfileHeader>
           <!-- The streak right under the name card (Emily, 2026-11-24). -->
-          <div v-if="progressBody?.streak" class="profile__streak">
-            <StreakCard :streak="progressBody.streak" />
-            <RouterLink class="profile__board" :to="{ name: 'leaderboard' }">{{ t('leaderboardTitle') }}</RouterLink>
-          </div>
+          <StreakCard v-if="progressBody?.streak" :streak="progressBody.streak" />
           <InstallPrompt :ready="finishedSomething" />
           <PushPrompt />
         </div>
@@ -203,35 +196,30 @@ function rawListName (id) {
         <div class="profile__words">
           <ProfileWords :progress="progress" :has-lists="subscriptions.length > 0" :list-name="listName" :set-for="setFor" />
         </div>
-        <!-- Your lists at the foot of the page, after the activities (Emily, 2026-11-23). -->
-        <ProfileLists class="profile__lists" :rows="progressList" :rule="rule" :status="progressStatus" :list-name="listName" @retry="loadProgress" />
       </template>
     </div>
   </PageShell>
 </template>
 
 <style scoped>
-/* The name card (with the account links) on top; then, on a phone, words and
-   your lists in turn, and on a wide screen side by side. */
+/* The name card (with the account links) on top; then, on a phone, Getting
+   started, heroes and words in turn, and on a wide screen words on the left. */
 .profile {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  grid-template-areas: 'head' 'steps' 'words' 'lists';
+  grid-template-areas: 'head' 'steps' 'words';
   gap: var(--s-12);
   width: 100%;
   max-width: 64rem;
   margin-inline: auto;
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
-.profile__streak { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 .profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
-.profile__board { align-self: flex-end; font-size: var(--t-base); }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
-.profile__lists { grid-area: lists; min-width: 0; align-self: start; }
 .profile__steps { grid-area: steps; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; align-self: start; }
 /* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */
 .profile__steps:empty { display: none; }
-.profile:has(> .profile__steps:empty) { grid-template-areas: 'head' 'words' 'lists'; }
+.profile:has(> .profile__steps:empty) { grid-template-areas: 'head' 'words'; }
 /* Profile cards: a dark thin border and no shadow; only the streak card keeps
    the heavy border and shadow, so it stands out (Emily, 2026-11-24). */
 .profile__words :deep(.word) { border: var(--bw-rule) solid var(--c-ink); border-radius: 0; box-shadow: none; }
@@ -240,18 +228,14 @@ function rawListName (id) {
   .profile__steps { gap: var(--s-8); }
   .profile {
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
-    /* Your lists beside today's words; Getting started tops that narrow column
-       (Emily, 2026-11-30). */
-    grid-template-areas: 'head head' 'words steps' 'words lists';
-    grid-template-rows: auto auto 1fr;
+    /* Getting started and the heroes beside today's words (Emily, 2026-11-30). */
+    grid-template-areas: 'head head' 'words steps';
     column-gap: var(--s-8);
     row-gap: var(--s-8);
   }
-  /* No Getting started card: no empty row, so Your lists lines up with today's word. */
-  .profile:has(> .profile__steps:empty) {
-    grid-template-areas: 'head head' 'words lists';
-    grid-template-rows: auto 1fr;
-  }
+  /* Neither to show: today's words take the full width. */
+  .profile:has(> .profile__steps:empty) { grid-template-columns: minmax(0, 1fr); }
+  .profile__words :deep(.word__definition) { max-width: none; } /* its rule runs the card's width */
 }
 
 

@@ -18,12 +18,32 @@ test('shows the streak, the last 7 days and spare days', async ({ page }) => {
   await expect(card.locator('.streak__mark--saved')).toHaveCount(0)
   await expect(days.nth(6)).toContainText('not done yet')
   await expect(card.getByLabel('2 of 3 buffer days saved')).toBeVisible()
-  await expect(card.getByText('Best: 12 days')).toBeVisible()
+  await expect(card.getByText(/Best/)).toHaveCount(0)
 
-  // One explanation, at the bottom.
+  // One explanation, beside the buffer days.
   await card.getByRole('button', { name: 'How streaks work' }).click()
   await expect(card.getByRole('tooltip')).toBeVisible()
   await expect(card.getByRole('tooltip')).toContainText('A buffer day covers a day you miss')
+})
+
+test('the card links to the leaderboard', async ({ page }) => {
+  await mockBackend(page, { userActivity: userActivity(), progress: progress(streakFixture()) })
+  await page.goto('/profile')
+  await page.locator('.streak').getByRole('link', { name: 'Leaderboard' }).click()
+  await expect(page).toHaveURL(/\/leaderboard$/)
+})
+
+test('on a phone the leaderboard link ends the buffer days line, or wraps to the left', async ({ page }) => {
+  await mockBackend(page, { userActivity: userActivity(), progress: progress(streakFixture()) })
+  const box = (selector) => page.locator(selector).boundingBox()
+  await page.setViewportSize({ width: 390, height: 844 })
+  await page.goto('/profile')
+  await expect(page.locator('.streak__board')).toBeVisible()
+  let [side, link] = [await box('.streak__side'), await box('.streak__board')]
+  expect(Math.abs(link.x + link.width - (side.x + side.width))).toBeLessThan(2)
+  await page.setViewportSize({ width: 320, height: 700 })
+  ;[side, link] = [await box('.streak__side'), await box('.streak__board')]
+  expect(Math.abs(link.x - side.x)).toBeLessThan(2)
 })
 
 test('no card when progress fails to load', async ({ page }) => {

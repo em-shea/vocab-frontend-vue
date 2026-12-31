@@ -31,7 +31,7 @@ test('the Switch to English link in 中文 emails saves English to the account',
     await route.fulfill({ json: { success: true } })
   })
   await page.goto('/profile?lang=en&keep=1')
-  await expect(page.getByRole('heading', { name: 'Getting started' }).or(page.getByText('Your lists')).first()).toBeVisible()
+  await expect(page.getByRole('heading', { name: /^Today's words?$/ })).toBeVisible()
   await expect.poll(() => updates.some((u) => u.language_preference === 'en')).toBe(true)
   await expect(page.locator('html')).toHaveAttribute('lang', /en/)
 })
