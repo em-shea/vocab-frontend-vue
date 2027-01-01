@@ -53,14 +53,14 @@ test('signing in brings you back to the page you were on', async ({ page }) => {
 
 test('signed-out visitors sent to sign in from a signed-in page come back to it', async ({ page }) => {
   await mockBackend(page)
-  await page.goto('/profile-settings')
-  await expect(page).toHaveURL((url) => url.pathname === "/signin" && url.searchParams.get("next") === "/profile-settings")
+  await page.goto('/settings')
+  await expect(page).toHaveURL((url) => url.pathname === "/signin" && url.searchParams.get("next") === "/settings")
   await page.getByLabel('Email address').fill(EMAIL)
   await page.getByRole('button', { name: 'Send sign-in link' }).click()
   // Wait for the link to be asked for before opening it.
   await expect(page).toHaveURL(/\/verification/)
   await page.goto('/verification?code=good-code')
-  await expect(page).toHaveURL((url) => url.pathname === '/profile-settings')
+  await expect(page).toHaveURL((url) => url.pathname === '/settings')
 })
 
 test('a return address that leads off the site is ignored', async ({ page }) => {

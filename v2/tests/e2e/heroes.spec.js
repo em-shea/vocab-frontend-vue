@@ -261,15 +261,6 @@ test('on staging a reveal can be replayed without touching the account', async (
   expect(backend.api.some((c) => c.method === 'POST' && c.path === '/heroes')).toBe(false)
 })
 
-test('profile settings links to the heroes gallery', async ({ page }) => {
-  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 1 }) })
-  await page.goto('/profile-settings')
-  // Only the revealed ones count, like the gallery.
-  await expect(page.getByText('2 of 108 gathered')).toBeVisible()
-  await page.getByRole('link', { name: 'Heroes gallery' }).click()
-  await expect(page).toHaveURL(/\/heroes/)
-})
-
 test('the leaderboard has a Heroes column only once the backend counts them', async ({ page }) => {
   const column = page.locator('.board__heroes')
   await mockBackend(page, {})

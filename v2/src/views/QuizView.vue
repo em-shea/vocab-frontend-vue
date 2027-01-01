@@ -275,7 +275,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
       <div v-else-if="status === 'no-lists'" class="quiz__state">
         <h1 class="quiz__title">{{ t('navQuiz') }}</h1>
         <p>{{ t('profileNoLists') }}</p>
-        <AppButton as="RouterLink" :to="{ name: 'manage-lists' }" variant="seal">{{ t('profileManageLists') }}</AppButton>
+        <AppButton as="RouterLink" :to="{ name: 'settings', hash: '#lists' }" variant="seal">{{ t('profileManageLists') }}</AppButton>
       </div>
 
       <p v-else-if="status === 'too-few'" class="quiz__state" role="status">{{ t('quizTooFew') }}</p>

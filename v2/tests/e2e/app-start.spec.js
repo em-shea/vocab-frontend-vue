@@ -61,6 +61,7 @@ test('signing out in the app leads to the home page', async ({ page }) => {
   await signedIn(page)
   await page.goto('/')
   await expect(page).toHaveURL(at('/profile'))
-  await page.getByRole('button', { name: 'Sign out' }).first().click()
+  await page.getByRole('link', { name: 'Settings' }).click()
+  await page.getByRole('button', { name: 'Sign out' }).click()
   await expect(page).toHaveURL(at('/'))
 })

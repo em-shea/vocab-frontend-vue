@@ -96,7 +96,7 @@ test('signed out, the way to change lists goes through sign-in; signed in, strai
 
   await signedIn(page)
   await page.goto('/unsub')
-  await expect(page.getByRole('link', { name: 'Change which lists you get' })).toHaveAttribute('href', /\/manage-lists/)
+  await expect(page.getByRole('link', { name: 'Change which lists you get' })).toHaveAttribute('href', /settings(#|%23)lists/)
 })
 
 test('in Chinese', async ({ page }) => {

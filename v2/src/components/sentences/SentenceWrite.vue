@@ -16,7 +16,7 @@ const props = defineProps({
   // The sentence already saved for this word today, if any.
   saved: { type: String, default: '' },
   status: { type: String, default: 'idle' }, // idle | saving | saved | failed | empty
-  // The word's list's character set (lib/listSets.js); the globe menu when not given.
+  // The word's list's character set (lib/listSets.js); the site setting when not given.
   characterSet: { type: String, default: '' },
   // Which list the word is from, shown at the top of the card (Emily, 2026-11-28).
   listName: { type: String, default: '' },

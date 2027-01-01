@@ -9,7 +9,7 @@ import { examplesFor } from '../lib/examples'
 // words we have no sentences for, such as a user's own list.
 const props = defineProps({
   word: { type: Object, required: true },
-  // The list's set ('simplified' | 'traditional'); the globe menu when ''.
+  // The list's set ('simplified' | 'traditional'); the site setting when ''.
   characterSet: { type: String, default: '' }
 })
 const { t } = useI18n()

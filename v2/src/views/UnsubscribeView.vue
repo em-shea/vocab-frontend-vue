@@ -46,7 +46,7 @@ const chosen = computed(() => options.value.find((o) => o.unique_list_id === cho
 const setName = (list) => t(list.character_set === 'traditional' ? 'listsTraditional' : 'listsSimplified')
 const optionLabel = (list) => `${listLabel(list.list_name) || t('unsubEmailedList')} · ${setName(list)}`
 const farewell = computed(() => (prefs.isTraditional ? '希望我們後會有期！' : '希望我们后会有期！'))
-const manageLink = computed(() => (auth.signedIn ? { name: 'manage-lists' } : signInRoute('/manage-lists')))
+const manageLink = computed(() => (auth.signedIn ? { name: 'settings', hash: '#lists' } : signInRoute('/settings#lists')))
 
 onMounted(() => {
   const { email: address, list } = readUnsubLink(route.query)

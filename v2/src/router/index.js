@@ -50,10 +50,14 @@ export const routes = [
     component: () => import('../views/FeedbackView.vue')
   },
   {
-    path: '/profile-settings',
-    name: 'profile-settings',
-    component: () => import('../views/ProfileSettingsView.vue')
+    path: '/settings',
+    name: 'settings',
+    component: () => import('../views/SettingsView.vue')
   },
+  // Profile settings and Manage lists became one page (2027-01-01). Emails link to
+  // both, one as /profile-settings#news, so the #section is kept.
+  { path: '/profile-settings', redirect: (to) => ({ name: 'settings', query: to.query, hash: to.hash }) },
+  { path: '/manage-lists', redirect: (to) => ({ name: 'settings', query: to.query, hash: '#lists' }) },
   {
     // The old site's /my-quizzes was an unfinished stub. Quiz history now
     // lives on the profile, so the path goes there, keeping ?lang= and ?char=.
@@ -85,12 +89,6 @@ export const routes = [
     component: () => import('../views/HeroRevealLabView.vue')
   },
   // --- lists, unsubscribe, subscribed ---
-  {
-    // Signed in: which lists and character sets the daily email carries.
-    path: '/manage-lists',
-    name: 'manage-lists',
-    component: () => import('../views/ManageListsView.vue')
-  },
   {
     // Every daily email links here with ?list=…&char=…&email=…; see UnsubscribeView.
     path: '/unsub',

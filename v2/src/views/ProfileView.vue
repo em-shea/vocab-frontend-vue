@@ -11,7 +11,6 @@ import PageShell from '../components/PageShell.vue'
 import AppButton from '../components/AppButton.vue'
 import SectionHead from '../components/SectionHead.vue'
 import ProfileHeader from '../components/profile/ProfileHeader.vue'
-import ProfileActions from '../components/profile/ProfileActions.vue'
 import ProfileWords from '../components/profile/ProfileWords.vue'
 import InstallPrompt from '../components/profile/InstallPrompt.vue'
 import PushPrompt from '../components/profile/PushPrompt.vue'
@@ -24,8 +23,6 @@ import { hasFinishedTask } from '../lib/install'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
-import { useAuthStore } from '../stores/auth'
-import { usePreferencesStore } from '../stores/preferences'
 import { useVocabListsStore } from '../stores/vocabLists'
 import { latestWords, quizHistory, wordProgress } from '../lib/profile'
 
@@ -43,8 +40,6 @@ const { t } = useI18n()
 const listLabel = useListLabel()
 const route = useRoute()
 const router = useRouter()
-const auth = useAuthStore()
-const prefs = usePreferencesStore()
 const lists = useVocabListsStore()
 const heroes = useHeroesStore()
 
@@ -116,13 +111,6 @@ async function scrollToHash () {
   document.querySelector(route.hash)?.scrollIntoView({ block: 'start' })
 }
 
-function signOut () {
-  auth.signOut()
-  // Preference changes stay on this device from now on.
-  prefs.signedIn = false
-  router.push({ name: 'home' })
-}
-
 const subscriptions = computed(() => user.value?.subscriptions ?? [])
 const words = computed(() => latestWords(user.value?.activity, subscriptions.value))
 // Each word invites a quiz, a sentence and stroke order; the cards tick them
@@ -147,7 +135,7 @@ const finishedSomething = computed(() => hasFinishedTask(quizzes.value, user.val
 // it is in: "HSK Level 1 简", "HSK Level 3 繁", or "简 繁" for a list taken in
 // both (Emily, 2026-11-22). With only one set in use, names stay plain.
 // Rules in lib/listSets.js.
-// A card follows its list's character set, not the globe menu (Emily,
+// A card follows its list's character set, not the site setting (Emily,
 // 2026-11-22); a list taken in both sets follows the menu.
 const setFor = (id) => listSetFor(subscriptions.value, id)
 
@@ -175,9 +163,7 @@ function rawListName (id) {
       <template v-else>
         <!-- Name card, streak, then the install prompt when it shows. -->
         <div class="profile__head">
-          <ProfileHeader :user="user">
-            <ProfileActions @sign-out="signOut" />
-          </ProfileHeader>
+          <ProfileHeader :user="user" />
           <!-- The streak right under the name card (Emily, 2026-11-24). -->
           <StreakCard v-if="progressBody?.streak" :streak="progressBody.streak" />
           <InstallPrompt :ready="finishedSomething" />

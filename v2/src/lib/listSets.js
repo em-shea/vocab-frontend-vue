@@ -2,7 +2,7 @@
 // or both), shared by every page that shows today's words.
 //
 // - A word follows its list's character set when the list is taken in one set;
-//   a list taken in both follows the globe menu (Emily, 2026-11-22).
+//   a list taken in both follows the site setting (Emily, 2026-11-22).
 // - When someone's lists span both sets, each list name says which it is in:
 //   "HSK Level 1 简", "HSK Level 3 繁", or "简 繁" for a list taken in both.
 //   With only one set in use, names stay plain (Emily, 2026-11-22).
@@ -17,8 +17,8 @@ export const setsOf = (subscriptions, listId) => ['simplified', 'traditional']
 export const usesBothSets = (subscriptions) =>
   new Set((subscriptions ?? []).map((s) => s.character_set).filter((set) => SET_MARK[set])).size > 1
 
-/** The list's one set, or '' to follow the globe menu. Only pinned when the
- *  lists span both sets; otherwise the globe menu applies everywhere. */
+/** The list's one set, or '' to follow the site setting. Only pinned when the
+ *  lists span both sets; otherwise the site setting applies everywhere. */
 export const setFor = (subscriptions, listId) => {
   if (!usesBothSets(subscriptions)) return ''
   const sets = setsOf(subscriptions, listId)

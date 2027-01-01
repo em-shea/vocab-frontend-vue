@@ -14,7 +14,7 @@ describe('list character sets', () => {
     expect(usesBothSets(subs)).toBe(true)
     expect(usesBothSets(subs.slice(0, 1))).toBe(false)
   })
-  it('a list in one set decides; a list in both follows the globe menu', () => {
+  it('a list in one set decides; a list in both follows the site setting', () => {
     expect(isTraditionalFor(subs, 'b', false)).toBe(true)
     expect(isTraditionalFor(subs, 'a', true)).toBe(false)
     expect(isTraditionalFor(subs, 'c', true)).toBe(true)

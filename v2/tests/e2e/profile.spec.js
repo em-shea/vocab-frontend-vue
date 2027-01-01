@@ -1,6 +1,6 @@
 import { test, expect } from '@playwright/test'
 import {
-  mockBackend, signedIn, watchForErrors, userActivity, profileQuiz, daysAgo, EMAIL, USER, HSK1, HSK2
+  mockBackend, signedIn, watchForErrors, userActivity, profileQuiz, daysAgo, EMAIL, USER, HSK1, HSK2, heroesBody
 } from './support/backend'
 
 // The signed-in learner's own pages: the profile, where sign-in lands, and
@@ -120,7 +120,7 @@ test.describe('profile', () => {
     await expect(page.getByRole('main').getByText(EMAIL)).toHaveCount(0)
     await expect(page.locator('.head__seal')).toHaveCount(0)
     await page.getByRole('link', { name: 'Choose a profile name' }).click()
-    await expect(page).toHaveURL(/\/profile-settings/)
+    await expect(page).toHaveURL(/\/settings/)
   })
 
   test('with no lists, says so and points to managing them', async ({ page }) => {
@@ -130,7 +130,7 @@ test.describe('profile', () => {
     await expect(page.getByRole('heading', { name: 'Today\'s word' })).toBeVisible()
     await expect(page.getByText('You are not subscribed to any lists.')).toBeVisible()
     await expect(page.getByRole('article')).toHaveCount(0)
-    await expect(page.getByRole('main').getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/manage-lists')
+    await expect(page.getByRole('main').getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/settings#lists')
   })
 
   test('a failed load says so and can be retried', async ({ page }) => {
@@ -173,6 +173,9 @@ test.describe('profile', () => {
     await signedIn(page)
     await mockBackend(page)
     await page.goto('/profile')
+    // The profile holds no account links: the cog leads to all of it.
+    await expect(page.getByRole('button', { name: 'Sign out' })).toHaveCount(0)
+    await page.getByRole('link', { name: 'Settings' }).click()
     await page.getByRole('button', { name: 'Sign out' }).click()
     await expect(page).toHaveURL((url) => url.pathname === '/')
     await expect(page.getByRole('link', { name: 'Sign in' })).toHaveAttribute('href', '/signin')
@@ -190,11 +193,11 @@ test.describe('profile', () => {
   })
 })
 
-test.describe('profile settings', () => {
+test.describe('settings', () => {
   test('names show their pinyin here, except in 中文 mode', async ({ page }) => {
     await signedIn(page)
     await mockBackend(page, { user: { ...USER, user_alias: '小安', user_alias_pinyin: 'xiǎo ān', 'Language preference': undefined } })
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await expect(page.getByLabel('Profile name').locator('option', { hasText: '小安' })).toHaveText(/小安 xiǎo ān/)
   })
 
@@ -202,15 +205,15 @@ test.describe('profile settings', () => {
     await signedIn(page)
     const backend = await mockBackend(page, { user: { ...USER, user_alias: '小安', user_alias_pinyin: 'xiǎo ān' } })
     const problems = watchForErrors(page)
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
 
-    await expect(page.getByRole('heading', { name: 'Profile settings' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Settings', level: 1 })).toBeVisible()
     await expect(page.getByRole('main').getByText(EMAIL)).toBeVisible() // settings keeps the email
     const select = page.getByLabel('Profile name')
     await expect(select).toHaveValue('小安')
 
     await select.selectOption('小陈')
-    await expect(page.getByRole('status')).toHaveText('Saved.')
+    await expect(page.locator('#settings-save')).toHaveText('Saved.')
     const call = backend.api.find((c) => c.method === 'POST' && c.path === '/update_user')
     expect(call.headers.authorization).toMatch(/^eyJ/)
     // Only the name: the stored emoji and preferences are left alone.
@@ -221,36 +224,36 @@ test.describe('profile settings', () => {
   test('"No name" clears it the way the old screen did', async ({ page }) => {
     await signedIn(page)
     const backend = await mockBackend(page, { user: { ...USER, user_alias: '小安', user_alias_pinyin: 'xiǎo ān' } })
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await page.getByLabel('Profile name').selectOption({ label: 'No name' })
-    await expect(page.getByRole('status')).toHaveText('Saved.')
+    await expect(page.locator('#settings-save')).toHaveText('Saved.')
     expect(backend.api.find((c) => c.path === '/update_user').body).toEqual({ user_alias: 'Not set', user_alias_pinyin: 'Not set' })
   })
 
   test('a name not on the list is kept rather than shown blank', async ({ page }) => {
     await signedIn(page)
     await mockBackend(page, { user: { ...USER, user_alias: '宋江', user_alias_pinyin: 'sòng jiāng' } })
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await expect(page.getByLabel('Profile name')).toHaveValue('宋江')
   })
 
   test('a failed save says so and can be retried', async ({ page }) => {
     await signedIn(page)
     const backend = await mockBackend(page, { updateUserFails: true })
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await expect(page.getByLabel('Profile name')).toHaveValue('Not set')
     await page.getByLabel('Profile name').selectOption('小安')
-    await expect(page.getByRole('status')).toHaveText('We could not save your profile name.')
+    await expect(page.locator('#settings-save')).toHaveText('We could not save your profile name.')
     backend.updateUserFails = false
     await page.getByRole('button', { name: 'Try again' }).click()
-    await expect(page.getByRole('status')).toHaveText('Saved.')
+    await expect(page.locator('#settings-save')).toHaveText('Saved.')
     expect(backend.api.filter((c) => c.path === '/update_user').map((c) => c.body.user_alias)).toEqual(['小安', '小安'])
   })
 
   test('a failed load says so and can be retried', async ({ page }) => {
     await signedIn(page)
     const backend = await mockBackend(page, { userFails: true })
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await expect(page.getByRole('alert')).toContainText('We could not load your profile.')
     backend.userFails = false
     await page.getByRole('button', { name: 'Try again' }).click()
@@ -259,15 +262,52 @@ test.describe('profile settings', () => {
 
   test('signed out, it sends the visitor to sign in', async ({ page }) => {
     const backend = await mockBackend(page)
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await expect(page).toHaveURL(/\/signin/)
     expect(backend.api.some((c) => c.method === 'POST')).toBe(false)
+  })
+
+  // Emails link to both old addresses, one to a section.
+  test('the old addresses lead to the page, at the right section', async ({ page }) => {
+    await signedIn(page)
+    await mockBackend(page)
+    for (const [from, to, section] of [['/profile-settings', '/settings', null], ['/profile-settings#news', '/settings#news', '#news'], ['/manage-lists', '/settings#lists', '#lists']]) {
+      await page.goto('/')
+      await page.goto(from)
+      await expect(page).toHaveURL((url) => url.pathname + url.hash === to)
+      if (section) await expect(page.locator(section)).toBeInViewport()
+    }
+  })
+
+  test('language and characters are on the page, and saved to the account', async ({ page }) => {
+    await signedIn(page)
+    const backend = await mockBackend(page)
+    await page.goto('/settings')
+    await expect(page.getByLabel('Profile name')).toBeVisible()
+    await page.getByRole('button', { name: /^Traditional \(/ }).click()
+    await expect(page.getByRole('button', { name: /^Traditional \(/ })).toHaveAttribute('aria-pressed', 'true')
+    await expect.poll(() => backend.api.filter((c) => c.path === '/update_user').map((c) => c.body.character_set_preference).filter(Boolean)).toEqual(['traditional'])
+  })
+
+  test('badges stay here only while heroes are off; then they are in the gallery', async ({ page }) => {
+    await signedIn(page)
+    const progress = { streak: null, badges: ['new_user', 'first_quiz'] }
+    await mockBackend(page, { progress })
+    await page.goto('/settings')
+    await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
+    await mockBackend(page, { progress, heroes: heroesBody({ joined: ['lin-chong'] }) })
+    await page.goto('/settings')
+    await expect(page.getByLabel('Profile name')).toBeVisible()
+    await expect(page.getByRole('link', { name: 'Inbox' })).toBeVisible()
+    await expect(page.getByRole('heading', { name: 'Badges' })).toHaveCount(0)
+    await page.goto('/heroes')
+    await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
   })
 
   test('leads back to the profile', async ({ page }) => {
     await signedIn(page)
     await mockBackend(page)
-    await page.goto('/profile-settings')
+    await page.goto('/settings')
     await page.getByRole('link', { name: 'Back', exact: true }).click()
     await expect(page).toHaveURL(/\/profile$/)
   })

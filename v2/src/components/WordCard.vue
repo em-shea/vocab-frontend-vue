@@ -18,7 +18,7 @@ const props = defineProps({
   compact: { type: Boolean, default: false },
   // 'simplified' or 'traditional' to show the word in that set whatever the
   // site setting, e.g. a profile card for a list taken in one set. Empty:
-  // follow the globe menu.
+  // follow the site setting.
   characterSet: { type: String, default: '' }
 })
 

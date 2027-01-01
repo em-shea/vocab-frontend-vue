@@ -230,7 +230,7 @@ test('signed in with no lists, it points to Manage lists', async ({ page }) => {
   await mockBackend(page, { review: QUIZ_REVIEW, user: { ...USER, subscriptions: [] } })
   await page.goto('/quiz')
   await expect(page.getByText('You are not subscribed to any lists.')).toBeVisible()
-  await expect(page.getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/manage-lists')
+  await expect(page.getByRole('link', { name: 'Manage lists' }).last()).toHaveAttribute('href', '/settings#lists')
 })
 
 // Emily, 2026-12-29: the settings are kept on the account.

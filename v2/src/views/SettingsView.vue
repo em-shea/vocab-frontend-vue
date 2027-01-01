@@ -1,6 +1,6 @@
 <script setup>
 import LoadingState from '../components/LoadingState.vue'
-import { ref, computed, onMounted } from 'vue'
+import { ref, computed, onMounted, nextTick } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 import { useI18n } from 'vue-i18n'
@@ -9,23 +9,25 @@ import PageShell from '../components/PageShell.vue'
 import AppPanel from '../components/AppPanel.vue'
 import AppButton from '../components/AppButton.vue'
 import BadgeSeal from '../components/BadgeSeal.vue'
+import ReadingSettings from '../components/settings/ReadingSettings.vue'
+import ListSettings from '../components/settings/ListSettings.vue'
 import { allBadges } from '../lib/badges'
-import { arrivals } from '../lib/heroes'
 import { api } from '../api/client'
 import { getSession } from '../api/session'
 import { useAuthStore } from '../stores/auth'
 import { useHeroesStore } from '../stores/heroes'
+import { usePreferencesStore } from '../stores/preferences'
 import { nameOptions, namePayload, profileName, NOT_SET } from '../lib/profile'
 import { pushState, isSubscribed, subscribe, unsubscribe } from '../lib/push'
 
-// Profile settings: the learner's email, and the name the profile shows.
-// Like the old screen, a new name is saved as soon as it is chosen
-// (POST /update_user).
+// Settings: everything about the account on one page, opened by the cog in the
+// header (2027-01-01; it was a globe menu, Profile settings and Manage lists).
+// Reading settings, name, how the daily words arrive, announcements, lists, sign
+// out. The old addresses lead here (router), some to a section: emails link to
+// /profile-settings#news, and /manage-lists goes to #lists.
 //
-// Two of the old screen's settings are not here. Character set is chosen
-// site-wide from the globe menu, which already saves it to the account. The
-// emoji avatar has gone with emoji from the site; the stored value is left
-// untouched, because only the name fields are sent.
+// A new name is saved as soon as it is chosen (POST /update_user). Only the name
+// fields are sent, so the old site's emoji avatar is left untouched.
 
 // The name's pinyin shows here only, and not in 中文 (immersion) mode.
 const { t, locale } = useI18n()
@@ -34,7 +36,7 @@ const route = useRoute()
 const router = useRouter()
 const auth = useAuthStore()
 const heroes = useHeroesStore()
-const gathered = computed(() => arrivals(heroes.body).filter((h) => h.opened).length)
+const prefs = usePreferencesStore()
 
 const user = ref(null)
 const status = ref('loading') // loading | ready | error
@@ -43,8 +45,9 @@ const save = ref('idle')      // idle | saving | saved | failed
 
 const options = computed(() => nameOptions(user.value))
 
-// Every badge earned, on this page for now (Emily, 2026-12-10). From GET
-// /progress; if that fails the row is simply left out.
+// Badges live with the heroes (HeroesView). Until heroes are on for this account
+// that page isn't linked from anywhere, so they stay here.
+const showBadges = computed(() => badges.value.length > 0 && ['ready', 'error'].includes(heroes.status) && !heroes.enabled)
 const badges = ref([])
 async function loadBadges () {
   try {
@@ -74,8 +77,23 @@ onMounted(async () => {
     return
   }
   await load()
+  scrollToHash()
   if (push.value === 'ok') pushOn.value = await isSubscribed().catch(() => false)
 })
+
+// The router looks for a #section before the page has loaded, so go there now.
+async function scrollToHash () {
+  if (!route.hash || status.value !== 'ready') return
+  await nextTick()
+  document.getElementById(route.hash.slice(1))?.scrollIntoView({ block: 'start' })
+}
+
+function signOut () {
+  auth.signOut()
+  // Preference changes stay on this device from now on.
+  prefs.signedIn = false
+  router.push({ name: 'home' })
+}
 
 // Daily word notifications, per device (each phone or browser opts in).
 const push = ref(pushState())
@@ -126,7 +144,7 @@ async function toggleDaily (event) {
 
 // News about new features (vocab POST /update_user `feature_updates`, on unless
 // switched off): the announcement in the daily email and one-off news emails
-// (Emily, 2026-12-10). Lists are unsubscribed on Manage lists.
+// (Emily, 2026-12-10). Lists are further down the page.
 const newsBusy = ref(false)
 const newsError = ref(false)
 
@@ -170,8 +188,9 @@ async function saveName () {
 
 <template>
   <PageShell back>
-    <AppPanel>
-      <h1 class="settings__title">{{ t('profileSettingsTitle') }}</h1>
+    <h1 class="settings__title">{{ t('settingsTitle') }}</h1>
+    <AppPanel class="settings__panel">
+      <ReadingSettings class="settings__reading" />
 
       <LoadingState v-if="status === 'loading'" :label="t('profileLoading')" />
 
@@ -180,7 +199,7 @@ async function saveName () {
         <AppButton variant="seal" @click="load">{{ t('profileRetry') }}</AppButton>
       </div>
 
-      <form v-else class="settings__form" @submit.prevent="saveName">
+      <form v-else id="account" class="settings__form settings__push" @submit.prevent="saveName">
         <dl class="settings__field">
           <dt class="label">{{ t('email') }}</dt>
           <dd class="settings__email">{{ user.email_address }}</dd>
@@ -212,21 +231,6 @@ async function saveName () {
         </div>
       </form>
 
-      <div v-if="status === 'ready' && badges.length" class="settings__field">
-        <h2 id="settings-badges" class="label">{{ t('profileBadges') }}</h2>
-        <ul class="settings__badges" aria-labelledby="settings-badges">
-          <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
-        </ul>
-      </div>
-
-      <div v-if="status === 'ready' && heroes.enabled" class="settings__field settings__push">
-        <h2 class="label">{{ t('heroesHeading') }}</h2>
-        <p class="settings__gathered">{{ t('heroesOf108', { n: gathered }) }}</p>
-        <p class="settings__links">
-          <RouterLink :to="{ name: 'heroes' }">{{ t('heroesLink') }}</RouterLink>
-        </p>
-      </div>
-
       <!-- One section for how the daily words arrive: email and this device's
            notifications side by side (Emily, 2026-12-11). -->
       <div v-if="status === 'ready'" id="daily-words" class="settings__field settings__push">
@@ -253,17 +257,29 @@ async function saveName () {
           <input type="checkbox" role="switch" :checked="user.feature_updates !== false" :disabled="newsBusy" @change="toggleNews">
           <span>{{ t('newsToggle') }}</span>
         </label>
-               <p class="settings__links">
-          <RouterLink :to="{ name: 'manage-lists' }">{{ t('newsManageLists') }}</RouterLink>
-        </p>
         <p v-if="newsError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
       </div>
+      <div v-if="status === 'ready' && showBadges" class="settings__field settings__push">
+        <h2 id="settings-badges" class="label">{{ t('profileBadges') }}</h2>
+        <ul class="settings__badges" aria-labelledby="settings-badges">
+          <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
+        </ul>
+      </div>
     </AppPanel>
+
+    <template v-if="status === 'ready'">
+      <ListSettings id="lists" class="settings__lists" :user="user" />
+      <AppButton class="settings__out" variant="quiet" @click="signOut">{{ t('profileSignOut') }}</AppButton>
+    </template>
   </PageShell>
 </template>
 
 <style scoped>
-.settings__title { font-size: var(--t-xl); }
+.settings__title { font-size: var(--t-2xl); }
+/* Clear of the sticky header when a link leads to a section. */
+.settings__push, .settings__lists { scroll-margin-top: var(--s-24); }
+.settings__lists { margin-top: var(--s-6); }
+.settings__out { align-self: flex-start; margin-top: var(--s-6); }
 
 .settings__state {
   display: flex;
@@ -279,7 +295,6 @@ async function saveName () {
 .settings__field { display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 
 .settings__field:is(dl) { margin: 0; }
-.settings__gathered { margin: 0; color: var(--c-ink); }
 .settings__email { margin: 0; color: var(--c-ink); overflow-wrap: anywhere; }
 
 .settings__select {
@@ -297,8 +312,8 @@ async function saveName () {
 .settings__save--bad { color: var(--c-red); font-weight: var(--w-body); }
 
 .settings__push { padding-top: var(--s-6); border-top: var(--bw-rule) solid var(--c-rule); }
-.settings__push h2 { margin: 0; }
-.settings__links { display: flex; flex-wrap: wrap; gap: var(--s-2) var(--s-4); margin: 0; font-size: var(--t-base); }
+.settings__push h2 { margin: 0 0 var(--s-1); }
+.settings__panel, .settings__reading { gap: var(--s-6); }
 .settings__hint { margin: 0; font-size: var(--t-base); color: var(--c-body); }
 
 .settings__switch { display: flex; align-items: center; gap: var(--s-3); color: var(--c-ink); cursor: pointer; }
