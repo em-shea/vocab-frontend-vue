@@ -19,6 +19,7 @@ import { useHeroesStore } from '../stores/heroes'
 import { usePreferencesStore } from '../stores/preferences'
 import { nameOptions, namePayload, profileName, NOT_SET } from '../lib/profile'
 import { pushState, isSubscribed, subscribe, unsubscribe } from '../lib/push'
+import { installMode, standalone } from '../lib/install'
 
 // Settings: everything about the account on one page, opened by the cog in the
 // header (2027-01-01; it was a globe menu, Profile settings and Manage lists).
@@ -100,6 +101,15 @@ const push = ref(pushState())
 const pushOn = ref(null) // null until isSubscribed resolves, so the toggle renders at its real state
 const pushBusy = ref(false)
 const pushError = ref('')
+
+// Where it can't be turned on here, the switch is grayed out with how to get it,
+// which mostly means installing the app (Emily, 2027-01-01). Nothing in an
+// installed app that can't do push: there is no advice to give.
+const pushHelp = computed(() => {
+  if (push.value === 'blocked') return 'pushBlocked'
+  if (push.value === 'ok' || standalone()) return ''
+  return push.value === 'install' || installMode() === 'ios' ? 'pushInstall' : 'pushInstallPhone'
+})
 
 async function togglePush (event) {
   const want = event.target.checked
@@ -240,15 +250,18 @@ async function saveName () {
           <span>{{ t('dailyEmailToggle') }}</span>
         </label>
         <p v-if="dailyError" class="settings__save settings__save--bad" role="alert">{{ t('newsFailed') }}</p>
-        <template v-if="push !== 'off'">
-          <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
-            <input type="checkbox" role="switch" :checked="pushOn" :disabled="pushBusy" @change="togglePush">
-            <span>{{ t('pushToggle') }}</span>
+        <label v-if="push === 'ok' && pushOn !== null" class="settings__switch">
+          <input type="checkbox" role="switch" :checked="pushOn" :disabled="pushBusy" @change="togglePush">
+          <span>{{ t('pushToggle') }}</span>
+        </label>
+        <template v-else-if="pushHelp">
+          <label class="settings__switch settings__switch--off">
+            <input type="checkbox" role="switch" disabled aria-describedby="push-help">
+            <span>{{ t(push === 'blocked' ? 'pushToggle' : 'pushInApp') }}</span>
           </label>
-          <p v-if="push === 'install'" class="settings__hint">{{ t('pushInstall') }}</p>
-          <p v-else-if="push === 'blocked'" class="settings__hint">{{ t('pushBlocked') }}</p>
-          <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
+          <p id="push-help" class="settings__hint">{{ t(pushHelp) }}</p>
         </template>
+        <p v-if="pushError" class="settings__save settings__save--bad" role="alert">{{ t(pushError) }}</p>
       </div>
 
       <div v-if="status === 'ready'" id="news" class="settings__field settings__push">
@@ -317,6 +330,8 @@ async function saveName () {
 .settings__hint { margin: 0; font-size: var(--t-base); color: var(--c-body); }
 
 .settings__switch { display: flex; align-items: center; gap: var(--s-3); color: var(--c-ink); cursor: pointer; }
+.settings__switch--off { color: var(--c-muted); cursor: default; }
+.settings__switch--off input { cursor: default; }
 .settings__switch input {
   appearance: none;
   flex: none;

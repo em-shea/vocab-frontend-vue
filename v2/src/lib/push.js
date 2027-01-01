@@ -1,9 +1,9 @@
 // Daily word notifications (web push) for this device.
 //
-// The toggle only appears where it can work: a browser with service workers,
+// The toggle only works in some places: a browser with service workers,
 // the Push API and notifications, and a build with VITE_VAPID_PUBLIC_KEY.
 // On iPhone that means the app installed to the home screen (iOS 16.4+), so
-// Safari in a tab gets a hint to install instead.
+// Safari in a tab gets it grayed out with a hint to install (SettingsView).
 import { api } from '../api/client'
 
 const KEY = import.meta.env.VITE_VAPID_PUBLIC_KEY

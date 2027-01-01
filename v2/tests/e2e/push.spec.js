@@ -79,6 +79,27 @@ test('a failed save says so and leaves the toggle off', async ({ page }) => {
   await expect(toggle).not.toBeChecked()
 })
 
+// Grayed out with how to get it, where it can't be turned on here (Emily, 2027-01-01).
+const without = (page, ua) => page.addInitScript((ua) => {
+  delete window.PushManager
+  if (ua) Object.defineProperty(navigator, 'userAgent', { value: ua })
+}, ua)
+const inAppSwitch = (page) => page.getByRole('switch', { name: 'Push notifications in the app' })
+
+test('on an iPhone in the browser, the switch is off limits and says to install the app', async ({ page }) => {
+  await without(page, 'Mozilla/5.0 (iPhone; CPU iPhone OS 18_0 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/18.0 Mobile/15E148 Safari/604.1')
+  await page.goto('/settings')
+  await expect(inAppSwitch(page)).toBeDisabled()
+  await expect(page.getByText('install the app: tap Share, then Add to Home Screen')).toBeVisible()
+})
+
+test('on a browser with no notifications, it points to the phone', async ({ page }) => {
+  await without(page)
+  await page.goto('/settings')
+  await expect(inAppSwitch(page)).toBeDisabled()
+  await expect(page.getByText('open haohaotiantian.com on your phone and install the app')).toBeVisible()
+})
+
 // The red card on Profile (Emily, 2026-12-11): only in the installed app, only
 // after a practice saved there, and Turn on swaps the daily email for push.
 async function inApp (page, { practiced }) {
