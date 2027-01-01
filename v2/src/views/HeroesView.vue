@@ -78,6 +78,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
       <i18n-t keypath="heroesIntro" tag="p" scope="global">
         <template #title><a class="heroes__link" :href="wikiUrl(locale)">{{ t('bandStoryTitle') }}</a></template>
       </i18n-t>
+      <p>{{ t('heroesHow') }}</p>
     </header>
     <LoadingState v-if="heroes.status === 'idle' || heroes.status === 'loading'" :label="t('heroesLoading')" />
     <div v-else-if="heroes.status === 'error'" class="heroes__state" role="alert">

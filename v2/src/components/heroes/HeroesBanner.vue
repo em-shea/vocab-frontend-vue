@@ -1,98 +1,145 @@
 <script setup>
-import { computed } from 'vue'
+import { computed, onMounted, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
 import AppButton from '../AppButton.vue'
-import HeroSprite from './HeroSprite.vue'
-import wavesPrint from '../../assets/prints/patterns/waves.jpg'
-import { heroById } from '../../lib/heroes'
+import HeroParade from './HeroParade.vue'
+import popPrint from '../../assets/prints/heroes-board.jpg'
+import bannerPrint from '../../assets/prints/hero-story.jpg'
 import { bannerDone, firstPlay } from '../../lib/heroesBanner'
+import { arrivals } from '../../lib/heroes'
+import { useHeroesStore } from '../../stores/heroes'
 
-// Meet the heroes: a sun comes up over the marsh and five outlaws step out in
-// front of it, then the words (Emily, 2027-01-01). Outlines only, so nobody is
-// given away. Once per device; after that, or with reduced motion, it is a still
-// picture (lib/heroesBanner.js says when it shows).
+// Meet the heroes (Emily, 2027-01-01). The first time on a device it pops up over
+// the page while the heroes show their moves; closed, it shrinks into a small red
+// banner on the profile that leads to the gallery, which explains it all. The
+// banner stays until it is used or put away, or the first hero is met
+// (lib/heroesBanner.js says when it shows).
 const props = defineProps({
-  // For previews on staging: play every time and remember nothing.
+  // For previews on staging: pop up every time and remember nothing.
   preview: { type: Boolean, default: false }
 })
 const emit = defineEmits(['close'])
 const { t } = useI18n()
 
-const play = props.preview || firstPlay()
-// The tallest in the middle, weapons outward. `at` is when each steps out (ms).
-const cast = computed(() => [
-  ['lu-zhishen', 1100], ['hu-sanniang', 850], ['lin-chong', 600], ['wu-song', 975], ['li-kui', 1225]
-].map(([id, at]) => ({ id, at, hero: heroById(id) })).filter((c) => c.hero))
+// Someone who practiced before seeing this already has a hero to meet: go there.
+const heroes = useHeroesStore()
+const waiting = computed(() => arrivals(heroes.body).find((h) => !h.opened))
 
-function done () {
+const popup = ref(props.preview || firstPlay())
+const dialog = ref(null)
+const card = ref(null)
+const banner = ref(null)
+onMounted(() => { if (popup.value) dialog.value.showModal() })
+
+// The card shrinks to where the banner is, so it's clear where it went.
+let closing = false
+async function shut () {
+  if (closing) return
+  closing = true
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+  if (!calm && card.value?.animate) {
+    banner.value.scrollIntoView({ block: 'nearest' })
+    const from = card.value.getBoundingClientRect()
+    const to = banner.value.getBoundingClientRect()
+    dialog.value.classList.add('pop--leaving')
+    await card.value.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: `translate(${to.left - from.left}px, ${to.top - from.top}px) scale(${to.width / from.width}, ${to.height / from.height})`, opacity: 0 }
+    ], { duration: 380, easing: 'cubic-bezier(0.5, 0, 0.2, 1)', fill: 'forwards' }).finished.catch(() => {})
+  }
+  dialog.value?.close()
+  popup.value = false
+}
+
+function putAway () {
   if (!props.preview) bannerDone()
   emit('close')
 }
 </script>
 
 <template>
-  <section class="launch" :class="{ 'launch--play': play }" aria-labelledby="launch-title">
-    <div class="launch__scene" aria-hidden="true">
-      <i class="launch__sun" />
-      <span v-for="c in cast" :key="c.id" class="launch__hero" :style="{ '--at': `${c.at}ms` }">
-        <HeroSprite :hero="c.hero" :scale="1.5" silhouette still />
-      </span>
-      <i class="launch__water" :style="{ backgroundImage: `url(${wavesPrint})` }" />
-    </div>
-    <div class="launch__text">
-      <h2 id="launch-title" class="launch__title">{{ t('heroesBannerTitle') }}</h2>
-      <p>{{ t('heroesBannerBody') }}</p>
-      <div class="launch__actions">
-        <AppButton as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'quiz' }" @click="done">{{ t('heroesBannerGo') }}</AppButton>
-        <button type="button" class="launch__later" @click="done">{{ t('installNotNow') }}</button>
+  <section ref="banner" class="launch" aria-labelledby="launch-title">
+    <img class="launch__print" :src="bannerPrint" alt="" aria-hidden="true">
+    <h2 id="launch-title" class="launch__title">{{ t('heroesBannerTitle') }}</h2>
+    <button type="button" class="launch__close" :aria-label="t('heroCardClose')" @click="putAway">
+      <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 3l10 10M13 3 3 13" /></svg>
+    </button>
+    <AppButton as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'heroes' }" @click="putAway">{{ t('heroesBannerLink') }}</AppButton>
+
+    <!-- A native modal: Escape, Close and the backdrop all leave the banner. -->
+    <dialog v-if="popup" ref="dialog" class="pop" aria-labelledby="pop-title" @cancel.prevent="shut" @click="(e) => e.target === dialog && shut()">
+      <div ref="card" class="pop__card" tabindex="-1" autofocus>
+        <!-- One corner of a print, faint under a navy wash. -->
+        <img class="pop__print" :src="popPrint" alt="" aria-hidden="true">
+        <HeroParade />
+        <h2 id="pop-title" class="launch__title">{{ t('heroesBannerTitle') }}</h2>
+        <p class="pop__body">{{ t('heroesBannerBody') }}</p>
+        <div class="pop__actions">
+          <AppButton v-if="waiting" as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'new-hero', params: { n: waiting.n }, query: { turn: 1 } }">{{ t('heroCardReveal') }}</AppButton>
+          <AppButton v-else as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'quiz' }">{{ t('heroesBannerGo') }}</AppButton>
+          <button type="button" class="pop__close" @click="shut">{{ t('heroCardClose') }}</button>
+        </div>
       </div>
-    </div>
+    </dialog>
   </section>
 </template>
 
 <style scoped>
-/* Night navy in both modes, like the profile card. */
+/* Seal red with a faint print, like Getting started, in both modes. */
 .launch {
   position: relative;
+  isolation: isolate;
   overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  color: #F6EFDC;
-  background-color: #1B2140;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-4) var(--s-5, 1.25rem) var(--s-6);
+  color: #FFF8EA;
+  background-color: #C93F1F;
   border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);
 }
-.launch__scene { position: relative; display: flex; justify-content: center; align-items: flex-end; height: 11rem; overflow: hidden; }
-.launch__sun { position: absolute; left: 50%; bottom: -2.5rem; width: 12rem; height: 12rem; margin-left: -6rem; border-radius: 50%; background: #C93F1F; }
-.launch__hero { position: relative; z-index: 1; flex: none; margin: 0 -1.25rem; padding-bottom: 0.9rem; }
-.launch__hero:nth-child(4) { z-index: 2; }
-.launch__water {
-  position: absolute; z-index: 3; left: 0; right: 0; bottom: 0; height: 1.5rem;
-  background-size: 9rem auto;
-  border-top: 2px solid #F6EFDC;
-}
-.launch__text { position: relative; z-index: 4; display: flex; flex-direction: column; gap: var(--s-3); padding: var(--s-6); background-color: #1B2140; }
+.launch__print { position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover; object-position: 50% 22%; opacity: 0.16; filter: grayscale(1); mix-blend-mode: multiply; }
 .launch__title { margin: 0; font-size: var(--t-xl); line-height: 1.1; color: inherit; text-wrap: balance; }
-.launch__text p { margin: 0; }
-.launch__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-2); }
-.launch__go { color: #1B2140; background-color: #FAF5EA; border-color: #FAF5EA; }
-.launch__later { padding: var(--s-3) var(--s-2); font: inherit; font-size: var(--t-base); color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
-.launch__later:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.launch__close { display: grid; place-items: center; width: 2.75rem; height: 2.75rem; padding: 0; color: inherit; background: none; border: 0; cursor: pointer; }
+.launch__close svg { width: 1.125rem; height: 1.125rem; fill: none; stroke: currentColor; stroke-width: 2.2; }
+.launch__close:focus-visible, .pop__close:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
+.launch__go { justify-self: start; color: #1B2140; background-color: #FAF5EA; border-color: #FAF5EA; }
 
-.launch--play .launch__sun { animation: sun 1.1s cubic-bezier(0.2, 0.7, 0.2, 1) both; }
-.launch--play .launch__hero { animation: step-out 420ms cubic-bezier(0.2, 1.3, 0.4, 1) var(--at) both; }
-.launch--play .launch__text > * { animation: words 450ms ease-out 1.75s both; }
-@keyframes sun { from { transform: translateY(100%); } }
-@keyframes step-out { from { transform: translateY(105%); } }
-@keyframes words { from { opacity: 0; transform: translateY(0.5rem); } }
-@media (prefers-reduced-motion: reduce) {
-  .launch--play :is(.launch__sun, .launch__hero, .launch__text > *) { animation: none; }
+.pop { width: 100%; max-width: 100%; height: 100%; max-height: 100%; margin: 0; padding: var(--s-4); overflow-y: auto; background: none; border: 0; }
+.pop[open] { display: grid; place-items: center; }
+.pop::backdrop { background: rgb(15 18 34 / 0.86); animation: pop-in 250ms ease-out; }
+.pop--leaving::backdrop { background: transparent; transition: background-color 380ms; }
+.pop__card {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  width: 100%;
+  max-width: 26rem;
+  padding: var(--s-6);
+  color: #F6EFDC;
+  background-color: #1B2140;
+  border: var(--bw-heavy) solid #F6EFDC;
+  transform-origin: 0 0;
+  animation: pop-in 250ms ease-out;
 }
+.pop__card::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(27 33 64 / 0.84); }
+.pop__card:focus { outline: none; }
+/* Enlarged, so it is a texture and not two whole prints side by side. */
+.pop__print { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transform: scale(2.1); transform-origin: 62% 12%; }
+.pop__body { margin: 0; }
+.pop__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-2); }
+.pop__close { padding: var(--s-3) var(--s-2); font: inherit; font-size: var(--t-base); color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
+@keyframes pop-in { from { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .pop__card, .pop::backdrop { animation: none; } }
+/* One line on a computer. */
 @media (min-width: 720px) {
-  .launch { flex-direction: row-reverse; align-items: stretch; }
-  /* The water runs under the words too. */
-  .launch__scene { flex: 1 1 50%; height: auto; min-height: 15rem; overflow: visible; }
-  .launch__water { left: -100vw; }
-  .launch__text { flex: 1 1 50%; justify-content: center; padding-bottom: calc(var(--s-6) + 1.5rem); background: none; }
+  .launch { grid-template-columns: minmax(0, 1fr) auto auto; }
+  .launch__go { grid-column: 2; grid-row: 1; }
+  .launch__close { grid-column: 3; grid-row: 1; }
 }
 </style>

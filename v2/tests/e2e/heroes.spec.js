@@ -118,6 +118,7 @@ test('Back after several reveals leads to the gallery, not the hero before', asy
   await calm(page)
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
   await page.goto('/profile')
+  await popup(page).getByRole('button', { name: 'Close' }).click() // nobody met yet
   await page.getByRole('link', { name: 'Heroes', exact: true }).click()
   await expect(page).toHaveURL(/\/heroes$/) // the profile has a Reveal hero button too
   await page.getByRole('link', { name: 'Reveal hero' }).first().click()
@@ -275,7 +276,7 @@ test('the leaderboard has a Heroes column only once the backend counts them', as
 test('the gallery says who the heroes are, with a link to the novel', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
   await page.goto('/heroes')
-  await expect(page.getByText('Liangshan is a mountain stronghold deep in the marshes')).toBeVisible()
+  await expect(page.getByText('Liangshan, a mountain stronghold deep in the marshes')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
 })
 
@@ -300,30 +301,60 @@ test('quiz results show a hero who arrived, or else the countdown, never both', 
 const beforeFirst = { ...heroesBody(), next: { days: 0, days_needed: 1, days_left: 1, first: true } }
 const launch = (page) => page.getByRole('region', { name: 'Meet the 108 heroes' })
 
-test('someone here before heroes sees the launch banner once, and then what heroes are', async ({ page }) => {
+const popup = (page) => page.getByRole('dialog', { name: 'Meet the 108 heroes' })
+
+test('someone here before heroes gets the pop-up once, then a banner to the gallery, then what heroes are', async ({ page }) => {
   await calm(page)
   await mockBackend(page, { heroes: beforeFirst })
   await page.goto('/profile')
+  await expect(popup(page)).toBeVisible()
+  await popup(page).getByRole('button', { name: 'Close' }).click()
+  await expect(popup(page)).toHaveCount(0)
   await expect(launch(page)).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Practice today to meet your first hero' })).toBeVisible()
-  await expect(page.getByText('Practice Chinese to gather')).toHaveCount(0) // the banner says it
-  await launch(page).getByRole('button', { name: 'Not now' }).click()
-  await expect(launch(page)).toHaveCount(0)
+  await expect(page.getByText('Practice Chinese to gather')).toHaveCount(0) // the banner leads to it
   await page.reload()
+  await expect(launch(page)).toBeVisible()
+  await expect(popup(page)).toHaveCount(0)
+  await launch(page).getByRole('link', { name: 'Go to the heroes gallery' }).click()
+  await expect(page).toHaveURL(/\/heroes/)
+  await expect(page.getByText('A new hero joins you here for every three days')).toBeVisible()
+  await page.goto('/profile')
   await expect(page.getByText('Practice Chinese to gather')).toBeVisible()
   await expect(launch(page)).toHaveCount(0)
   await page.getByRole('link', { name: 'Learn more' }).click()
   await expect(page).toHaveURL(/\/heroes/)
 })
 
-test('starting to practice from the banner puts it away too', async ({ page }) => {
-  await mockBackend(page, { heroes: beforeFirst, review: QUIZ_REVIEW })
-  await page.goto('/profile')
-  await launch(page).getByRole('link', { name: 'Start practicing' }).click()
-  await expect(page).toHaveURL(/\/quiz/)
-  await page.goto('/profile')
-  await expect(page.getByText('Practice Chinese to gather')).toBeVisible()
+test('Escape and a tap outside close the pop-up too, and the banner can be put away', async ({ page }) => {
+  await mockBackend(page, { heroes: beforeFirst })
+  await page.goto('/profile?heroes-banner=1')
+  await expect(popup(page)).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(popup(page)).toHaveCount(0)
+  await page.goto('/profile?heroes-banner=1')
+  await expect(popup(page)).toBeVisible()
+  await page.mouse.click(5, 5)
+  await expect(popup(page)).toHaveCount(0)
+  await launch(page).getByRole('button', { name: 'Close' }).click()
   await expect(launch(page)).toHaveCount(0)
+})
+
+test('with a hero already waiting, the pop-up leads to the reveal', async ({ page }) => {
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
+  await page.goto('/profile')
+  await expect(popup(page).getByRole('link', { name: 'Start practicing' })).toHaveCount(0)
+  await popup(page).getByRole('link', { name: 'Reveal hero' }).click()
+  await expect(page).toHaveURL(/\/new-hero\/1/)
+})
+
+test('the heroes in the pop-up keep taking turns', async ({ page }) => {
+  await mockBackend(page, { heroes: beforeFirst })
+  await page.goto('/profile')
+  const on = popup(page).locator('.parade__hero')
+  await expect(on).toHaveAttribute('data-hero', 'lin-chong')
+  await expect(on).toHaveAttribute('data-hero', 'lu-zhishen')
+  await expect(on).toHaveAttribute('data-hero', 'hu-sanniang')
 })
 
 test('no banner for a brand new learner, or once a hero is met', async ({ page }) => {

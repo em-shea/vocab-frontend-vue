@@ -1,7 +1,7 @@
 // The one-time banner on the profile that says heroes have arrived (Emily,
 // 2027-01-01). For people who were here before: brand new learners hear about
-// heroes from Getting started. It stays until they act on it, put it away or meet
-// their first hero, on this device; its animation plays only the first time.
+// heroes from Getting started. It stays until they use it, put it away or meet
+// their first hero, on this device; it opens as a pop-up only the first time.
 const DONE_KEY = 'hhtt.heroesBannerDone'
 const PLAYED_KEY = 'hhtt.heroesBannerPlayed'
 const NEW_LEARNER_DAYS = 2
