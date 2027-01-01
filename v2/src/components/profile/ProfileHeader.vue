@@ -7,8 +7,7 @@ import { profileName } from '../../lib/profile'
 
 // Who is signed in: a picture slot (hero heads later), their chosen name in
 // characters only, and when they started, on a navy card (Emily, 2026-11-22/23).
-// The email and the name's pinyin are on the settings page. The account links
-// sit in the card's slot.
+// The email and the name's pinyin are on the settings page.
 
 const props = defineProps({
   user: { type: Object, required: true }
@@ -45,10 +44,9 @@ const meta = computed(() => [
     <p v-if="meta.length" class="head__meta">
       <span v-for="part in meta" :key="part">{{ part }}</span>
     </p>
-    <RouterLink v-if="!name" class="head__set-name" :to="{ name: 'profile-settings' }">{{ t('profileSetName') }}</RouterLink>
+    <RouterLink v-if="!name" class="head__set-name" :to="{ name: 'settings', hash: '#account' }">{{ t('profileSetName') }}</RouterLink>
     </div>
     </div>
-    <slot />
   </section>
 </template>
 

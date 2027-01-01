@@ -31,7 +31,7 @@ const quizRoute = (entry) => ({ name: 'quiz', query: { list_id: entry.list_id } 
 
     <p v-if="!hasLists" class="words__empty">
       {{ t('profileNoLists') }}
-      <RouterLink to="/manage-lists">{{ t('profileManageLists') }}</RouterLink>
+      <RouterLink :to="{ name: 'settings', hash: '#lists' }">{{ t('profileManageLists') }}</RouterLink>
     </p>
 
     <ul v-else class="words__grid">

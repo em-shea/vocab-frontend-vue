@@ -36,7 +36,7 @@ function longDate (iso) {
   return Number.isNaN(date.getTime()) ? iso : dateFormat.value.format(date)
 }
 
-// The word in the set its sentence was saved in; the globe menu for older ones.
+// The word in the set its sentence was saved in; the site setting for older ones.
 const wordText = (word, set) => ((set ? set === 'traditional' : prefs.isTraditional) ? word.traditional : word.simplified) || word.simplified
 </script>
 

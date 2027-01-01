@@ -4,14 +4,14 @@ import { useRoute } from 'vue-router'
 import { signInRoute } from '../lib/signInReturn'
 import { SENTENCES_ENABLED, WRITING_ENABLED } from '../featureFlags'
 import BrandMark from './BrandMark.vue'
-import LanguageMenu from './LanguageMenu.vue'
+import SettingsMenu from './SettingsMenu.vue'
 import InboxLink from './heroes/InboxLink.vue'
 import { useAuthStore } from '../stores/auth'
 
 // The site's header, fixed to the top of the screen (Emily, 2026-11-23).
-// One row at every width: the logo, then the links and the language menu. On a
+// One row at every width: the logo, then the links and the settings cog. On a
 // phone the page links live in the tab bar along the bottom, so the row holds
-// only the logo, Sign in (when signed out) and the globe (Emily, 2026-11-24).
+// only the logo, Sign in (when signed out) and the cog (Emily, 2026-11-24).
 
 const { t } = useI18n()
 const auth = useAuthStore()
@@ -43,7 +43,7 @@ const route = useRoute()
 
     <div class="nav__prefs">
       <InboxLink />
-      <LanguageMenu />
+      <SettingsMenu />
     </div>
     </div>
 

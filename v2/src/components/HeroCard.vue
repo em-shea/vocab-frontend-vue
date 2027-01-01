@@ -1097,7 +1097,12 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
  * sprites are drawn for it, and navy ones vanish on navy (Emily, 2026-12-27). */
 /* The front's text boxes are a lighter navy than the page, or they look like holes
  * in the card showing the page behind (Emily, 2027-01-01). */
-[data-theme='dark'] .card--full-art :is(.plate--name, .plate--info) { background-color: var(--c-plate); }
+[data-theme='dark'] .card--full-art :is(.plate--name, .plate--info) {
+  background-color: var(--c-plate);
+  /* The labels and English were hard to read in the page's gray (Emily, 2027-01-01). */
+  --c-muted: #DAD6CF;
+  --c-pinyin: #BBD3EE;
+}
 [data-theme='dark'] .card--full-art .stage { background-color: #FAF5EA; }
 [data-theme='dark'] .card--full-art .stage__halftone { background-image: radial-gradient(circle, rgb(27 33 64 / 0.12) 0.9px, transparent 1px); }
 .card--full-art .flow {

@@ -135,7 +135,7 @@ for (const version of VERSIONS) {
         /lu-zhishen|wu-song|sprites/.test(getComputedStyle(el).backgroundImage) ||
         /lu-zhishen|wu-song|sprites/.test(el.getAttribute('src') ?? '')).length)
     expect(sprites).toBe(0)
-    await expect(page.locator('a[href*="manage-lists"]')).toHaveCount(0)
+    await expect(page.locator('a[href*="settings"]')).toHaveCount(0)
     await expect(page.getByRole('button', { name: /upload/i })).toHaveCount(0)
   })
 }
@@ -182,22 +182,22 @@ test('heroes: the full page, with two launching-soon notes', async ({ page }) =>
   await expect(page.getByText('花和尚')).toBeVisible()
 })
 
-test('the header stays at the top; on a phone the logo, Sign in and globe share one row', async ({ page }) => {
+test('the header stays at the top; on a phone the logo, Sign in and cog share one row', async ({ page }) => {
   await mockBackend(page)
   await page.setViewportSize({ width: 390, height: 800 })
   await page.goto('/')
   const brand = page.getByRole('link', { name: /Haohaotiantian/ }).first()
-  const globe = page.getByRole('button', { name: 'Reading settings' })
+  const cog = page.getByRole('button', { name: 'Settings' })
   const signIn = page.getByRole('link', { name: 'Sign in' })
   const top = async (el) => (await el.boundingBox()).y
   // Same row: vertical centers within a few pixels.
   const mid = async (el) => { const b = await el.boundingBox(); return b.y + b.height / 2 }
-  expect(Math.abs(await mid(brand) - await mid(globe))).toBeLessThan(6)
+  expect(Math.abs(await mid(brand) - await mid(cog))).toBeLessThan(6)
   expect(Math.abs(await mid(brand) - await mid(signIn))).toBeLessThan(6)
   expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390)
   await page.mouse.wheel(0, 1500)
   await expect.poll(() => top(brand)).toBeLessThan(40)
-  await expect(globe).toBeInViewport()
+  await expect(cog).toBeInViewport()
 })
 
 test('phones get a tab bar along the bottom; wide screens do not', async ({ page }) => {

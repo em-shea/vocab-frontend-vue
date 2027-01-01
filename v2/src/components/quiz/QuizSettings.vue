@@ -9,7 +9,7 @@ import { RANGES, LENGTHS } from '../../lib/quiz'
 // (Emily, 2026-11-29); signed out, every list. Nothing changes until Start, so
 // opening the panel by mistake mid-quiz loses nothing.
 //
-// Character set is not here: the globe menu in the nav already sets it for
+// Character set is not here: Settings already sets it for
 // the whole site, and the quiz follows it live.
 
 const props = defineProps({

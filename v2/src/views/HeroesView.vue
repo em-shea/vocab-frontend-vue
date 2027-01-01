@@ -9,6 +9,9 @@ import HeroCard from '../components/HeroCard.vue'
 import HeroMini from '../components/heroes/HeroMini.vue'
 import HeroWaiting from '../components/heroes/HeroWaiting.vue'
 import HeroProgress from '../components/heroes/HeroProgress.vue'
+import BadgeSeal from '../components/BadgeSeal.vue'
+import { allBadges } from '../lib/badges'
+import { api } from '../api/client'
 import { useHeroesStore } from '../stores/heroes'
 import { getSession } from '../api/session'
 import { signInRoute } from '../lib/signInReturn'
@@ -28,7 +31,18 @@ const heroes = useHeroesStore()
 onMounted(async () => {
   if (!(await getSession())) return router.replace(signInRoute(route.fullPath))
   heroes.load()
+  loadBadges()
 })
+
+// Every badge earned (moved here from the settings page, 2027-01-01). Left out if
+// GET /progress fails: the heroes are what the page is for.
+const badges = ref([])
+async function loadBadges () {
+  try {
+    const { data } = await api.progress()
+    badges.value = allBadges((data?.data ?? data)?.badges ?? [])
+  } catch { /* no badges row */ }
+}
 
 const joined = computed(() => arrivals(heroes.body).filter((h) => h.opened).reverse())
 const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened))
@@ -69,6 +83,12 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
     </div>
     <template v-else>
       <HeroProgress class="heroes__next" />
+      <section v-if="badges.length" class="heroes__badges" aria-labelledby="badges-title">
+        <h2 id="badges-title" class="heroes__count">{{ t('profileBadges') }}</h2>
+        <ul class="heroes__badgelist">
+          <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
+        </ul>
+      </section>
       <section v-if="heroes.enabled" class="heroes__joined" aria-labelledby="joined-title">
         <h2 id="joined-title" class="heroes__count">{{ t('heroesCount', { n: joined.length, total: 108 }) }}</h2>
         <ul v-if="joined.length || waiting.length" class="heroes__grid">
@@ -97,6 +117,9 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 .heroes__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 .heroes__next { max-width: 34rem; }
 .heroes__joined { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-4); }
+.heroes__badges { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-4); }
+.heroes__badgelist { display: flex; flex-wrap: wrap; gap: var(--s-4) 0; margin: 0 0 0 calc(-1 * var(--s-3)); padding: 0; list-style: none; }
+.heroes__badgelist li:first-child :deep(.badge__why) { left: var(--s-3); transform: none; }
 .heroes__count { font-size: var(--t-lead); }
 .heroes__grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4); margin: 0; padding: 0; list-style: none; }
 @media (min-width: 720px) { .heroes__grid { grid-template-columns: repeat(auto-fill, minmax(12.5rem, 1fr)); gap: var(--s-6); } }
