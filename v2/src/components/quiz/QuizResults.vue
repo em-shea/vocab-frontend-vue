@@ -31,10 +31,9 @@ const route = useRoute()
       <RouterLink v-else :to="signInRoute(route.fullPath)">{{ t('quizSignIn') }}</RouterLink>
     </p>
 
-    <!-- Another quiz and the profile side by side, review below (Emily, 2026-11-28). -->
+    <!-- Another quiz, with review below. No profile button: it is a tab away (2027-01-01). -->
     <div class="results__actions">
       <AppButton variant="primary" @click="emit('again')">{{ t('quizAgain') }}</AppButton>
-      <AppButton as="RouterLink" variant="quiet" :to="{ name: 'profile' }">{{ t('quizProfile') }}</AppButton>
       <AppButton v-if="save === 'failed'" variant="quiet" @click="emit('retry-save')">{{ t('quizSaveRetry') }}</AppButton>
     </div>
     <RouterLink class="results__review" :to="reviewLink">{{ t('quizReviewWords') }}</RouterLink>

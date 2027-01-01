@@ -8,7 +8,6 @@
 export default {
   "navHome": "Home",
   "navProfile": "Profile",
-  "writeTestYourself": "Test yourself",
   "navQuiz": "Quiz",
   "navWriting": "Stroke order",
   "writeTitle": "Stroke order",
@@ -249,9 +248,8 @@ export default {
   "heroCardReveal": "Reveal hero",
   "heroCardRevealLabel": "Reveal",
   "quizTitle": "{list} quiz",
-  "quizChange": "Change quiz",
+  "quizSettings": "Quiz settings",
   "quizSummary": "Words from the past {days} days · {n} questions",
-  "quizProfile": "Your profile",
   "practiceList": "Vocab list",
   "quizRange": "Words sent in",
   "quizRangeDays": "Past {days} days",

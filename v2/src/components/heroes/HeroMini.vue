@@ -33,7 +33,6 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
     <span class="mini__plate">
       <span class="mini__name brush" lang="zh-Hans">{{ hero.name }}</span>
       <span v-if="locale !== 'cn'" class="mini__pinyin">{{ hero.pinyin }}</span>
-      <span class="mini__rank">{{ hero.rank }}</span>
     </span>
     <span ref="figure" class="mini__figure" :style="{ '--k': scale }"><i class="mini__shade" /><HeroSprite :hero="hero" :scale="scale" still /></span>
   </button>
@@ -63,7 +62,7 @@ const paperAt = `-${(props.hero.rank * 73) % 320}px -${(props.hero.rank * 131) %
 .mini__plate { position: relative; z-index: 1; display: flex; flex-direction: column; gap: 2px; padding: 5px 8px 6px; background-color: var(--c-panel); border: var(--bw-rule) solid var(--c-ink); }
 .mini__name { font-size: 1.5rem; line-height: 1.1; white-space: nowrap; }
 .mini__pinyin { font-size: 0.8125rem; line-height: 1.25; color: var(--c-pinyin); }
-.mini__rank { position: absolute; top: 4px; right: 5px; font-family: var(--f-display); font-size: 0.6875rem; font-weight: var(--w-black); line-height: 1; color: var(--tier); }
+[data-theme='dark'] .mini__plate { background-color: var(--c-plate); }
 .mini__figure { position: relative; flex: 1; display: flex; align-items: flex-end; justify-content: center; min-height: 0; }
 .mini__shade { position: absolute; left: 50%; bottom: 0; width: calc(24px * var(--k)); height: calc(4px * var(--k)); transform: translateX(-50%); border-radius: 50%; background: rgb(27 33 64 / 0.35); }
 @media (min-width: 720px) {

@@ -9,7 +9,7 @@ import { repointClips } from '../../lib/hanziClips'
 // One character to write in a 田字格 grid with Hanzi Writer: the reader draws
 // each stroke with a finger or mouse; a wrong stroke is not accepted, and after
 // two misses the next stroke flashes as a hint. "Show me" plays the stroke
-// order, then lets them write it again. Emits "done" once written.
+// order, then the box is ready to write in straight away. Emits "done" once written.
 //
 // mode="test" (Emily, 2026-11-28): no outline and no "Show me"; the learner
 // writes from memory, and Hint flashes the next stroke. Three misses on a
@@ -34,7 +34,7 @@ let mistakes = 0
 const { t } = useI18n()
 
 const target = ref(null)
-const state = ref('loading') // loading | writing | watching | watched | done | error
+const state = ref('loading') // loading | writing | watching | done | error
 
 // Keep stroke clips working when the page address changes (lib/hanziClips.js).
 const route = useRoute()
@@ -94,7 +94,10 @@ function showMe () {
   writer.cancelQuiz()
   state.value = 'watching'
   writer.showCharacter()
-  writer.animateCharacter({ onComplete: () => { writer.hideCharacter(); state.value = 'watched' } })
+  // Straight back to writing once it has played. It used to wait for a tap on
+  // "Test yourself", and until then the empty box ignored every stroke (Robert's
+  // feedback, 2027-01-01). Cut short by leaving the page, it does nothing.
+  writer.animateCharacter({ onComplete: (res) => { if (writer && !res?.canceled) again() } })
 }
 
 function again () {
@@ -130,7 +133,7 @@ onMounted(() => {
   })
 })
 
-onBeforeUnmount(() => { writer?.cancelQuiz?.() })
+onBeforeUnmount(() => { writer?.cancelQuiz?.(); writer = null })
 
 watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height: size }))
 </script>
@@ -160,9 +163,6 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
       </button>
       <button v-if="state === 'done' || (state === 'writing' && started)" type="button" class="practice__btn" @click="again">
         {{ t('writeAgain') }}
-      </button>
-      <button v-if="state === 'watched'" type="button" class="practice__btn practice__btn--test" @click="startQuiz">
-        {{ t('writeTestYourself') }}
       </button>
     </div>
     <p class="sr-only" role="status">{{ state === 'done' ? t('writeCharDone', { char }) : '' }}</p>
@@ -195,5 +195,4 @@ watch(() => props.size, (size) => writer?.updateDimensions({ width: size, height
   cursor: pointer;
 }
 .practice__btn:disabled { opacity: 0.4; cursor: default; }
-.practice__btn--test { font-weight: var(--w-semi); color: var(--c-seal); }
 </style>

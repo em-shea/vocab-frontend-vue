@@ -230,10 +230,20 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 </script>
 
 <template>
-  <PageShell width="wide">
+  <PageShell width="wide" fit>
     <div class="quiz">
       <div v-if="status !== 'no-lists'" class="quiz__intro">
-        <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
+        <div class="quiz__top">
+          <h1 class="quiz__title">{{ listName ? t('quizTitle', { list: listName }) : t('navQuiz') }}</h1>
+          <!-- Settings, out of the way on the right rather than a button under the
+               heading: the screen had too many calls to action (2027-01-01). -->
+          <button type="button" class="quiz__settings" :aria-label="t('quizSettings')" :title="t('quizSettings')"
+            :aria-expanded="settingsOpen" @click="settingsOpen = !settingsOpen">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true" focusable="false">
+              <path d="M4 7h7M17 7h3M4 17h3M13 17h7" /><path d="M11.5 4.5h5v5h-5zM7.5 14.5h5v5h-5z" />
+            </svg>
+          </button>
+        </div>
         <!-- The current settings under the heading (Emily, 2026-11-28). -->
         <p class="quiz__summary">{{ t('quizSummary', { days: range, n: length }) }}</p>
         <!-- Signed out: results need an account (Emily, 2026-11-29). -->
@@ -242,16 +252,6 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
             <template #link><RouterLink :to="signInRoute(route.fullPath)">{{ t('quizSignInNoteLink') }}</RouterLink></template>
           </i18n-t>
         </p>
-        <AppButton
-          v-if="!settingsOpen"
-          class="quiz__change"
-          variant="quiet"
-          shape="sm"
-          :aria-expanded="settingsOpen"
-          @click="settingsOpen = true"
-        >
-          {{ t('quizChange') }}
-        </AppButton>
       </div>
 
       <QuizSettings
@@ -312,7 +312,7 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
         @again="start"
         @retry-save="submit"
       />
-      <HeroProgress v-if="status === 'done' && save === 'saved'" collection />
+      <HeroProgress v-if="status === 'done' && save === 'saved'" collection single />
     </div>
   </PageShell>
 </template>
@@ -323,7 +323,10 @@ const reviewLink = computed(() => ({ name: 'review', query: { list_id: listId.va
 .quiz__intro { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-2); }
 .quiz__title { font-size: var(--t-xl); }
 .quiz__summary { margin: 0; color: var(--c-muted); font-size: var(--t-base); }
-.quiz__change { margin-top: var(--s-2); }
+.quiz__top { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s-4); width: 100%; }
+.quiz__settings { flex: none; display: grid; place-items: center; width: 2.75rem; height: 2.75rem; margin: calc(-1 * var(--s-1)) 0; padding: 0; color: var(--c-ink); background: none; border: var(--bw-hair) solid var(--c-rule); cursor: pointer; }
+.quiz__settings:hover, .quiz__settings[aria-expanded='true'] { border-color: var(--c-ink); }
+.quiz__settings[aria-expanded='true'] { background-color: var(--c-panel); }
 .quiz__signin { margin: var(--s-2) 0 0; padding: var(--s-2) var(--s-4); font-size: var(--t-base); background-color: var(--c-panel); border-left: 4px solid var(--c-red-solid); }
 .quiz__signin a { color: var(--c-red); font-weight: 600; }
 .quiz__signin { align-self: flex-start; }

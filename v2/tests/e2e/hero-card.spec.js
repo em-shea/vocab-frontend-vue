@@ -115,12 +115,14 @@ for (const L of LAYOUTS) {
       expect(nBox.x + nBox.width).toBeLessThanOrEqual(hBox.x + 1)
       expect(Math.abs((nBox.y + nBox.height / 2) - (hBox.y + hBox.height / 2))).toBeLessThan(hBox.height / 2)
       // Nothing spills: the row fits its container, the name ends before the
-      // rank (a seal, or in full art a plain number in the corner).
+      // rank seal (full art has none).
       expect(await row.evaluate((el) => el.scrollWidth <= el.clientWidth + 1)).toBe(true)
       const parent = await row.evaluate((el) => el.parentElement.getBoundingClientRect().right)
       expect(hBox.x + hBox.width).toBeLessThanOrEqual(parent + 1)
-      const seal = await c.locator('.seal, .rank').first().boundingBox()
-      expect(hBox.x + hBox.width).toBeLessThanOrEqual(seal.x)
+      if (await c.locator('.seal').count()) {
+        const seal = await c.locator('.seal').first().boundingBox()
+        expect(hBox.x + hBox.width).toBeLessThanOrEqual(seal.x)
+      }
     })
   }
 
@@ -448,15 +450,10 @@ test('guided cn: English glosses and the curly-quoted subline are still there; l
   await expect(b.locator('.viewer__credit')).toContainText('歌川国芳')
 })
 
-test('full art shows the rank as a plain number in the frame\'s color, not a seal', async ({ page }) => {
+test('full art shows no rank number or seal', async ({ page }) => {
   await open(page)
   for (const id of ['B-front', 'B-front-imm', 'B-locked', 'B-stress']) {
-    const c = card(page, id)
-    await expect(c.locator('.seal'), id).toHaveCount(0)
-    const st = await c.locator('.rank').evaluate((el) => ({ color: getComputedStyle(el).color, text: el.textContent.trim() }))
-    // One color for every hero for now, whatever the tier (Emily, 2026-12-29).
-    expect(st.color, id).toBe('rgb(27, 33, 64)')
-    expect(st.text, id).toMatch(/^(5|6)$/)
+    await expect(card(page, id).locator('.seal, .rank'), id).toHaveCount(0)
   }
 })
 

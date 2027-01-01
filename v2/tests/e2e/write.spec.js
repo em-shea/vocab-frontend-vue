@@ -235,3 +235,18 @@ test('Write it again waits for the first stroke (Emily, 2026-12-29)', async ({ p
   await again.click()
   await expect(again).toHaveCount(0)
 })
+
+// The box stayed blank and ignored every stroke until "Test yourself" was
+// tapped (Robert's feedback, 2027-01-01).
+test('after Show stroke order plays, the box can be written in straight away', async ({ page }) => {
+  await signedIn(page)
+  await mockBackend(page, { userActivity: userActivity() })
+  await page.goto('/write')
+  const show = page.getByRole('button', { name: 'Show stroke order' }).first()
+  await show.click()
+  await expect(show).toBeDisabled()
+  await expect(show).toBeEnabled({ timeout: 25000 })
+  await page.waitForTimeout(500) // the drawn character fades out
+  await write(page, '爱')
+  await expect(page.getByText('爱 written.')).toBeAttached()
+})
