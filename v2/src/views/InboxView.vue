@@ -13,7 +13,7 @@ import { arrivals } from '../lib/heroes'
 
 // The inbox (Emily, 2026-12-26): a new hero waits here to be revealed. Only
 // heroes for now; badges and announcements could come later. One still to open
-// is a red box like the notifications prompt, giving nothing away.
+// is a red box, giving nothing away.
 const { t, locale } = useI18n()
 const route = useRoute()
 const router = useRouter()
@@ -78,7 +78,6 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
   isolation: isolate;
   overflow: hidden;
   color: var(--c-on-red);
-  /* Same red box as the notifications prompt (PushPrompt.vue). */
   background-color: var(--c-red-solid);
   box-shadow: var(--shadow-hard);
 }

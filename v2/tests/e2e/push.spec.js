@@ -100,7 +100,7 @@ test('on a browser with no notifications, it points to the phone', async ({ page
   await expect(page.getByText('open haohaotiantian.com on your phone and install the app')).toBeVisible()
 })
 
-// The red card on Profile (Emily, 2026-12-11): only in the installed app, only
+// The card on Profile (Emily, 2026-12-11): only in the installed app, only
 // after a practice saved there, and Turn on swaps the daily email for push.
 async function inApp (page, { practiced }) {
   await page.addInitScript((practiced) => {

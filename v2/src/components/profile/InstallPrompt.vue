@@ -1,6 +1,6 @@
 <script setup>
-// Navy, in both modes, with a faint wave pattern: the heroes banner, Getting started
-// and notifications are the red ones (Emily, 2027-01-01; was red).
+// Navy, in both modes, with a faint wave pattern: the heroes banner and Getting
+// started are the red ones (Emily, 2027-01-01; was red).
 import wavesPrint from '../../assets/prints/patterns/waves.jpg'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
