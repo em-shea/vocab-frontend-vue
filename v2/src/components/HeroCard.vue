@@ -1095,9 +1095,9 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
 /* Dark mode keeps the art on light paper, like the collection's small cards: the
  * sprites are drawn for it, and navy ones vanish on navy (Emily, 2026-12-27). */
-/* The title box is a clearer blue than the page, or it looks like a hole in the
- * card showing the page behind (2027-01-01). */
-[data-theme='dark'] .card--full-art .plate--name { background-color: var(--c-plate); }
+/* The front's text boxes are a lighter navy than the page, or they look like holes
+ * in the card showing the page behind (Emily, 2027-01-01). */
+[data-theme='dark'] .card--full-art :is(.plate--name, .plate--info) { background-color: var(--c-plate); }
 [data-theme='dark'] .card--full-art .stage { background-color: #FAF5EA; }
 [data-theme='dark'] .card--full-art .stage__halftone { background-image: radial-gradient(circle, rgb(27 33 64 / 0.12) 0.9px, transparent 1px); }
 .card--full-art .flow {
