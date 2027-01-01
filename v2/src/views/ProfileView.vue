@@ -219,7 +219,7 @@ function rawListName (id) {
 /* The arrow shows the heading leads somewhere. */
 .profile__gallery { display: inline-flex; align-items: center; gap: 0.3em; color: inherit; text-decoration: none; }
 .profile__gallery:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
-.profile__gallery svg { width: 0.6em; height: 0.6em; fill: none; stroke: var(--c-red); stroke-width: 2.8; stroke-linecap: square; }
+.profile__gallery svg { position: relative; top: 0.08em; width: 0.6em; height: 0.6em; fill: none; stroke: var(--c-red); stroke-width: 2.8; stroke-linecap: square; }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__steps { grid-area: steps; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; align-self: start; }
 /* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */
