@@ -80,7 +80,7 @@ test('Show answer gives up: counted wrong and the characters are shown', async (
 test('turned off in quiz settings, every question is multiple choice again', async ({ page }) => {
   await mockBackend(page, { review: QUIZ_REVIEW })
   await page.goto('/quiz?ques=5')
-  await page.getByRole('button', { name: 'Change quiz' }).click()
+  await page.getByRole('button', { name: 'Quiz settings' }).click()
   const box = page.getByRole('checkbox', { name: 'Include writing questions' })
   await expect(box).toBeChecked()
   await box.uncheck()

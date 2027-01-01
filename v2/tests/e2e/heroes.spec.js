@@ -32,7 +32,7 @@ test('the profile bar says how many practice days are left', async ({ page }) =>
   await page.locator('.next__bar').scrollIntoViewIfNeeded()
   await expect.poll(() => page.locator('.next__fill').evaluate((el) => Math.round((100 * el.offsetWidth) / el.parentElement.clientWidth))).toBe(67)
   await expect(page.getByRole('heading', { name: 'Heroes', exact: true })).toBeVisible()
-  await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await page.getByRole('link', { name: 'Heroes', exact: true }).click()
   await expect(page.getByRole('heading', { name: '1 of 108 heroes gathered' })).toBeVisible()
 })
 
@@ -118,7 +118,7 @@ test('Back after several reveals leads to the gallery, not the hero before', asy
   await calm(page)
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong', 'du-qian', 'song-wan'], unopened: 3 }) })
   await page.goto('/profile')
-  await page.getByRole('link', { name: 'Heroes gallery' }).click()
+  await page.getByRole('link', { name: 'Heroes', exact: true }).click()
   await expect(page).toHaveURL(/\/heroes$/) // the profile has a Reveal hero button too
   await page.getByRole('link', { name: 'Reveal hero' }).first().click()
   await page.getByRole('link', { name: 'Reveal next hero (2)' }).click()
@@ -286,4 +286,21 @@ test('the gallery says who the heroes are, with a link to the novel', async ({ p
   await page.goto('/heroes')
   await expect(page.getByText('Liangshan is a mountain stronghold deep in the marshes')).toBeVisible()
   await expect(page.getByRole('link', { name: 'Water Margin', exact: true })).toHaveAttribute('href', 'https://en.wikipedia.org/wiki/Water_Margin')
+})
+
+// One thing at a time on the quiz results (2027-01-01).
+test('quiz results show a hero who arrived, or else the countdown, never both', async ({ page }) => {
+  for (const unopened of [1, 0]) {
+    await mockBackend(page, { review: QUIZ_REVIEW, heroes: heroesBody({ joined: ['lin-chong', 'du-qian'], unopened }) })
+    await page.goto('/quiz?ques=5')
+    for (let i = 0; i < 5; i++) {
+      const option = page.locator('.option').first()
+      const giveUp = page.locator('.question__giveup')
+      await option.or(giveUp).first().click()
+      await page.locator('.question__after button').first().click()
+    }
+    await expect(page.getByRole('link', { name: 'Reveal hero' })).toHaveCount(unopened)
+    await expect(page.getByRole('heading', { name: /Your next hero arrives/ })).toHaveCount(1 - unopened)
+    await expect(page.locator('main').getByRole('link', { name: 'Your profile' })).toHaveCount(0)
+  }
 })

@@ -189,7 +189,8 @@ function rawListName (id) {
         <div class="profile__steps">
           <FirstSteps v-if="progressStatus !== 'loading'" :steps="steps" :badges="progressBody?.badges ?? []" />
           <section v-if="heroes.enabled" class="profile__heroes" aria-labelledby="profile-heroes-title">
-            <SectionHead><span id="profile-heroes-title">{{ t('heroesHeading') }}</span></SectionHead>
+            <!-- The heading is the way to the gallery (2027-01-01). -->
+            <SectionHead><RouterLink id="profile-heroes-title" class="profile__gallery" :to="{ name: 'heroes' }">{{ t('heroesHeading') }}<svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M5.5 2.5 11 8l-5.5 5.5" /></svg></RouterLink></SectionHead>
             <HeroProgress collection heading="h3" />
           </section>
         </div>
@@ -215,6 +216,10 @@ function rawListName (id) {
 }
 .profile__head { grid-area: head; display: flex; flex-direction: column; gap: var(--s-8); min-width: 0; }
 .profile__heroes { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
+/* The arrow shows the heading leads somewhere. */
+.profile__gallery { display: inline-flex; align-items: center; gap: 0.3em; color: inherit; text-decoration: none; }
+.profile__gallery:hover { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 5px; }
+.profile__gallery svg { position: relative; top: 0.08em; width: 0.6em; height: 0.6em; fill: none; stroke: var(--c-red); stroke-width: 2.8; stroke-linecap: square; }
 .profile__words { grid-area: words; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; }
 .profile__steps { grid-area: steps; display: flex; flex-direction: column; gap: var(--s-12); min-width: 0; align-self: start; }
 /* Nothing to show: out of the grid, so it leaves no gap (comments count as empty). */

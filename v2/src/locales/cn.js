@@ -7,7 +7,6 @@
 export default {
   "navHome": "首页",
   "navProfile": "我的",
-  "writeTestYourself": "开始练习",
   "navQuiz": "测验",
   "navWriting": "笔顺",
   "writeTitle": "笔顺练习",
@@ -248,9 +247,8 @@ export default {
   "heroCardReveal": "揭晓好汉",
   "heroCardRevealLabel": "揭晓",
   "quizTitle": "{list} 测验",
-  "quizChange": "更改测验",
+  "quizSettings": "测验设置",
   "quizSummary": "最近{days}天的词 · {n}道题",
-  "quizProfile": "我的个人资料",
   "practiceList": "词表",
   "quizRange": "词语发送时间",
   "quizRangeDays": "过去 {days} 天",

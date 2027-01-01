@@ -12,12 +12,15 @@ defineProps({
   // narrow suits a single form or message; wide suits tables and card grids.
   width: { type: String, default: 'narrow' }, // narrow | wide
   // Screens that aren't tabs get a way back (components/BackLink.vue).
-  back: { type: Boolean, default: false }
+  back: { type: Boolean, default: false },
+  // As tall as the screen, footer included, rather than pushing the footer below
+  // the fold: for the quiz, which is a screen at a time (2027-01-01).
+  fit: { type: Boolean, default: false }
 })
 </script>
 
 <template>
-  <div class="shell">
+  <div class="shell" :class="{ 'shell--fit': fit }">
     <div class="shell__inner">
       <SiteNav />
       <main class="shell__main" :class="`shell__main--${width}`">
@@ -50,4 +53,13 @@ defineProps({
 .shell__main--narrow { max-width: 34rem; }
 .shell__main--wide { max-width: none; }
 .shell__footer { margin-top: var(--s-16); }
+.shell--fit { min-height: 100dvh; }
+.shell--fit .shell__inner { gap: var(--s-8); }
+.shell--fit .shell__main { min-height: 0; }
+.shell--fit .shell__footer { margin-top: 0; }
+/* The tab bar's room is on the body, so it comes off the screen's height. */
+@media (max-width: 719px) {
+  .shell--fit { min-height: calc(100dvh - var(--tabbar-h) - env(safe-area-inset-bottom, 0px)); padding-bottom: var(--s-4); }
+  .shell--fit .shell__inner { gap: var(--s-6); }
+}
 </style>

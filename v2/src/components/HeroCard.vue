@@ -123,8 +123,8 @@ import HeroLine from './HeroLine.vue'
 // picture of the cosmos): a ROUND vermilion seal for the 36 Heavenly Spirits
 // (天罡), a SQUARE navy seal for the 72 Earthly Fiends (地煞), the rank number
 // centred on top. Circles are otherwise not used; this is the one exception to
-// the square-corners rule. Full art drops the seal for a plain rank number in
-// the frame's color, the same for both tiers for now (Emily, 2026-12-29).
+// the square-corners rule. Full art shows neither: the number
+// distracted more than it told anyone (2027-01-01). Screen readers still hear it.
 const props = defineProps({
   hero: { type: Object, required: true },
   variant: { type: String, default: 'framed', validator: (v) => ['framed', 'full-art', 'compact'].includes(v) },
@@ -363,7 +363,6 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
                   <p v-if="showSub" class="pinyin rv" :style="step(0)"><span class="rv__in">{{ subline }}</span></p>
                 </div>
                 <span class="sr-only">{{ rankTierText }}</span>
-                <span class="rank rv" :style="step(0)" aria-hidden="true"><span class="rv__in">{{ hero.rank }}</span></span>
               </header>
 
               <div class="figure" :class="`figure--${phase}`">
@@ -714,19 +713,6 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
   line-height: 1;
 }
 .card--heavenly .seal { border-radius: 50%; }
-/* Full art shows the rank as a small plain number in the name plate's top
- * right corner, in the frame's color, not a seal. */
-.rank {
-  position: absolute;
-  top: 5px;
-  right: 7px;
-  color: var(--tier);
-  font-family: var(--f-display);
-  font-size: var(--t-sm);
-  font-weight: var(--w-black);
-  font-variant-numeric: tabular-nums;
-  line-height: 1;
-}
 .seal--small { width: 2rem; height: 2rem; font-size: var(--t-body); }
 
 /* Nickname then name, one title (大刀关胜): same size, colour and font, a small
@@ -1109,6 +1095,9 @@ const shadeStyle = computed(() => ({ '--k': scale.value, '--fr': props.hero.feet
 .card--full-art .stage { position: absolute; inset: 0; background-color: var(--c-ground); }
 /* Dark mode keeps the art on light paper, like the collection's small cards: the
  * sprites are drawn for it, and navy ones vanish on navy (Emily, 2026-12-27). */
+/* The front's text boxes are a lighter navy than the page, or they look like holes
+ * in the card showing the page behind (Emily, 2027-01-01). */
+[data-theme='dark'] .card--full-art :is(.plate--name, .plate--info) { background-color: var(--c-plate); }
 [data-theme='dark'] .card--full-art .stage { background-color: #FAF5EA; }
 [data-theme='dark'] .card--full-art .stage__halftone { background-image: radial-gradient(circle, rgb(27 33 64 / 0.12) 0.9px, transparent 1px); }
 .card--full-art .flow {
