@@ -88,7 +88,7 @@ async function turnOn () {
   justify-content: space-between;
   gap: var(--s-4) var(--s-6);
   padding: var(--s-6);
-  /* Same red box as the install banner it follows (InstallPrompt.vue). */
+  /* A red box with light buttons; the install banner it follows is navy. */
   background-color: var(--c-red-solid);
   color: var(--c-on-red);
   border: var(--bw-heavy) solid var(--c-ink);

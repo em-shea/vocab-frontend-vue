@@ -299,9 +299,9 @@ test('quiz results show a hero who arrived, or else the countdown, never both', 
 
 // Everyone starts with no heroes (Emily, 2027-01-01).
 const beforeFirst = { ...heroesBody(), next: { days: 0, days_needed: 1, days_left: 1, first: true } }
-const launch = (page) => page.getByRole('region', { name: 'Meet the 108 heroes' })
+const launch = (page) => page.getByRole('region', { name: 'New achievements: practice daily to gather the heroes of Liangshan' })
 
-const popup = (page) => page.getByRole('dialog', { name: 'Meet the 108 heroes' })
+const popup = (page) => page.getByRole('dialog', { name: 'New achievements: practice daily to gather the heroes of Liangshan' })
 
 test('someone here before heroes gets the pop-up once, then a banner to the gallery, then what heroes are', async ({ page }) => {
   await calm(page)
@@ -316,7 +316,7 @@ test('someone here before heroes gets the pop-up once, then a banner to the gall
   await page.reload()
   await expect(launch(page)).toBeVisible()
   await expect(popup(page)).toHaveCount(0)
-  await launch(page).getByRole('link', { name: 'Go to the heroes gallery' }).click()
+  await launch(page).getByRole('link', { name: 'Learn more' }).click()
   await expect(page).toHaveURL(/\/heroes/)
   await expect(page.getByText('A new hero joins you here for every three days')).toBeVisible()
   await page.goto('/profile')
@@ -343,7 +343,7 @@ test('Escape and a tap outside close the pop-up too, and the banner can be put a
 test('with a hero already waiting, the pop-up leads to the reveal', async ({ page }) => {
   await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'], unopened: 1 }) })
   await page.goto('/profile')
-  await expect(popup(page).getByRole('link', { name: 'Start practicing' })).toHaveCount(0)
+  await expect(popup(page).getByRole('link', { name: 'Learn more' })).toHaveCount(0)
   await popup(page).getByRole('link', { name: 'Reveal hero' }).click()
   await expect(page).toHaveURL(/\/new-hero\/1/)
 })
