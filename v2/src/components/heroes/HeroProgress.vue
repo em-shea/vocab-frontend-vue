@@ -28,7 +28,7 @@ const next = computed(() => nextHero(heroes.body))
 const waiting = computed(() => arrivals(heroes.body).filter((h) => !h.opened))
 const title = computed(() => {
   if (next.value.done) return t('heroNextDone')
-  if (next.value.today) return t('heroNextToday')
+  if (next.value.today) return t(next.value.first ? 'heroNextTodayFirst' : 'heroNextToday')
   if (next.value.first) return t('heroNextFirst', { n: next.value.left }, next.value.left)
   return t('heroNextDays', { n: next.value.left }, next.value.left)
 })
@@ -59,7 +59,8 @@ const width = computed(() => `${seen.value ? (100 * next.value.filled) / next.va
     </div>
     <template v-if="!single || !waiting.length">
     <component :is="heading" id="next-hero-title" class="next__title" :class="{ 'next__title--after': waiting.length }" aria-live="polite">{{ title }}</component>
-    <div v-if="!next.done" ref="bar" class="next__bar" role="img" :aria-label="t('heroNextBar', { n: next.filled, max: next.needed })">
+    <!-- No bar for a single practice: it could only be empty. -->
+    <div v-if="!next.done && next.needed > 1" ref="bar" class="next__bar" role="img" :aria-label="t('heroNextBar', { n: next.filled, max: next.needed })">
       <span class="next__fill" :style="{ width }" />
       <span v-for="i in next.needed - 1" :key="i" class="next__mark" :style="{ left: `${(100 * i) / next.needed}%` }" />
     </div>

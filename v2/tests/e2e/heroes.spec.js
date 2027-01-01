@@ -1,5 +1,5 @@
 import { test, expect } from '@playwright/test'
-import { mockBackend, signedIn, heroesBody, LEADERBOARD, QUIZ_REVIEW } from './support/backend'
+import { mockBackend, signedIn, heroesBody, LEADERBOARD, QUIZ_REVIEW, userActivity } from './support/backend'
 
 // Earning and collecting heroes (Emily, 2026-12-26).
 test.beforeEach(async ({ page }) => { await signedIn(page) })
@@ -294,4 +294,47 @@ test('quiz results show a hero who arrived, or else the countdown, never both', 
     await expect(page.getByRole('heading', { name: /Your next hero arrives/ })).toHaveCount(1 - unopened)
     await expect(page.locator('main').getByRole('link', { name: 'Your profile' })).toHaveCount(0)
   }
+})
+
+// Everyone starts with no heroes (Emily, 2027-01-01).
+const beforeFirst = { ...heroesBody(), next: { days: 0, days_needed: 1, days_left: 1, first: true } }
+const launch = (page) => page.getByRole('region', { name: 'Meet the 108 heroes' })
+
+test('someone here before heroes sees the launch banner once, and then what heroes are', async ({ page }) => {
+  await calm(page)
+  await mockBackend(page, { heroes: beforeFirst })
+  await page.goto('/profile')
+  await expect(launch(page)).toBeVisible()
+  await expect(page.getByRole('heading', { name: 'Practice today to meet your first hero' })).toBeVisible()
+  await expect(page.getByText('Practice Chinese to gather')).toHaveCount(0) // the banner says it
+  await launch(page).getByRole('button', { name: 'Not now' }).click()
+  await expect(launch(page)).toHaveCount(0)
+  await page.reload()
+  await expect(page.getByText('Practice Chinese to gather')).toBeVisible()
+  await expect(launch(page)).toHaveCount(0)
+  await page.getByRole('link', { name: 'Learn more' }).click()
+  await expect(page).toHaveURL(/\/heroes/)
+})
+
+test('starting to practice from the banner puts it away too', async ({ page }) => {
+  await mockBackend(page, { heroes: beforeFirst, review: QUIZ_REVIEW })
+  await page.goto('/profile')
+  await launch(page).getByRole('link', { name: 'Start practicing' }).click()
+  await expect(page).toHaveURL(/\/quiz/)
+  await page.goto('/profile')
+  await expect(page.getByText('Practice Chinese to gather')).toBeVisible()
+  await expect(launch(page)).toHaveCount(0)
+})
+
+test('no banner for a brand new learner, or once a hero is met', async ({ page }) => {
+  const isNew = { ...userActivity(), date_created: new Date().toISOString() }
+  await mockBackend(page, { heroes: heroesBody(), userActivity: isNew })
+  await page.goto('/profile')
+  await expect(page.getByText('Practice Chinese to gather')).toBeVisible()
+  await expect(launch(page)).toHaveCount(0)
+  await mockBackend(page, { heroes: heroesBody({ joined: ['lin-chong'] }) })
+  await page.goto('/profile')
+  await expect(page.getByRole('heading', { name: /next hero/ })).toBeVisible()
+  await expect(launch(page)).toHaveCount(0)
+  await expect(page.getByText('Practice Chinese to gather')).toHaveCount(0)
 })

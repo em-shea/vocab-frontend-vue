@@ -3,6 +3,7 @@ import { useListLabel } from '../../lib/listLabel'
 import { ref, computed, nextTick } from 'vue'
 import { useI18n } from 'vue-i18n'
 
+import ToggleHeading from '../ToggleHeading.vue'
 import ListRow from '../lists/ListRow.vue'
 import { api } from '../../api/client'
 import { useAuthStore } from '../../stores/auth'
@@ -49,7 +50,7 @@ async function change (list, kind) {
     // users can carry on (or undo) from where they were.
     await nextTick()
     // Dropped while More lists is closed, it is behind that button.
-    ;(root.value?.querySelector(`[data-list="${uniqueId(list)}"] button`) ?? root.value?.querySelector('.lists__toggle'))?.focus()
+    ;(root.value?.querySelector(`[data-list="${uniqueId(list)}"] button`) ?? root.value?.querySelector('#lists-more button'))?.focus()
   } catch {
     outcome.value = { kind: 'failed', list }
   } finally {
@@ -91,12 +92,7 @@ const message = computed(() => {
     </section>
 
     <section v-if="extra.length" class="lists__section" aria-labelledby="lists-more">
-      <h3 id="lists-more" class="lists__heading">
-        <button type="button" class="lists__toggle" :aria-expanded="moreOpen" @click="moreOpen = !moreOpen">
-          {{ t('listsMore') }}
-          <svg viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M3 5.5 8 10.5l5-5" /></svg>
-        </button>
-      </h3>
+      <ToggleHeading id="lists-more" v-model="moreOpen" as="h3">{{ t('listsMore') }}</ToggleHeading>
       <ul v-if="moreOpen" class="lists__rows">
         <ListRow
           v-for="list in extra"
@@ -124,10 +120,6 @@ const message = computed(() => {
 
 .lists__section { display: flex; flex-direction: column; gap: var(--s-3); }
 .lists__heading { font-size: var(--t-lead); }
-.lists__toggle { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 2.75rem; padding: 0; font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-.lists__toggle svg { width: 1rem; height: 1rem; fill: none; stroke: var(--c-red); stroke-width: 2.2; transition: transform 150ms; }
-.lists__toggle[aria-expanded='true'] svg { transform: rotate(180deg); }
-@media (prefers-reduced-motion: reduce) { .lists__toggle svg { transition: none; } }
 .lists__rows { display: flex; flex-direction: column; gap: var(--s-2); margin: 0; padding: 0; list-style: none; }
 .lists__empty { color: var(--c-body); }
 </style>

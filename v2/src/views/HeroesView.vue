@@ -10,6 +10,7 @@ import HeroMini from '../components/heroes/HeroMini.vue'
 import HeroWaiting from '../components/heroes/HeroWaiting.vue'
 import HeroProgress from '../components/heroes/HeroProgress.vue'
 import BadgeSeal from '../components/BadgeSeal.vue'
+import ToggleHeading from '../components/ToggleHeading.vue'
 import { allBadges } from '../lib/badges'
 import { api } from '../api/client'
 import { useHeroesStore } from '../stores/heroes'
@@ -36,7 +37,9 @@ onMounted(async () => {
 
 // Every badge earned (moved here from the settings page, 2027-01-01). Left out if
 // GET /progress fails: the heroes are what the page is for.
+// Closed until asked for (Emily, 2027-01-01): the heroes come first.
 const badges = ref([])
+const badgesOpen = ref(false)
 async function loadBadges () {
   try {
     const { data } = await api.progress()
@@ -84,8 +87,8 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
     <template v-else>
       <HeroProgress class="heroes__next" />
       <section v-if="badges.length" class="heroes__badges" aria-labelledby="badges-title">
-        <h2 id="badges-title" class="heroes__count">{{ t('profileBadges') }}</h2>
-        <ul class="heroes__badgelist">
+        <ToggleHeading id="badges-title" v-model="badgesOpen">{{ t('heroesBadges', { n: badges.length }) }}</ToggleHeading>
+        <ul v-if="badgesOpen" class="heroes__badgelist">
           <li v-for="id in badges" :key="id"><BadgeSeal :id="id" /></li>
         </ul>
       </section>
@@ -117,7 +120,7 @@ const name = (hero) => (locale.value === 'cn' ? hero.name : hero.nameEn)
 .heroes__state { display: flex; flex-direction: column; align-items: flex-start; gap: var(--s-4); }
 .heroes__next { max-width: 34rem; }
 .heroes__joined { display: flex; flex-direction: column; gap: var(--s-6); margin-top: var(--s-4); }
-.heroes__badges { display: flex; flex-direction: column; gap: var(--s-4); margin-top: var(--s-4); }
+.heroes__badges { display: flex; flex-direction: column; gap: var(--s-2); margin-bottom: calc(-1 * var(--s-4)); }
 .heroes__badgelist { display: flex; flex-wrap: wrap; gap: var(--s-4) 0; margin: 0 0 0 calc(-1 * var(--s-3)); padding: 0; list-style: none; }
 .heroes__badgelist li:first-child :deep(.badge__why) { left: var(--s-3); transform: none; }
 .heroes__count { font-size: var(--t-lead); }
