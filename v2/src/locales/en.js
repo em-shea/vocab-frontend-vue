@@ -489,7 +489,7 @@ export default {
   "heroNextTodayFirst": "Practice today to meet your first hero",
   "heroesExplain": "Practice Chinese to gather the 108 outlaw heroes of the classic novel Water Margin.",
   "heroesExplainLink": "Learn more",
-  "heroesBannerTitle": "New achievements: practice daily to gather the heroes of Liangshan",
+  "heroesBannerTitle": "New: practice Chinese, gather the 108 heroes of Liangshan",
   "heroesBadges": "Badges ({n})",
   "heroOpenInbox": "Open your inbox",
   "heroesHeading": "Heroes",

@@ -488,7 +488,7 @@ export default {
   "heroNextTodayFirst": "今天练习，迎来第一位好汉",
   "heroesExplain": "坚持练习中文，集齐古典小说《水浒传》中的一百零八位好汉。",
   "heroesExplainLink": "了解更多",
-  "heroesBannerTitle": "成就功能上线：每天练习，集齐梁山好汉",
+  "heroesBannerTitle": "新功能：练习中文，集齐梁山一百零八位好汉",
   "heroesBadges": "徽章（{n}）",
   "heroOpenInbox": "打开收件箱",
   "heroesHeading": "好汉",

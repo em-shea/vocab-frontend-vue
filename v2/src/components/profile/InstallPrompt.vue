@@ -63,7 +63,7 @@ async function install () {
   background-repeat: repeat;
   background-size: 9rem auto;
   filter: grayscale(1);
-  opacity: 0.12;
+  opacity: 0.05;
 }
 .install__go { color: #1B2140; background-color: #FAF5EA; border-color: #FAF5EA; }
 .install__later {

@@ -299,9 +299,9 @@ test('quiz results show a hero who arrived, or else the countdown, never both', 
 
 // Everyone starts with no heroes (Emily, 2027-01-01).
 const beforeFirst = { ...heroesBody(), next: { days: 0, days_needed: 1, days_left: 1, first: true } }
-const launch = (page) => page.getByRole('region', { name: 'New achievements: practice daily to gather the heroes of Liangshan' })
+const launch = (page) => page.getByRole('region', { name: 'New: practice Chinese, gather the 108 heroes of Liangshan' })
 
-const popup = (page) => page.getByRole('dialog', { name: 'New achievements: practice daily to gather the heroes of Liangshan' })
+const popup = (page) => page.getByRole('dialog', { name: 'New: practice Chinese, gather the 108 heroes of Liangshan' })
 
 test('someone here before heroes gets the pop-up once, then a banner to the gallery, then what heroes are', async ({ page }) => {
   await calm(page)
