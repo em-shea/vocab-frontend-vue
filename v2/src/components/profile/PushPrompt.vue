@@ -88,9 +88,9 @@ async function turnOn () {
   justify-content: space-between;
   gap: var(--s-4) var(--s-6);
   padding: var(--s-6);
-  /* Same red box as the install banner it follows (InstallPrompt.vue). */
-  background-color: var(--c-red-solid);
-  color: var(--c-on-red);
+  /* Navy like the install banner it follows (Emily, 2027-01-01; was red). */
+  background-color: #1B2140;
+  color: #F6EFDC;
   border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);
   position: relative;
@@ -104,11 +104,10 @@ async function turnOn () {
   /* The crop tiles without a seam (patterns/README.md). */
   background-repeat: repeat;
   background-size: 9rem auto;
-  filter: grayscale(1) contrast(1.2);
-  mix-blend-mode: multiply;
-  opacity: 0.18;
+  filter: grayscale(1);
+  opacity: 0.05;
 }
-.push__go { background-color: var(--c-panel); }
+.push__go { color: #1B2140; background-color: #FAF5EA; border-color: #FAF5EA; }
 .push__later {
   padding: var(--s-3) var(--s-2);
   font: inherit;
@@ -120,7 +119,7 @@ async function turnOn () {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.push__later:focus-visible { outline: 2px solid var(--c-on-red); outline-offset: 2px; }
+.push__later:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .push__text { flex: 1 1 18rem; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 .push__title { margin: 0; font-size: var(--t-lg); color: inherit; }
 .push__text p { margin: 0; color: inherit; }

@@ -1,6 +1,6 @@
 <script setup>
-// A faint wave pattern behind, unlike the Getting started card's figure print
-// so the two red boxes don't match (Emily, 2026-12-11).
+// Navy, in both modes, with a faint wave pattern: the heroes banner and Getting
+// started are the red ones (Emily, 2027-01-01; was red).
 import wavesPrint from '../../assets/prints/patterns/waves.jpg'
 import { computed, ref } from 'vue'
 import { useI18n } from 'vue-i18n'
@@ -47,9 +47,8 @@ async function install () {
   justify-content: space-between;
   gap: var(--s-4) var(--s-6);
   padding: var(--s-6);
-  /* The one red box on the profile (Emily, 2026-11-24); its buttons are light. */
-  background-color: var(--c-red-solid);
-  color: var(--c-on-red);
+  background-color: #1B2140;
+  color: #F6EFDC;
   border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);
   position: relative;
@@ -63,11 +62,10 @@ async function install () {
   /* The crop tiles without a seam (patterns/README.md). */
   background-repeat: repeat;
   background-size: 9rem auto;
-  filter: grayscale(1) contrast(1.2);
-  mix-blend-mode: multiply;
-  opacity: 0.18;
+  filter: grayscale(1);
+  opacity: 0.05;
 }
-.install__go { background-color: var(--c-panel); }
+.install__go { color: #1B2140; background-color: #FAF5EA; border-color: #FAF5EA; }
 .install__later {
   padding: var(--s-3) var(--s-2);
   font: inherit;
@@ -79,7 +77,7 @@ async function install () {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
-.install__later:focus-visible { outline: 2px solid var(--c-on-red); outline-offset: 2px; }
+.install__later:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 .install__text { flex: 1 1 18rem; display: flex; flex-direction: column; gap: var(--s-2); min-width: 0; }
 .install__title { margin: 0; font-size: var(--t-lg); color: inherit; }
 .install__text p { margin: 0; color: inherit; }

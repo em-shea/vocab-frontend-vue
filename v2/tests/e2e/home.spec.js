@@ -179,7 +179,7 @@ test('heroes: the full page, with two launching-soon notes', async ({ page }) =>
   await expect(page.getByRole('heading', { name: 'Choose from a catalog' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Upload your own list' })).toBeVisible()
   await expect(page.getByRole('heading', { name: 'Collect heroes' })).toBeVisible()
-  await expect(page.getByText('花和尚')).toBeVisible()
+  await expect(page.getByText('A new one joins you for every three days of practice')).toBeVisible()
 })
 
 test('the header stays at the top; on a phone the logo, Sign in and cog share one row', async ({ page }) => {

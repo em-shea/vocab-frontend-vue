@@ -1,12 +1,12 @@
 <script setup>
 import { useI18n } from 'vue-i18n'
 import SectionHead from '../SectionHead.vue'
-import PrintFrame from '../PrintFrame.vue'
-import printCollect from '../../assets/prints/hero-collect.jpg'
+import HeroParade from '../heroes/HeroParade.vue'
+import print from '../../assets/prints/heroes-board.jpg'
 
-// The hero system: how heroes arrive, who the 108 are, and one example card.
-// The card shows the whole print as its picture. The print is a stand-in, so
-// its subject is not named; the card names the example hero in text.
+// Who the heroes are and how they arrive, with the finished ones showing their
+// moves in outline. New people hear about heroes here; in the app they are just
+// part of it (Emily, 2027-01-02). The band at the foot tells the novel's story.
 const { t } = useI18n()
 </script>
 
@@ -15,44 +15,32 @@ const { t } = useI18n()
     <div class="split__text">
       <SectionHead :title="t('collectHeadline')" />
       <p>{{ t('collectBody') }}</p>
-      <p>{{ t('storyBody') }}</p>
     </div>
-
-    <div class="hero">
-      <div class="hero__plate">
-        <p class="brush hero__name">{{ t('heroName') }}</p>
-        <p class="pinyin hero__pinyin">{{ t('heroPinyin') }}</p>
-        <p class="hero__nick">
-          <span class="brush">{{ t('heroNickname') }}</span>
-          <span>{{ t('heroNicknameGloss') }}</span>
-        </p>
-      </div>
-      <PrintFrame ratio="480 / 705" :src="printCollect" alt="" />
+    <div class="stage">
+      <!-- One corner of a print, faint under a navy wash. -->
+      <img class="stage__print" :src="print" alt="" aria-hidden="true">
+      <HeroParade />
     </div>
   </section>
 </template>
 
 <style scoped>
-.split { display: grid; gap: var(--s-8); align-items: start; }
+.split { display: grid; gap: var(--s-6); align-items: center; }
 .split__text { display: flex; flex-direction: column; gap: var(--s-4); min-width: 0; }
-
-.hero { display: flex; flex-direction: column; gap: var(--s-3); max-width: 420px; width: 100%; justify-self: center; min-width: 0; }
-.hero__plate {
-  display: flex;
-  flex-direction: column;
-  gap: var(--s-1);
-  padding: var(--s-3) var(--s-4);
-  background-color: var(--c-panel);
-  border: var(--bw-rule) solid var(--c-ink);
+.stage {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-top: var(--s-6);
+  background-color: #1B2140;
+  border: var(--bw-heavy) solid var(--c-ink);
   box-shadow: var(--shadow-hard);
 }
-.hero__name { font-size: var(--t-xl); line-height: var(--lh-tight); color: var(--c-ink); }
-.hero__pinyin { font-size: var(--t-base); }
-.hero__nick { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s-2); color: var(--c-body); font-size: var(--t-base); }
-.hero__nick .brush { font-size: var(--t-lg); color: var(--c-seal); }
+.stage::before { content: ''; position: absolute; inset: 0; z-index: -1; background: rgb(27 33 64 / 0.84); }
+.stage__print { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transform: scale(2.1); transform-origin: 62% 12%; }
 
 @media (min-width: 720px) {
-  .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); }
-  .hero { order: -1; }
+  .split { grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr); gap: var(--s-8); }
+  .stage { order: -1; }
 }
 </style>

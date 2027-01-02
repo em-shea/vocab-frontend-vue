@@ -32,7 +32,7 @@ const SECTIONS = [
     'defHen', 'defFeiji', 'defDu', 'defBaba']],
   ['3. Daily email', ['markHow', 'dailyHeadline', 'dailyBody', 'emailLabel', 'emailSubject', 'emailMeaning', 'defQianMian']],
   ['4. Study', ['studyHeadline', 'quizHeadline', 'quizBody', 'examplesHeadline', 'examplesBody', 'studyReviewHeadline', 'studyReviewBody', 'sentenceHeadline', 'sentenceBody', 'writeHeadline', 'writeBody']],
-  ['5. Collect heroes', ['markHeroes', 'collectHeadline', 'collectBody', 'storyBody', 'heroName', 'heroPinyin', 'heroNickname', 'heroNicknameGloss']],
+  ['5. Collect heroes', ['markHeroes', 'collectHeadline', 'collectBody']],
   ['6. Quests and the closing subscribe', ['markJoin', 'closeHeadlineA', 'closeHeadlineB', 'closeBody', 'previewHeadline', 'closingSubscribeHeadline', 'boardNote']],
   ['7. Footer', ['footerPrints']],
   ['Progress', ['dayStreak', 'wordsSeen', 'heroesGathered', 'weekProgress', 'markDaily', 'markWords']],

@@ -301,7 +301,12 @@ test.describe('settings', () => {
     await expect(page.getByRole('link', { name: 'Inbox' })).toBeVisible()
     await expect(page.getByRole('heading', { name: 'Badges' })).toHaveCount(0)
     await page.goto('/heroes')
-    await expect(page.getByRole('heading', { name: 'Badges' })).toBeVisible()
+    // Closed until asked for (Emily, 2027-01-01).
+    const toggle = page.getByRole('button', { name: 'Badges (2)' })
+    await expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    await expect(page.getByText('First quiz', { exact: true })).toHaveCount(0)
+    await toggle.click()
+    await expect(page.getByText('First quiz', { exact: true })).toBeVisible()
   })
 
   test('leads back to the profile', async ({ page }) => {

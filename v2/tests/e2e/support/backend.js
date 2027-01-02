@@ -197,6 +197,7 @@ export function fakeToken (claims = {}) {
 export function heroesBody ({ joined = [], unopened = 0, days = 0 } = {}) {
   return {
     enabled: true,
+    started_on: '2026-12-26',
     heroes: joined.map((hero, i) => ({ hero, earned_on: `2026-12-${String(10 + i).padStart(2, '0')}`, opened: i < joined.length - unopened })),
     unopened,
     total: 18,
