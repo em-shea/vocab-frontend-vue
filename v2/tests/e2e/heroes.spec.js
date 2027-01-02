@@ -357,8 +357,8 @@ test('the heroes in the pop-up keep taking turns', async ({ page }) => {
   await expect(on).toHaveAttribute('data-hero', 'hu-sanniang')
 })
 
-test('no banner for a brand new learner, or once a hero is met', async ({ page }) => {
-  const isNew = { ...userActivity(), date_created: new Date().toISOString() }
+test('no announcement for someone who joined since heroes started, or once a hero is met', async ({ page }) => {
+  const isNew = { ...userActivity(), date_created: '2026-12-26T08:00:00' } // the day they started
   await mockBackend(page, { heroes: heroesBody(), userActivity: isNew })
   await page.goto('/profile')
   await expect(page.getByText('Practice Chinese to gather')).toBeVisible()

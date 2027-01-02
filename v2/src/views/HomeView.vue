@@ -13,7 +13,7 @@ import CollectHeroes from '../components/home/CollectHeroes.vue'
 import SiteFooter from '../components/SiteFooter.vue'
 import ClosingBand from '../components/home/ClosingBand.vue'
 
-import { HEROES_LAUNCHED } from '../featureFlags'
+import { HEROES_INVITE, HEROES_LAUNCHED } from '../featureFlags'
 
 // Placeholder artwork throughout: Kuniyoshi's One Hundred and Eight Heroes of
 // the Popular Water Margin, public domain. See src/assets/prints/README.md.
@@ -50,7 +50,7 @@ const heroes = computed(() => {
       <!-- After the practice sections, as what practice earns you (Emily,
            2026-12-14; it was right under the hero). -->
       <HomeLeaderboard />
-      <CollectHeroes v-if="heroes" />
+      <CollectHeroes v-if="heroes || HEROES_INVITE" />
       <ClosingBand :heroes="heroes" />
       <SiteFooter />
     </div>

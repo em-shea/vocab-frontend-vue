@@ -74,6 +74,7 @@ function putAway () {
         <img class="pop__print" :src="popPrint" alt="" aria-hidden="true">
         <HeroParade />
         <h2 id="pop-title" class="launch__title pop__title">{{ t('heroesBannerTitle') }}</h2>
+        <p class="pop__body">{{ t('heroesBannerBody') }}</p>
         <div class="pop__actions">
           <AppButton v-if="waiting" as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'new-hero', params: { n: waiting.n }, query: { turn: 1 } }">{{ t('heroCardReveal') }}</AppButton>
           <AppButton v-else as="RouterLink" variant="quiet" shape="sm" class="launch__go" :to="{ name: 'heroes' }" @click="putAway">{{ t('heroesExplainLink') }}</AppButton>
@@ -132,6 +133,7 @@ function putAway () {
 /* Enlarged, so it is a texture and not two whole prints side by side. */
 .pop__print { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; object-position: 30% 0; transform: scale(2.1); transform-origin: 62% 12%; }
 .pop__title { font-size: var(--t-lg); line-height: 1.25; }
+.pop__body { margin: 0; }
 .pop__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3) var(--s-4); margin-top: var(--s-2); }
 .pop__close { padding: var(--s-3) var(--s-2); font: inherit; font-size: var(--t-base); color: inherit; background: none; border: 0; text-decoration: underline; text-underline-offset: 0.2em; cursor: pointer; }
 @keyframes pop-in { from { opacity: 0; } }

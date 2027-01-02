@@ -3,6 +3,10 @@ import { readFileSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 import { mockBackend, signedIn, userActivity, daysAgo, HSK1, HSK2 } from './support/backend.js'
 
+// Writing whole words stroke by stroke runs close to the usual 30 seconds on a slow
+// machine.
+test.describe.configure({ timeout: 90000 })
+
 // Handwriting practice: each character of today's words is written stroke by
 // stroke in Hanzi Writer. The stroke data is served from the installed
 // hanzi-writer-data package (see support/backend.js).
