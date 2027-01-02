@@ -1,5 +1,5 @@
 <script setup>
-import { onMounted, watch } from 'vue'
+import { onBeforeUnmount, onMounted, watch } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import { usePreferencesStore } from './stores/preferences'
 import { useAuthStore } from './stores/auth'
@@ -15,7 +15,14 @@ const auth = useAuthStore()
 // English and then switch.
 prefs.hydrate()
 
+// Reopening an installed app usually resumes the same page without loading the
+// account again, so look for a new time zone here too (2027-01-02).
+const onVisible = () => { if (document.visibilityState === 'visible') auth.keepTimeZone() }
+onBeforeUnmount(() => document.removeEventListener('visibilitychange', onVisible))
+
 onMounted(async () => {
+  document.addEventListener('visibilitychange', onVisible)
+
   // ?char= / ?lang= from an emailed or shared link wins over stored values, so a
   // link can carry its own reading settings.
   prefs.applyFromQuery(route.query)

@@ -64,6 +64,24 @@ describe('auth store', () => {
     expect(api.updateUser).toHaveBeenCalledTimes(1)
   })
 
+  it('tries a time zone again after a failed save, and sends it once when checks overlap', async () => {
+    const here = Intl.DateTimeFormat().resolvedOptions().timeZone
+    api.user.mockResolvedValue({ data: { ...USER, time_zone: here } })
+    const auth = useAuthStore()
+    await auth.keepTimeZone() // signed out: nothing to tell
+    await auth.loadUser()
+    expect(api.updateUser).not.toHaveBeenCalled()
+
+    auth.user.time_zone = 'Pacific/Apia'
+    api.updateUser.mockRejectedValueOnce(new Error('offline'))
+    await auth.keepTimeZone()
+    expect(auth.user.time_zone).toBe('Pacific/Apia')
+    api.updateUser.mockResolvedValue({})
+    await Promise.all([auth.keepTimeZone(), auth.keepTimeZone()])
+    expect(api.updateUser).toHaveBeenCalledTimes(2)
+    expect(auth.user.time_zone).toBe(here)
+  })
+
   it('stays signed out when the code is wrong', async () => {
     session.answerSignInChallenge.mockRejectedValue(Object.assign(new Error('x'), { code: 'IncorrectCode' }))
     const auth = useAuthStore()

@@ -57,13 +57,17 @@ export const useAuthStore = defineStore('auth', {
 
     /**
      * Tells the account where they are when that has changed, for the daily
-     * email's streak and the leaderboard. Bookkeeping: a failure changes nothing.
+     * email and the leaderboard. Checked when the account loads and each time the
+     * app comes back to the screen (App.vue). Bookkeeping: a failure is only
+     * tried again next time.
      */
     async keepTimeZone () {
       const zone = timeZone()
-      if (!this.user || !zone || this.user.time_zone === zone) return
-      this.user.time_zone = zone
-      try { await api.updateUser({ time_zone: zone }) } catch { /* tried again next time */ }
+      const user = this.user
+      if (!user || !zone || user.time_zone === zone) return
+      const before = user.time_zone
+      user.time_zone = zone // first, so a second check meanwhile doesn't send it twice
+      try { await api.updateUser({ time_zone: zone }) } catch { user.time_zone = before }
     },
 
     /** Emails a one-time sign-in link to this address. */
